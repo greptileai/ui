@@ -16,8 +16,7 @@
     "tools",
     "skills",
     "DESIGN.md",
-    "llms.txt",
-    "api"
+    "llms.txt"
   ],
   "scripts": {
     "generate": "bun scripts/generate.ts",

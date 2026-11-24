@@ -69,11 +69,11 @@ Those gap entries are the library's backlog.
 
 | Command | What it does |
 | --- | --- |
-| `bun run generate` | Rebuilds generated files from their sources: `src/theme.css` from tokens; DESIGN.md token tables; `skills/use-greptile-ui/components.md` and `llms.txt` from contracts; `api/` from the exports |
+| `bun run generate` | Rebuilds generated files from their sources: `src/theme.css` from tokens; DESIGN.md token tables; `skills/use-greptile-ui/components.md` and `llms.txt` from contracts |
 | `bun run check` | Generated files are current, every component has a contract and its required stories, the lint canary, lint, and typecheck |
 | `bun run see --story <component>/<Story>` | Renders one story in a headless browser and saves a screenshot to `.see/` |
 
-Agents follow `.agents/skills/add-component` to add a component or variant, and `.agents/skills/base-ui` for how Base UI differs from Radix and shadcn. Review the diff of `api/greptile-ui.api.md` on every PR: a new prop or variant is a design decision.
+Agents follow `.agents/skills/add-component` to add a component or variant, and `.agents/skills/base-ui` for how Base UI differs from Radix and shadcn.
 
 ## Layout
 
@@ -88,7 +88,6 @@ tools/see.js              renders the app or a story: screenshot, accessibility,
 skills/use-greptile-ui/          shipped skill for agents in apps (components.md is generated)
 .agents/skills/           skills for agents working on this library
 app-kit/                  files an app copies in
-api/                      generated public API report
 ```
 
 ## Known limits

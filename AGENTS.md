@@ -9,7 +9,7 @@ React components built on Base UI. Base UI decides behavior, `tokens/` decides v
 - A component is a folder `src/components/<name>/` with `<name>.tsx`, `<name>.contract.ts`, and `<name>.stories.tsx`. Write the contract before the code.
 - Before adding a component, read every contract. Extending an existing component (a new prop value) beats adding one that overlaps.
 - Components don't accept `className` or `style`. Appearance changes only through props such as `variant` and `size`.
-- Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`, `llms.txt`, `api/`. Edit their sources and run `bun run generate`.
+- Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`, `llms.txt`. Edit their sources and run `bun run generate`.
 
 ## Skills
 

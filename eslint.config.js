@@ -5,7 +5,7 @@ import { behaviorRules, tokenRules } from "./eslint/rules.js";
 const files = ["src/**/*.{ts,tsx}"];
 
 export default defineConfig(
-  { ignores: ["node_modules", ".api-tmp", "api", ".see", "app-kit"] },
+  { ignores: ["node_modules", ".see", "app-kit"] },
   tseslint.configs.recommended,
   tokenRules({ files, entryPoint: "src/tailwind.css", allowVarValues: true }),
   behaviorRules({ files, app: false }),
