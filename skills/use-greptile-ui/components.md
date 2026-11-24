@@ -1,0 +1,388 @@
+<!-- Generated from src/components/*/*.contract.ts by scripts/generate.ts. Do not edit. -->
+# @greptile/ui components
+
+Import every component from `@greptile/ui`. Read "Don't use when" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).
+
+| Component | What it's for |
+| --- | --- |
+| [Alert](#alert) | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. |
+| [AlertDialog](#alertdialog) | Asks the user to confirm or cancel an important action, usually destructive or irreversible. Clicking outside doesn't dismiss it. |
+| [Badge](#badge) | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. |
+| [Button](#button) | Runs an action on the current page. |
+| [Checkbox](#checkbox) | A labelled yes/no choice that's saved when the form it belongs to is submitted. |
+| [Dialog](#dialog) | A focused task in a centered window that blocks the page until it's done or dismissed. |
+| [Drawer](#drawer) | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. |
+| [Field](#field) | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. |
+| [Menu](#menu) | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. |
+| [Popover](#popover) | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. |
+| [Select](#select) | Picks one value from a short, fixed list of options shown in a dropdown. |
+| [Switch](#switch) | Turns a setting on or off, taking effect as soon as it's flipped. |
+| [Tabs](#tabs) | Switches between a few related views of the same page or item, showing one panel at a time. |
+| [Tooltip](#tooltip) | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. |
+
+## Alert
+
+An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save.
+
+**Use when**
+- the page or item is in a state people need to know about, such as paused or read-only
+- an action on the page failed and people can retry or fix it
+- the result of an action people should see, such as a finished import; remove the Alert when it no longer applies
+- a short confirmation after an action, such as Link copied: use `live` so screen readers announce it, and remove it after a few seconds
+
+**Don't use when**
+- a one- or two-word status on a row or record, such as Draft or Overdue: use [Badge](#badge)
+- asking the user to confirm a destructive action before running it: use [AlertDialog](#alertdialog)
+- an error about one form field's value: use [Field](#field)
+- a hint about one control, shown on hover or focus: use [Tooltip](#tooltip)
+
+```tsx
+<Alert.Root tone="danger">
+  <Alert.Title>Couldn't save changes</Alert.Title>
+  <Alert.Description>Check your connection and try again. Your edits are still here.</Alert.Description>
+  <Alert.Actions>
+    <Button onClick={save}>Try again</Button>
+  </Alert.Actions>
+</Alert.Root>
+```
+
+## AlertDialog
+
+Asks the user to confirm or cancel an important action, usually destructive or irreversible. Clicking outside doesn't dismiss it.
+
+**Use when**
+- deleting, discarding, or revoking something
+- leaving a page with unsaved changes
+
+**Don't use when**
+- anything more than a confirm/cancel choice, such as a form: use [Dialog](#dialog)
+
+```tsx
+<AlertDialog.Root>
+  <AlertDialog.Trigger variant="danger">Delete project</AlertDialog.Trigger>
+  <AlertDialog.Content>
+    <AlertDialog.Title>Delete "Website redesign"?</AlertDialog.Title>
+    <AlertDialog.Description>This deletes the project and its history. It can't be undone.</AlertDialog.Description>
+    <AlertDialog.Footer>
+      <AlertDialog.Close>Cancel</AlertDialog.Close>
+      <AlertDialog.Close variant="danger" onClick={remove}>Delete project</AlertDialog.Close>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>
+```
+
+## Badge
+
+A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue.
+
+**Use when**
+- the status of a row or record in a list or table
+- a category or type shown next to an item's name
+
+**Don't use when**
+- a message that needs a sentence to explain, such as why a page is read-only or a save failed: use [Alert](#alert)
+- something people click to run an action: use [Button](#button)
+- a state people can change, such as on or off: use [Switch](#switch)
+- extra detail about a control, shown on hover or focus: use [Tooltip](#tooltip)
+
+```tsx
+<Badge>Draft</Badge>
+<Badge tone="success">Paid</Badge>
+<Badge tone="danger">Overdue</Badge>
+```
+
+## Button
+
+Runs an action on the current page.
+
+**Use when**
+- submitting or cancelling a form
+- an action on the current page or item, such as Save, Export, Publish
+
+**Don't use when**
+- asking the user to confirm a destructive action before running it: use [AlertDialog](#alertdialog)
+
+```tsx
+<Button variant="primary" onClick={save}>Save changes</Button>
+<Button variant="danger" onClick={remove}>Delete project</Button>
+```
+
+## Checkbox
+
+A labelled yes/no choice that's saved when the form it belongs to is submitted.
+
+**Use when**
+- accepting terms or opting in to something as part of a form
+- choosing any number of options from a short list: one Checkbox per option
+
+**Don't use when**
+- an on/off setting that takes effect immediately, with no Save button: use [Switch](#switch)
+- choosing exactly one option from a list: use [Select](#select)
+- running an action right away, such as Export: use [Button](#button)
+
+```tsx
+<Checkbox name="notifyOnComment" label="Email me when someone comments" defaultChecked />
+
+{/* Inside Field.Root to show a validation error */}
+<Field.Root name="terms">
+  <Checkbox label="I agree to the terms of service" required />
+  <Field.Error match="valueMissing">Accept the terms to continue.</Field.Error>
+</Field.Root>
+```
+
+## Dialog
+
+A focused task in a centered window that blocks the page until it's done or dismissed.
+
+**Use when**
+- creating or editing one record with a short form
+- a choice that needs more than a sentence of explanation
+
+**Don't use when**
+- confirming a destructive or irreversible action: use [AlertDialog](#alertdialog)
+- showing an item's details while keeping the page in context: use [Drawer](#drawer)
+
+```tsx
+<Dialog.Root>
+  <Dialog.Trigger variant="primary">New project</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Title>New project</Dialog.Title>
+    <Dialog.Description>Projects group related work.</Dialog.Description>
+    {/* form fields */}
+    <Dialog.Footer>
+      <Dialog.Close>Cancel</Dialog.Close>
+      <Button variant="primary" onClick={create}>Create project</Button>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>
+```
+
+## Drawer
+
+A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context.
+
+**Use when**
+- viewing or editing the details of an item picked from a list
+- filters or settings that apply to the current page
+
+**Don't use when**
+- a short task that should block the page: use [Dialog](#dialog)
+- confirming a destructive action: use [AlertDialog](#alertdialog)
+
+```tsx
+const [project, setProject] = useState<Project | null>(null);
+
+<Drawer.Root open={project !== null} onOpenChange={(open) => !open && setProject(null)}>
+  <Drawer.Content>
+    <Drawer.Title>{project?.name}</Drawer.Title>
+    <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
+    {/* details */}
+    <Drawer.Footer>
+      <Drawer.Close>Close</Drawer.Close>
+    </Drawer.Footer>
+  </Drawer.Content>
+</Drawer.Root>
+```
+
+## Field
+
+A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
+
+**Use when**
+- any value people type: a name, email address, URL, search term, or comment
+- showing why a value was rejected, next to the control that holds it
+- giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
+
+**Don't use when**
+- picking one value from a fixed list of options: use [Select](#select)
+- a yes/no choice that's saved when the form is submitted, such as accepting terms: use [Checkbox](#checkbox)
+- an on/off setting that takes effect as soon as it's flipped: use [Switch](#switch)
+- an error about the whole form or page rather than one value, such as a failed save: use [Alert](#alert)
+
+```tsx
+<Field.Root name="projectName" invalid={nameError !== null}>
+  <Field.Label>Project name</Field.Label>
+  <Field.Input placeholder="Website redesign" />
+  <Field.Description>Shown to everyone in the workspace.</Field.Description>
+  <Field.Error>{nameError}</Field.Error>
+</Field.Root>
+
+<Field.Root name="summary">
+  <Field.Label>Summary</Field.Label>
+  <Field.Textarea rows={4} />
+</Field.Root>
+```
+
+## Menu
+
+A list of actions that opens from a button, such as a row's Duplicate, Move, Remove.
+
+**Use when**
+- several actions on one item that don't each need a visible button, such as a row's overflow menu
+- related commands grouped behind one button, such as Export as CSV and Export as PDF
+
+**Don't use when**
+- choosing a value that stays selected and shows in the field, such as a status or an owner: use [Select](#select)
+- anything besides actions, such as help text or a small form: use [Popover](#popover)
+- one or two actions that fit on the surface: use [Button](#button)
+- confirming the destructive action an item starts: the item opens it: use [AlertDialog](#alertdialog)
+- turning a setting on or off: use [Switch](#switch)
+- switching between views of the same page: use [Tabs](#tabs)
+
+```tsx
+const [deleting, setDeleting] = useState(false);
+
+<Menu.Root>
+  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
+  <Menu.Content align="end">
+    <Menu.Item onClick={duplicate}>Duplicate</Menu.Item>
+    <Menu.Item onClick={move}>Move</Menu.Item>
+    <Menu.Separator />
+    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
+  </Menu.Content>
+</Menu.Root>
+
+<AlertDialog.Root open={deleting} onOpenChange={setDeleting}>
+  {/* confirm, then delete */}
+</AlertDialog.Root>
+```
+
+## Popover
+
+A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable.
+
+**Use when**
+- help or details about a control that need more than a short label, such as a sentence with a link
+- a quick edit of one or two fields in place, such as renaming an item or setting a due date
+
+**Don't use when**
+- a list of actions to pick from, such as Duplicate, Move, Remove: use [Menu](#menu)
+- choosing one value from a list of options for a form field: use [Select](#select)
+- a short label for a button or other element, shown on hover or focus: use [Tooltip](#tooltip)
+- a form with more than two fields, or a task that should block the page until it's done: use [Dialog](#dialog)
+- asking the user to confirm a destructive action: use [AlertDialog](#alertdialog)
+- an item's full details, or content long enough to scroll: use [Drawer](#drawer)
+
+```tsx
+<Popover.Root>
+  <Popover.Trigger variant="ghost" size="sm">Due date</Popover.Trigger>
+  <Popover.Content align="start">
+    <Popover.Title>Due date</Popover.Title>
+    <Popover.Description>Everyone on the project sees this date.</Popover.Description>
+    {/* one or two fields */}
+    <div className="flex justify-end gap-2">
+      <Popover.Close>Cancel</Popover.Close>
+      <Popover.Close variant="primary" onClick={save}>Save</Popover.Close>
+    </div>
+  </Popover.Content>
+</Popover.Root>
+```
+
+## Select
+
+Picks one value from a short, fixed list of options shown in a dropdown.
+
+**Use when**
+- choosing one value for a form from a known list, such as a role, time zone, or status
+- a filter or sort order with a fixed set of choices
+
+**Don't use when**
+- a list of actions to run, such as Duplicate, Move, Remove, rather than a value to keep: use [Menu](#menu)
+- a value people type freely: use [Field](#field)
+- a single yes/no choice: don't build a Yes/No select: use [Checkbox](#checkbox)
+- an on/off setting that takes effect immediately: use [Switch](#switch)
+- switching between views or panels of content on the same page: use [Tabs](#tabs)
+
+```tsx
+const roles = [
+  { value: "viewer", label: "Viewer" },
+  { value: "editor", label: "Editor" },
+  { value: "admin", label: "Admin" },
+];
+
+{/* Field.Root adds the description and error; Select.Label is the label. */}
+<Field.Root name="role">
+  <Select.Root items={roles} defaultValue="viewer">
+    <Select.Label>Role</Select.Label>
+    <Select.Trigger>
+      <Select.Value placeholder="Choose a role" />
+    </Select.Trigger>
+    <Select.Content>
+      {roles.map((role) => (
+        <Select.Item key={role.value} value={role.value}>{role.label}</Select.Item>
+      ))}
+    </Select.Content>
+  </Select.Root>
+  <Field.Description>Admins can invite and remove people.</Field.Description>
+</Field.Root>
+```
+
+## Switch
+
+Turns a setting on or off, taking effect as soon as it's flipped.
+
+**Use when**
+- a preference or feature that applies immediately, such as email notifications
+- a settings page that saves each change on its own, with no Save button
+
+**Don't use when**
+- a yes/no choice that's applied only when a form is submitted: use [Checkbox](#checkbox)
+- choosing between more than two options: use [Select](#select)
+- switching between views or panels of content: use [Tabs](#tabs)
+- an action that runs once, such as Publish or Export: use [Button](#button)
+
+```tsx
+<Switch
+  label="Email notifications"
+  checked={settings.emailNotifications}
+  onCheckedChange={(on) => saveSettings({ emailNotifications: on })}
+/>
+```
+
+## Tabs
+
+Switches between a few related views of the same page or item, showing one panel at a time.
+
+**Use when**
+- splitting an item's details into sections people move between, such as Overview, Activity, and Settings
+- a page with a few groups of content that don't need to be seen at the same time
+
+**Don't use when**
+- choosing a value that's saved with a form: use [Select](#select)
+- turning one setting on or off: use [Switch](#switch)
+- a list of actions to run on the page or item: use [Menu](#menu)
+
+```tsx
+<Tabs.Root defaultValue="overview">
+  <Tabs.List>
+    <Tabs.Tab value="overview">Overview</Tabs.Tab>
+    <Tabs.Tab value="activity">Activity</Tabs.Tab>
+    <Tabs.Tab value="settings">Settings</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="overview">{/* overview */}</Tabs.Panel>
+  <Tabs.Panel value="activity">{/* activity */}</Tabs.Panel>
+  <Tabs.Panel value="settings">{/* settings */}</Tabs.Panel>
+</Tabs.Root>
+```
+
+## Tooltip
+
+A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens.
+
+**Use when**
+- naming a button that shows only an icon
+- a hint that helps but isn't needed, such as a keyboard shortcut or the full text of a truncated label
+
+**Don't use when**
+- information the user needs to finish the task, or that touch-screen users must see: use [Popover](#popover)
+- anything besides plain text, such as a link, a button, or a heading: use [Popover](#popover)
+- explaining a form field or showing its error: use [Field](#field)
+- a status that should always be visible, such as Draft or Paused: use [Badge](#badge)
+
+```tsx
+<Tooltip content="Pin project">
+  <Button variant="ghost" size="sm" aria-label="Pin project">
+    <PinIcon />
+  </Button>
+</Tooltip>
+```

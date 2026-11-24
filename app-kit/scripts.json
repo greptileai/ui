@@ -1,0 +1,4 @@
+{
+  "see": "node node_modules/@greptile/ui/tools/see.js",
+  "check": "node node_modules/@greptile/ui/eslint/canary.js && eslint . && tsc --noEmit && vite build && node node_modules/@greptile/ui/tools/see.js --no-build --strict && node node_modules/@greptile/ui/eslint/gaps.js"
+}

@@ -1,0 +1,25 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$value": { "color": "#18181b14", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 1, "unit": "px" }, "blur": { "value": 2, "unit": "px" }, "spread": { "value": 0, "unit": "px" } },
+      "$description": "Things that sit slightly above the page"
+    },
+    "overlay": {
+      "$value": { "color": "#18181b33", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 12, "unit": "px" }, "blur": { "value": 32, "unit": "px" }, "spread": { "value": -8, "unit": "px" } },
+      "$description": "Dialogs, drawers, popovers"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "$value": { "value": 180, "unit": "ms" },
+      "$description": "Default transition duration"
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1],
+      "$description": "Default transition easing"
+    }
+  }
+}

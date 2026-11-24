@@ -1,0 +1,43 @@
+import type { Meta, Story } from "../../stories";
+import { Field } from "../field/field";
+import { Checkbox } from "./checkbox";
+
+export default { title: "Checkbox", component: Checkbox } satisfies Meta;
+
+export const Default: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      <Checkbox name="notifyOnComment" label="Email me when someone comments" />
+      <Checkbox name="notifyOnMention" label="Email me when someone mentions me" defaultChecked />
+    </div>
+  ),
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      <Checkbox label="Email me when someone comments" disabled />
+      <Checkbox label="Email me when someone mentions me" defaultChecked disabled />
+    </div>
+  ),
+};
+
+export const Invalid: Story = {
+  render: () => (
+    <Field.Root name="terms" invalid>
+      <Checkbox label="I agree to the terms of service" required />
+      <Field.Error>Accept the terms to continue.</Field.Error>
+    </Field.Root>
+  ),
+};
+
+export const LongLabel: Story = {
+  render: () => (
+    <div className="w-xs">
+      <Checkbox
+        label="Email me a weekly summary of every project I follow, including comments, status changes, and new files"
+        defaultChecked
+      />
+    </div>
+  ),
+};
