@@ -45,6 +45,11 @@ On this repo, Haiku matched Opus at about a thirteenth of the cost (about 3¢ ag
    cp node_modules/@greptile/ui/app-kit/{AGENTS.md,CLAUDE.md,eslint.config.js,ui-gaps.md} .
    mkdir -p .claude/skills && ln -s ../../node_modules/@greptile/ui/skills/use-greptile-ui .claude/skills/use-greptile-ui
    ```
+   For Greptile reviews, copy the app rules into the app's `.greptile/`. In a monorepo, use the app's own directory so they apply only to it. If a `.greptile/config.json` already exists there, merge the `rules` and `context` entries instead:
+   ```sh
+   mkdir -p .greptile && cp node_modules/@greptile/ui/app-kit/greptile/config.json .greptile/config.json
+   ```
+   These rules let the reviewer read this repo's contracts (`context.repos`). They flag a component chosen against its contract, a hand-built version of a library component, look-only wrappers, and stand-ins or compromises missing from `ui-gaps.md`.
 4. **Scripts.** Merge `node_modules/@greptile/ui/app-kit/scripts.json` into the app's `package.json` scripts:
    - `bun run see` renders the app and saves a screenshot for the agent to look at.
    - `bun run check` runs, in order:
@@ -75,9 +80,12 @@ Those gap entries are the library's backlog.
 
 Agents follow `.agents/skills/add-component` to add a component or variant, and `.agents/skills/base-ui` for how Base UI differs from Radix and shadcn.
 
+Greptile reviews this repo with the rules in `.greptile/`. They cover the judgment calls `bun run check` can't make: a new component that duplicates an existing one, API growth without a reason, contracts and stories falling out of step, Base UI misuse, new tokens, and agent docs contradicting the checks.
+
 ## Layout
 
 ```
+.greptile/                review rules for this repo
 AGENTS.md                 rules + map for agents (CLAUDE.md imports it)
 DESIGN.md                 design intent + generated token tables
 tokens/*.tokens.json      W3C design tokens: the only place raw values exist
@@ -87,7 +95,7 @@ eslint/                   token + behavior rules, the app preset, lint canary, g
 tools/see.js              renders the app or a story: screenshot, accessibility, console errors
 skills/use-greptile-ui/          shipped skill for agents in apps (components.md is generated)
 .agents/skills/           skills for agents working on this library
-app-kit/                  files an app copies in
+app-kit/                  files an app copies in (greptile/ goes to the app's .greptile/)
 ```
 
 ## Known limits

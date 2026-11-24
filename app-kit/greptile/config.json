@@ -1,0 +1,30 @@
+{
+  "context": { "repos": ["greptileai/ui"] },
+  "instructions": "This app builds its UI with @greptile/ui (repo greptileai/ui). Each component has a contract saying when to use it and when not to; the index is skills/use-greptile-ui/components.md in greptileai/ui. The app's lint and `bun run check` already enforce token-only classes, no className or style on library components, no direct @base-ui/react imports outside src/ui-local/, and a ui-gaps.md entry for every file in src/ui-local/. Don't repeat those; review the judgment calls.",
+  "rules": [
+    {
+      "id": "ui-component-choice",
+      "rule": "When a PR adds or changes UI, check that it uses the @greptile/ui component whose contract fits, and none that the contract's avoidWhen rules out (for example, Menu for a list of actions rather than Popover, AlertDialog to confirm a destructive action rather than Dialog, Switch for a setting that takes effect immediately rather than Checkbox). Flag hand-built versions of what a library component already does, such as a custom dropdown, modal, tooltip, tabs, or toggle.",
+      "scope": ["src/**"],
+      "severity": "high"
+    },
+    {
+      "id": "ui-no-look-wrappers",
+      "rule": "Flag app components that wrap a @greptile/ui component only to change how it looks. A missing look is a library gap: it belongs in ui-gaps.md, not in a wrapper.",
+      "scope": ["src/**"],
+      "severity": "medium"
+    },
+    {
+      "id": "ui-stand-ins",
+      "rule": "Files in src/ui-local/ are stand-ins for components @greptile/ui lacks. Each needs a ui-gaps.md entry saying what it does, where it's used, which library components were ruled out and why, and the component it should become. Flag a stand-in that duplicates a component @greptile/ui now provides, and a ui-gaps.md entry that doesn't justify the stand-in.",
+      "scope": ["src/ui-local/**", "ui-gaps.md"],
+      "severity": "medium"
+    },
+    {
+      "id": "ui-request-fidelity",
+      "rule": "When the library's limits made a PR change what was asked for (for example, a separate 'View details' button instead of a clickable row, or an inline message instead of a notification), the compromise must be recorded in ui-gaps.md and mentioned in the PR description.",
+      "scope": ["src/**", "ui-gaps.md"],
+      "severity": "low"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "files": [
+    { "path": "AGENTS.md", "description": "The library's rules and layout" },
+    { "path": "DESIGN.md", "description": "Design intent (quiet, dense, color for meaning only, no decoration) and every token class that exists" },
+    { "path": "skills/use-greptile-ui/components.md", "description": "Generated index of every component's purpose, when to use it, and when not to; use it to spot overlap", "scope": ["src/components/**", "src/index.ts"] },
+    { "path": "src/contract.ts", "description": "The contract shape and the stories each kind of component must have", "scope": ["src/components/**"] },
+    { "path": ".agents/skills/base-ui/SKILL.md", "description": "How Base UI differs from Radix and shadcn", "scope": ["src/components/**"] }
+  ]
+}
