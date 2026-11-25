@@ -7,7 +7,7 @@ import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
 const controlClasses = {
-  base: "w-full rounded-md border border-line bg-surface px-3 text-body text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger",
+  base: "w-full rounded-md border border-line bg-surface px-3 text-body text-ink transition-colors ease-standard duration-standard placeholder:text-ink-muted focus:border-field-focus focus:outline-hidden data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus:inset-ring-1 data-invalid:focus:inset-ring-field-focus",
   input: "h-8",
   textarea: "resize-y py-2",
 } as const;

@@ -61,6 +61,7 @@
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
+  --color-field-focus: #7a7a7a; /* Inset focus edge on text fields (Greptilia Neutral 500) */
   --color-primary: #2a2a2a; /* The one primary action on a surface: charcoal in both schemes, as in Figma's Studio library (neutral 900) */
   --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
   --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
