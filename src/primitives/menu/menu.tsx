@@ -50,17 +50,22 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
    * @default "start"
    */
   align?: BaseMenu.Positioner.Props["align"];
+  /**
+   * The element the list renders into.
+   * @default document.body
+   */
+  portalContainer?: BaseMenu.Portal.Props["container"];
 };
 
 /** The list of items. */
-export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
+export function Content({ side = "bottom", align = "start", portalContainer, ...props }: ContentProps) {
   return (
-    <BaseMenu.Portal>
+    <BaseMenu.Portal container={portalContainer}>
       {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
       <BaseMenu.Positioner side={side} align={align} sideOffset={4}>
         <BaseMenu.Popup
           {...strip(props)}
-          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="max-h-(--available-height) max-w-sm min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-menu bg-surface p-2 text-ink shadow-surface-raised outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -81,7 +86,7 @@ export function Item({ tone = "default", ...props }: ItemProps) {
     <BaseMenu.Item
       {...strip(props)}
       className={cx(
-        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted",
+        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-menu-hover",
         toneClasses[tone],
       )}
     />
