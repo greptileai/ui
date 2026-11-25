@@ -48,8 +48,8 @@ export function VoiceComposer({
       <div className="flex flex-wrap items-center justify-between gap-2">
         {state === "error" && error && <Surface.Detail error>{error}</Surface.Detail>}
         <div className="ms-auto flex flex-wrap gap-2">
-          {onCancel && <Button type="button" size="sm" variant="ghost" onClick={onCancel}>Cancel</Button>}
-          {listening && onPause && <Button type="button" size="sm" variant="ghost" onClick={onPause}>Pause</Button>}
+          {onCancel && <Button type="button" size="sm" variant="secondary" onClick={onCancel}>Cancel</Button>}
+          {listening && onPause && <Button type="button" size="sm" variant="secondary" onClick={onPause}>Pause</Button>}
           {listening && onDone && <Button type="button" size="sm" variant="primary" onClick={onDone}>Done</Button>}
           {paused && onResume && <Button type="button" size="sm" variant="primary" onClick={onResume}>Resume</Button>}
           {state === "error" && onRetry && <Button type="button" size="sm" variant="primary" onClick={onRetry}>Try again</Button>}
