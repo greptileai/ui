@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": ["./lint/shared.json"],
-  "ignorePatterns": ["node_modules", ".see", "app-kit"],
+  "ignorePatterns": ["node_modules", ".see", "app-kit", "lint/fixtures"],
   "settings": {
     "better-tailwindcss": {
       "entryPoint": "src/tailwind.css",
@@ -34,12 +34,22 @@
           {
             "group": ["radix-ui", "@radix-ui/*", "@headlessui/*", "react-aria", "react-aria-components", "@ark-ui/*", "@floating-ui/*", "@reach/*"],
             "message": "Behavior comes from Base UI. Don't add another headless library."
+          },
+          {
+            "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
+            "message": "Styling is Tailwind token classes in the component (see DESIGN.md). Don't add CSS modules or preprocessor stylesheets."
           }
         ]
       }
     ]
   },
   "overrides": [
+    {
+      "files": ["src/primitives/alert/**"],
+      "rules": {
+        "greptile-ui/no-widget-roles": ["error", { "allow": ["alert", "status"] }]
+      }
+    },
     {
       "files": ["src/composites/**"],
       "rules": {
@@ -78,6 +88,10 @@
               {
                 "group": ["@base-ui/react", "@base-ui/react/*"],
                 "message": "Composites are built from primitives only. Use a primitive from src/primitives/, or add one there if it's missing."
+              },
+              {
+                "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
+                "message": "Styling is Tailwind token classes in the component (see DESIGN.md). Don't add CSS modules or preprocessor stylesheets."
               }
             ]
           }

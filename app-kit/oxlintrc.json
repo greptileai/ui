@@ -1,7 +1,7 @@
 {
   // Rules come from the library's preset. Settings must live here: oxlint doesn't inherit `settings` through `extends`.
   "extends": ["./node_modules/@greptile/ui/lint/app.json"],
-  "ignorePatterns": ["dist", ".see"],
+  "ignorePatterns": ["node_modules", "dist", ".see"],
   "settings": {
     "better-tailwindcss": {
       "entryPoint": "node_modules/@greptile/ui/src/tailwind.css",

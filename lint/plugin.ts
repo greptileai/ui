@@ -1,49 +1,358 @@
 // Rules oxlint doesn't have built in. Loaded as a JS plugin named "greptile-ui" (run oxlint with `bun --bun`
 // so it can load TypeScript from node_modules).
 
-type Context = { report(descriptor: { node: unknown; message: string }): void };
-type Rule = { meta: { type: "problem" }; create(context: Context): Record<string, (node: never) => void> };
-type Literal = { value: unknown };
-type TemplateElement = { value: { raw: string } };
-type JSXAttribute = { name?: { name?: string }; value?: { type: string; value?: unknown } | null };
+/** The ESTree fields these rules read. oxlint's AST is ESTree-shaped, with parent links. */
+type Node = {
+  type: string;
+  parent: Node | null;
+  name?: string | Node;
+  value?: unknown;
+  key?: Node;
+  computed?: boolean;
+  id?: Node;
+  init?: Node | null;
+  expression?: Node;
+  argument?: Node;
+  arguments?: Node[];
+  callee?: Node;
+  object?: Node;
+  operator?: string;
+  left?: Node;
+  right?: Node;
+  consequent?: Node;
+  alternate?: Node;
+  quasis?: Node[];
+  expressions?: Node[];
+  properties?: Node[];
+  elements?: (Node | null)[];
+  attributes?: Node[];
+  body?: Node;
+};
+type Context = { options: unknown[]; report(descriptor: { node: Node; message: string }): void };
+type Rule = {
+  meta: { type: "problem"; schema: unknown[] };
+  create(context: Context): Record<string, (node: Node) => void>;
+};
 
-const rawColor = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(/;
-const widgetRoles = new Set([
-  "dialog", "alertdialog", "menu", "menuitem", "menubar", "listbox", "option", "tooltip",
-  "tab", "tablist", "tabpanel", "combobox", "switch", "slider", "status", "alert",
-]);
+/** TypeScript wrappers that don't change the value: `x as const`, `x satisfies T`, `x!`. */
+const transparent = new Set(["TSAsExpression", "TSSatisfiesExpression", "TSNonNullExpression", "TSTypeAssertion", "ParenthesizedExpression"]);
+const unwrap = (node: Node): Node => (transparent.has(node.type) && node.expression ? unwrap(node.expression) : node);
 
-/** Colors come from tokens. A hex, rgb(), hsl() or oklch() string in code is a value that bypassed them. */
-const noRawColors: Rule = {
-  meta: { type: "problem" },
-  create(context) {
-    const check = (node: unknown, text: unknown) => {
-      if (typeof text === "string" && rawColor.test(text)) {
-        context.report({
-          node,
-          message: "Raw color. Colors come from tokens: use a semantic class such as text-danger or bg-surface-muted (see DESIGN.md).",
-        });
+const keyName = (key: Node | undefined): string | undefined => {
+  if (key?.type === "Identifier" || key?.type === "JSXIdentifier") return key.name as string;
+  if (key?.type === "Literal" && typeof key.value === "string") return key.value;
+  return undefined;
+};
+
+/**
+ * The props written on a JSX element, including ones in an object literal spread into it (`{...{ role: "dialog" }}`).
+ * `value` is the expression, or undefined for a bare boolean attribute.
+ */
+function jsxProps(element: Node): { name: string; value: Node | undefined; node: Node }[] {
+  const props: { name: string; value: Node | undefined; node: Node }[] = [];
+  for (const attribute of element.attributes ?? []) {
+    if (attribute.type === "JSXAttribute") {
+      const name = keyName(attribute.name as Node);
+      let value = (attribute.value as Node | null) ?? undefined;
+      if (value?.type === "JSXExpressionContainer") value = value.expression;
+      if (name && value?.type !== "JSXEmptyExpression") props.push({ name, value, node: attribute });
+    } else if (attribute.type === "JSXSpreadAttribute" && attribute.argument) {
+      const spread = unwrap(attribute.argument);
+      for (const property of spread.type === "ObjectExpression" ? (spread.properties ?? []) : []) {
+        const name = property.type === "Property" && !property.computed ? keyName(property.key) : undefined;
+        if (name) props.push({ name, value: property.value as Node, node: property });
       }
-    };
+    }
+  }
+  return props;
+}
+
+/** Every string an expression can evaluate to, if they're all written in place; undefined if any isn't. */
+function staticStrings(node: Node | undefined): string[] | undefined {
+  if (!node) return [];
+  node = unwrap(node);
+  if (node.type === "Literal") return typeof node.value === "string" ? [node.value] : [];
+  if (node.type === "Identifier" && node.name === "undefined") return [];
+  if (node.type === "TemplateLiteral" && !node.expressions?.length) {
+    return [String((node.quasis?.[0]?.value as { cooked?: string } | undefined)?.cooked ?? "")];
+  }
+  const parts =
+    node.type === "ConditionalExpression"
+      ? [node.consequent, node.alternate]
+      : node.type === "LogicalExpression"
+        ? [node.operator === "&&" ? undefined : node.left, node.right]
+        : undefined;
+  if (!parts) return undefined;
+  const strings = parts.map(staticStrings);
+  return strings.every(Boolean) ? strings.flat() as string[] : undefined;
+}
+
+// --- class-source -------------------------------------------------------------------------------------------
+
+/** Names the Tailwind plugin lints wherever they're declared: `*Classes` (from our settings) and `className(s)`. */
+const classVariable = /^(?:classNames?|\w*Classes)$/;
+const classHelpers = new Set(["cx", "cn", "clsx"]);
+
+const rootObject = (node: Node): Node => (node.type === "MemberExpression" && node.object ? rootObject(unwrap(node.object)) : node);
+
+/** Whether every class an expression can produce is written somewhere the Tailwind rules lint it. */
+function isClassSource(node: Node | null | undefined, inHelper = false): boolean {
+  if (!node) return true;
+  node = unwrap(node);
+  switch (node.type) {
+    case "Literal":
+      return true;
+    case "TemplateLiteral":
+      return (node.expressions ?? []).every((expression) => isClassSource(expression, inHelper));
+    case "Identifier":
+      return node.name === "undefined" || classVariable.test(node.name as string);
+    case "MemberExpression": {
+      const root = rootObject(node);
+      return root.type === "Identifier" && (root.name as string).endsWith("Classes");
+    }
+    case "CallExpression":
+      return (
+        node.callee?.type === "Identifier" &&
+        classHelpers.has(node.callee.name as string) &&
+        (node.arguments ?? []).every((argument) => isClassSource(argument, true))
+      );
+    case "ConditionalExpression":
+      return isClassSource(node.consequent, inHelper) && isClassSource(node.alternate, inHelper);
+    case "LogicalExpression":
+      return (node.operator === "&&" || isClassSource(node.left, inHelper)) && isClassSource(node.right, inHelper);
+    case "ArrowFunctionExpression":
+      // Base UI's `className={(state) => ...}`.
+      return node.body?.type !== "BlockStatement" && isClassSource(node.body, inHelper);
+    case "ArrayExpression":
+      return inHelper && (node.elements ?? []).every((element) => isClassSource(element, true));
+    case "ObjectExpression":
+      // clsx's `{ "bg-surface-muted": selected }`: the keys are the classes.
+      return inHelper && (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && keyName(p.key) !== undefined);
+    default:
+      return false;
+  }
+}
+
+/** What a `*Classes` variable may hold: strings written in place, or objects of them. */
+function isClassTable(node: Node | null | undefined): boolean {
+  if (!node) return false;
+  node = unwrap(node);
+  if (node.type === "ObjectExpression") {
+    return (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && isClassTable(p.value as Node));
+  }
+  return isClassSource(node);
+}
+
+const classSourceMessage =
+  "Lint can't see these classes. Write className as a string, a template, cx(...), cn(...) or clsx(...) of those, or a lookup into a `...Classes` object such as `rowClasses[state]`. Move classes kept in another variable, helper or CSS module into one of those forms.";
+
+/** Class strings kept anywhere else (a plain variable, a helper's return value, `styles.card`) skip the token rules. */
+const classSource: Rule = {
+  meta: { type: "problem", schema: [] },
+  create(context) {
     return {
-      Literal: (node: Literal) => check(node, node.value),
-      TemplateElement: (node: TemplateElement) => check(node, node.value.raw),
+      JSXOpeningElement(element) {
+        for (const prop of jsxProps(element)) {
+          if (prop.name === "className") {
+            if (prop.value && !isClassSource(prop.value)) context.report({ node: prop.node, message: classSourceMessage });
+          } else if (classVariable.test(prop.name)) {
+            context.report({
+              node: prop.node,
+              message: `Pass classes only through className, where lint checks them, not through \`${prop.name}\`. Library components take no classes: use their props, such as variant or size.`,
+            });
+          }
+        }
+      },
+      VariableDeclarator(node) {
+        const name = node.id?.type === "Identifier" ? (node.id.name as string) : "";
+        if (classVariable.test(name) && node.init && !isClassTable(node.init)) {
+          context.report({
+            node,
+            message: `\`${name}\` must hold classes written in place, so lint can check them: a string, a template, an object of strings, or cx(...). Don't compute it from a function or another variable.`,
+          });
+        }
+      },
     };
   },
 };
 
-/** Widget roles mean hand-written interactive behavior; it comes from Base UI through library components. */
-const noWidgetRoles: Rule = {
-  meta: { type: "problem" },
+// --- no-inline-style ----------------------------------------------------------------------------------------
+
+/** Inline styles bypass tokens. The one exception: setting CSS custom properties that classes read. */
+const noInlineStyle: Rule = {
+  meta: { type: "problem", schema: [] },
   create(context) {
     return {
-      JSXAttribute(node: JSXAttribute) {
-        if (node.name?.name !== "role" || node.value?.type !== "Literal") return;
-        if (widgetRoles.has(String(node.value.value))) {
-          context.report({
-            node,
-            message: "Hand-written widget role. Interactive behavior comes from Base UI through @greptile/ui components.",
-          });
+      JSXOpeningElement(element) {
+        for (const prop of jsxProps(element)) {
+          if (prop.name !== "style") continue;
+          const value = prop.value && unwrap(prop.value);
+          if (value?.type !== "ObjectExpression") {
+            context.report({
+              node: prop.node,
+              message:
+                'Inline styles aren\'t allowed. Use token classes (see @greptile/ui\'s DESIGN.md) or a component prop. A style object written in place may set only CSS custom properties, such as style={{ "--progress": "40%" }}.',
+            });
+            continue;
+          }
+          for (const property of value.properties ?? []) {
+            const key = property.type === "Property" && !property.computed ? keyName(property.key) : undefined;
+            if (!key?.startsWith("--")) {
+              context.report({
+                node: property,
+                message: `Inline style${key ? ` \`${key}\`` : ""} isn't allowed. Use a token class (see @greptile/ui's DESIGN.md); a style object may set only CSS custom properties such as "--progress".`,
+              });
+            }
+          }
+        }
+      },
+    };
+  },
+};
+
+// --- no-raw-colors ------------------------------------------------------------------------------------------
+
+/** Color functions are colors in any string. */
+const colorFunction =
+  /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*(?:[\d.+-]|var\(|from\b|none\b)|\bcolor\(\s*(?:from\b|srgb|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz|--)|\bcolor-mix\(/i;
+/** A whole string that's a CSS hex color. Only a color in a color context: "#feed" is also a fragment link. */
+const hexColor = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+const namedColors = new Set(
+  (
+    "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue " +
+    "chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey " +
+    "darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray " +
+    "darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen " +
+    "fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki " +
+    "lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen " +
+    "lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime " +
+    "limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue " +
+    "mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive " +
+    "olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum " +
+    "powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue " +
+    "slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke " +
+    "yellow yellowgreen"
+  ).split(" "),
+);
+/** JSX attributes whose value is a color. */
+const colorAttributes = new Set([
+  "fill", "stroke", "color", "stopColor", "stop-color", "floodColor", "flood-color", "lightingColor", "lighting-color", "bgcolor",
+]);
+/** Object keys whose value is a color: `color`, `fill`, `background`, `backgroundColor`, `"border-top-color"`. */
+const colorKey = /^(?:fill|stroke|background)$|colou?r$/i;
+
+/** Whether a string sits where it's used as a color: a color attribute, a color property, or anywhere in `style`. */
+function inColorContext(node: Node): boolean {
+  let child = node;
+  for (let parent = node.parent; parent; child = parent, parent = parent.parent) {
+    if (parent.type === "JSXAttribute") {
+      const name = keyName(parent.name as Node) ?? "";
+      return name === "style" || colorAttributes.has(name);
+    }
+    if (parent.type === "Property") {
+      if (parent.key === child) return false;
+      if (colorKey.test(keyName(parent.key) ?? "")) return true;
+      continue;
+    }
+    const passesValueThrough =
+      transparent.has(parent.type) ||
+      parent.type === "JSXExpressionContainer" ||
+      parent.type === "TemplateLiteral" ||
+      parent.type === "ConditionalExpression" ||
+      parent.type === "LogicalExpression" ||
+      parent.type === "ObjectExpression";
+    if (!passesValueThrough) return false;
+  }
+  return false;
+}
+
+const rawColorMessage =
+  "Raw color. Colors come from tokens: use a semantic class such as text-danger or bg-surface-muted (see @greptile/ui's DESIGN.md), and for SVG use fill-current or stroke-current with a text-* class.";
+
+/** Colors come from tokens. A color function anywhere, or a hex or named color used as a color, bypassed them. */
+const noRawColors: Rule = {
+  meta: { type: "problem", schema: [] },
+  create(context) {
+    const check = (node: Node, text: string, whole: boolean) => {
+      const colorValue = whole && (hexColor.test(text.trim()) || namedColors.has(text.trim().toLowerCase()));
+      if (colorFunction.test(text) || (colorValue && inColorContext(node))) {
+        context.report({ node, message: rawColorMessage });
+      }
+    };
+    return {
+      Literal(node) {
+        if (typeof node.value === "string") check(node, node.value, true);
+      },
+      TemplateLiteral(node) {
+        const quasis = node.quasis ?? [];
+        quasis.forEach((quasi) => {
+          const text = (quasi.value as { raw: string }).raw;
+          check(quasis.length === 1 ? node : quasi, text, quasis.length === 1);
+        });
+      },
+    };
+  },
+};
+
+// --- no-widget-roles ----------------------------------------------------------------------------------------
+
+/** Widget roles mean hand-written interactive behavior. Each maps to what to use instead. */
+const stopgap = "@greptile/ui has no component for it yet: build a stand-in from Base UI in src/ui-local/ and record it in ui-gaps.md.";
+const widgetRoles: Record<string, string> = {
+  dialog: "Use Dialog or Drawer from @greptile/ui.",
+  alertdialog: "Use AlertDialog or ConfirmDialog from @greptile/ui.",
+  ...Object.fromEntries(["menu", "menubar", "menuitem", "menuitemcheckbox", "menuitemradio"].map((role) => [role, "Use Menu from @greptile/ui."])),
+  ...Object.fromEntries(["listbox", "option", "combobox"].map((role) => [role, "Use Select from @greptile/ui."])),
+  tooltip: "Use Tooltip from @greptile/ui.",
+  ...Object.fromEntries(["tab", "tablist", "tabpanel"].map((role) => [role, "Use Tabs from @greptile/ui."])),
+  switch: "Use Switch from @greptile/ui.",
+  checkbox: "Use Checkbox from @greptile/ui.",
+  button: "Use Button from @greptile/ui, or a plain <button> for a clickable row.",
+  link: "Use an <a href>.",
+  textbox: "Use Field.Input or Field.Textarea from @greptile/ui.",
+  searchbox: "Use Field.Input from @greptile/ui.",
+  status: "Use Alert with `live` from @greptile/ui.",
+  alert: "Use Alert with `live` from @greptile/ui.",
+  ...Object.fromEntries(
+    ["slider", "radio", "radiogroup", "spinbutton", "scrollbar", "tree", "treeitem", "treegrid", "grid", "gridcell", "toolbar"].map(
+      (role) => [role, stopgap],
+    ),
+  ),
+};
+/** Roles that hide an element's semantics; on an element with event handlers they hide a hand-written widget. */
+const hidingRoles = new Set(["presentation", "none"]);
+
+const noWidgetRoles: Rule = {
+  meta: {
+    type: "problem",
+    schema: [{ type: "object", properties: { allow: { type: "array", items: { type: "string" } } }, additionalProperties: false }],
+  },
+  create(context) {
+    const allow = new Set((context.options[0] as { allow?: string[] } | undefined)?.allow ?? []);
+    return {
+      JSXOpeningElement(element) {
+        const props = jsxProps(element);
+        const hasHandlers = props.some((prop) => /^on[A-Z]/.test(prop.name));
+        for (const prop of props) {
+          if (prop.name !== "role") continue;
+          const values = staticStrings(prop.value);
+          if (!values) {
+            context.report({
+              node: prop.node,
+              message: "Write role as a string, or a condition between strings, so lint can check it.",
+            });
+            continue;
+          }
+          for (const role of values.flatMap((value) => value.trim().split(/\s+/))) {
+            if (Object.hasOwn(widgetRoles, role) && !allow.has(role)) {
+              context.report({ node: prop.node, message: `Hand-written role="${role}". ${widgetRoles[role]}` });
+            } else if (hidingRoles.has(role) && hasHandlers) {
+              context.report({
+                node: prop.node,
+                message: `role="${role}" on an element with event handlers hides a hand-written widget. Use Button, or a plain <button> for a clickable row.`,
+              });
+            }
+          }
         }
       },
     };
@@ -52,5 +361,10 @@ const noWidgetRoles: Rule = {
 
 export default {
   meta: { name: "greptile-ui" },
-  rules: { "no-raw-colors": noRawColors, "no-widget-roles": noWidgetRoles },
+  rules: {
+    "class-source": classSource,
+    "no-inline-style": noInlineStyle,
+    "no-raw-colors": noRawColors,
+    "no-widget-roles": noWidgetRoles,
+  },
 };

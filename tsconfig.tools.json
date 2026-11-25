@@ -4,5 +4,6 @@
     "types": ["bun"],
     "lib": ["ES2022", "DOM"]
   },
-  "include": ["tools", "lint", "scripts"]
+  "include": ["tools", "lint", "scripts"],
+  "exclude": ["lint/fixtures"]
 }

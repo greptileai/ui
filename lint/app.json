@@ -15,6 +15,73 @@
           {
             "pattern": "\\(",
             "message": "Arbitrary values aren't allowed. Use a token class (see node_modules/@greptile/ui/DESIGN.md). If none fits, that's a gap to record, not a value to hard-code."
+          },
+          {
+            "pattern": "(?:^|:)!|!$",
+            "message": "Important (!) overrides a component's own styles. Change a library component through its props, such as variant or size. If none fits, record the gap in ui-gaps.md instead of working around it."
+          },
+          {
+            "pattern": "(?:^|:)\\*{1,2}:",
+            "message": "*: and **: restyle another element's children, such as a library component's insides. Put classes on the element they style, and change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg-(?:linear|radial|conic|gradient)|from|via|to|mask)(?:-[^:]*)?$",
+            "message": "Gradients and masks are decoration; DESIGN.md rules them out. Use a flat token color such as bg-surface-muted."
+          },
+          {
+            "pattern": "^(?:.*:)?(?!(?:group|peer|@container)/)[^:]*[a-z]/[^:]*$",
+            "message": "A / modifier on a token (bg-primary/50, text-sm/6) makes a value that isn't a token. Use the token as it is; for a quieter color, use a -muted or -subtle token. If none fits, record the gap in ui-gaps.md instead of working around it."
+          },
+          {
+            "pattern": "^(?:.*:)?opacity-(?!(?:0|100)$)[^:]*$",
+            "message": "Opacity is decoration. Use opacity-0 or opacity-100 only to hide and show; a disabled or quiet look comes from a component prop or a -muted token."
+          },
+          {
+            "pattern": "^(?:.*:)?-?z-\\d{3,}$",
+            "message": "z-index goes up to two digits (z-10). Library overlays (Dialog, Drawer, Popover, Menu, Tooltip, Select) stack themselves; don't raise app content above them."
+          },
+          {
+            "pattern": "^(?:.*:)?-?(?:ring-offset|outline-offset|underline-offset|inset-ring|border|divide|outline|ring|stroke|decoration)(?:-[xytrblse])?-(?:[3-9]|\\d{2,})$",
+            "message": "Line widths and offsets go up to 2 (border, border-2, ring-2). Heavier lines are decoration; separate things with spacing or a border-line border."
+          },
+          {
+            "pattern": "^(?:.*:)?-?rotate-(?!(?:0|90|180|270|none)$)[^:]*$",
+            "message": "Rotation is only for pointing an icon: rotate-90, rotate-180 or rotate-270. Other angles are decoration."
+          },
+          {
+            "pattern": "^(?:.*:)?-?(?:skew|scale)-[^:]*$",
+            "message": "Skew and scale are decoration. Overlays animate themselves; size things with token sizes such as size-4 or h-8."
+          },
+          {
+            "pattern": "^(?:.*:)?-?(?:blur|backdrop|brightness|contrast|grayscale|hue-rotate|invert|saturate|sepia|drop-shadow|filter|mix-blend|bg-blend|text-shadow|inset-shadow)(?:-[^:]*)?$",
+            "message": "Blur, glass and filter effects are decoration; DESIGN.md rules them out. Use flat token colors, and a shadow-* token only for things that float."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
+            "message": "Timing comes from the motion tokens: transition, transition-colors and transition-opacity already use them. Don't set durations, delays or easing."
+          }
+        ]
+      }
+    ],
+    "react/forbid-elements": [
+      "error",
+      {
+        "forbid": [
+          {
+            "element": "input",
+            "message": "Use Field.Input for text, Checkbox or Switch for on/off, or Select for a choice, from @greptile/ui."
+          },
+          {
+            "element": "select",
+            "message": "Use Select from @greptile/ui."
+          },
+          {
+            "element": "textarea",
+            "message": "Use Field.Textarea from @greptile/ui."
+          },
+          {
+            "element": "dialog",
+            "message": "Use Dialog, Drawer, AlertDialog or ConfirmDialog from @greptile/ui."
           }
         ]
       }
@@ -51,6 +118,22 @@
               "@base-ui/react/*"
             ],
             "message": "Apps use @greptile/ui, not Base UI directly. If @greptile/ui has nothing that fits, build a stand-in in src/ui-local/ and record it in ui-gaps.md (see the use-greptile-ui skill)."
+          },
+          {
+            "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
+            "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+          },
+          {
+            "group": [
+              "styled-components",
+              "@emotion/*",
+              "@stitches/*",
+              "@vanilla-extract/*",
+              "@linaria/*",
+              "@pandacss/*",
+              "goober"
+            ],
+            "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add a CSS-in-JS library."
           }
         ]
       }
@@ -87,6 +170,22 @@
                   "@reach/*"
                 ],
                 "message": "Stand-ins use Base UI too. Don't add another headless library."
+              },
+              {
+                "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
+                "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+              },
+              {
+                "group": [
+                  "styled-components",
+                  "@emotion/*",
+                  "@stitches/*",
+                  "@vanilla-extract/*",
+                  "@linaria/*",
+                  "@pandacss/*",
+                  "goober"
+                ],
+                "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add a CSS-in-JS library."
               }
             ]
           }
