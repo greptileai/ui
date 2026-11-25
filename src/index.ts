@@ -15,5 +15,7 @@ export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
+export * as ComposerSurface from "./primitives/composer-surface/composer-surface";
+export { VoiceComposer, type VoiceComposerProps } from "./composites/voice-composer/voice-composer";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";

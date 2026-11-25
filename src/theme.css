@@ -293,3 +293,45 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme {
+  --radius-composer: 1.375rem; /* 22px: conversation input */
+  --radius-wave: 1rem; /* 16px: inset wave strip */
+  --spacing-voice-pixel: 0.0625rem; /* Pixel radius */
+  --spacing-voice-pixel-step: 0.25rem; /* Vertical spacing of the dot grid */
+  --duration-voice-pixel-phase: 75ms; /* Stagger between dot columns */
+  --animate-voice-pixel: voice-pixel 700ms var(--ease-standard) infinite alternate;
+
+  @keyframes voice-pixel {
+    from { opacity: 0.64; scale: 1 0.82; }
+    to { opacity: 1; scale: 1 1; }
+  }
+}
+
+@theme inline {
+  --color-composer-canvas: light-dark(#fefefe, #171717);
+  --color-composer-surface: light-dark(#f0f2f2, #242628);
+  --color-composer-wave: light-dark(#edf1ef, #202b28);
+  --color-composer-line: light-dark(#e6e9e7, #505452);
+  --color-composer-ink: light-dark(#262626, #f7f7f7);
+  --color-composer-muted: light-dark(#5c5c5c, #a3a3a3);
+  --color-composer-error: light-dark(#770014, #ffcac7);
+  --color-composer-artwork: light-dark(#2b613f, var(--color-seafoam-100));
+}
+
+/* The original Greptile wireframe takes its color from the surrounding scheme. */
+@utility voice-orb {
+  mask: url("./primitives/composer-surface/voice-orb.png") center / contain no-repeat;
+}
+
+@utility voice-pixel-column {
+  height: max(var(--spacing-voice-pixel-step), calc(var(--spacing-12) * var(--wave-level)));
+  background-image: var(--background-image-spectrum);
+  background-size: var(--wave-span) 100%;
+  background-position: var(--wave-position) center;
+  mask-image: radial-gradient(circle at center, currentColor var(--spacing-voice-pixel), transparent var(--spacing-voice-pixel));
+  mask-size: 100% var(--spacing-voice-pixel-step);
+  mask-position: center bottom;
+  transform-origin: center bottom;
+  animation-delay: calc(var(--wave-phase) * var(--duration-voice-pixel-phase) * -1);
+}
