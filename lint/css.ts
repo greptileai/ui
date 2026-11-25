@@ -7,6 +7,7 @@
 // - The app defines tokens of its own: a token variable (--color-brand, --text-display) in its own @theme block, a
 //   tailwind.config.* file, or an @config directive. Tokens come from @greptile/ui/theme.css; a missing one is a request
 //   to the library, recorded in ui-gaps.md. An @theme block with only other variables is fine.
+// Tailwind's compiled output is skipped: it holds the theme's variables because it was built from it.
 import { readFileSync, realpathSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { inSkipped, listFiles } from "./files";
@@ -93,6 +94,8 @@ export function checkCss(dir: string): { findings: CssFinding[]; imports: string
     if (/^tailwind\.config\.[cm]?[jt]s$/.test(basename(file))) findings.push({ file, line: 1, code: "tailwind-config" });
     if (!file.endsWith(".css") || realpathSync(join(dir, file)) === ownTheme) continue;
     const source = readFileSync(join(dir, file), "utf8");
+    // Tailwind's own output (a build in the tree, even one git tracks) holds the compiled theme, not the app's choices.
+    if (source.includes("/*! tailwindcss v")) continue;
     if (source.includes("@greptile/ui/theme.css")) imports.push(file);
     if (source.includes("@greptile/ui/tailwind.css")) retired.push(file);
     for (const { text, line, inTheme } of statements(source)) {
