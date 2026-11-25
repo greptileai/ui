@@ -1,13 +1,14 @@
 "use client";
 
 import { Menu } from "@base-ui/react/menu";
-import { useRef } from "react";
-import { CaretDownIcon } from "@phosphor-icons/react";
+import { useRef, type ReactNode } from "react";
 
 type Crumb = { href: string; label: string };
 export type BreadcrumbProps = {
   ancestors: readonly Crumb[];
   current: string;
+  /** A decorative icon beside the first ancestor link. */
+  firstIcon?: ReactNode;
   collapse?: boolean;
   label?: string;
 };
@@ -21,7 +22,7 @@ export type BreadcrumbProps = {
  *
  * @kind layout
  */
-export function Breadcrumb({ ancestors, current, collapse = false, label = "Breadcrumb" }: BreadcrumbProps) {
+export function Breadcrumb({ ancestors, current, firstIcon, collapse = false, label = "Breadcrumb" }: BreadcrumbProps) {
   const container = useRef<HTMLElement>(null);
   const collapsed = collapse && ancestors.length > 1;
   const visible = collapsed ? ancestors.slice(0, 1) : ancestors;
@@ -29,10 +30,15 @@ export function Breadcrumb({ ancestors, current, collapse = false, label = "Brea
   return (
     <nav ref={container} aria-label={label}>
       <ol className="flex flex-wrap items-center gap-2 text-field-message text-field-muted">
-        {visible.map(crumb => (
+        {visible.map((crumb, index) => (
           <li key={crumb.href} className="flex items-center gap-2">
-            <a href={crumb.href} className="rounded-sm outline-none hover:text-field-ink focus-visible:ring-1 focus-visible:ring-field-focus">{crumb.label}</a>
-            <CaretDownIcon aria-hidden className="size-3 shrink-0" />
+            <a href={crumb.href} className="inline-flex items-center gap-1 rounded-sm outline-none hover:text-field-ink focus-visible:ring-1 focus-visible:ring-field-focus">
+              {index === 0 && firstIcon && (
+                <span aria-hidden className="flex size-3 shrink-0 items-center justify-center">{firstIcon}</span>
+              )}
+              {crumb.label}
+            </a>
+            <span aria-hidden className="shrink-0 select-none">/</span>
           </li>
         ))}
         {collapsed && (
@@ -47,7 +53,7 @@ export function Breadcrumb({ ancestors, current, collapse = false, label = "Brea
                 </Menu.Positioner>
               </Menu.Portal>
             </Menu.Root>
-            <CaretDownIcon aria-hidden className="size-3 shrink-0" />
+            <span aria-hidden className="shrink-0 select-none">/</span>
           </li>
         )}
         <li aria-current="page" className="text-field-ink">{current}</li>
