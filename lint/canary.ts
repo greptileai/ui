@@ -43,7 +43,8 @@ const sourceFiles = (dir: string): string[] =>
         .map((file) => join(dir, file))
     : [];
 
-const directive = /oxlint-disable|eslint-disable|@ts-ignore|@ts-nocheck/i;
+// Includes @ts-expect-error: it lets className through to a library component whose props type forbids it.
+const directive = /oxlint-disable|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error/i;
 /** Comments that switch lint or type checks off. */
 function disableComments(dir: string): Finding[] {
   return sourceFiles(dir).flatMap((file) =>

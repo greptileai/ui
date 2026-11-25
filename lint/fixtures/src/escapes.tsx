@@ -87,6 +87,7 @@ export const Silenced = () => <div className={row} />;
 // eslint-disable-next-line react/forbid-elements -- expect: disable-comment
 export const SilencedInput = () => <input aria-label="Name" />;
 // @ts-ignore -- expect: disable-comment
+// @ts-expect-error -- expect: disable-comment
 // @ts-nocheck -- expect: disable-comment
 
 // 7. Colors written as colors.
