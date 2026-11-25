@@ -1,3 +1,4 @@
+export { Composer, type ComposerProps } from "./composites/composer/composer";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
 
 export * as Alert from "./primitives/alert/alert";

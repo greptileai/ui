@@ -109,15 +109,16 @@ export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" 
    * @default 3
    */
   rows?: number;
+  appearance?: "field" | "plain";
 };
 
 /** A multi-line text control. */
-export function Textarea({ rows = 3, ...props }: TextareaProps) {
+export function Textarea({ rows = 3, appearance = "field", ...props }: TextareaProps) {
   return (
     <BaseField.Control
       {...strip(props)}
       render={<textarea rows={rows} />}
-      className={cx(controlClasses.base, controlClasses.textarea)}
+      className={appearance === "plain" ? "w-full resize-y rounded-sm bg-transparent text-body text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus" : cx(controlClasses.base, controlClasses.textarea)}
     />
   );
 }
