@@ -94,7 +94,7 @@ export function Content({ size = "md", children, portalContainer, ...props }: Co
 export type TitleProps = Part<BaseDrawer.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDrawer.Title {...strip(props)} className="text-body font-medium text-ink" />;
+  return <BaseDrawer.Title {...strip(props)} className="text-title font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
