@@ -23,6 +23,7 @@ export type ConfirmDialogProps = Pick<AlertDialog.RootProps, "open" | "defaultOp
   onConfirm: () => void;
   /** The label of a button that opens the dialog. Leave it out and control `open` to open it from elsewhere, such as a Menu item. */
   trigger?: string;
+  portalContainer?: Parameters<typeof AlertDialog.Content>[0]["portalContainer"];
 };
 
 /**
@@ -48,12 +49,13 @@ export function ConfirmDialog({
   tone = "danger",
   onConfirm,
   trigger,
+  portalContainer,
   ...root
 }: ConfirmDialogProps) {
   return (
     <AlertDialog.Root {...root}>
       {trigger && <AlertDialog.Trigger variant={tone === "danger" ? "danger" : undefined}>{trigger}</AlertDialog.Trigger>}
-      <AlertDialog.Content>
+      <AlertDialog.Content portalContainer={portalContainer}>
         <AlertDialog.Title>{title}</AlertDialog.Title>
         {description && <AlertDialog.Description>{description}</AlertDialog.Description>}
         <AlertDialog.Footer>

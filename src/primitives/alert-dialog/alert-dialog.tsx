@@ -29,16 +29,16 @@ export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseAlertDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-export type ContentProps = Part<BaseAlertDialog.Popup.Props>;
+export type ContentProps = Part<BaseAlertDialog.Popup.Props> & { portalContainer?: BaseAlertDialog.Portal.Props["container"] };
 
-export function Content(props: ContentProps) {
+export function Content({ portalContainer, ...props }: ContentProps) {
   return (
-    <BaseAlertDialog.Portal>
-      <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+    <BaseAlertDialog.Portal container={portalContainer}>
+      <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim motion-safe:transition-opacity motion-safe:ease-standard motion-safe:duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...strip(props)}
-          className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="feedback-panel flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
@@ -48,13 +48,13 @@ export function Content(props: ContentProps) {
 export type TitleProps = Part<BaseAlertDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseAlertDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseAlertDialog.Title {...strip(props)} className="text-field-value font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseAlertDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
+  return <BaseAlertDialog.Description {...strip(props)} className="text-field-message text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
