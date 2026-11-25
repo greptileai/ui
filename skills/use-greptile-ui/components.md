@@ -10,6 +10,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| BudgetMeter | composite | Shows monthly or periodic usage against a budget with the shared segmented Progress component. | `src/composites/budget-meter/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |

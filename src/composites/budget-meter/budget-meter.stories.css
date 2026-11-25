@@ -1,0 +1,9 @@
+[data-budget-preview="Light"] {
+  @apply rounded-lg scheme-light bg-field-surface;
+}
+[data-budget-preview="Dark"] {
+  @apply rounded-lg scheme-dark bg-field-surface;
+}
+[data-budget-preview-label] {
+  @apply text-caption text-field-muted;
+}
