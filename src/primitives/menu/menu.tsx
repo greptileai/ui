@@ -26,7 +26,7 @@ export function Content({
 }: Part<BaseMenu.Popup.Props> & Pick<BaseMenu.Positioner.Props, "side" | "align">) {
   return (
     <BaseMenu.Portal>
-      {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-1 token. */}
+      {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
       <BaseMenu.Positioner side={side} align={align} sideOffset={4}>
         <BaseMenu.Popup
           {...strip(props)}

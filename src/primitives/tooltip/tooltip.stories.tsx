@@ -5,7 +5,6 @@ import { Tooltip, type TooltipProps } from "./tooltip";
 
 export default { title: "Tooltip", component: Tooltip } satisfies Meta;
 
-/** Centers the trigger so the tooltip has room on every side. */
 function Centered({ children }: { children: ReactNode }) {
   return <div className="flex min-h-screen items-center justify-center p-4">{children}</div>;
 }

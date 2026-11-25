@@ -79,7 +79,6 @@ const specimenClasses = {
   code: "font-mono text-caption",
 };
 
-/** Each family, the variable that sets it, and its specimens: a role, a sample, its classes and its text-* token. */
 type Specimen = { role: string; example: string; style: keyof typeof specimenClasses; text: string };
 const families: { font: string; specimens: Specimen[] }[] = [
   {
@@ -104,7 +103,6 @@ const families: { font: string; specimens: Specimen[] }[] = [
   },
 ];
 
-/** A text-* token's size and line height in px at the default 16px root, such as "14 / 20". */
 function sizeLabel(tokens: Token[], text: string): string {
   const size = Number.parseFloat(valueOf(tokens, `--text-${text}`)) * 16;
   const lineHeight = valueOf(tokens, `--text-${text}--line-height`);

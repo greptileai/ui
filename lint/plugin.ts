@@ -1,7 +1,3 @@
-// Rules oxlint doesn't have built in. Loaded as a JS plugin named "greptile-ui" (run oxlint with `bun --bun`
-// so it can load TypeScript from node_modules).
-
-/** The ESTree fields these rules read. oxlint's AST is ESTree-shaped, with parent links. */
 type Node = {
   type: string;
   parent: Node | null;
@@ -30,7 +26,6 @@ type Node = {
   body?: Node;
   kind?: string;
 };
-/** The parts of oxlint's ESLint-compatible scope analysis these rules read. */
 type Scope = {
   upper: Scope | null;
   set: Map<string, { defs: { type: string; node: Node; parent: Node | null }[] }>;
@@ -45,7 +40,6 @@ type Rule = {
   create(context: Context): Record<string, (node: Node) => void>;
 };
 
-/** TypeScript wrappers that don't change the value: `x as const`, `x satisfies T`, `x!`. */
 const transparent = new Set(["TSAsExpression", "TSSatisfiesExpression", "TSNonNullExpression", "TSTypeAssertion", "ParenthesizedExpression"]);
 const unwrap = (node: Node): Node => (transparent.has(node.type) && node.expression ? unwrap(node.expression) : node);
 
@@ -55,10 +49,6 @@ const keyName = (key: Node | undefined): string | undefined => {
   return undefined;
 };
 
-/**
- * The props written on a JSX element, including ones in an object literal spread into it (`{...{ role: "dialog" }}`).
- * `value` is the expression, or undefined for a bare boolean attribute.
- */
 function jsxProps(element: Node): { name: string; value: Node | undefined; node: Node }[] {
   const props: { name: string; value: Node | undefined; node: Node }[] = [];
   for (const attribute of element.attributes ?? []) {
@@ -78,7 +68,6 @@ function jsxProps(element: Node): { name: string; value: Node | undefined; node:
   return props;
 }
 
-/** Every string an expression can evaluate to, if they're all written in place; undefined if any isn't. */
 function staticStrings(node: Node | undefined): string[] | undefined {
   if (!node) return [];
   node = unwrap(node);
@@ -98,18 +87,11 @@ function staticStrings(node: Node | undefined): string[] | undefined {
   return strings.every(Boolean) ? strings.flat() as string[] : undefined;
 }
 
-// --- class-source -------------------------------------------------------------------------------------------
-
-/** Names the Tailwind plugin lints wherever they're declared: `*Classes` (from our settings) and `className(s)`. */
 const classVariable = /^(?:classNames?|\w*Classes)$/;
 const classHelpers = new Set(["cx", "cn", "clsx"]);
 
 const rootObject = (node: Node): Node => (node.type === "MemberExpression" && node.object ? rootObject(unwrap(node.object)) : node);
 
-/**
- * The initializer of the `const` an identifier names, or undefined when it names anything else: a parameter, a
- * destructured value, a `let` or `var` that may be reassigned, an import. Only a `const` written in place is linted.
- */
 function constInit(context: Context, identifier: Node): Node | undefined {
   for (let scope: Scope | null = context.sourceCode.getScope(identifier); scope; scope = scope.upper) {
     const variable = scope.set.get(identifier.name as string);
@@ -123,12 +105,9 @@ function constInit(context: Context, identifier: Node): Node | undefined {
   return undefined;
 }
 
-/** Checks whether classes reach className only from places the Tailwind rules lint. */
 function classChecks(context: Context) {
-  /** Names already being followed, so `const aClasses = bClasses; const bClasses = aClasses` ends. */
   const following = new Set<string>();
 
-  /** Whether an identifier named like a class variable is a `const` whose initializer is itself a class table. */
   function isClassConst(identifier: Node): boolean {
     const name = identifier.name as string;
     const init = following.has(name) ? undefined : constInit(context, identifier);
@@ -141,7 +120,6 @@ function classChecks(context: Context) {
     }
   }
 
-  /** Whether every class an expression can produce is written somewhere the Tailwind rules lint it. */
   function isClassSource(node: Node | null | undefined, inHelper = false): boolean {
     if (!node) return true;
     node = unwrap(node);
@@ -179,7 +157,6 @@ function classChecks(context: Context) {
     }
   }
 
-  /** What a class variable may hold: strings written in place, or objects of them. */
   function isClassTable(node: Node | null | undefined): boolean {
     if (!node) return false;
     node = unwrap(node);
@@ -195,7 +172,6 @@ function classChecks(context: Context) {
 const classSourceMessage =
   "Lint can't see these classes. Write className as a string, a template, cx(...), cn(...) or clsx(...) of those, a `const className` or `const ...Classes` declared in place, or a lookup into a `...Classes` object such as `rowClasses[state]`. A parameter or destructured value doesn't count, whatever its name: lint never saw what it holds. Move classes kept in another variable, helper or CSS module into one of those forms.";
 
-/** Class strings kept anywhere else (a plain variable, a helper's return value, `styles.card`) skip the token rules. */
 const classSource: Rule = {
   meta: { type: "problem", schema: [] },
   create(context) {
@@ -226,9 +202,6 @@ const classSource: Rule = {
   },
 };
 
-// --- no-inline-style ----------------------------------------------------------------------------------------
-
-/** Inline styles bypass tokens. The one exception: setting CSS custom properties that classes read. */
 const noInlineStyle: Rule = {
   meta: { type: "problem", schema: [] },
   create(context) {
@@ -260,12 +233,8 @@ const noInlineStyle: Rule = {
   },
 };
 
-// --- no-raw-colors ------------------------------------------------------------------------------------------
-
-/** Color functions are colors in any string. */
 const colorFunction =
   /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(\s*(?:[\d.+-]|var\(|from\b|none\b)|\bcolor\(\s*(?:from\b|srgb|display-p3|a98-rgb|prophoto-rgb|rec2020|xyz|--)|\bcolor-mix\(/i;
-/** A whole string that's a CSS hex color. Only a color in a color context: "#feed" is also a fragment link. */
 const hexColor = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const namedColors = new Set(
   (
@@ -284,14 +253,11 @@ const namedColors = new Set(
     "yellow yellowgreen"
   ).split(" "),
 );
-/** JSX attributes whose value is a color. */
 const colorAttributes = new Set([
   "fill", "stroke", "color", "stopColor", "stop-color", "floodColor", "flood-color", "lightingColor", "lighting-color", "bgcolor",
 ]);
-/** Object keys whose value is a color: `color`, `fill`, `background`, `backgroundColor`, `"border-top-color"`. */
 const colorKey = /^(?:fill|stroke|background)$|colou?r$/i;
 
-/** Whether a string sits where it's used as a color: a color attribute, a color property, or anywhere in `style`. */
 function inColorContext(node: Node): boolean {
   let child = node;
   for (let parent = node.parent; parent; child = parent, parent = parent.parent) {
@@ -319,7 +285,6 @@ function inColorContext(node: Node): boolean {
 const rawColorMessage =
   "Raw color. Colors come from tokens: use a semantic class such as text-danger or bg-surface-muted (see @greptile/ui's src/theme.css), and for SVG use fill-current or stroke-current with a text-* class.";
 
-/** Colors come from tokens. A color function anywhere, or a hex or named color used as a color, bypassed them. */
 const noRawColors: Rule = {
   meta: { type: "problem", schema: [] },
   create(context) {
@@ -344,9 +309,6 @@ const noRawColors: Rule = {
   },
 };
 
-// --- no-widget-roles ----------------------------------------------------------------------------------------
-
-/** Widget roles mean hand-written interactive behavior. Each maps to what to use instead. */
 const stopgap = "@greptile/ui has no component for it yet: build a stand-in from Base UI in the app's ui-local/ folder and record it in ui-gaps.md.";
 const widgetRoles: Record<string, string> = {
   dialog: "Use Dialog or Drawer from @greptile/ui.",
@@ -369,7 +331,6 @@ const widgetRoles: Record<string, string> = {
     ),
   ),
 };
-/** Roles that hide an element's semantics; on an element with event handlers they hide a hand-written widget. */
 const hidingRoles = new Set(["presentation", "none"]);
 
 const noWidgetRoles: Rule = {
@@ -409,18 +370,12 @@ const noWidgetRoles: Rule = {
   },
 };
 
-// --- no-bare-input ------------------------------------------------------------------------------------------
-
 const inputMessages = {
   file: "@greptile/ui has no file input yet: build one in the app's ui-local/ folder (src/ui-local/, or ui-local/ in an app without src/) and record it in ui-gaps.md.",
   other:
     'Use Field.Input for text, Checkbox or Switch for on/off, or Select for a choice, from @greptile/ui. A bare <input> may only be type="hidden".',
 };
 
-/**
- * The `type` an input ends up with: the last one written wins, and a spread may replace it. Undefined when lint can't
- * tell, such as after `{...props}` or for `type={kind}`.
- */
 function inputTypes(sources: { name: string | undefined; value: Node | undefined; spread?: Node }[]): string[] | undefined {
   let types: string[] | undefined = [];
   for (const source of sources) {
@@ -438,10 +393,6 @@ function inputTypes(sources: { name: string | undefined; value: Node | undefined
   return types;
 }
 
-/**
- * A bare <input> re-creates a library control. Only `type="hidden"` is allowed, plus the types in `allow`
- * (the stand-in folder allows `file`, which the library doesn't have yet).
- */
 const noBareInput: Rule = {
   meta: {
     type: "problem",
@@ -466,7 +417,6 @@ const noBareInput: Rule = {
         });
         check(element, inputTypes(sources));
       },
-      // createElement("input", { type: "text" }), as react/forbid-elements also checks.
       CallExpression(node) {
         const callee = node.callee && unwrap(node.callee);
         const name = callee?.type === "MemberExpression" ? keyName(callee.property) : callee?.type === "Identifier" ? (callee.name as string) : undefined;

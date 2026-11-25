@@ -1,13 +1,4 @@
 #!/usr/bin/env bun
-// Fails when the app's CSS takes over the theme. Run from the app's directory: `greptile-ui check` runs it, and
-// `greptile-ui init` prints the same findings as warnings.
-// - A CSS file defines one of the theme's token names (--color-primary, --radius-md), in @theme or anywhere else, or
-//   resets a namespace that holds them (--color-*: initial). @greptile/ui/theme.css owns those names: the app's
-//   definition restyles the library's components.
-// - The app defines tokens of its own: a token variable (--color-brand, --text-display) in its own @theme block, a
-//   tailwind.config.* file, or an @config directive. Tokens come from @greptile/ui/theme.css; a missing one is a request
-//   to the library, recorded in ui-gaps.md. An @theme block with only other variables is fine.
-// Tailwind's compiled output is skipped: it holds the theme's variables because it was built from it.
 import { readFileSync, realpathSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { inSkipped, listFiles } from "./files";
@@ -16,18 +7,15 @@ export type CssFinding = {
   file: string;
   line: number;
   code: "theme-clash" | "app-token" | "tailwind-config" | "config-directive";
-  /** The variable, for theme-clash and app-token. */
   name?: string;
 };
 
 const theme = resolve(import.meta.dir, "../src/theme.css");
 
-/** Comments blanked out, keeping every newline so offsets keep their line numbers. */
 const withoutComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
 
 type Statement = { text: string; line: number; inTheme: boolean };
 
-/** Every declaration and at-rule statement in a stylesheet, with its line and whether it sits in an @theme block. */
 function statements(source: string): Statement[] {
   const css = withoutComments(source);
   const lineStarts = [0];
@@ -72,20 +60,16 @@ function statements(source: string): Statement[] {
   return found;
 }
 
-/** The variables the theme sets, read from src/theme.css. */
 function themeNames(): Set<string> {
   return new Set(statements(readFileSync(theme, "utf8")).flatMap((s) => (s.inTheme ? (/^(--[\w-]+)\s*:/.exec(s.text)?.[1] ?? []) : [])));
 }
 
-/** Tailwind namespaces that make token classes. A variable in one of these, in an app's own @theme, is a token. */
 const tokenNamespace =
   /^--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|ease|transition-duration|default)(?:-|$)/;
 
-/** What the app's CSS and config do to the theme, plus which stylesheets import it (for init). */
 export function checkCss(dir: string): { findings: CssFinding[]; imports: string[]; retired: string[] } {
   const ours = themeNames();
   const ownTheme = realpathSync(theme);
-  /** Our names a declared name covers: itself, or every name a `--color-*: initial` reset clears. */
   const covers = (name: string) => (name.endsWith("*") ? [...ours].some((own) => own.startsWith(name.slice(0, -1))) : ours.has(name));
   const findings: CssFinding[] = [];
   const imports: string[] = [];
@@ -94,7 +78,6 @@ export function checkCss(dir: string): { findings: CssFinding[]; imports: string
     if (/^tailwind\.config\.[cm]?[jt]s$/.test(basename(file))) findings.push({ file, line: 1, code: "tailwind-config" });
     if (!file.endsWith(".css") || realpathSync(join(dir, file)) === ownTheme) continue;
     const source = readFileSync(join(dir, file), "utf8");
-    // Tailwind's own output (a build in the tree, even one git tracks) holds the compiled theme, not the app's choices.
     if (source.includes("/*! tailwindcss v")) continue;
     if (source.includes("@greptile/ui/theme.css")) imports.push(file);
     if (source.includes("@greptile/ui/tailwind.css")) retired.push(file);
@@ -111,7 +94,6 @@ export function checkCss(dir: string): { findings: CssFinding[]; imports: string
 
 const request = "a missing token is a request to the library: record it in ui-gaps.md";
 
-/** One message per file and kind of finding, naming the variables and their lines. */
 export function describe(findings: CssFinding[]): string[] {
   const groups = new Map<string, CssFinding[]>();
   for (const f of findings) groups.set(`${f.file}\0${f.code}`, [...(groups.get(`${f.file}\0${f.code}`) ?? []), f]);

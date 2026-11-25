@@ -29,7 +29,6 @@ export const NarrowViewport: Story = {
   parameters: { viewport: { defaultViewport: "mobile" } },
 };
 
-/** `tone="default"`: irreversible, but nothing is destroyed. */
 export const DefaultTone: Story = {
   render: () => (
     <ConfirmDialog
@@ -70,5 +69,4 @@ function MenuExample() {
   );
 }
 
-/** Controlled, with no trigger, opened from a Menu item. See it open with `--click Actions --click Delete`. */
 export const FromMenu: Story = { render: () => <MenuExample /> };

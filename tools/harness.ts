@@ -1,4 +1,3 @@
-// What see.ts and stories.ts share: the story page, a static file server, and the steps that check a rendered page.
 import AxeBuilder from "@axe-core/playwright";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -16,7 +15,6 @@ export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { widt
 const storyPageRules = ["region", "page-has-heading-one", "landmark-one-main"];
 const storyDirs = ["composites", "primitives"];
 
-/** Each component's stories file, as `[component, path]`, composites first. */
 function storyFiles(root: string): [string, string][] {
   return storyDirs.flatMap((dir) => {
     const base = join(root, "src", dir);
@@ -26,7 +24,6 @@ function storyFiles(root: string): [string, string][] {
   });
 }
 
-/** Every story in the library, as `<component>/<Story>`, with the viewport its `parameters` ask for. */
 export async function listStories(root: string): Promise<StoryEntry[]> {
   const entries: StoryEntry[] = [];
   for (const [component, file] of storyFiles(root)) {
@@ -42,11 +39,6 @@ export function storyViewport(story: { parameters?: { viewport?: { defaultViewpo
   return story?.parameters?.viewport?.defaultViewport === "mobile" ? "mobile" : "desktop";
 }
 
-/**
- * Builds one page that renders any story, chosen by `?story=<component>/<Story>`, with Bun's bundler and the
- * Tailwind plugin, and returns its output folder. Each story sits in a `<main>` with a visually hidden `<h1>`, like a
- * real page.
- */
 export async function buildStoryPage(root: string): Promise<string> {
   const page = join(root, ".see", "stories");
   rmSync(page, { recursive: true, force: true });
@@ -55,7 +47,6 @@ export async function buildStoryPage(root: string): Promise<string> {
     join(page, "index.html"),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="./stories.css"></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
   );
-  // Imported the way an app imports it: Tailwind with its defaults, then the library's theme.
   writeFileSync(join(page, "stories.css"), `@import "tailwindcss";\n@import "../../src/theme.css";\n`);
   const files = storyFiles(root);
   writeFileSync(
@@ -76,7 +67,6 @@ function fail(error: unknown) {
 addEventListener("error", (event) => fail(event.error ?? event.message));
 addEventListener("unhandledrejection", (event) => fail(event.reason));
 
-/** Renders the story inside React, so a throw reaches onUncaughtError, and marks the page ready once it commits. */
 function View({ story }: { story: Required<Story> }) {
   useEffect(() => { document.body.dataset.story ??= "ready"; }, []);
   return story.render();
@@ -102,9 +92,8 @@ else {
   return dist;
 }
 
-/** Bundles a page with Bun and the Tailwind plugin, as a development build so React's warnings reach the console. */
 export async function bundle(html: string, outdir: string): Promise<void> {
-  // Only the library builds pages, so the plugin is a devDependency loaded here rather than at the top.
+  // Apps run this file without bun-plugin-tailwind, a devDependency, so it loads only when the library builds a page.
   const tailwind = (await import("bun-plugin-tailwind")).default;
   const result = await Bun.build({
     entrypoints: [html],
@@ -124,7 +113,6 @@ const types: Record<string, string> = {
   ".woff2": "font/woff2",
 };
 
-/** Serves a static build, falling back to its index.html so client-side routes load. */
 export async function serve(dir: string): Promise<{ url: string; close: () => void }> {
   const server = createServer((req, res) => {
     const path = resolve(dir, `.${decodeURIComponent((req.url ?? "/").split("?")[0])}`);
@@ -138,7 +126,6 @@ export async function serve(dir: string): Promise<{ url: string; close: () => vo
   return { url: `http://127.0.0.1:${port}/`, close: () => server.close() };
 }
 
-/** Collects console errors and uncaught exceptions from a page. */
 export function watchErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (message) => {
@@ -154,7 +141,6 @@ export async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
 }
 
-/** Opens one story on the story page and reports a render failure, if any. */
 export async function openStory(page: Page, base: string, id: string): Promise<string | undefined> {
   await page.goto(`${base}?story=${encodeURIComponent(id)}`);
   await page.waitForSelector("body[data-story]", { state: "attached", timeout: 10_000 }).catch(() => undefined);

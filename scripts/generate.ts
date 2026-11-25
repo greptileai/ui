@@ -1,5 +1,3 @@
-// Generates skills/use-greptile-ui/components.md from the guides and examples. `--check` fails if it is stale instead
-// of writing it.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { layers, type Guide, type Layer } from "../src/guide";
@@ -7,8 +5,6 @@ import { layers, type Guide, type Layer } from "../src/guide";
 const root = join(import.meta.dir, "..");
 const check = process.argv.includes("--check");
 
-// The layer comes from the folder a guide lives in. Composites are listed first: agents should prefer one when it fits.
-// Each entry carries its example's source, inlined as written so agents copy code that typechecks.
 type Entry = Guide & { layer: Layer; example: string };
 const guides: Entry[] = [];
 for (const layer of layers) {
@@ -54,7 +50,6 @@ function componentsMd(): string {
   return out.join("\n");
 }
 
-// Write it, or with --check fail if it is stale.
 const path = "skills/use-greptile-ui/components.md";
 const full = join(root, path);
 const content = componentsMd();

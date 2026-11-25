@@ -19,11 +19,10 @@ import { audit, buildStoryPage, describeViolation, isSerious, openStory, serve, 
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
-/** The last value given, so one passed after a script's own (`bun run ui:see --url ...`) wins. */
-const value = (name: string) => (args.includes(name) ? args[args.lastIndexOf(name) + 1] : undefined);
+const lastValue = (name: string) => (args.includes(name) ? args[args.lastIndexOf(name) + 1] : undefined);
 const clicks = args.flatMap((arg, i) => (arg === "--click" && args[i + 1] ? [args[i + 1]] : []));
-const story = value("--story");
-const url = value("--url");
+const story = lastValue("--story");
+const url = lastValue("--url");
 const root = process.cwd();
 const outDir = join(root, ".see");
 mkdirSync(outDir, { recursive: true });
@@ -45,7 +44,7 @@ if (story) {
   target = server.url;
   close = server.close;
 } else if (!url) {
-  const dir = resolve(root, value("--dist") ?? "dist");
+  const dir = resolve(root, lastValue("--dist") ?? "dist");
   if (!existsSync(join(dir, "index.html"))) {
     console.error(
       `Nothing to show: no index.html in ${dir}.\n` +

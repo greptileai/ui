@@ -1,4 +1,3 @@
-// Every component folder, in either layer, is complete: component, guide, example, and the stories its kind requires.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { layers, requiredStories, type Guide } from "../../src/guide";
@@ -8,19 +7,11 @@ const problems: string[] = [];
 const guides: Guide[] = [];
 const folders = new Map<string, string>();
 
-/**
- * A module that runs in the browser must say so for React Server Components (Next.js App Router):
- * Base UI, hooks, context, or an event handler it creates. Presentational modules such as Badge stay server-safe.
- */
 const needsClient = /from "@base-ui\/react|\buse[A-Z]\w*\(|\bcreateContext\(|\bon[A-Z]\w*=\{\s*\(/;
 const declaresClient = /^"use client";/;
-/** `className` may only be written as a JSX attribute: a component that reads one is accepting it. */
 const readsClassName = /\bclassName\b(?!\s*=)/;
-/** A spread after the component's own className would let a passed-in one win. */
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
-/** A primitive passes its props to Base UI only through `strip` (src/part.ts). */
 const unstrippedSpread = /\{\.\.\.(?!strip\()[^}]*\}/;
-/** A composite is built from primitives, so it imports at least one. */
 const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 
 for (const layer of layers) {
@@ -77,9 +68,7 @@ for (const layer of layers) {
   }
 }
 
-// The shipped app skill must be whole: instructions plus the generated component index.
 if (!existsSync(join(root, "skills/use-greptile-ui/SKILL.md"))) problems.push("skills/use-greptile-ui/SKILL.md is missing: apps would get a skill with no instructions");
-// The gap register template must not name a stand-in, or an app's real file of that name would pass unregistered.
 if (/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"))) {
   problems.push("app-kit/ui-gaps.md names a file in a ui-local/ folder; lint/gaps.ts would accept an app's file of that name without an entry");
 }

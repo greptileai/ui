@@ -1,8 +1,6 @@
 import type { Guide, Layer } from "../src/guide";
 
-/** What the catalog page renders: data.json, which scripts/catalog.ts writes next to the build. */
 export type CatalogData = {
-  /** The story page that `see` and `stories` use. It renders `?story=<component>/<Story>`. */
   storyPage: string;
   components: CatalogComponent[];
   tokens: Token[];
@@ -16,5 +14,4 @@ export type CatalogComponent = {
   stories: { name: string; viewport: "desktop" | "mobile" }[];
 };
 
-/** One variable src/theme.css sets, with the comment written after it. */
 export type Token = { name: string; value: string; note?: string };

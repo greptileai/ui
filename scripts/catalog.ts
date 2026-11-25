@@ -1,7 +1,4 @@
 #!/usr/bin/env bun
-// The catalog: a local site that shows the theme's colors and type, and each component's guide, example and
-// stories. `bun run catalog` builds and serves it, and rebuilds it when src/ or catalog/ changes; reload the page to see
-// a change.
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CatalogComponent, CatalogData, Token } from "../catalog/types";
@@ -12,7 +9,6 @@ const root = join(import.meta.dir, "..");
 const dist = join(root, ".see", "catalog");
 const next = `${dist}-next`;
 
-/** Each variable src/theme.css sets, with the comment after it on the same line. */
 function themeTokens(): Token[] {
   const css = readFileSync(join(root, "src", "theme.css"), "utf8");
   const theme = css.slice(css.indexOf("@theme"));
@@ -23,7 +19,7 @@ function themeTokens(): Token[] {
   }));
 }
 
-/** Every component with a guide, sorted by name. Bun caches imports, so each build imports with a fresh query. */
+/** Bun caches imports, so each build imports with a fresh query. */
 async function catalogData(storyPage: string): Promise<CatalogData> {
   const load = (file: string) => import(`${file}?${Date.now()}`);
   const components: CatalogComponent[] = [];
@@ -48,7 +44,6 @@ async function catalogData(storyPage: string): Promise<CatalogData> {
   return { storyPage, components, tokens: themeTokens() };
 }
 
-/** Builds the catalog beside the one being served and swaps it in, so a failed build leaves the last one up. */
 async function buildCatalog(storyPage: string): Promise<void> {
   rmSync(next, { recursive: true, force: true });
   await bundle(join(root, "catalog", "index.html"), next);
@@ -62,7 +57,6 @@ await buildCatalog(storyPage.url);
 const { url } = await serve(dist);
 console.log(`The catalog is at ${url}. It rebuilds when src/ or catalog/ changes; reload to see it. Ctrl-C stops it.`);
 
-// Rebuild once a burst of changes settles, one build at a time.
 let timer: ReturnType<typeof setTimeout> | undefined;
 let building = Promise.resolve();
 for (const dir of ["src", "catalog"]) {

@@ -14,7 +14,6 @@ import { checkCss, describe } from "../lint/css";
 const library = resolve(import.meta.dir, "..");
 const [command, ...rest] = process.argv.slice(2);
 
-/** The optional peer dependencies each command needs. */
 const tooling = {
   check: ["oxlint", "eslint-plugin-better-tailwindcss"],
   see: ["playwright", "@axe-core/playwright"],
@@ -24,7 +23,6 @@ function run(args: string[]): number {
   return spawnSync(args[0], args.slice(1), { stdio: "inherit" }).status ?? 1;
 }
 
-/** Packages not installed in the app's node_modules or any above it (a monorepo root). */
 function missing(names: string[], from = process.cwd()): string[] {
   return names.filter((name) => {
     for (let dir = from; ; dir = dirname(dir)) {
@@ -59,7 +57,6 @@ if (command !== "init") {
   process.exit(command ? 1 : 0);
 }
 
-// ---------- init ----------
 const app = process.cwd();
 const dryRun = rest.includes("--dry-run");
 const report: string[] = [];
@@ -70,7 +67,6 @@ if (!existsSync(join(app, "package.json"))) {
   process.exit(1);
 }
 
-/** The library as the app sees it: its node_modules copy, or a hoisted one above it in a monorepo. */
 function libraryFromApp(): string {
   for (let dir = app; ; dir = dirname(dir)) {
     const installed = join(dir, "node_modules/@greptile/ui");
@@ -94,7 +90,6 @@ function write(path: string, content: string, status: string, detail?: string) {
 
 const read = (path: string) => (existsSync(join(app, path)) ? readFileSync(join(app, path), "utf8") : undefined);
 
-/** Parses a JSON file, or returns undefined when it has comments or anything else plain JSON can't hold. */
 function parseJson(text: string): Record<string, unknown> | undefined {
   try {
     const value = JSON.parse(text);
@@ -106,7 +101,6 @@ function parseJson(text: string): Record<string, unknown> | undefined {
 
 const indentOf = (text: string) => text.match(/^[ \t]+(?=")/m)?.[0] ?? "  ";
 
-// AGENTS.md: one marked block, replaced in place on later runs.
 function agentsMd() {
   const begin = "<!-- @greptile/ui -->";
   const end = "<!-- /@greptile/ui -->";
@@ -129,7 +123,6 @@ function claudeMd() {
   write("CLAUDE.md", `@AGENTS.md\n\n${current}`, "updated", "(imports AGENTS.md)");
 }
 
-// .oxlintrc.json: the app preset plus the settings oxlint doesn't inherit through `extends`.
 function oxlintrc() {
   const dotted = lib.startsWith("..") ? lib : `./${lib}`;
   const preset = `${dotted}/lint/app.json`;
@@ -141,7 +134,6 @@ function oxlintrc() {
   const current = read(".oxlintrc.json");
   if (current === undefined) return write(".oxlintrc.json", template, "created");
 
-  /** The config with the preset, our ignore patterns and our settings merged in; the app's own entries stay. */
   function merge(original: Record<string, unknown>): Record<string, unknown> {
     const config = structuredClone(original);
     const presets = ((config.extends as string[] | undefined) ?? []).filter((entry) => entry === preset || !entry.endsWith("@greptile/ui/lint/app.json"));
@@ -164,8 +156,6 @@ function oxlintrc() {
     if (complete(plain)) return note("unchanged", ".oxlintrc.json");
     return write(".oxlintrc.json", `${JSON.stringify(merge(plain), null, indentOf(current))}\n`, "updated", "(merged the preset and its settings)");
   }
-  // A file with comments, such as the one init creates, is never rewritten as a whole. Its Tailwind entry point is
-  // replaced in place, so an app set up before the entry point moved picks up the new one.
   const replaced = current.replace(/("entryPoint"\s*:\s*)"[^"]*"/, (_, key: string) => `${key}${JSON.stringify(ours.entryPoint)}`);
   const config = parseJson(withoutComments(replaced));
   if (config && complete(config)) {
@@ -178,7 +168,6 @@ function oxlintrc() {
   report.push(`    "settings": { "better-tailwindcss": ${JSON.stringify(ours)} }`);
 }
 
-/** The port the app's dev server listens on: one its `dev` script sets, Next.js's 3000, or the common 5173. */
 function devPort(pkg: Record<string, unknown>): number {
   const dev = ((pkg.scripts ?? {}) as Record<string, string>).dev ?? "";
   const set = dev.match(/(?:--port[= ]|-p |PORT=)(\d+)/)?.[1];
@@ -186,7 +175,6 @@ function devPort(pkg: Record<string, unknown>): number {
   return "next" in { ...(pkg.dependencies as object), ...(pkg.devDependencies as object) } ? 3000 : 5173;
 }
 
-// package.json scripts: added next to the app's own, never replacing them.
 function scripts() {
   const text = read("package.json")!;
   const pkg = parseJson(text);
@@ -231,7 +219,6 @@ function isLink(path: string): boolean {
   }
 }
 
-// .greptile/config.json: the app review rules, merged by rule id.
 function greptile() {
   const ours = parseJson(kit("greptile/config.json"))!;
   const current = read(".greptile/config.json");
@@ -253,7 +240,6 @@ function greptile() {
   write(".greptile/config.json", `${JSON.stringify(config, null, indentOf(current))}\n`, "updated", "(merged the @greptile/ui review rules)");
 }
 
-// The tooling behind ui:check and ui:see, as devDependencies, with the app's package manager.
 function installTooling() {
   const absent = missing([...tooling.check, ...tooling.see], app);
   if (!absent.length) return note("unchanged", "devDependencies", "(the tooling is installed)");
@@ -288,13 +274,11 @@ installTooling();
 console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, library at ${lib}`);
 console.log(report.join("\n"));
 const next = ["npx playwright install chromium   (once per machine, for ui:see)"];
-// The app's CSS, checked as `ui:check` checks it: here only a warning. It also shows which stylesheets import the theme.
 const css = checkCss(app);
 for (const file of css.retired) {
   next.unshift(`In ${file}, replace @import "@greptile/ui/tailwind.css"; with @import "tailwindcss"; then @import "@greptile/ui/theme.css"; (the old file is gone)`);
 }
 if (!css.imports.length && !css.retired.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
-// The preset's lint plugin is TypeScript, which Node won't load from node_modules: oxlint has to run under Bun.
 const appScripts = (parseJson(read("package.json") ?? "")?.scripts ?? {}) as Record<string, string>;
 for (const [name, script] of Object.entries(appScripts)) {
   if (/(?:^|[\s;&|(])(?:npx\s+)?oxlint\b/.test(script) && !/bunx? --bun oxlint/.test(script)) {

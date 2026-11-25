@@ -20,7 +20,7 @@ export function Content({
 }: Part<BasePopover.Popup.Props> & Pick<BasePopover.Positioner.Props, "side" | "align">) {
   return (
     <BasePopover.Portal>
-      {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-2 token. */}
+      {/* Base UI takes sideOffset in pixels, so this repeats the space-2 token. */}
       <BasePopover.Positioner side={side} align={align} sideOffset={8} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...strip(props)}
