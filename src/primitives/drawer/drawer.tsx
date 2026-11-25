@@ -8,7 +8,7 @@ import { Button, type ButtonLook } from "../button/button";
 
 type Side = "right" | "left";
 
-const widthClasses = { md: "max-w-md", lg: "max-w-xl" } as const;
+const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const;
 
 const sideClasses = {
   right: {
@@ -67,23 +67,24 @@ export type ContentProps = Part<BaseDrawer.Popup.Props> & {
    */
   size?: keyof typeof widthClasses;
   children?: ReactNode;
+  portalContainer?: BaseDrawer.Portal.Props["container"];
 };
 
-export function Content({ size = "md", children, ...props }: ContentProps) {
+export function Content({ size = "md", children, portalContainer, ...props }: ContentProps) {
   const side = useContext(SideContext);
   return (
-    <BaseDrawer.Portal>
-      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+    <BaseDrawer.Portal container={portalContainer}>
+      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim motion-safe:transition-opacity motion-safe:ease-standard motion-safe:duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDrawer.Viewport className={cx("fixed inset-0 flex items-stretch", sideClasses[side].viewport)}>
         <BaseDrawer.Popup
           {...strip(props)}
           className={cx(
-            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
+            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-surface-raised outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
           )}
         >
-          <BaseDrawer.Content className="flex min-h-full flex-col gap-4 p-6">{children}</BaseDrawer.Content>
+          <BaseDrawer.Content className="flex min-h-full flex-col gap-3 p-4">{children}</BaseDrawer.Content>
         </BaseDrawer.Popup>
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>
@@ -93,13 +94,13 @@ export function Content({ size = "md", children, ...props }: ContentProps) {
 export type TitleProps = Part<BaseDrawer.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDrawer.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseDrawer.Title {...strip(props)} className="text-body font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
+  return <BaseDrawer.Description {...strip(props)} className="text-micro text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
