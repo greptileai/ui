@@ -18,28 +18,33 @@
 @source "./";
 
 @theme {
-  /* Color: bg-*, text-*, border-*, ring-*. Surfaces are neutral; color carries meaning, never decoration. */
-  --color-surface: #ffffff; /* Page and panel background */
-  --color-surface-muted: #f6f6f7; /* Hovered rows, sunken areas */
-  --color-surface-pressed: #ebebee; /* Pressed controls */
-  --color-ink: #18181b; /* Primary text and icons */
-  --color-ink-muted: #6b6b75; /* Secondary text */
-  --color-line: #dadade; /* Borders and dividers */
-  --color-focus: #18181b; /* Focus ring */
-  --color-primary: #18181b; /* The one primary action on a surface */
-  --color-primary-hover: #3f3f46; /* Hovered primary action */
-  --color-on-primary: #ffffff; /* Text on primary */
-  --color-danger: #c0362c; /* Destructive actions and errors */
-  --color-danger-hover: #a02c24; /* Hovered destructive action */
-  --color-on-danger: #ffffff; /* Text on danger */
-  --color-danger-subtle: #fdf0ef; /* Background of an error message */
-  --color-scrim: #18181b66; /* Backdrop behind dialogs and drawers */
-  --color-success: #237a3b; /* Success text and icons */
-  --color-success-subtle: #eef8f0; /* Background of a success message */
-  --color-warning: #94610a; /* Warning text and icons */
-  --color-warning-subtle: #fdf6e7; /* Background of a warning message */
-  --color-info: #2357a8; /* Informational text and icons */
-  --color-info-subtle: #eef4fd; /* Background of an informational message */
+  /*
+   * Color: bg-*, text-*, border-*, ring-*. Everyday surfaces and actions are neutral; color carries meaning, and the
+   * accent is for the occasional expressive moment. Every value is a step of a Greptile palette ramp, named in brackets.
+   */
+  --color-surface: #fefefe; /* Page and panel background (neutral 50) */
+  --color-surface-muted: #eeeeee; /* Hovered rows, sunken areas (neutral 100) */
+  --color-surface-pressed: #d6d6d6; /* Pressed controls (neutral 200) */
+  --color-ink: #2a2a2a; /* Primary text and icons (neutral 900) */
+  --color-ink-muted: #696969; /* Secondary text (neutral 600) */
+  --color-line: #d6d6d6; /* Borders and dividers (neutral 200) */
+  --color-focus: #545454; /* Focus ring (neutral 700) */
+  --color-primary: #2a2a2a; /* The one primary action on a surface (neutral 900) */
+  --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
+  --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
+  --color-danger: #ba2b35; /* Destructive actions and errors (Bloom red 600) */
+  --color-danger-hover: #a0011f; /* Hovered destructive action (Bloom red 700) */
+  --color-on-danger: #fefefe; /* Text on danger (neutral 50) */
+  --color-danger-subtle: #ffe8e7; /* Background of an error message (Bloom red 100) */
+  --color-scrim: #2a2a2a66; /* Backdrop behind dialogs and drawers (neutral 900 at 40%) */
+  --color-success: #004a2e; /* Success text and icons (Greptile green 800) */
+  --color-success-subtle: #cafce0; /* Background of a success message (Greptile green 100) */
+  --color-warning: #4b3b00; /* Warning text and icons (Warm yellow 800) */
+  --color-warning-subtle: #fdeec0; /* Background of a warning message (Warm yellow 100) */
+  --color-info: #14269f; /* Informational text and icons (Pond blue 800) */
+  --color-info-subtle: #e7eeff; /* Background of an informational message (Pond blue 100) */
+  --color-accent: #611562; /* Expressive accent text and icons, used sparingly (Axolotl lilac 800) */
+  --color-accent-subtle: #ffcffe; /* Background of an expressive accent (Axolotl lilac 200) */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -75,23 +80,34 @@
   --breakpoint-md: 48rem; /* 768px: tablets and up */
   --breakpoint-lg: 64rem; /* 1024px: laptops and up */
 
-  /* Text size: text-* sets the size and its line height together. */
-  --text-caption: 0.8125rem; /* 13px: metadata, captions */
-  --text-caption--line-height: 1.4;
-  --text-body: 0.875rem; /* 14px: body text and controls */
-  --text-body--line-height: 1.45;
-  --text-title: 1rem; /* 16px: dialog and section titles */
+  /* Text size: text-* sets the size and its line height together. Line heights land on even pixels. */
+  --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
+  --text-caption--line-height: 1.5;
+  --text-body: 0.875rem; /* 14px on 20px: body text and controls */
+  --text-body--line-height: calc(20 / 14);
+  --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
   --text-title--line-height: 1.5;
-  --text-heading: 1.25rem; /* 20px: page titles */
+  --text-heading: 1.25rem; /* 20px on 28px: large text; the same size as text-h3 */
   --text-heading--line-height: 1.4;
+  --text-h3: 1.25rem; /* 20px on 28px: subsection headings */
+  --text-h3--line-height: 1.4;
+  --text-h2: 1.5rem; /* 24px on 32px: section headings */
+  --text-h2--line-height: calc(32 / 24);
+  --text-h1: 2rem; /* 32px on 38px: page headings */
+  --text-h1--line-height: calc(38 / 32);
 
-  /* Font family: font-sans, font-mono. The system's own interface and code fonts. */
-  /* Interface text */
+  /*
+   * Font family: font-heading, font-sans, font-mono. The library doesn't load these fonts; where an app hasn't loaded
+   * them, text falls back to the system's own interface and code fonts.
+   */
+  /* Interface and body text */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif,
+    "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  /* Code */
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-heading: "Greptile Sans", var(--font-sans); /* H1 to H3, set in font-medium */
+  /* Code, paths and technical identifiers */
+  --font-mono:
+    "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --default-font-family: var(--font-sans); /* The page's font; components inherit it */
   --default-mono-font-family: var(--font-mono); /* code, pre, kbd and samp */
 
