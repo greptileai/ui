@@ -298,6 +298,6 @@
   --spacing-notification-dot: 0.3125rem; /* 5px notification status dot */
 }
 @theme inline {
-  --color-notification-unread: light-dark(#5882ff, #5882ff); /* Pond Blue 500 signals unread updates */
-  --color-notification-read: light-dark(#009562, #28e99f); /* Greptile Green marks read updates */
+  --color-notification-unread: light-dark(#2543bb, #a3beff); /* Pond Blue 700 and 300 for unread status text and dot */
+  --color-notification-read: light-dark(#006441, #28e99f); /* Greptile Green 700 and 300 for read status text and dot */
 }
