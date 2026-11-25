@@ -1,15 +1,19 @@
 {
   "font": {
     "$type": "fontFamily",
-    "sans": { "$value": ["system-ui", "-apple-system", "Segoe UI", "sans-serif"] },
-    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+    "heading": { "$value": ["Greptile Sans", "DM Sans", "system-ui", "sans-serif"], "$description": "H1–H3" },
+    "sans": { "$value": ["DM Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$description": "Body and interface text" },
+    "mono": { "$value": ["Space Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"], "$description": "Code, paths, and technical identifiers" }
   },
   "text": {
     "$type": "typography",
-    "sm": { "$value": { "fontSize": { "value": 13, "unit": "px" }, "lineHeight": 1.4 }, "$description": "Metadata, captions" },
-    "md": { "$value": { "fontSize": { "value": 14, "unit": "px" }, "lineHeight": 1.45 }, "$description": "Body text and controls" },
-    "lg": { "$value": { "fontSize": { "value": 16, "unit": "px" }, "lineHeight": 1.5 }, "$description": "Dialog and section titles" },
-    "xl": { "$value": { "fontSize": { "value": 20, "unit": "px" }, "lineHeight": 1.4 }, "$description": "Page titles" }
+    "sm": { "$value": { "fontSize": { "value": 12, "unit": "px" }, "lineHeight": 1.5 }, "$description": "Compact controls, metadata, and code" },
+    "md": { "$value": { "fontSize": { "value": 14, "unit": "px" }, "lineHeight": 1.4285714285714286 }, "$description": "Standard controls and compact body text" },
+    "lg": { "$value": { "fontSize": { "value": 16, "unit": "px" }, "lineHeight": 1.5 }, "$description": "Body copy and compact component titles" },
+    "xl": { "$value": "{text.h3}", "$description": "Large text" },
+    "h3": { "$value": { "fontSize": { "value": 20, "unit": "px" }, "lineHeight": 1.4 }, "$description": "Subsection headings" },
+    "h2": { "$value": { "fontSize": { "value": 24, "unit": "px" }, "lineHeight": 1.3333333333333333 }, "$description": "Section headings" },
+    "h1": { "$value": { "fontSize": { "value": 32, "unit": "px" }, "lineHeight": 1.1875 }, "$description": "Page headings" }
   },
   "weight": {
     "$type": "fontWeight",
