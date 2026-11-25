@@ -11,6 +11,7 @@ export * as Field from "./primitives/field/field";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
+export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
