@@ -54,7 +54,7 @@ export function Content({ side = "bottom", align = "center", ...props }: Content
       <BasePopover.Positioner side={side} align={align} sideOffset={panelPopupOffset} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...strip(props)}
-          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-line bg-surface p-4 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-surface-outline bg-surface p-4 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BasePopover.Positioner>
     </BasePopover.Portal>

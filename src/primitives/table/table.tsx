@@ -29,7 +29,7 @@ export type RootProps = {
  */
 export function Root({ label, actions, children }: RootProps) {
   return (
-    <div className="min-w-0 rounded-lg border border-table-edge bg-table-card surface-raised">
+    <div className="min-w-0 rounded-lg border border-surface-outline bg-table-card surface-raised">
       {actions && (
         <fieldset aria-label={`${label} actions`} className="min-w-0 border-b border-divider px-2 py-1">
           <div className="flex flex-wrap justify-end gap-1">{actions}</div>

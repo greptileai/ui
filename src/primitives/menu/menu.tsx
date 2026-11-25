@@ -60,7 +60,7 @@ export function Content({ side = "bottom", align = "start", ...props }: ContentP
       <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
         <BaseMenu.Popup
           {...strip(props)}
-          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-surface-outline bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
