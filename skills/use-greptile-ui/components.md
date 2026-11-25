@@ -24,4 +24,5 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
+| Toast | primitive | A small, transient notification that reports the progress or result of an action. | `src/primitives/toast/` |
 | Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |
