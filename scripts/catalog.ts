@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { existsSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CatalogComponent, CatalogData, Token } from "../catalog/types";
 import { layers } from "../src/guide";
@@ -8,6 +8,8 @@ import { buildStoryPage, bundle, serve, storyViewport } from "../tools/harness";
 const root = join(import.meta.dir, "..");
 const dist = join(root, ".see", "catalog");
 const next = `${dist}-next`;
+const storyWorkspace = join(root, ".see", "catalog-stories");
+const nextStoryWorkspace = `${storyWorkspace}-next`;
 
 function themeTokens(): Token[] {
   const css = readFileSync(join(root, "src", "theme.css"), "utf8");
@@ -51,7 +53,8 @@ async function buildCatalog(storyPage: string): Promise<void> {
   renameSync(next, dist);
 }
 
-const storyPage = await serve(await buildStoryPage(root));
+const storyDist = await buildStoryPage(root, storyWorkspace);
+const storyPage = await serve(storyDist);
 await buildCatalog(storyPage.url);
 const { url } = await serve(dist);
 console.log(`The catalog is at ${url}. It rebuilds when src/ or catalog/ changes; reload to see it. Ctrl-C stops it.`);
@@ -63,7 +66,13 @@ for (const dir of ["src", "catalog"]) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       building = building
-        .then(() => buildStoryPage(root))
+        .then(async () => {
+          const replacement = await buildStoryPage(root, nextStoryWorkspace);
+          const entry = join(replacement, "index.html");
+          // Existing requests can still load their hashed assets after the new index is published.
+          cpSync(replacement, storyDist, { recursive: true, filter: (source) => source !== entry });
+          renameSync(entry, join(storyDist, "index.html"));
+        })
         .then(() => buildCatalog(storyPage.url))
         .then(() => console.log("Rebuilt the catalog."), console.error);
     }, 100);

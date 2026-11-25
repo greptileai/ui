@@ -275,7 +275,13 @@ console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, li
 console.log(report.join("\n"));
 const next = ["npx playwright install chromium   (once per machine, for ui:see)"];
 const css = checkCss(app);
-if (!css.imports.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
+for (const file of css.retired) {
+  const oldImport = '@import "@greptile/ui/tailwind.css";';
+  next.unshift(css.imports.length
+    ? `Remove the retired ${oldImport} from ${file} because the app already imports the theme`
+    : `Replace ${oldImport} in ${file} with @import "@greptile/ui/theme.css";`);
+}
+if (!css.imports.length && !css.retired.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
 const appScripts = (parseJson(read("package.json") ?? "")?.scripts ?? {}) as Record<string, string>;
 for (const [name, script] of Object.entries(appScripts)) {
   if (/(?:^|[\s;&|(])(?:npx\s+)?oxlint\b/.test(script) && !/bunx? --bun oxlint/.test(script)) {

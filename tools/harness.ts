@@ -39,8 +39,7 @@ export function storyViewport(story: { viewport?: "mobile" } | undefined): Viewp
   return story?.viewport ?? "desktop";
 }
 
-export async function buildStoryPage(root: string): Promise<string> {
-  const page = join(root, ".see", "stories");
+export async function buildStoryPage(root: string, page = join(root, ".see", "stories")): Promise<string> {
   rmSync(page, { recursive: true, force: true });
   mkdirSync(page, { recursive: true });
   writeFileSync(
