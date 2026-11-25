@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "jsPlugins": ["eslint-plugin-better-tailwindcss", { "name": "greptile-ui", "specifier": "./plugin.js" }],
+  "jsPlugins": ["eslint-plugin-better-tailwindcss", { "name": "greptile-ui", "specifier": "./plugin.ts" }],
   "rules": {
     "better-tailwindcss/no-unknown-classes": "error",
     "better-tailwindcss/no-conflicting-classes": "error",

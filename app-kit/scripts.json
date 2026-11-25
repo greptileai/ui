@@ -1,5 +1,5 @@
 {
-  "see": "node node_modules/@greptile/ui/tools/see.js",
-  "lint": "oxlint",
-  "check": "node node_modules/@greptile/ui/lint/canary.js && oxlint && tsc --noEmit && vite build && node node_modules/@greptile/ui/tools/see.js --no-build --strict && node node_modules/@greptile/ui/lint/gaps.js"
+  "see": "bun node_modules/@greptile/ui/tools/see.ts",
+  "lint": "bun --bun oxlint",
+  "check": "bun node_modules/@greptile/ui/lint/canary.ts && bun --bun oxlint && tsc --noEmit && vite build && bun node_modules/@greptile/ui/tools/see.ts --no-build --strict && bun node_modules/@greptile/ui/lint/gaps.ts"
 }

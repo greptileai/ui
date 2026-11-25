@@ -20,9 +20,9 @@
   ],
   "scripts": {
     "generate": "bun scripts/generate.ts",
-    "see": "node tools/see.js",
-    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && node lint/canary.js && oxlint && tsc --noEmit",
-    "lint": "oxlint"
+    "see": "bun tools/see.ts",
+    "lint": "bun --bun oxlint",
+    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && bun lint/canary.ts && bun --bun oxlint && tsc --noEmit && tsc --noEmit -p tsconfig.tools.json"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -38,6 +38,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "4",
     "@tailwindcss/vite": "4",
+    "@types/bun": "^1.4.5",
     "@types/react": "19",
     "@types/react-dom": "19",
     "@vitejs/plugin-react": "^6.3.0",
