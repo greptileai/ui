@@ -21,13 +21,15 @@ export type StatePanelProps = {
  */
 export function StatePanel({ title, description, icon, action }: StatePanelProps) {
   return (
-    <section className="feedback-panel grid w-full max-w-sm justify-items-start gap-3">
-      {icon && <span aria-hidden className="flex size-4 items-center justify-center">{icon}</span>}
-      <div className="grid min-w-0 gap-1">
-        <h2 className="break-words text-title font-medium">{title}</h2>
-        {description && <p className="break-words text-description text-field-muted">{description}</p>}
+    <section className="feedback-panel flex w-full max-w-sm items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        {icon && <span aria-hidden className="mt-1 flex size-4 shrink-0 items-center justify-center">{icon}</span>}
+        <div className="grid min-w-0 gap-1">
+          <h2 className="break-words text-body font-medium">{title}</h2>
+          {description && <p className="break-words text-description text-field-muted">{description}</p>}
+        </div>
       </div>
-      {action}
+      {action && <div className="max-w-1/2 shrink-0">{action}</div>}
     </section>
   );
 }
