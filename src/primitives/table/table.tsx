@@ -29,14 +29,14 @@ export type RootProps = {
  */
 export function Root({ label, actions, children }: RootProps) {
   return (
-    <div className="min-w-0 rounded-lg border border-surface-outline bg-table-card surface-raised">
+    <div className="min-w-0 rounded-lg border border-surface-outline bg-surface-panel surface-raised">
       {actions && (
         <fieldset aria-label={`${label} actions`} className="min-w-0 border-b border-divider px-2 py-1">
           <div className="flex flex-wrap justify-end gap-1">{actions}</div>
         </fieldset>
       )}
       <div className="overflow-x-auto rounded-lg">
-        <table className="w-full border-collapse text-body text-table-ink">
+        <table className="w-full border-collapse text-body text-surface-content">
           <caption className="sr-only">{label}</caption>
           {children}
         </table>
@@ -86,7 +86,7 @@ export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderPr
       scope="col"
       aria-sort={sort?.direction}
       className={cx(
-        "text-caption font-medium text-table-muted",
+        "text-caption font-medium text-surface-content-muted",
         sort ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
         alignmentClasses[align],
       )}
@@ -143,7 +143,7 @@ export function Empty({ colSpan, title, description, action }: EmptyProps) {
         <div className="flex items-center gap-3">
           <div className="grid min-w-0 flex-1 gap-1">
             <p className="break-words font-medium">{title}</p>
-            <p className="break-words text-table-muted">{description}</p>
+            <p className="break-words text-surface-content-muted">{description}</p>
           </div>
           <div className="max-w-1/2 shrink-0">{action}</div>
         </div>

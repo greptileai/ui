@@ -19,3 +19,5 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 The tokens are `src/theme.css` (`node_modules/@greptile/ui/src/theme.css` in an app), where each one is commented.
 
 Use `border-surface-outline` for a soft edge around cards, panels, and overlays. Use `border-divider` for a subtle line between sections.
+
+Use `bg-surface-canvas` behind neutral panels, `bg-surface-panel` for their fill, and `text-surface-content` or `text-surface-content-muted` for their text. Use `bg-surface-hover` for interactive items within them.

@@ -91,12 +91,12 @@ export const Default: Story = { render: () => <MembersTable /> };
 function Themes({ empty = false }: { empty?: boolean }) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <section className="grid gap-3 rounded-lg bg-table-surface p-4 scheme-light" aria-label="Light">
-        <h2 className="text-caption text-table-muted">Light</h2>
+      <section className="grid gap-3 rounded-lg bg-surface-canvas p-4 scheme-light" aria-label="Light">
+        <h2 className="text-caption text-surface-content-muted">Light</h2>
         <MembersTable rows={empty ? [] : undefined} interactive={!empty} />
       </section>
-      <section className="grid gap-3 rounded-lg bg-table-surface p-4 scheme-dark" aria-label="Dark">
-        <h2 className="text-caption text-table-muted">Dark</h2>
+      <section className="grid gap-3 rounded-lg bg-surface-canvas p-4 scheme-dark" aria-label="Dark">
+        <h2 className="text-caption text-surface-content-muted">Dark</h2>
         <MembersTable rows={empty ? [] : undefined} interactive={!empty} />
       </section>
     </div>

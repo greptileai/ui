@@ -59,6 +59,7 @@
   --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
   --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
   --color-ink: light-dark(#2a2a2a, #f7f7f7); /* Primary text and icons (neutral 900) */
+  --color-neutral-950: #0d0d0d; /* Deepest Greptile neutral */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
@@ -305,24 +306,33 @@
     color-mix(in srgb, var(--color-line) 58%, var(--color-surface)),
     color-mix(in srgb, var(--color-ink) 97%, var(--color-surface))
   );
-  --color-table-surface: light-dark(var(--color-surface), #171717); /* Table canvas */
-  --color-table-card: light-dark(var(--color-surface), var(--color-ink)); /* Lifted table surface */
-  --color-table-ink: light-dark(var(--color-ink), #f7f7f7); /* Table data */
-  --color-table-muted: light-dark(var(--color-ink-muted), #a3a3a3); /* Table column labels */
-  --color-table-hover: light-dark(
+  --color-surface-canvas: light-dark(
+    var(--color-surface),
+    color-mix(in srgb, var(--color-neutral-950) 65%, var(--color-ink))
+  ); /* Page background behind neutral panels */
+  --color-surface-panel: light-dark(var(--color-surface), var(--color-ink)); /* Neutral card and panel fill */
+  --color-surface-content: light-dark(
+    var(--color-ink),
+    color-mix(in srgb, var(--color-surface) 96.5%, var(--color-ink))
+  ); /* Primary text on neutral surfaces */
+  --color-surface-content-muted: light-dark(
+    var(--color-ink-muted),
+    color-mix(in srgb, var(--color-line) 53%, var(--color-ink-muted))
+  ); /* Secondary text on neutral surfaces */
+  --color-surface-hover: light-dark(
     color-mix(in srgb, var(--color-surface-muted) 54%, var(--color-surface)),
     color-mix(in srgb, var(--color-ink) 94%, var(--color-surface))
-  ); /* Active data row */
+  ); /* Hover and focus-within on items in neutral surfaces */
 }
 
 @utility table-body-rows {
   & > tr:not([data-table-empty]):focus-within {
-    @apply bg-table-hover;
+    @apply bg-surface-hover;
   }
 
   @media (hover: hover) {
     & > tr:not([data-table-empty]):hover {
-      @apply bg-table-hover;
+      @apply bg-surface-hover;
     }
   }
 }
