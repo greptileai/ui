@@ -1,3 +1,4 @@
+import { CheckIcon, InfoIcon } from "@phosphor-icons/react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Alert from "./alert";
@@ -70,6 +71,26 @@ export const LongMessage: Story = {
           <Button variant="ghost">Dismiss</Button>
         </Alert.Actions>
       </Alert.Root>
+    </div>
+  ),
+};
+
+function Banners() {
+  return (
+    <div className="grid max-w-sm gap-2">
+      <Alert.Root tone="info" icon={<InfoIcon className="size-4" />}>Your changes are saved.</Alert.Root>
+      <Alert.Root tone="success" icon={<CheckIcon className="size-4" />}>Pull request created.</Alert.Root>
+      <Alert.Root tone="warning" icon={<InfoIcon className="size-4" />}>Connection expires soon.</Alert.Root>
+      <Alert.Root tone="danger" icon={<InfoIcon className="size-4" />}>Could not save. Try again.</Alert.Root>
+    </div>
+  );
+}
+
+export const Studio: Story = {
+  render: () => (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section data-field-preview="Light" className="grid gap-4 rounded-lg p-4 scheme-light"><h2 className="text-caption text-field-muted">Light</h2><Banners /></section>
+      <section data-field-preview="Dark" className="grid gap-4 rounded-lg p-4 scheme-dark"><h2 className="text-caption text-field-muted">Dark</h2><Banners /></section>
     </div>
   ),
 };

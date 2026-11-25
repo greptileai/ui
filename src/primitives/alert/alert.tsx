@@ -1,20 +1,15 @@
 import type { ReactNode } from "react";
-import { cx } from "../../cx";
 
-const toneClasses = {
-  neutral: "bg-surface-muted text-ink",
-  info: "bg-info-subtle text-info",
-  success: "bg-success-subtle text-success",
-  warning: "bg-warning-subtle text-warning",
-  danger: "bg-danger-subtle text-danger",
-} as const;
+export type AlertTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 export type RootProps = {
   /**
    * The message's color, which carries its meaning, such as `danger` for a failed save.
    * @default "info"
    */
-  tone?: keyof typeof toneClasses;
+  tone?: AlertTone;
+  /** Optional decorative icon shown beside the message. */
+  icon?: ReactNode;
   /**
    * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
    * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
@@ -31,7 +26,7 @@ export type RootProps = {
  * - the page or item is in a state people need to know about, such as paused or read-only
  * - an action on the page failed and people can retry or fix it
  * - the result of an action people should see, such as a finished import; remove the Alert when it no longer applies
- * - a short confirmation after an action, such as Link copied: use `live` so screen readers announce it, and remove it after a few seconds
+ * - a short confirmation after an action, such as Link copied: use `live` to announce an inline update
  *
  * Don't use when:
  * - a one- or two-word status on a row or record, such as Draft or Overdue: use Badge
@@ -41,13 +36,15 @@ export type RootProps = {
  *
  * @kind feedback
  */
-export function Root({ tone = "info", live = false, children }: RootProps) {
+export function Root({ tone = "info", live = false, icon, children }: RootProps) {
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
-      className={cx("flex flex-col gap-1 rounded-lg p-4 text-body", toneClasses[tone])}
+      data-feedback-tone={tone}
+      className="feedback-tone flex items-start gap-2 rounded-feedback-message p-3 text-field-value"
     >
-      {children}
+      {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
+      <div className="grid min-w-0 flex-1 gap-1">{children}</div>
     </div>
   );
 }
@@ -55,13 +52,13 @@ export function Root({ tone = "info", live = false, children }: RootProps) {
 export type TitleProps = { children: ReactNode };
 
 export function Title({ children }: TitleProps) {
-  return <p className="font-semibold">{children}</p>;
+  return <p className="break-words font-medium">{children}</p>;
 }
 
 export type DescriptionProps = { children: ReactNode };
 
 export function Description({ children }: DescriptionProps) {
-  return <p className="text-ink">{children}</p>;
+  return <p className="break-words">{children}</p>;
 }
 
 export type ActionsProps = { children: ReactNode };
