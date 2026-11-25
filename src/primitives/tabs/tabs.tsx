@@ -4,6 +4,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { XIcon } from "@phosphor-icons/react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { useRef } from "react";
 import { strip, type Part } from "../../part";
 
 /**
@@ -34,6 +35,7 @@ type CloseAction =
   | { onClose?: undefined; closeLabel?: never };
 
 export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.Tab.Props> & CloseAction) {
+  const tabContainer = useRef<HTMLDivElement>(null);
   const closable = Boolean(onClose && !disabled);
   const tab = (
     <BaseTabs.Tab
@@ -45,7 +47,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.T
 
   return (
     <ContextMenu.Root>
-      <div className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-field-surface has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
+      <div ref={tabContainer} className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-field-surface has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
         {closable ? <ContextMenu.Trigger render={tab} /> : tab}
         {onClose && (
           <BaseButton
@@ -63,7 +65,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.T
         )}
       </div>
       {closable && (
-        <ContextMenu.Portal>
+        <ContextMenu.Portal container={tabContainer}>
           <ContextMenu.Positioner>
             <ContextMenu.Popup className="rounded-lg bg-field-surface p-1 text-field-ink shadow-surface-raised outline-none">
               <ContextMenu.Item onClick={onClose} className="rounded-sm px-2 py-1 text-field-value outline-none data-highlighted:bg-tab-idle">
