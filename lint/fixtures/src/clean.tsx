@@ -44,6 +44,18 @@ export function Links({ visible }: { visible: boolean }) {
   );
 }
 
+/** A class variable is fine when it's a const written in place: lint checks its classes where it's declared. */
+export function Card({ children }: { children: ReactNode }) {
+  const className = "flex flex-col gap-2 rounded-lg border border-line p-4";
+  return <section className={className}>{children}</section>;
+}
+
+/** Mapping over values is fine when each class comes from a `*Classes` const. */
+const toneClasses = { ok: "text-success", failed: "text-danger" } as const;
+export function Statuses({ tones }: { tones: (keyof typeof toneClasses)[] }) {
+  return tones.map((tone) => <p key={tone} className={cx("text-caption", toneClasses[tone])}>{tone}</p>);
+}
+
 export function Form({ save }: { save: () => void }) {
   return (
     <form className="flex flex-col gap-4">

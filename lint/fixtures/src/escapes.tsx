@@ -34,6 +34,21 @@ export const ClassProp = () => <Card bodyClasses={row} />; // expect: class-sour
 const cardClasses = makeClasses(); // expect: class-source
 export const Styled = styled.div;
 
+// A class variable's name alone proves nothing: a parameter, a destructured value or a reassigned let can hold any string.
+const labels = { ok: "bg-blue-500 p-[3px]" };
+export const MappedParam = () => Object.values(labels).map((className) => <div key={className} className={className} />); // expect: class-source
+export const MappedClasses = () => [labels].map((rowClasses) => <div key="row" className={rowClasses.ok} />); // expect: class-source
+export const DestructuredProp = ({ className }: { className: string }) => <div className={className} />; // expect: class-source
+export function DestructuredConst(props: { className: string }) {
+  const { className } = props;
+  return <div className={className} />; // expect: class-source
+}
+export function Reassigned({ wide }: { wide: boolean }) {
+  let className = "p-2";
+  if (wide) className = labels.ok;
+  return <div className={cx("flex", className)} />; // expect: class-source
+}
+
 // 2. Restyling a component from outside.
 export const Descendants = () => <Dialog.Root><div className="**:bg-danger" /></Dialog.Root>; // expect: no-restricted-classes
 export const Children = () => <div className="*:p-8" />; // expect: no-restricted-classes

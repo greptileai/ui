@@ -28,8 +28,18 @@ type Node = {
   elements?: (Node | null)[];
   attributes?: Node[];
   body?: Node;
+  kind?: string;
 };
-type Context = { options: unknown[]; report(descriptor: { node: Node; message: string }): void };
+/** The parts of oxlint's ESLint-compatible scope analysis these rules read. */
+type Scope = {
+  upper: Scope | null;
+  set: Map<string, { defs: { type: string; node: Node; parent: Node | null }[] }>;
+};
+type Context = {
+  options: unknown[];
+  sourceCode: { getScope(node: Node): Scope };
+  report(descriptor: { node: Node; message: string }): void;
+};
 type Rule = {
   meta: { type: "problem"; schema: unknown[] };
   create(context: Context): Record<string, (node: Node) => void>;
@@ -96,61 +106,100 @@ const classHelpers = new Set(["cx", "cn", "clsx"]);
 
 const rootObject = (node: Node): Node => (node.type === "MemberExpression" && node.object ? rootObject(unwrap(node.object)) : node);
 
-/** Whether every class an expression can produce is written somewhere the Tailwind rules lint it. */
-function isClassSource(node: Node | null | undefined, inHelper = false): boolean {
-  if (!node) return true;
-  node = unwrap(node);
-  switch (node.type) {
-    case "Literal":
-      return true;
-    case "TemplateLiteral":
-      return (node.expressions ?? []).every((expression) => isClassSource(expression, inHelper));
-    case "Identifier":
-      return node.name === "undefined" || classVariable.test(node.name as string);
-    case "MemberExpression": {
-      const root = rootObject(node);
-      return root.type === "Identifier" && (root.name as string).endsWith("Classes");
-    }
-    case "CallExpression":
-      return (
-        node.callee?.type === "Identifier" &&
-        classHelpers.has(node.callee.name as string) &&
-        (node.arguments ?? []).every((argument) => isClassSource(argument, true))
-      );
-    case "ConditionalExpression":
-      return isClassSource(node.consequent, inHelper) && isClassSource(node.alternate, inHelper);
-    case "LogicalExpression":
-      return (node.operator === "&&" || isClassSource(node.left, inHelper)) && isClassSource(node.right, inHelper);
-    case "ArrowFunctionExpression":
-      // Base UI's `className={(state) => ...}`.
-      return node.body?.type !== "BlockStatement" && isClassSource(node.body, inHelper);
-    case "ArrayExpression":
-      return inHelper && (node.elements ?? []).every((element) => isClassSource(element, true));
-    case "ObjectExpression":
-      // clsx's `{ "bg-surface-muted": selected }`: the keys are the classes.
-      return inHelper && (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && keyName(p.key) !== undefined);
-    default:
-      return false;
+/**
+ * The initializer of the `const` an identifier names, or undefined when it names anything else: a parameter, a
+ * destructured value, a `let` or `var` that may be reassigned, an import. Only a `const` written in place is linted.
+ */
+function constInit(context: Context, identifier: Node): Node | undefined {
+  for (let scope: Scope | null = context.sourceCode.getScope(identifier); scope; scope = scope.upper) {
+    const variable = scope.set.get(identifier.name as string);
+    if (!variable) continue;
+    const [def] = variable.defs;
+    const declarator = def?.node;
+    const destructured = declarator?.id?.type !== "Identifier";
+    if (variable.defs.length !== 1 || def.type !== "Variable" || destructured || def.parent?.kind !== "const") return undefined;
+    return declarator.init ?? undefined;
   }
+  return undefined;
 }
 
-/** What a `*Classes` variable may hold: strings written in place, or objects of them. */
-function isClassTable(node: Node | null | undefined): boolean {
-  if (!node) return false;
-  node = unwrap(node);
-  if (node.type === "ObjectExpression") {
-    return (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && isClassTable(p.value as Node));
+/** Checks whether classes reach className only from places the Tailwind rules lint. */
+function classChecks(context: Context) {
+  /** Names already being followed, so `const aClasses = bClasses; const bClasses = aClasses` ends. */
+  const following = new Set<string>();
+
+  /** Whether an identifier named like a class variable is a `const` whose initializer is itself a class table. */
+  function isClassConst(identifier: Node): boolean {
+    const name = identifier.name as string;
+    const init = following.has(name) ? undefined : constInit(context, identifier);
+    if (!init) return false;
+    following.add(name);
+    try {
+      return isClassTable(init);
+    } finally {
+      following.delete(name);
+    }
   }
-  return isClassSource(node);
+
+  /** Whether every class an expression can produce is written somewhere the Tailwind rules lint it. */
+  function isClassSource(node: Node | null | undefined, inHelper = false): boolean {
+    if (!node) return true;
+    node = unwrap(node);
+    switch (node.type) {
+      case "Literal":
+        return true;
+      case "TemplateLiteral":
+        return (node.expressions ?? []).every((expression) => isClassSource(expression, inHelper));
+      case "Identifier":
+        return node.name === "undefined" || (classVariable.test(node.name as string) && isClassConst(node));
+      case "MemberExpression": {
+        const root = rootObject(node);
+        return root.type === "Identifier" && (root.name as string).endsWith("Classes") && isClassConst(root);
+      }
+      case "CallExpression":
+        return (
+          node.callee?.type === "Identifier" &&
+          classHelpers.has(node.callee.name as string) &&
+          (node.arguments ?? []).every((argument) => isClassSource(argument, true))
+        );
+      case "ConditionalExpression":
+        return isClassSource(node.consequent, inHelper) && isClassSource(node.alternate, inHelper);
+      case "LogicalExpression":
+        return (node.operator === "&&" || isClassSource(node.left, inHelper)) && isClassSource(node.right, inHelper);
+      case "ArrowFunctionExpression":
+        // Base UI's `className={(state) => ...}`.
+        return node.body?.type !== "BlockStatement" && isClassSource(node.body, inHelper);
+      case "ArrayExpression":
+        return inHelper && (node.elements ?? []).every((element) => isClassSource(element, true));
+      case "ObjectExpression":
+        // clsx's `{ "bg-surface-muted": selected }`: the keys are the classes.
+        return inHelper && (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && keyName(p.key) !== undefined);
+      default:
+        return false;
+    }
+  }
+
+  /** What a class variable may hold: strings written in place, or objects of them. */
+  function isClassTable(node: Node | null | undefined): boolean {
+    if (!node) return false;
+    node = unwrap(node);
+    if (node.type === "ObjectExpression") {
+      return (node.properties ?? []).every((p) => p.type === "Property" && !p.computed && isClassTable(p.value as Node));
+    }
+    return isClassSource(node);
+  }
+
+  return { isClassSource, isClassTable };
 }
 
 const classSourceMessage =
-  "Lint can't see these classes. Write className as a string, a template, cx(...), cn(...) or clsx(...) of those, or a lookup into a `...Classes` object such as `rowClasses[state]`. Move classes kept in another variable, helper or CSS module into one of those forms.";
+  "Lint can't see these classes. Write className as a string, a template, cx(...), cn(...) or clsx(...) of those, a `const className` or `const ...Classes` declared in place, or a lookup into a `...Classes` object such as `rowClasses[state]`. A parameter or destructured value doesn't count, whatever its name: lint never saw what it holds. Move classes kept in another variable, helper or CSS module into one of those forms.";
 
 /** Class strings kept anywhere else (a plain variable, a helper's return value, `styles.card`) skip the token rules. */
 const classSource: Rule = {
   meta: { type: "problem", schema: [] },
   create(context) {
+    const { isClassSource, isClassTable } = classChecks(context);
     return {
       JSXOpeningElement(element) {
         for (const prop of jsxProps(element)) {
