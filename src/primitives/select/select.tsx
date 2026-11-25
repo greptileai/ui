@@ -2,6 +2,7 @@
 
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { popupOffset } from "../../constants";
@@ -32,6 +33,7 @@ export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
  * Use when:
  * - choosing one value for a form from a known list, such as a role, time zone, or status
  * - a filter or sort order with a fixed set of choices
+ * - showing an icon beside the trigger value or an option: pass leadingIcon and keep a text label
  *
  * Don't use when:
  * - a list of actions to run, such as Duplicate, Move, Remove, rather than a value to keep: use Menu
@@ -56,9 +58,10 @@ export function Label(props: LabelProps) {
 export type TriggerProps = Part<BaseSelect.Trigger.Props>;
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
-export function Trigger({ children, controlSize = "md", ...props }: TriggerProps & { controlSize?: ControlSize }) {
+export function Trigger({ children, controlSize = "md", leadingIcon, ...props }: TriggerProps & { controlSize?: ControlSize; leadingIcon?: ReactNode }) {
   return (
     <BaseSelect.Trigger {...strip(props)} data-select-trigger="" className={cx(triggerClasses, controlSizeClasses[controlSize])}>
+      {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       {children}
       <BaseSelect.Icon className="flex shrink-0 items-center">
         <CaretDownIcon aria-hidden className="size-3" />
@@ -92,13 +95,18 @@ export function Content({ children, portalContainer, ...props }: ContentProps & 
 export type ItemProps = Part<BaseSelect.Item.Props>;
 
 /** One option. Its children are the label shown in the list. */
-export function Item({ children, ...props }: ItemProps) {
+export function Item({ children, leadingIcon, ...props }: ItemProps & { leadingIcon?: ReactNode }) {
   return (
     <BaseSelect.Item {...strip(props)} className={itemClasses}>
+      {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0 items-center">
         <CheckIcon aria-hidden className="size-3" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );
+}
+
+function LeadingIcon({ children }: { children: ReactNode }) {
+  return <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">{children}</span>;
 }
