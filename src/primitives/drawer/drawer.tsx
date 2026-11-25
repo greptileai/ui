@@ -100,7 +100,7 @@ export function Title(props: TitleProps) {
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDrawer.Description {...strip(props)} className="text-micro text-ink-muted" />;
+  return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
