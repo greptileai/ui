@@ -19,3 +19,5 @@ The tokens are `src/theme.css` (`node_modules/@greptile/ui/src/theme.css` in an 
 Use `transition-control-colors` for selection fills, borders, and text. Use `transition-control-translate` for a moving control indicator such as a switch thumb. Both use the same easing and duration, and skip transitions when reduced motion is enabled.
 
 Use `motion-safe:animate-control-exit` for a short fade and scale before removing a compact control.
+
+Use `transition-progress-fill` for measured progress and `motion-safe:animate-progress-pending` for indeterminate progress.

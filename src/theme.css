@@ -135,6 +135,7 @@
   --transition-duration-standard: 180ms; /* Default duration */
   --transition-duration-control: 140ms; /* Immediate selection and toggle feedback */
   --animate-control-exit: control-exit var(--transition-duration-control) var(--ease-standard) both; /* Compact removable controls */
+  --animate-progress-pending: progress-pending 1000ms var(--ease-standard) infinite alternate; /* Ongoing work without a measured percentage */
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
 
@@ -143,6 +144,10 @@
       opacity: 0;
       scale: 0.96;
     }
+  }
+
+  @keyframes progress-pending {
+    to { opacity: 0.55; }
   }
 }
 
@@ -158,6 +163,14 @@
 @utility transition-control-translate {
   @media (prefers-reduced-motion: no-preference) {
     transition-property: translate;
+    @apply ease-standard duration-control;
+  }
+}
+
+/* Ease the fill as a measured progress value changes. */
+@utility transition-progress-fill {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: inline-size, opacity;
     @apply ease-standard duration-control;
   }
 }

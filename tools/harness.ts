@@ -130,10 +130,14 @@ export function watchErrors(page: Page): string[] {
   return errors;
 }
 
-/** Waits until enter transitions have run: Base UI starts them a frame after mount, so wait two frames first. */
+/** Waits for finite transitions after Base UI has had a frame to start them. */
 export async function settle(page: Page): Promise<void> {
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) =>
+      animation.playState !== "running" || animation.effect?.getComputedTiming().endTime === Infinity
+    )
+  );
 }
 
 export async function openStory(page: Page, base: string, id: string): Promise<string | undefined> {
