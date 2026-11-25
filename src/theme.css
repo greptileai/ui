@@ -295,27 +295,28 @@
 }
 
 @theme inline {
-  /* A quiet separator between related items, including table rows. */
+  /* A quiet separator between related items, including table headers. */
   --color-divider: light-dark(
     color-mix(in srgb, var(--color-line) 58%, var(--color-surface)),
     color-mix(in srgb, var(--color-ink) 97%, var(--color-surface))
   );
   --color-table-surface: light-dark(var(--color-surface), #171717); /* Table canvas */
+  --color-table-card: light-dark(var(--color-surface), var(--color-ink)); /* Lifted table surface */
   --color-table-ink: light-dark(var(--color-ink), #f7f7f7); /* Table data */
   --color-table-muted: light-dark(var(--color-ink-muted), #a3a3a3); /* Table column labels */
   --color-table-hover: light-dark(
     color-mix(in srgb, var(--color-surface-muted) 54%, var(--color-surface)),
-    #202020
+    color-mix(in srgb, var(--color-ink) 94%, var(--color-surface))
   ); /* Active data row */
 }
 
 @utility table-body-rows {
-  & > tr:focus-within {
+  & > tr:not([data-table-empty]):focus-within {
     @apply bg-table-hover;
   }
 
   @media (hover: hover) {
-    & > tr:hover {
+    & > tr:not([data-table-empty]):hover {
       @apply bg-table-hover;
     }
   }

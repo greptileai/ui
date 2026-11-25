@@ -1,13 +1,20 @@
-import { Badge, Table } from "@greptile/ui";
+import type { ReactNode } from "react";
+import { Badge, Button, Table } from "@greptile/ui";
 
-export function Example() {
+export function Example({
+  sortByRuns,
+  actions,
+}: {
+  sortByRuns?: Table.ColumnHeaderProps["sort"];
+  actions?: ReactNode;
+}) {
   return (
-    <Table.Root label="Workspace members">
+    <Table.Root label="Workspace members" actions={actions}>
       <Table.Head>
         <Table.Row>
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Role</Table.ColumnHeader>
-          <Table.ColumnHeader align="end">Runs</Table.ColumnHeader>
+          <Table.ColumnHeader align="end" sort={sortByRuns}>Runs</Table.ColumnHeader>
         </Table.Row>
       </Table.Head>
       <Table.Body>
@@ -16,6 +23,31 @@ export function Example() {
           <Table.Cell><Badge>Owner</Badge></Table.Cell>
           <Table.Cell align="end">24</Table.Cell>
         </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+
+export function EmptyExample({ openInvite }: { openInvite: () => void }) {
+  return (
+    <Table.Root label="Workspace members">
+      <Table.Head>
+        <Table.Row>
+          <Table.ColumnHeader>Name</Table.ColumnHeader>
+          <Table.ColumnHeader>Role</Table.ColumnHeader>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        <Table.Empty
+          colSpan={2}
+          title="No members yet"
+          description="Invite a teammate to start working together."
+          action={
+            <Button type="button" variant="greptile-green" size="sm" onClick={openInvite}>
+              Invite member
+            </Button>
+          }
+        />
       </Table.Body>
     </Table.Root>
   );
