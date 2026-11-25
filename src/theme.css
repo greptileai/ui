@@ -106,6 +106,7 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-switch-track: 2.25rem; /* 36px: switch track with room for thumb travel */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
@@ -262,6 +263,13 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@theme inline {
+  /* Studio toggle tracks and thumb. */
+  --color-switch-off: light-dark(#e5e5e5, #6b6b6b);
+  --color-switch-on: light-dark(#474747, #d5d5d5);
+  --color-switch-thumb: light-dark(#ffffff, #171717);
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */
