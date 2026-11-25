@@ -1,7 +1,7 @@
 // Generates every derived file from its source. `--check` fails if any is stale instead of writing.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { Contract } from "../src/contract";
+import { layers, type Contract, type Layer } from "../src/contract";
 
 const root = join(import.meta.dir, "..");
 const check = process.argv.includes("--check");
@@ -123,33 +123,46 @@ function replaceBlock(text: string, name: string, body: string): string {
 }
 
 // ---------- contracts ----------
-const componentsDir = join(root, "src/components");
-const contracts: Contract[] = [];
-for (const dir of readdirSync(componentsDir).sort()) {
-  const file = join(componentsDir, dir, `${dir}.contract.ts`);
-  if (existsSync(file)) contracts.push((await import(file)).default);
+// The layer comes from the folder a contract lives in. Composites are listed first: agents should prefer one when it fits.
+type Entry = Contract & { layer: Layer };
+const contracts: Entry[] = [];
+for (const layer of layers) {
+  const dir = join(root, `src/${layer}s`);
+  const found: Entry[] = [];
+  for (const name of existsSync(dir) ? readdirSync(dir).sort() : []) {
+    const file = join(dir, name, `${name}.contract.ts`);
+    if (existsSync(file)) found.push({ ...(await import(file)).default, layer });
+  }
+  contracts.push(...found.sort((a, b) => a.name.localeCompare(b.name)));
 }
-contracts.sort((a, b) => a.name.localeCompare(b.name));
+const inLayer = (layer: Layer) => contracts.filter((c) => c.layer === layer);
 const anchor = (name: string) => `#${name.toLowerCase()}`;
+const sections: Record<Layer, { title: string; intro: string }> = {
+  composite: { title: "Composites", intro: "Standard patterns, already assembled from primitives. Prefer one when it fits." },
+  primitive: { title: "Primitives", intro: "The building blocks. Use them when no composite fits." },
+};
 
 function componentsMd(): string {
   const out = [
-    "<!-- Generated from src/components/*/*.contract.ts by scripts/generate.ts. Do not edit. -->",
+    "<!-- Generated from src/composites/*/*.contract.ts and src/primitives/*/*.contract.ts by scripts/generate.ts. Do not edit. -->",
     "# @greptile/ui components",
     "",
-    "Import every component from `@greptile/ui`. Read \"Don't use when\" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).",
+    "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read \"Don't use when\" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).",
     "",
-    "| Component | What it's for |",
-    "| --- | --- |",
-    ...contracts.map((c) => `| [${c.name}](${anchor(c.name)}) | ${c.purpose} |`),
+    "| Component | Layer | What it's for |",
+    "| --- | --- | --- |",
+    ...contracts.map((c) => `| [${c.name}](${anchor(c.name)}) | ${c.layer} | ${c.purpose} |`),
     "",
   ];
-  for (const c of contracts) {
-    out.push(`## ${c.name}`, "", c.purpose, "", "**Use when**", ...c.useWhen.map((u) => `- ${u}`), "");
-    if (c.avoidWhen.length) {
-      out.push("**Don't use when**", ...c.avoidWhen.map((a) => `- ${a.when}: use [${a.use}](${anchor(a.use)})`), "");
+  for (const layer of layers) {
+    out.push(`## ${sections[layer].title}`, "", sections[layer].intro, "");
+    for (const c of inLayer(layer)) {
+      out.push(`### ${c.name}`, "", c.purpose, "", "**Use when**", ...c.useWhen.map((u) => `- ${u}`), "");
+      if (c.avoidWhen.length) {
+        out.push("**Don't use when**", ...c.avoidWhen.map((a) => `- ${a.when}: use [${a.use}](${anchor(a.use)})`), "");
+      }
+      out.push("```tsx", c.example, "```", "");
     }
-    out.push("```tsx", c.example, "```", "");
   }
   return out.join("\n");
 }
@@ -166,10 +179,14 @@ function llmsTxt(): string {
     "- [Rules for apps](skills/use-greptile-ui/SKILL.md): how to build UI with the library and what to do when nothing fits",
     "- [Design](DESIGN.md): intent and the token classes",
     "",
-    "## Components",
-    "",
-    ...contracts.map((c) => `- ${c.name}: ${c.purpose}`),
-    "",
+    ...layers.flatMap((layer) => [
+      `## ${sections[layer].title}`,
+      "",
+      sections[layer].intro,
+      "",
+      ...inLayer(layer).map((c) => `- ${c.name}: ${c.purpose}`),
+      "",
+    ]),
   ].join("\n");
 }
 

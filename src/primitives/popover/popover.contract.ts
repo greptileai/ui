@@ -14,7 +14,7 @@ export default {
     { when: "choosing one value from a list of options for a form field", use: "Select" },
     { when: "a short label for a button or other element, shown on hover or focus", use: "Tooltip" },
     { when: "a form with more than two fields, or a task that should block the page until it's done", use: "Dialog" },
-    { when: "asking the user to confirm a destructive action", use: "AlertDialog" },
+    { when: "asking the user to confirm a destructive action", use: "ConfirmDialog" },
     { when: "an item's full details, or content long enough to scroll", use: "Drawer" },
   ],
   example: `<Popover.Root>

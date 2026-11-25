@@ -9,7 +9,7 @@ export default {
     "a choice that needs more than a sentence of explanation",
   ],
   avoidWhen: [
-    { when: "confirming a destructive or irreversible action", use: "AlertDialog" },
+    { when: "confirming a destructive or irreversible action", use: "ConfirmDialog" },
     { when: "showing an item's details while keeping the page in context", use: "Drawer" },
   ],
   example: `<Dialog.Root>

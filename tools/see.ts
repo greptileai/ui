@@ -6,7 +6,8 @@
 //                 builds the app and opens its first page; --click clicks the first element with that
 //                 text (buttons first), in order, e.g. to open a menu, dialog or panel before the screenshot.
 // In the library: bun see.ts --story <component>/<Story> [--mobile] [--strict]
-//                 renders one story from src/components/<component>/<component>.stories.tsx.
+//                 renders one story from src/<layer>/<component>/<component>.stories.tsx, where <layer>
+//                 is composites or primitives.
 // --strict exits 1 on serious accessibility problems or console errors.
 import AxeBuilder from "@axe-core/playwright";
 import { execSync } from "node:child_process";
@@ -30,8 +31,8 @@ mkdirSync(outDir, { recursive: true });
 /** Builds a one-story page with Vite and returns its output folder. */
 async function buildStory(story: string): Promise<string> {
   const [component, name] = story.split("/");
-  const file = join(root, "src/components", component, `${component}.stories.tsx`);
-  if (!component || !name || !existsSync(file)) {
+  const layer = ["composites", "primitives"].find((dir) => existsSync(join(root, "src", dir, component, `${component}.stories.tsx`)));
+  if (!component || !name || !layer) {
     console.error(`No story "${story}". Use --story <component>/<Story>, e.g. --story dialog/Open.`);
     process.exit(1);
   }
@@ -45,7 +46,7 @@ async function buildStory(story: string): Promise<string> {
   writeFileSync(join(page, "story.css"), `@import "../../src/tailwind.css";\n@source "../../src";\n`);
   writeFileSync(
     join(page, "main.tsx"),
-    `import "./story.css";\nimport type { ReactNode } from "react";\nimport { createRoot } from "react-dom/client";\nimport * as stories from "../../src/components/${component}/${component}.stories";\nconst story = (stories as Record<string, { render?: () => ReactNode }>)[${JSON.stringify(name)}];\nif (!story?.render) throw new Error("No story ${name} in ${component}.stories.tsx");\ncreateRoot(document.getElementById("root")!).render(story.render());\n`,
+    `import "./story.css";\nimport type { ReactNode } from "react";\nimport { createRoot } from "react-dom/client";\nimport * as stories from "../../src/${layer}/${component}/${component}.stories";\nconst story = (stories as Record<string, { render?: () => ReactNode }>)[${JSON.stringify(name)}];\nif (!story?.render) throw new Error("No story ${name} in ${component}.stories.tsx");\ncreateRoot(document.getElementById("root")!).render(story.render());\n`,
   );
   const { build } = await import("vite");
   const react = (await import("@vitejs/plugin-react")).default;

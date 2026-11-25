@@ -13,7 +13,7 @@ export default {
   ],
   avoidWhen: [
     { when: "a one- or two-word status on a row or record, such as Draft or Overdue", use: "Badge" },
-    { when: "asking the user to confirm a destructive action before running it", use: "AlertDialog" },
+    { when: "asking the user to confirm a destructive action before running it", use: "ConfirmDialog" },
     { when: "an error about one form field's value", use: "Field" },
     { when: "a hint about one control, shown on hover or focus", use: "Tooltip" },
   ],

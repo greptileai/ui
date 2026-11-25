@@ -1,26 +1,78 @@
-<!-- Generated from src/components/*/*.contract.ts by scripts/generate.ts. Do not edit. -->
+<!-- Generated from src/composites/*/*.contract.ts and src/primitives/*/*.contract.ts by scripts/generate.ts. Do not edit. -->
 # @greptile/ui components
 
-Import every component from `@greptile/ui`. Read "Don't use when" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).
+Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read "Don't use when" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).
 
-| Component | What it's for |
-| --- | --- |
-| [Alert](#alert) | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. |
-| [AlertDialog](#alertdialog) | Asks the user to confirm or cancel an important action, usually destructive or irreversible. Clicking outside doesn't dismiss it. |
-| [Badge](#badge) | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. |
-| [Button](#button) | Runs an action on the current page. |
-| [Checkbox](#checkbox) | A labelled yes/no choice that's saved when the form it belongs to is submitted. |
-| [Dialog](#dialog) | A focused task in a centered window that blocks the page until it's done or dismissed. |
-| [Drawer](#drawer) | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. |
-| [Field](#field) | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. |
-| [Menu](#menu) | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. |
-| [Popover](#popover) | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. |
-| [Select](#select) | Picks one value from a short, fixed list of options shown in a dropdown. |
-| [Switch](#switch) | Turns a setting on or off, taking effect as soon as it's flipped. |
-| [Tabs](#tabs) | Switches between a few related views of the same page or item, showing one panel at a time. |
-| [Tooltip](#tooltip) | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. |
+| Component | Layer | What it's for |
+| --- | --- | --- |
+| [ConfirmDialog](#confirmdialog) | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. |
+| [Alert](#alert) | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. |
+| [AlertDialog](#alertdialog) | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. |
+| [Badge](#badge) | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. |
+| [Button](#button) | primitive | Runs an action on the current page. |
+| [Checkbox](#checkbox) | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. |
+| [Dialog](#dialog) | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. |
+| [Drawer](#drawer) | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. |
+| [Field](#field) | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. |
+| [Menu](#menu) | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. |
+| [Popover](#popover) | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. |
+| [Select](#select) | primitive | Picks one value from a short, fixed list of options shown in a dropdown. |
+| [Switch](#switch) | primitive | Turns a setting on or off, taking effect as soon as it's flipped. |
+| [Tabs](#tabs) | primitive | Switches between a few related views of the same page or item, showing one panel at a time. |
+| [Tooltip](#tooltip) | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. |
 
-## Alert
+## Composites
+
+Standard patterns, already assembled from primitives. Prefer one when it fits.
+
+### ConfirmDialog
+
+The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it.
+
+**Use when**
+- deleting, discarding, or revoking something
+- leaving a page with unsaved changes
+- an irreversible step that destroys nothing, such as publishing: use `tone="default"`
+- confirming an action picked from a Menu: control `open` and set it from the item's `onClick`
+
+**Don't use when**
+- the prompt needs custom content, such as typing the project's name to confirm: use [AlertDialog](#alertdialog)
+- anything beyond confirm or cancel, such as a form: use [Dialog](#dialog)
+
+```tsx
+// With its own button
+<ConfirmDialog
+  trigger="Delete project"
+  title='Delete "Website redesign"?'
+  description="This deletes the project and its history. It can't be undone."
+  confirmLabel="Delete project"
+  onConfirm={remove}
+/>
+
+// Opened from a Menu item
+const [deleting, setDeleting] = useState(false);
+
+<Menu.Root>
+  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
+  <Menu.Content align="end">
+    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
+  </Menu.Content>
+</Menu.Root>
+<ConfirmDialog
+  open={deleting}
+  onOpenChange={setDeleting}
+  title='Delete "Website redesign"?'
+  description="This deletes the project and its history. It can't be undone."
+  confirmLabel="Delete project"
+  onConfirm={remove}
+/>
+```
+
+## Primitives
+
+The building blocks. Use them when no composite fits.
+
+### Alert
 
 An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save.
 
@@ -32,7 +84,7 @@ An inline message that stays on the page until the condition behind it changes, 
 
 **Don't use when**
 - a one- or two-word status on a row or record, such as Draft or Overdue: use [Badge](#badge)
-- asking the user to confirm a destructive action before running it: use [AlertDialog](#alertdialog)
+- asking the user to confirm a destructive action before running it: use [ConfirmDialog](#confirmdialog)
 - an error about one form field's value: use [Field](#field)
 - a hint about one control, shown on hover or focus: use [Tooltip](#tooltip)
 
@@ -46,32 +98,38 @@ An inline message that stays on the page until the condition behind it changes, 
 </Alert.Root>
 ```
 
-## AlertDialog
+### AlertDialog
 
-Asks the user to confirm or cancel an important action, usually destructive or irreversible. Clicking outside doesn't dismiss it.
+Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it.
 
 **Use when**
-- deleting, discarding, or revoking something
-- leaving a page with unsaved changes
+- a confirmation that needs more than a question and a sentence, such as typing the workspace's name to confirm
 
 **Don't use when**
+- the standard prompt: a question, a sentence, and confirm and cancel buttons: use [ConfirmDialog](#confirmdialog)
 - anything more than a confirm/cancel choice, such as a form: use [Dialog](#dialog)
 
 ```tsx
+const [typed, setTyped] = useState("");
+
 <AlertDialog.Root>
-  <AlertDialog.Trigger variant="danger">Delete project</AlertDialog.Trigger>
+  <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
   <AlertDialog.Content>
-    <AlertDialog.Title>Delete "Website redesign"?</AlertDialog.Title>
-    <AlertDialog.Description>This deletes the project and its history. It can't be undone.</AlertDialog.Description>
+    <AlertDialog.Title>Delete "Acme"?</AlertDialog.Title>
+    <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
+    <Field.Root>
+      <Field.Label>Type the workspace's name to confirm</Field.Label>
+      <Field.Input value={typed} onValueChange={setTyped} />
+    </Field.Root>
     <AlertDialog.Footer>
       <AlertDialog.Close>Cancel</AlertDialog.Close>
-      <AlertDialog.Close variant="danger" onClick={remove}>Delete project</AlertDialog.Close>
+      <AlertDialog.Close variant="danger" disabled={typed !== "Acme"} onClick={remove}>Delete workspace</AlertDialog.Close>
     </AlertDialog.Footer>
   </AlertDialog.Content>
 </AlertDialog.Root>
 ```
 
-## Badge
+### Badge
 
 A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue.
 
@@ -91,7 +149,7 @@ A short, non-interactive label that shows an item's status or category, such as 
 <Badge tone="danger">Overdue</Badge>
 ```
 
-## Button
+### Button
 
 Runs an action on the current page.
 
@@ -100,14 +158,14 @@ Runs an action on the current page.
 - an action on the current page or item, such as Save, Export, Publish
 
 **Don't use when**
-- asking the user to confirm a destructive action before running it: use [AlertDialog](#alertdialog)
+- asking the user to confirm a destructive action before running it: use [ConfirmDialog](#confirmdialog)
 
 ```tsx
 <Button variant="primary" onClick={save}>Save changes</Button>
 <Button variant="danger" onClick={remove}>Delete project</Button>
 ```
 
-## Checkbox
+### Checkbox
 
 A labelled yes/no choice that's saved when the form it belongs to is submitted.
 
@@ -130,7 +188,7 @@ A labelled yes/no choice that's saved when the form it belongs to is submitted.
 </Field.Root>
 ```
 
-## Dialog
+### Dialog
 
 A focused task in a centered window that blocks the page until it's done or dismissed.
 
@@ -139,7 +197,7 @@ A focused task in a centered window that blocks the page until it's done or dism
 - a choice that needs more than a sentence of explanation
 
 **Don't use when**
-- confirming a destructive or irreversible action: use [AlertDialog](#alertdialog)
+- confirming a destructive or irreversible action: use [ConfirmDialog](#confirmdialog)
 - showing an item's details while keeping the page in context: use [Drawer](#drawer)
 
 ```tsx
@@ -157,7 +215,7 @@ A focused task in a centered window that blocks the page until it's done or dism
 </Dialog.Root>
 ```
 
-## Drawer
+### Drawer
 
 A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context.
 
@@ -167,7 +225,7 @@ A panel that slides in from the left or right edge for details or a secondary ta
 
 **Don't use when**
 - a short task that should block the page: use [Dialog](#dialog)
-- confirming a destructive action: use [AlertDialog](#alertdialog)
+- confirming a destructive action: use [ConfirmDialog](#confirmdialog)
 
 ```tsx
 const [project, setProject] = useState<Project | null>(null);
@@ -184,7 +242,7 @@ const [project, setProject] = useState<Project | null>(null);
 </Drawer.Root>
 ```
 
-## Field
+### Field
 
 A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
 
@@ -213,7 +271,7 @@ A labelled text control, single-line (Input) or multi-line (Textarea), with an o
 </Field.Root>
 ```
 
-## Menu
+### Menu
 
 A list of actions that opens from a button, such as a row's Duplicate, Move, Remove.
 
@@ -225,7 +283,7 @@ A list of actions that opens from a button, such as a row's Duplicate, Move, Rem
 - choosing a value that stays selected and shows in the field, such as a status or an owner: use [Select](#select)
 - anything besides actions, such as help text or a small form: use [Popover](#popover)
 - one or two actions that fit on the surface: use [Button](#button)
-- confirming the destructive action an item starts: the item opens it: use [AlertDialog](#alertdialog)
+- confirming the destructive action an item starts: the item opens it: use [ConfirmDialog](#confirmdialog)
 - turning a setting on or off: use [Switch](#switch)
 - switching between views of the same page: use [Tabs](#tabs)
 
@@ -242,12 +300,16 @@ const [deleting, setDeleting] = useState(false);
   </Menu.Content>
 </Menu.Root>
 
-<AlertDialog.Root open={deleting} onOpenChange={setDeleting}>
-  {/* confirm, then delete */}
-</AlertDialog.Root>
+<ConfirmDialog
+  open={deleting}
+  onOpenChange={setDeleting}
+  title='Delete "Website redesign"?'
+  confirmLabel="Delete project"
+  onConfirm={remove}
+/>
 ```
 
-## Popover
+### Popover
 
 A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable.
 
@@ -260,7 +322,7 @@ A small panel that opens from a button and stays anchored to it, for help text o
 - choosing one value from a list of options for a form field: use [Select](#select)
 - a short label for a button or other element, shown on hover or focus: use [Tooltip](#tooltip)
 - a form with more than two fields, or a task that should block the page until it's done: use [Dialog](#dialog)
-- asking the user to confirm a destructive action: use [AlertDialog](#alertdialog)
+- asking the user to confirm a destructive action: use [ConfirmDialog](#confirmdialog)
 - an item's full details, or content long enough to scroll: use [Drawer](#drawer)
 
 ```tsx
@@ -278,7 +340,7 @@ A small panel that opens from a button and stays anchored to it, for help text o
 </Popover.Root>
 ```
 
-## Select
+### Select
 
 Picks one value from a short, fixed list of options shown in a dropdown.
 
@@ -317,7 +379,7 @@ const roles = [
 </Field.Root>
 ```
 
-## Switch
+### Switch
 
 Turns a setting on or off, taking effect as soon as it's flipped.
 
@@ -339,7 +401,7 @@ Turns a setting on or off, taking effect as soon as it's flipped.
 />
 ```
 
-## Tabs
+### Tabs
 
 Switches between a few related views of the same page or item, showing one panel at a time.
 
@@ -365,7 +427,7 @@ Switches between a few related views of the same page or item, showing one panel
 </Tabs.Root>
 ```
 
-## Tooltip
+### Tooltip
 
 A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens.
 

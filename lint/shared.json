@@ -8,13 +8,13 @@
     "greptile-ui/no-widget-roles": "error",
     "no-restricted-globals": [
       "error",
-      { "name": "confirm", "message": "Use AlertDialog from @greptile/ui." },
+      { "name": "confirm", "message": "Use ConfirmDialog from @greptile/ui." },
       { "name": "alert", "message": "Use @greptile/ui components, not browser dialogs." },
       { "name": "prompt", "message": "Use Dialog from @greptile/ui." }
     ],
     "no-restricted-properties": [
       "error",
-      { "object": "window", "property": "confirm", "message": "Use AlertDialog from @greptile/ui." },
+      { "object": "window", "property": "confirm", "message": "Use ConfirmDialog from @greptile/ui." },
       { "object": "window", "property": "alert", "message": "Use @greptile/ui components, not browser dialogs." },
       { "object": "window", "property": "prompt", "message": "Use Dialog from @greptile/ui." }
     ]

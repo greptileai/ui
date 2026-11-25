@@ -1,14 +1,18 @@
-export { Alert } from "./components/alert/alert";
-export { AlertDialog } from "./components/alert-dialog/alert-dialog";
-export { Badge, type BadgeProps } from "./components/badge/badge";
-export { Button, type ButtonLook, type ButtonProps } from "./components/button/button";
-export { Checkbox, type CheckboxProps } from "./components/checkbox/checkbox";
-export { Dialog } from "./components/dialog/dialog";
-export { Drawer } from "./components/drawer/drawer";
-export { Field } from "./components/field/field";
-export { Menu } from "./components/menu/menu";
-export { Popover } from "./components/popover/popover";
-export { Select } from "./components/select/select";
-export { Switch, type SwitchProps } from "./components/switch/switch";
-export { Tabs } from "./components/tabs/tabs";
-export { Tooltip, type TooltipProps } from "./components/tooltip/tooltip";
+// Composites: standard patterns assembled from primitives.
+export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
+
+// Primitives: styled Base UI parts and presentational elements.
+export { Alert } from "./primitives/alert/alert";
+export { AlertDialog } from "./primitives/alert-dialog/alert-dialog";
+export { Badge, type BadgeProps } from "./primitives/badge/badge";
+export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
+export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
+export { Dialog } from "./primitives/dialog/dialog";
+export { Drawer } from "./primitives/drawer/drawer";
+export { Field } from "./primitives/field/field";
+export { Menu } from "./primitives/menu/menu";
+export { Popover } from "./primitives/popover/popover";
+export { Select } from "./primitives/select/select";
+export { Switch, type SwitchProps } from "./primitives/switch/switch";
+export { Tabs } from "./primitives/tabs/tabs";
+export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";

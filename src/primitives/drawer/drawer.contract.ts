@@ -11,7 +11,7 @@ export default {
   ],
   avoidWhen: [
     { when: "a short task that should block the page", use: "Dialog" },
-    { when: "confirming a destructive action", use: "AlertDialog" },
+    { when: "confirming a destructive action", use: "ConfirmDialog" },
   ],
   example: `const [project, setProject] = useState<Project | null>(null);
 

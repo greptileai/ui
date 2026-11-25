@@ -9,7 +9,7 @@ export default {
     "an action on the current page or item, such as Save, Export, Publish",
   ],
   avoidWhen: [
-    { when: "asking the user to confirm a destructive action before running it", use: "AlertDialog" },
+    { when: "asking the user to confirm a destructive action before running it", use: "ConfirmDialog" },
   ],
   example: `<Button variant="primary" onClick={save}>Save changes</Button>
 <Button variant="danger" onClick={remove}>Delete project</Button>`,

@@ -39,7 +39,7 @@ function Content({
   );
 }
 
-/** One action. Runs `onClick` and closes the menu. A `danger` item that destroys data should open an AlertDialog, not act directly. */
+/** One action. Runs `onClick` and closes the menu. A `danger` item that destroys data should open a ConfirmDialog, not act directly. */
 function Item({ tone = "default", className, ...props }: Part<BaseMenu.Item.Props> & { tone?: keyof typeof toneClasses }) {
   return (
     <BaseMenu.Item

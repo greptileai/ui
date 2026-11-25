@@ -5,7 +5,7 @@ description: Use when building or changing UI in an app that depends on @greptil
 
 # Building UI with @greptile/ui
 
-1. **Pick a component.** Read [components.md](components.md). Choose by "Use when", and read "Don't use when" before you commit: it names the right neighbor.
+1. **Pick a component.** Read [components.md](components.md). Choose by "Use when", and read "Don't use when" before you commit: it names the right neighbor. Prefer a composite when one fits, such as ConfirmDialog to confirm a delete: it's the standard pattern, already assembled. Build from primitives only when no composite fits.
 2. **Use it as it is.** Import from `@greptile/ui`. Components don't take `className` or `style`; change them only through their props (`variant`, `size`, `tone`, `side`).
 3. **Page structure is yours.** Plain HTML (`main`, `header`, `section`, `ul`, `li`, `dl`, `p`, headings, and a `button` for a clickable row) styled with token classes is fine. Don't re-create what a component does: menus, dialogs, popovers, tooltips, selects, switches, checkboxes, tabs, notifications.
 4. **Only token classes.** Every class must exist in the token set (`node_modules/@greptile/ui/DESIGN.md`). No arbitrary values (`[...]`, `(...)`) and no colors outside the tokens. Follow DESIGN.md's Intent section: no gradients, glass, blur, or decoration. If a request asks for those, do the closest token-based version and say so.

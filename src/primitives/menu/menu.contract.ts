@@ -12,7 +12,7 @@ export default {
     { when: "choosing a value that stays selected and shows in the field, such as a status or an owner", use: "Select" },
     { when: "anything besides actions, such as help text or a small form", use: "Popover" },
     { when: "one or two actions that fit on the surface", use: "Button" },
-    { when: "confirming the destructive action an item starts: the item opens it", use: "AlertDialog" },
+    { when: "confirming the destructive action an item starts: the item opens it", use: "ConfirmDialog" },
     { when: "turning a setting on or off", use: "Switch" },
     { when: "switching between views of the same page", use: "Tabs" },
   ],
@@ -28,7 +28,11 @@ export default {
   </Menu.Content>
 </Menu.Root>
 
-<AlertDialog.Root open={deleting} onOpenChange={setDeleting}>
-  {/* confirm, then delete */}
-</AlertDialog.Root>`,
+<ConfirmDialog
+  open={deleting}
+  onOpenChange={setDeleting}
+  title='Delete "Website redesign"?'
+  confirmLabel="Delete project"
+  onConfirm={remove}
+/>`,
 } satisfies Contract;

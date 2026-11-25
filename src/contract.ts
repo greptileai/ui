@@ -13,6 +13,13 @@ export type Contract = {
 
 export type Kind = "action" | "overlay" | "input" | "collection" | "feedback" | "layout";
 
+/**
+ * A component's layer is the folder it lives in, `src/<layer>s/<name>/`. Primitives style Base UI parts;
+ * composites assemble primitives into a standard pattern. Composites come first: prefer one when it fits.
+ */
+export const layers = ["composite", "primitive"] as const;
+export type Layer = (typeof layers)[number];
+
 /** Story exports every component of a kind must have. */
 export const requiredStories: Record<Kind, string[]> = {
   action: ["Variants", "Sizes", "Disabled", "LongLabel"],

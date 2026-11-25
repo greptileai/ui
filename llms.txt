@@ -8,10 +8,18 @@
 - [Rules for apps](skills/use-greptile-ui/SKILL.md): how to build UI with the library and what to do when nothing fits
 - [Design](DESIGN.md): intent and the token classes
 
-## Components
+## Composites
+
+Standard patterns, already assembled from primitives. Prefer one when it fits.
+
+- ConfirmDialog: The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it.
+
+## Primitives
+
+The building blocks. Use them when no composite fits.
 
 - Alert: An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save.
-- AlertDialog: Asks the user to confirm or cancel an important action, usually destructive or irreversible. Clicking outside doesn't dismiss it.
+- AlertDialog: Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it.
 - Badge: A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue.
 - Button: Runs an action on the current page.
 - Checkbox: A labelled yes/no choice that's saved when the form it belongs to is submitted.

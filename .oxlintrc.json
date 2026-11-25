@@ -38,5 +38,51 @@
         ]
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/composites/**"],
+      "rules": {
+        "better-tailwindcss/no-restricted-classes": [
+          "error",
+          {
+            "restrict": [
+              {
+                "pattern": "\\[",
+                "message": "Arbitrary values aren't allowed. Use a token class (see DESIGN.md). If none fits, that's a gap to report, not a value to hard-code."
+              },
+              {
+                "pattern": "\\(",
+                "message": "Arbitrary values aren't allowed. Use a token class (see DESIGN.md). If none fits, that's a gap to report, not a value to hard-code."
+              },
+              {
+                "pattern": "^(?:[^:]+:)*!?-?(?:bg-|shadow|rounded|ring|font-|border|outline|opacity|decoration|divide|fill-|stroke-|italic|underline|overline|line-through|uppercase|lowercase|capitalize|tracking-|leading-)",
+                "message": "Composites arrange primitives; styling lives in primitives. Add a variant to the primitive instead. Layout classes (flex, grid, gap, spacing, sizing, alignment) are fine."
+              },
+              {
+                "pattern": "^(?:[^:]+:)*!?text-(?!(?:left|center|right|start|end|wrap|nowrap|balance|pretty|ellipsis|clip)!?$)",
+                "message": "Composites arrange primitives; styling lives in primitives. Add a variant to the primitive instead. Layout classes (flex, grid, gap, spacing, sizing, alignment) are fine."
+              }
+            ]
+          }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [{ "name": "react-dom", "importNames": ["createPortal"], "message": "Portals come from overlay primitives." }],
+            "patterns": [
+              {
+                "group": ["radix-ui", "@radix-ui/*", "@headlessui/*", "react-aria", "react-aria-components", "@ark-ui/*", "@floating-ui/*", "@reach/*"],
+                "message": "Behavior comes from Base UI. Don't add another headless library."
+              },
+              {
+                "group": ["@base-ui/react", "@base-ui/react/*"],
+                "message": "Composites are built from primitives only. Use a primitive from src/primitives/, or add one there if it's missing."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
