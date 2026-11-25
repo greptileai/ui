@@ -1,11 +1,11 @@
 # Greptile UI
 
-`@greptile/ui` is a set of React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, set up so coding agents build consistent UI. Base UI decides behavior, design tokens decide values, and each component's contract decides when to use it. It works in any React app on Tailwind v4 and ships TypeScript source.
+React components and a theme for Greptile's apps. Every app gets the same components, colors, type and spacing, whether a person or a coding agent builds the UI.
 
-- **Composites**, standard patterns built from primitives: ConfirmDialog.
-- **Primitives**: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
-
-Its CSS is the app's theme: the tokens in `src/theme.css` set colors, type, spacing, radius, widths, breakpoints, shadows, motion and font, so the components look the same in every app. The guardrails (lint, CSS checks, a gap register, screenshots) are opt-in, through `greptile-ui init`.
+- 15 components: Alert, AlertDialog, Badge, Button, Checkbox, ConfirmDialog, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs and Tooltip. [Base UI](https://base-ui.com) handles their focus, keyboard and screen reader behavior.
+- A theme, `src/theme.css`, that sets the colors, type, spacing, radius, shadows and motion.
+- A guide for each component that says when to use it and what to use instead. Coding agents read the guides through a skill.
+- Optional checks that keep an app on the theme, and a tool that takes screenshots. `greptile-ui init` sets them up.
 
 ## Use it in an app
 
@@ -29,7 +29,7 @@ The app needs React 19 and Tailwind CSS v4.
 3. From the app's directory (in a monorepo, the app's package), run `bunx greptile-ui init`. It merges into what's there, is safe to re-run, and sets up:
    - a marked block in `AGENTS.md`, imported from `CLAUDE.md`
    - `.oxlintrc.json` with the app preset
-   - `ui-gaps.md`, the register of local stand-ins
+   - `ui-gaps.md`, where the app lists what it had to build itself
    - `ui:check` and `ui:see` scripts, and their tooling as devDependencies
    - the `use-greptile-ui` skill, linked into `.claude/skills/` and `.agents/skills/`
 
@@ -39,20 +39,21 @@ The app needs React 19 and Tailwind CSS v4.
 
 ### Checks
 
-`bun run ui:check` runs the lint canary, the CSS check, oxlint with the app preset, and the gap check. It fails on:
+When the library has nothing that fits, the app builds its own version in `src/ui-local/` (or `ui-local/` in an app without `src/`) and lists it in `ui-gaps.md`. A file input, for example, goes there for now.
 
+`bun run ui:check` runs oxlint with the app preset and checks the app's CSS and `ui-gaps.md`. It fails on:
+
+- token rules that silently turned off, such as when the Tailwind lint plugin can't find its settings
 - a class that isn't a token (`src/theme.css`; for a Tailwind default such as `text-sm`, the message names the token), an arbitrary value, `!`, `*:`, decoration or a timing class
 - a `className` lint can't read, or a `style` that sets more than CSS variables
-- a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside the stand-in folder
+- a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside `ui-local/`
 - a lint or type disable comment in any source file
-- a stand-in that `ui-gaps.md` doesn't name
+- a file in `ui-local/` that `ui-gaps.md` doesn't name
 - CSS that defines one of the theme's token names, or tokens of the app's own in an `@theme` block, a `tailwind.config.*` file or an `@config` directive
 
 Lint's Tailwind entry point, `lint/strict.css`, has only the tokens, so it flags `bg-blue-500` though the class still works at runtime. oxlint must run under Bun (`bun --bun oxlint`) to load the preset's TypeScript plugin.
 
 `bun run ui:see` screenshots the running app and lists accessibility problems and console errors (`--url`, `--click "<text>"`, `--mobile`, `--strict`, `--dist <dir>`).
-
-When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` (or `ui-local/` in an app without `src/`) and names it in `ui-gaps.md`. A file input, for example, goes there for now.
 
 ### Next.js
 
@@ -62,7 +63,7 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its guide (when to use it), an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its guide (when to use it), an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin and the checks `ui:check` runs; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 
