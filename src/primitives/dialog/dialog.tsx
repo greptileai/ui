@@ -50,7 +50,7 @@ export function Content({ size = "md", portalContainer, ...props }: ContentProps
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "dialog-copy-spacing flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "feedback-copy-spacing flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
@@ -77,13 +77,13 @@ export function Header({ children, icon, media }: HeaderProps) {
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} data-dialog-title="" className="text-field-value font-medium text-field-ink" />;
+  return <BaseDialog.Title {...strip(props)} data-feedback-title="" className="text-body font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDialog.Description {...strip(props)} data-dialog-description="" className="text-caption text-field-muted" />;
+  return <BaseDialog.Description {...strip(props)} data-feedback-description="" className="text-description text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };

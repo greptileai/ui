@@ -295,6 +295,8 @@
 }
 
 @theme {
+  --text-description: 0.8125rem; /* 13px: supporting copy in panels and overlays */
+  --text-description--line-height: calc(20 / 13);
   --radius-feedback-panel: 1.125rem; /* 18px: raised feedback cards and modal panels */
 }
 
@@ -303,8 +305,8 @@
 }
 
 /* Keep directly adjacent dialog title and description at the compact header spacing. */
-@utility dialog-copy-spacing {
-  & > [data-dialog-title] + [data-dialog-description] {
+@utility feedback-copy-spacing {
+  & > [data-feedback-title] + [data-feedback-description] {
     @apply -mt-2;
   }
 }
