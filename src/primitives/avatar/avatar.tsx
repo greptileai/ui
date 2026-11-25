@@ -24,7 +24,8 @@ const variantClasses = { person: "bg-surface-chip", agent: "bg-avatar-agent" } a
  */
 export function Root({ name, initials, src, variant = "person", ...props }: AvatarProps) {
   return (
-    <BaseAvatar.Root {...strip(props)} role="img" aria-label={name} className={`inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-caption text-field-ink ${variantClasses[variant]}`}>
+    <BaseAvatar.Root {...strip(props)} className={`inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-caption text-field-ink ${variantClasses[variant]}`}>
+      <span className="sr-only">{name}</span>
       {src && <BaseAvatar.Image src={src} alt="" className="size-full object-cover" />}
       <BaseAvatar.Fallback aria-hidden>{initials}</BaseAvatar.Fallback>
     </BaseAvatar.Root>
