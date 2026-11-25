@@ -187,9 +187,10 @@
     0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
     0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
 
-  /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
-  --transition-duration-standard: 180ms; /* Every transition's duration */
+  /* Motion: ease-*, duration-*. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Shared transition easing */
+  --transition-duration-standard: 180ms; /* Default duration */
+  --transition-duration-control: 140ms; /* Immediate selection and toggle feedback */
   --animate-spin: spin 1s linear infinite; /* Loading spinners */
   @keyframes spin {
     to {
@@ -198,6 +199,22 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+/* Interpolate control colors while keeping focus rings immediate. */
+@utility transition-control-colors {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, background-color, border-color;
+    @apply ease-standard duration-control;
+  }
+}
+
+/* Slide an indicator between positions inside its control. */
+@utility transition-control-translate {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: translate;
+    @apply ease-standard duration-control;
+  }
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */
