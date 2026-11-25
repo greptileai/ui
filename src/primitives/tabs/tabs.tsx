@@ -47,7 +47,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.T
 
   return (
     <ContextMenu.Root>
-      <div ref={tabContainer} className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-field-surface has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
+      <div ref={tabContainer} className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-tab-selected has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
         {closable ? <ContextMenu.Trigger render={tab} /> : tab}
         {onClose && (
           <BaseButton
