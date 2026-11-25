@@ -10,7 +10,7 @@ description: Use when building or changing UI in an app that depends on @greptil
 3. **Compose them into the app's own components.** A `ProjectRow` that arranges a Badge, a Menu and some text, or a `DeleteProjectButton` that renders ConfirmDialog with the app's wording, is normal app code: put it with the app's components. It isn't a gap and doesn't go in `ui-local/`.
 4. **Server components** (Next.js App Router): a server component can import and render any component, including parts such as `<Dialog.Root>`. Anything you pass a function to (`onClick`, `onConfirm`, `onOpenChange`, `onCheckedChange`) must be rendered from a client component, a file that starts with `"use client"`.
 5. **Page structure is yours.** Plain HTML (`main`, `header`, `section`, `ul`, `li`, `dl`, `p`, headings, and a `button` for a clickable row) styled with token classes is fine. Don't re-create what a component does: menus, dialogs, popovers, tooltips, selects, switches, checkboxes, tabs, notifications.
-6. **Only token classes, written where lint can read them.** Every class must be a token: they're in `node_modules/@greptile/ui/src/theme.css`, each with a comment saying what it's for. Tailwind's other classes still work at runtime, but lint rejects them. No arbitrary values (`[...]`, `(...)`), colors outside the tokens, `!` overrides, `*:` child selectors, or timing classes (`duration-*`, `ease-*`, `delay-*`). Follow DESIGN.md's Intent section: no gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than 90, 180 and 270 to point an icon. If a request asks for decoration, do the closest token-based version and say so.
+6. **Only token classes, written where lint can read them.** Every class must be a token: they're in `node_modules/@greptile/ui/src/theme.css`, each with a comment saying what it's for. Tailwind's other classes still work at runtime, but lint rejects them. No arbitrary values (`[...]`, `(...)`), colors outside the tokens, `!` overrides, `*:` child selectors, or timing classes (`duration-*`, `ease-*`, `delay-*`). Follow DESIGN.md's Intent section: no gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than 90, 180 and 270 to point an icon. If a request asks for decoration, do the closest token-based version and say so. Reaching for a Tailwind default (`text-sm`, `bg-gray-50`, `shadow-md`)? See [Tailwind habits](#tailwind-habits) below; lint names the token too.
    - `className` is a string, a template, `cx`/`cn`/`clsx` of those, a `const className` or `const *Classes` written in place, or a lookup into a `*Classes` object of strings. A parameter or destructured value doesn't count, whatever its name: in `.map((className) => ...)`, look the classes up in a `*Classes` const instead.
    - `style` may set only CSS variables, such as `style={{ "--progress": "40%" }}`.
    - Use the library's controls, not a bare `<input>`, `<select>`, `<textarea>` or `<dialog>`. `<input type="hidden">` is fine anywhere.
@@ -22,3 +22,39 @@ description: Use when building or changing UI in an app that depends on @greptil
 8. **Look at it.** With the app running (`bun run dev`), run `bun run ui:see`: it opens the app in a headless browser and saves a screenshot to `.see/`. Pass `--url` for another address or page (or `--dist <dir>` to serve an SPA's existing build), `--click "<button text>"` (repeatable) to open menus, dialogs, or panels first, and `--mobile` for a phone-width view. Open the screenshot with your Read tool and fix anything that looks wrong: spacing, alignment, clipped text, missing states. Fix any serious accessibility problems it lists.
 9. **Don't switch checks off.** `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck` and `@ts-expect-error` comments fail `ui:check`, in any source file. Fix the cause, or record the gap.
 10. Run `bun run ui:check` and the app's own checks before you finish. They must pass.
+
+## Tailwind habits
+
+The theme replaces Tailwind's defaults. Translate what you'd usually write:
+
+| Tailwind habit | Token |
+| --- | --- |
+| `text-xs` | `text-caption` (13px) |
+| `text-sm`, or `text-base` for body text | `text-body` (14px) |
+| `text-base` or `text-lg` for a dialog or section title | `text-title` (16px) |
+| `text-xl`, `text-2xl` and up | `text-heading` (20px) |
+| `font-normal`, `font-light` | `font-regular` |
+| `font-bold`, `font-extrabold` | `font-semibold` |
+| `text-gray-700` to `-950`, `text-black` | `text-ink` |
+| `text-gray-400` to `-600` | `text-ink-muted` |
+| `border-gray-200`, `divide-gray-200` | `border-line`, `divide-line` |
+| `bg-white` | `bg-surface` |
+| `bg-gray-50`, `hover:bg-gray-100` | `bg-surface-muted` |
+| `bg-gray-100` or `-200` on a pressed control | `bg-surface-pressed` |
+| `text-white` on a primary or danger background | `text-on-primary`, `text-on-danger` |
+| `text-red-600`, `bg-red-600`, `border-red-500` | `text-danger`, `bg-danger`, `border-danger` |
+| `bg-red-50` behind an error | `bg-danger-subtle` |
+| `bg-blue-600` on the main action | `bg-primary` (ink, not blue), or `Button variant="primary"` |
+| blues for information | `text-info`, `bg-info-subtle` |
+| greens | `text-success`, `bg-success-subtle` |
+| ambers, yellows, oranges | `text-warning`, `bg-warning-subtle` |
+| `shadow-xs`, `shadow-sm` | `shadow-raised` |
+| `shadow-md` and up | `shadow-overlay`, only for things that float |
+| `rounded`, `rounded-xs` | `rounded-sm` |
+| `rounded-xl` and up | `rounded-lg` |
+| `max-w-xs` | `max-w-3xs` or `max-w-sm` |
+| `max-w-lg` | `max-w-md` or `max-w-xl` |
+| `max-w-2xl` and wider | `max-w-xl`, or `max-w-page` for a page column |
+| `p-0.5`, `px-2.5`, `gap-1.5`, `h-9`, `h-14`, `w-20` | the nearest step: 0 to 8, 10, 12, 16 (4px apart) |
+
+These keep Tailwind's names and values: spacing steps 0 to 8, 10, 12 and 16; `rounded-sm`, `-md`, `-lg` and `-full`; `max-w-3xs`, `-sm`, `-md` and `-xl`; `font-medium` and `font-semibold`; `sm:`, `md:` and `lg:`.

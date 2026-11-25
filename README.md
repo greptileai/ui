@@ -41,7 +41,7 @@ The app needs React 19 and Tailwind CSS v4.
 
 `bun run ui:check` runs the lint canary, the CSS check, oxlint with the app preset, and the gap check. It fails on:
 
-- a class that isn't a token (`src/theme.css`), an arbitrary value, `!`, `*:`, decoration or a timing class
+- a class that isn't a token (`src/theme.css`; for a Tailwind default such as `text-sm`, the message names the token), an arbitrary value, `!`, `*:`, decoration or a timing class
 - a `className` lint can't read, or a `style` that sets more than CSS variables
 - a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside the stand-in folder
 - a lint or type disable comment in any source file

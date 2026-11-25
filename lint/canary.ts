@@ -131,15 +131,16 @@ if (inLibrary) {
     readFileSync(join(fixtures, file), "utf8")
       .split("\n")
       .forEach((text, index) => {
-        const expect = /\bexpect:\s*([\w\-, ]+?)\s*(?:\*\/)?$/.exec(text.trim());
+        // `expect: rule, rule(word)`: each rule must flag the line, and with a word, a message of that rule must name it.
+        const expect = /\bexpect:\s*([\w\-, ()]+?)\s*(?:\*\/)?$/.exec(text.trim());
         if (!expect) return;
         expectedLines.add(`${file}:${index + 1}`);
         const got = at(file, index + 1);
-        for (const rule of expect[1].split(/[\s,]+/).filter(Boolean)) {
-          if (!got.some((found) => found.code.includes(rule))) {
-            failures.push(
-              `lint/fixtures/${file}:${index + 1} should be flagged by ${rule}, but ${got.length ? `got only ${got.map((f) => f.code).join(", ")}` : "nothing flagged it"}.\n  ${text.trim()}`,
-            );
+        for (const spec of expect[1].split(/[\s,]+/).filter(Boolean)) {
+          const [, rule = spec, word] = /^([\w-]+)(?:\(([\w-]+)\))?$/.exec(spec) ?? [];
+          if (!got.some((found) => found.code.includes(rule) && (!word || found.text.includes(word)))) {
+            const flagged = got.length ? `got only ${got.map((f) => (word ? `${f.code}: ${f.text}` : f.code)).join(", ")}` : "nothing flagged it";
+            failures.push(`lint/fixtures/${file}:${index + 1} should be flagged by ${rule}${word ? ` naming ${word}` : ""}, but ${flagged}.\n  ${text.trim()}`);
           }
         }
       });

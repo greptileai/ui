@@ -34,7 +34,44 @@ Don't:
    - A primitive exports its styled Base UI parts by name (`export function Root`, `export function Trigger`), like `dialog.tsx`, or one function for a single-part component, like `badge.tsx`. Token classes only; class maps are named `*Classes` so lint checks them. Spread props through `strip` from `src/part.ts` and set `className` after them: `<BaseDialog.Popup {...strip(props)} className="..." />`. A primitive never imports a composite.
    - A composite is a function that renders primitives, like `confirm-dialog.tsx`. It imports a primitive's parts as a namespace (`import * as AlertDialog from ...`) and never imports `@base-ui/react` (not even types: take them from the primitive, such as `Parameters<typeof AlertDialog.Root>[0]`). Its only classes are layout: flex, grid, gap, spacing, sizing, alignment.
    - Timing is explicit: a transition carries `ease-standard duration-standard`.
+   - Tailwind's defaults (`text-sm`, `bg-gray-50`, `shadow-md`) aren't tokens, though Base UI's demos and habit reach for them. [Tailwind habits](#tailwind-habits) lists the token each one becomes.
    - Start the file with `"use client"` if it uses Base UI, hooks or context, or creates an event handler. A purely presentational component stays without it, so server components can render it directly.
 8. Export it from `src/index.ts`, in its layer's group: `export { Badge, type BadgeProps } from ...` for one part, `export * as Dialog from ...` for several.
 9. **Look at it.** `bun run see --story <component>/<Story>` renders one story in a headless browser and saves a screenshot to `.see/`. Check the required stories, open each screenshot with your Read tool, and fix what looks wrong. It also lists accessibility problems.
 10. Run `bun run generate`, then `bun run check`; it renders every story and fails on render errors, console errors, or serious accessibility problems. Fix what it reports. Don't loosen a rule or add a token just to make a check pass; a missing token is a design decision to raise with the user.
+
+## Tailwind habits
+
+The tokens in `src/theme.css` replace Tailwind's defaults. Translate what you'd usually write:
+
+| Tailwind habit | Token |
+| --- | --- |
+| `text-xs` | `text-caption` (13px) |
+| `text-sm`, or `text-base` for body text | `text-body` (14px) |
+| `text-base` or `text-lg` for a dialog or section title | `text-title` (16px) |
+| `text-xl`, `text-2xl` and up | `text-heading` (20px) |
+| `font-normal`, `font-light` | `font-regular` |
+| `font-bold`, `font-extrabold` | `font-semibold` |
+| `text-gray-700` to `-950`, `text-black` | `text-ink` |
+| `text-gray-400` to `-600` | `text-ink-muted` |
+| `border-gray-200`, `divide-gray-200` | `border-line`, `divide-line` |
+| `bg-white` | `bg-surface` |
+| `bg-gray-50`, `hover:bg-gray-100` | `bg-surface-muted` |
+| `bg-gray-100` or `-200` on a pressed control | `bg-surface-pressed` |
+| `text-white` on a primary or danger background | `text-on-primary`, `text-on-danger` |
+| `text-red-600`, `bg-red-600`, `border-red-500` | `text-danger`, `bg-danger`, `border-danger` |
+| `bg-red-50` behind an error | `bg-danger-subtle` |
+| `bg-blue-600` on the main action | `bg-primary` (ink, not blue), or `Button variant="primary"` |
+| blues for information | `text-info`, `bg-info-subtle` |
+| greens | `text-success`, `bg-success-subtle` |
+| ambers, yellows, oranges | `text-warning`, `bg-warning-subtle` |
+| `shadow-xs`, `shadow-sm` | `shadow-raised` |
+| `shadow-md` and up | `shadow-overlay`, only for things that float |
+| `rounded`, `rounded-xs` | `rounded-sm` |
+| `rounded-xl` and up | `rounded-lg` |
+| `max-w-xs` | `max-w-3xs` or `max-w-sm` |
+| `max-w-lg` | `max-w-md` or `max-w-xl` |
+| `max-w-2xl` and wider | `max-w-xl`, or `max-w-page` for a page column |
+| `p-0.5`, `px-2.5`, `gap-1.5`, `h-9`, `h-14`, `w-20` | the nearest step: 0 to 8, 10, 12, 16 (4px apart) |
+
+These keep Tailwind's names and values: spacing steps 0 to 8, 10, 12 and 16; `rounded-sm`, `-md`, `-lg` and `-full`; `max-w-3xs`, `-sm`, `-md` and `-xl`; `font-medium` and `font-semibold`; `sm:`, `md:` and `lg:`.

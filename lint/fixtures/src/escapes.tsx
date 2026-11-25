@@ -73,6 +73,20 @@ export const Glass = () => <div className="backdrop-blur-none" />; // expect: no
 export const Filter = () => <div className="grayscale" />; // expect: no-restricted-classes
 export const Timing = () => <div className="duration-700" />; // expect: no-restricted-classes
 
+// 3a. Tailwind's defaults. Each is unknown, and its message names the token to use instead.
+export const TextSize = () => <p className="text-sm" />; // expect: no-unknown-classes, no-restricted-classes(text-body)
+export const Weight = () => <p className="font-bold" />; // expect: no-unknown-classes, no-restricted-classes(font-semibold)
+export const Gray = () => <p className="text-gray-500" />; // expect: no-unknown-classes, no-restricted-classes(text-ink-muted)
+export const White = () => <div className="bg-white" />; // expect: no-unknown-classes, no-restricted-classes(bg-surface)
+export const Red = () => <p className="bg-red-50" />; // expect: no-unknown-classes, no-restricted-classes(bg-danger-subtle)
+export const Blue = () => <p className="text-blue-700" />; // expect: no-unknown-classes, no-restricted-classes(text-info)
+export const Green = () => <p className="text-green-700" />; // expect: no-unknown-classes, no-restricted-classes(text-success)
+export const Yellow = () => <p className="bg-yellow-50" />; // expect: no-unknown-classes, no-restricted-classes(bg-warning-subtle)
+export const Shadow = () => <div className="shadow-md" />; // expect: no-unknown-classes, no-restricted-classes(shadow-overlay)
+export const Radius = () => <div className="rounded-xl" />; // expect: no-unknown-classes, no-restricted-classes(rounded-lg)
+export const Width = () => <div className="max-w-2xl" />; // expect: no-unknown-classes, no-restricted-classes(max-w-xl)
+export const HalfStep = () => <div className="px-2.5" />; // expect: no-unknown-classes, no-restricted-classes(px-3)
+
 // 4. Inline styles.
 export const InlineStyle = () => <div style={{ marginTop: 13 }} />; // expect: no-inline-style
 export const InlineColor = () => <div style={{ color: "tomato" }} />; // expect: no-inline-style, no-raw-colors

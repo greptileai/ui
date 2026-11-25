@@ -59,6 +59,50 @@
           {
             "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
             "message": "Don't set durations, delays or easing: transition, transition-colors and transition-opacity use the theme's standard timing, the same as the library's components."
+          },
+          {
+            "pattern": "^(?:.*:)?text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:/[^:]*)?$",
+            "message": "Tailwind's text sizes aren't tokens. Use text-caption (13px, metadata and captions) for text-xs; text-body (14px, body text and controls) for text-sm or text-base; text-title (16px, dialog and section titles) for text-base or text-lg; text-heading (20px, page titles) for text-xl and up."
+          },
+          {
+            "pattern": "^(?:.*:)?font-(?:thin|extralight|light|normal|bold|extrabold|black)$",
+            "message": "The weights are font-regular, font-medium and font-semibold. Use font-regular for font-normal or lighter, and font-semibold for font-bold or heavier."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:gray|slate|zinc|neutral|stone)-\\d+|white|black)(?:/[^:]*)?$",
+            "message": "Tailwind's grays, white and black aren't tokens. Text is text-ink, or text-ink-muted when secondary. Borders and dividers are border-line. Backgrounds are bg-surface (for bg-white), bg-surface-muted (hovered rows, sunken areas) or bg-surface-pressed. Text on a primary or danger background is text-on-primary or text-on-danger."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:red|rose)-\\d+)(?:/[^:]*)?$",
+            "message": "Red is danger: text-danger, bg-danger and border-danger for errors and destructive actions, and bg-danger-subtle behind an error message. A destructive button is Button variant=\"danger\"."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:blue|indigo|sky)-\\d+)(?:/[^:]*)?$",
+            "message": "Blue isn't a token. The primary action is ink, not blue: Button variant=\"primary\", or bg-primary with text-on-primary. Information is text-info, with bg-info-subtle behind the message."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:green|emerald)-\\d+)(?:/[^:]*)?$",
+            "message": "Green is success: text-success, with bg-success-subtle behind a success message."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:amber|yellow|orange)-\\d+)(?:/[^:]*)?$",
+            "message": "Amber, yellow and orange are warning: text-warning, with bg-warning-subtle behind a warning message."
+          },
+          {
+            "pattern": "^(?:.*:)?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?$",
+            "message": "Tailwind's shadows aren't tokens. Use shadow-raised for shadow-xs or shadow-sm (things slightly above the page), and shadow-overlay for shadow-md and up (dialogs, drawers and popovers, which already have it). Most surfaces need a border-line border instead."
+          },
+          {
+            "pattern": "^(?:.*:)?rounded(?:-(?:[trblse]|tl|tr|br|bl|ss|se|ee|es))?(?:-(?:xs|xl|2xl|3xl|4xl))?$",
+            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons and inputs), rounded-lg (8px, dialogs and cards) for rounded-xl and up, and rounded-full."
+          },
+          {
+            "pattern": "^(?:.*:)?(?:max-w|min-w|w)-(?:2xs|xs|lg|[2-7]xl|prose|screen-(?:sm|md|lg|xl|2xl))$",
+            "message": "The widths are 3xs (16rem, tooltips and menus), sm (24rem, confirmations), md (28rem, dialogs and drawers), xl (36rem, wide dialogs and drawers) and page (64rem, page content). Use the nearest: max-w-md for max-w-lg, max-w-xl for max-w-2xl, max-w-page for a page column."
+          },
+          {
+            "pattern": "^(?:.*:)?-?(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|h|w|size|min-[hw]|max-[hw]|translate-[xy]|scroll-[mp][xytrblse]?|basis)-(?:\\d*\\.\\d+|9|11|1[3-5]|1[7-9]|[2-9]\\d|\\d{3,})$",
+            "message": "That spacing step isn't a token. The steps are 0 to 8, 10, 12 and 16, 4px apart (p-2 is 8px, h-8 is 32px). Use the nearest one, such as px-2 or px-3 for px-2.5, and h-8 or h-10 for h-9."
           }
         ]
       }
