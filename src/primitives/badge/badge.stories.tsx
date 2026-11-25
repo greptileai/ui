@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { Badge } from "./badge";
-
-export default { title: "Badge", component: Badge } satisfies Meta;
 
 export const Tones: Story = {
   render: () => (
@@ -14,16 +12,6 @@ export const Tones: Story = {
     </div>
   ),
 };
-
-export const Neutral: Story = { render: () => <Badge>Draft</Badge> };
-
-export const Info: Story = { render: () => <Badge tone="info">In review</Badge> };
-
-export const Success: Story = { render: () => <Badge tone="success">Paid</Badge> };
-
-export const Warning: Story = { render: () => <Badge tone="warning">Due soon</Badge> };
-
-export const Danger: Story = { render: () => <Badge tone="danger">Overdue</Badge> };
 
 export const LongMessage: Story = {
   render: () => (

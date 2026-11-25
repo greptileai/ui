@@ -4,6 +4,23 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
+/**
+ * A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable.
+ *
+ * Use when:
+ * - help or details about a control that need more than a short label, such as a sentence with a link
+ * - a quick edit of one or two fields in place, such as renaming an item or setting a due date
+ *
+ * Don't use when:
+ * - a list of actions to pick from, such as Duplicate, Move, Remove: use Menu
+ * - choosing one value from a list of options for a form field: use Select
+ * - a short label for a button or other element, shown on hover or focus: use Tooltip
+ * - a form with more than two fields, or a task that should block the page until it's done: use Dialog
+ * - asking the user to confirm a destructive action: use ConfirmDialog
+ * - an item's full details, or content long enough to scroll: use Drawer
+ *
+ * @kind overlay
+ */
 export function Root(props: BasePopover.Root.Props) {
   return <BasePopover.Root {...strip(props)} />;
 }
@@ -20,7 +37,7 @@ export function Content({
 }: Part<BasePopover.Popup.Props> & Pick<BasePopover.Positioner.Props, "side" | "align">) {
   return (
     <BasePopover.Portal>
-      {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-2 token. */}
+      {/* Base UI takes sideOffset in pixels, so this repeats the space-2 token. */}
       <BasePopover.Positioner side={side} align={align} sideOffset={8} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...strip(props)}

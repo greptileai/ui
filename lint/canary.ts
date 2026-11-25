@@ -3,10 +3,6 @@
 // - The token rules aren't running. The Tailwind plugin disables itself with only a warning when it can't resolve
 //   Tailwind or find its settings, and oxlint's JS plugin support is still alpha, so a passing lint alone proves nothing.
 // - A source file has a disable comment. oxlint can't be told to ignore them, so a single one can silence any rule.
-//   Every source file counts, wherever it lives (src/, app/, the root), except build output, node_modules, and paths
-//   git or the oxlint config ignores.
-// - In the library only: the app preset or the CSS check (css.ts) misses an escape in lint/fixtures/, or flags the clean
-//   code there.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -17,7 +13,6 @@ type Diagnostic = { code: string; message: string; help?: string; filename: stri
 type Finding = { file: string; line: number; code: string; text: string };
 
 const failures: string[] = [];
-// Absolute, so the fixtures can be linted from their own folder; otherwise found on PATH (a hoisted monorepo install).
 const oxlint = existsSync("node_modules/.bin/oxlint") ? resolve("node_modules/.bin/oxlint") : "oxlint";
 
 function lint(args: string[], cwd = "."): Finding[] {
@@ -42,7 +37,6 @@ function lint(args: string[], cwd = "."): Finding[] {
 
 const isSource = (path: string) => /\.[cm]?[jt]sx?$/.test(path) && !inSkipped(path);
 
-/** The `ignorePatterns` of the oxlint config in `dir`, if it parses (full-line comments are allowed). */
 function oxlintIgnores(dir: string): string[] {
   const path = join(dir, ".oxlintrc.json");
   if (!existsSync(path)) return [];
@@ -54,7 +48,6 @@ function oxlintIgnores(dir: string): string[] {
   }
 }
 
-/** Whether a path matches an ignore pattern: a bare name matches at any depth, a path matches from the root. */
 function ignoredBy(patterns: string[]): (path: string) => boolean {
   const globs = patterns.map((pattern) => {
     const trimmed = pattern.replace(/^\.?\//, "").replace(/\/$/, "");
@@ -68,18 +61,14 @@ function ignoredBy(patterns: string[]): (path: string) => boolean {
   };
 }
 
-// This file names the directives it looks for.
 const self = realpathSync(import.meta.path);
 
-/** Source files under `dir`, relative to it, that lint would check. */
 function sourceFiles(dir: string): string[] {
   const ignored = ignoredBy(oxlintIgnores(dir));
   return listFiles(dir).filter((path) => isSource(path) && !ignored(path) && realpathSync(join(dir, path)) !== self);
 }
 
-// Includes @ts-expect-error: it lets className through to a library component whose props type forbids it.
 const directive = /oxlint-disable|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error/i;
-/** Comments that switch lint or type checks off. */
 function disableComments(dir: string): Finding[] {
   return sourceFiles(dir).flatMap((file) =>
     readFileSync(join(dir, file), "utf8")
@@ -91,7 +80,6 @@ function disableComments(dir: string): Finding[] {
   );
 }
 
-// 1. The token rules run under this project's config. The probe sits at the root, so it leaves no folder behind.
 const probe = "__lint_canary__.tsx";
 writeFileSync(probe, 'export const Probe = () => <div className="bg-blue-500 p-[3px]" />;\n');
 let probeCodes: string[];
@@ -107,14 +95,12 @@ if (missing.length) {
   );
 }
 
-// 2. No source file switches checks off.
 for (const found of disableComments(".")) {
   failures.push(
     `${found.file}:${found.line} has \`${found.text}\`. Disable comments hide problems from lint and types; fix the code instead. If a rule is wrong for this code, say so rather than silencing it. If the file is generated, add it to ignorePatterns in .oxlintrc.json.`,
   );
 }
 
-// 3. In the library: the app preset and the CSS check catch every known escape and accept the clean code.
 const fixtures = join(import.meta.dir, "fixtures");
 const inLibrary = existsSync(fixtures) && realpathSync(resolve(import.meta.dir, "..")) === realpathSync(process.cwd());
 const expectedLines = new Set<string>();

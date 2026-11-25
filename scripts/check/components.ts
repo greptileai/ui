@@ -1,26 +1,17 @@
-// Every component folder, in either layer, is complete: component, contract, example, and the stories its kind requires.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { layers, requiredStories, type Contract } from "../../src/contract";
+import { componentName, layers, readDoc, requiredStories, type ComponentDoc } from "../component-doc";
 
 const root = join(import.meta.dir, "../..");
 const problems: string[] = [];
-const contracts: Contract[] = [];
+const docs: (ComponentDoc & { name: string })[] = [];
 const folders = new Map<string, string>();
 
-/**
- * A module that runs in the browser must say so for React Server Components (Next.js App Router):
- * Base UI, hooks, context, or an event handler it creates. Presentational modules such as Badge stay server-safe.
- */
 const needsClient = /from "@base-ui\/react|\buse[A-Z]\w*\(|\bcreateContext\(|\bon[A-Z]\w*=\{\s*\(/;
 const declaresClient = /^"use client";/;
-/** `className` may only be written as a JSX attribute: a component that reads one is accepting it. */
 const readsClassName = /\bclassName\b(?!\s*=)/;
-/** A spread after the component's own className would let a passed-in one win. */
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
-/** A primitive passes its props to Base UI only through `strip` (src/part.ts). */
 const unstrippedSpread = /\{\.\.\.(?!strip\()[^}]*\}/;
-/** A composite is built from primitives, so it imports at least one. */
 const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 
 for (const layer of layers) {
@@ -32,7 +23,7 @@ for (const layer of layers) {
     folders.set(name, path);
 
     const at = (suffix: string) => join(dir, name, `${name}${suffix}`);
-    for (const suffix of [".tsx", ".contract.ts", ".example.tsx", ".stories.tsx"]) {
+    for (const suffix of [".tsx", ".example.tsx", ".stories.tsx"]) {
       if (!existsSync(at(suffix))) problems.push(`${path}: missing ${name}${suffix}`);
     }
 
@@ -57,40 +48,34 @@ for (const layer of layers) {
     if (existsSync(at(".example.tsx")) && !readFileSync(at(".example.tsx"), "utf8").includes('from "@greptile/ui"')) {
       problems.push(`${name}.example.tsx: import components from "@greptile/ui", exactly as an app would`);
     }
-    if (!existsSync(at(".contract.ts"))) continue;
+    if (!existsSync(at(".tsx"))) continue;
 
-    const contract: Contract = (await import(at(".contract.ts"))).default;
-    contracts.push(contract);
-    if (!contract.purpose?.trim()) problems.push(`${name}.contract.ts: "purpose" is empty`);
-    if (!contract.useWhen?.length) problems.push(`${name}.contract.ts: "useWhen" is empty`);
-
-    const required = requiredStories[contract.kind];
-    if (!required) {
-      problems.push(`${name}.contract.ts: unknown kind "${contract.kind}"`);
+    const doc = readDoc(readFileSync(at(".tsx"), "utf8"), componentName(name));
+    if ("problem" in doc) {
+      problems.push(`${name}.tsx: ${doc.problem}`);
       continue;
     }
+    docs.push({ ...doc, name: componentName(name) });
     if (!existsSync(at(".stories.tsx"))) continue;
     const stories = await import(at(".stories.tsx"));
-    for (const story of required) {
-      if (!(story in stories)) problems.push(`${name}.stories.tsx: missing the "${story}" story every ${contract.kind} component needs`);
+    for (const story of requiredStories[doc.kind]) {
+      if (!(story in stories)) problems.push(`${name}.stories.tsx: missing the "${story}" story every ${doc.kind} component needs`);
     }
   }
 }
 
-// The shipped app skill must be whole: instructions plus the generated component index.
 if (!existsSync(join(root, "skills/use-greptile-ui/SKILL.md"))) problems.push("skills/use-greptile-ui/SKILL.md is missing: apps would get a skill with no instructions");
-// The gap register template must not name a stand-in, or an app's real file of that name would pass unregistered.
 if (/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"))) {
   problems.push("app-kit/ui-gaps.md names a file in a ui-local/ folder; lint/gaps.ts would accept an app's file of that name without an entry");
 }
 
-const names = new Set(contracts.map((c) => c.name));
+const names = new Set([...folders.keys()].map(componentName));
 const index = readFileSync(join(root, "src/index.ts"), "utf8");
-for (const c of contracts) {
-  for (const a of c.avoidWhen) {
-    if (!names.has(a.use)) problems.push(`${c.name} contract: avoidWhen points to "${a.use}", which isn't a component`);
+for (const d of docs) {
+  for (const a of d.avoidWhen) {
+    if (!names.has(a.use)) problems.push(`${d.name}: its comment says to use ${a.use} instead, but there's no ${a.use} component`);
   }
-  if (!new RegExp(`\\b${c.name}\\b`).test(index)) problems.push(`${c.name} isn't exported from src/index.ts`);
+  if (!new RegExp(`\\b${d.name}\\b`).test(index)) problems.push(`${d.name} isn't exported from src/index.ts`);
 }
 
 if (problems.length) {
@@ -98,4 +83,4 @@ if (problems.length) {
   console.error("\nSee .agents/skills/add-component/SKILL.md.");
   process.exit(1);
 }
-console.log(`components: ${contracts.length} complete`);
+console.log(`components: ${docs.length} complete`);

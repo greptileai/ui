@@ -1,8 +1,6 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Alert from "./alert";
-
-export default { title: "Alert", component: Alert.Root } satisfies Meta;
 
 type Tone = "neutral" | "info" | "success" | "warning" | "danger";
 
@@ -58,16 +56,6 @@ export const Tones: Story = {
     </div>
   ),
 };
-
-export const Neutral: Story = { render: () => <Example tone="neutral" /> };
-
-export const Info: Story = { render: () => <Example tone="info" /> };
-
-export const Success: Story = { render: () => <Example tone="success" /> };
-
-export const Warning: Story = { render: () => <Example tone="warning" /> };
-
-export const Danger: Story = { render: () => <Example tone="danger" /> };
 
 export const LongMessage: Story = {
   render: () => (

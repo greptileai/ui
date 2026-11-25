@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as Menu from "./menu";
-
-export default { title: "Menu", component: Menu.Root } satisfies Meta;
 
 function Example({ items }: { items: string[] }) {
   return (
@@ -33,10 +31,9 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example items={["Duplicate", "Move", "Pin"]} />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };
 
-/** The `tone` prop on Item. */
 export const Tones: Story = {
   render: () => (
     <Menu.Root defaultOpen>
@@ -68,24 +65,5 @@ export const Groups: Story = {
         </Menu.Group>
       </Menu.Content>
     </Menu.Root>
-  ),
-};
-
-/** The `align` prop: a trigger at the end of a row lines the menu up with its end edge. */
-export const AlignEnd: Story = {
-  render: () => (
-    <div className="flex justify-end p-4">
-      <Menu.Root defaultOpen>
-        <Menu.Trigger variant="ghost" size="sm">
-          Actions
-        </Menu.Trigger>
-        <Menu.Content align="end">
-          <Menu.Item>Duplicate</Menu.Item>
-          <Menu.Item>Pin</Menu.Item>
-          <Menu.Separator />
-          <Menu.Item tone="danger">Delete</Menu.Item>
-        </Menu.Content>
-      </Menu.Root>
-    </div>
   ),
 };

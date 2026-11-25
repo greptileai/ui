@@ -12,7 +12,22 @@ const popupClasses =
 const itemClasses =
   "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
-/** Single selection only. Pass `items` so `Value` shows the selected item's label instead of its raw value. */
+/**
+ * Picks one value from a short, fixed list of options shown in a dropdown.
+ *
+ * Use when:
+ * - choosing one value for a form from a known list, such as a role, time zone, or status
+ * - a filter or sort order with a fixed set of choices
+ *
+ * Don't use when:
+ * - a list of actions to run, such as Duplicate, Move, Remove, rather than a value to keep: use Menu
+ * - a value people type freely: use Field
+ * - a single yes/no choice: don't build a Yes/No select: use Checkbox
+ * - an on/off setting that takes effect immediately: use Switch
+ * - switching between views or panels of content on the same page: use Tabs
+ *
+ * @kind input
+ */
 export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
   return <BaseSelect.Root {...strip(props)} />;
 }
@@ -34,7 +49,7 @@ export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) 
   );
 }
 
-/** The selected item's label, or `placeholder` when nothing is selected. */
+/** The selected item's label, or `placeholder` when nothing is selected. Pass `items` to `Root` so it shows the label, not the raw value. */
 export function Value(props: Part<BaseSelect.Value.Props>) {
   return <BaseSelect.Value {...strip(props)} className="min-w-0 flex-1 truncate data-placeholder:text-ink-muted" />;
 }

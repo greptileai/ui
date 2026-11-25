@@ -12,10 +12,23 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "in
   label: ReactNode;
 };
 
+/**
+ * A labelled yes/no choice that's saved when the form it belongs to is submitted.
+ *
+ * Use when:
+ * - accepting terms or opting in to something as part of a form
+ * - choosing any number of options from a short list: one Checkbox per option
+ *
+ * Don't use when:
+ * - an on/off setting that takes effect immediately, with no Save button: use Switch
+ * - choosing exactly one option from a list: use Select
+ * - running an action right away, such as Export: use Button
+ *
+ * @kind input
+ */
 export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
     <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
-      {/* As tall as one line of text, so the box lines up with the first line of a wrapping label. */}
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...strip(props)} className={boxClasses}>
           <BaseCheckbox.Indicator className="flex">

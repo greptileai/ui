@@ -1,8 +1,6 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as Field from "../field/field";
 import { Switch } from "./switch";
-
-export default { title: "Switch", component: Switch } satisfies Meta;
 
 export const Default: Story = {
   render: () => (

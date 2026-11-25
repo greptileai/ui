@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
-/** The tone colors the background and the title; the description stays in body ink for readability. */
 const toneClasses = {
   neutral: "bg-surface-muted text-ink",
   info: "bg-info-subtle text-info",
@@ -11,8 +10,21 @@ const toneClasses = {
 } as const;
 
 /**
- * `live`: announce the message to screen readers when it appears, for messages that show up after an action
- * ("Link copied", "Couldn't save changes"). Leave it off for messages that are there when the page loads.
+ * An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save.
+ *
+ * Use when:
+ * - the page or item is in a state people need to know about, such as paused or read-only
+ * - an action on the page failed and people can retry or fix it
+ * - the result of an action people should see, such as a finished import; remove the Alert when it no longer applies
+ * - a short confirmation after an action, such as Link copied: use `live` so screen readers announce it, and remove it after a few seconds
+ *
+ * Don't use when:
+ * - a one- or two-word status on a row or record, such as Draft or Overdue: use Badge
+ * - asking the user to confirm a destructive action before running it: use ConfirmDialog
+ * - an error about one form field's value: use Field
+ * - a hint about one control, shown on hover or focus: use Tooltip
+ *
+ * @kind feedback
  */
 export function Root({
   tone = "info",
@@ -20,6 +32,10 @@ export function Root({
   children,
 }: {
   tone?: keyof typeof toneClasses;
+  /**
+   * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
+   * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
+   */
   live?: boolean;
   children: ReactNode;
 }) {

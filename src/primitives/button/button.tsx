@@ -22,6 +22,18 @@ export type ButtonProps = Part<BaseButton.Props> & {
   size?: keyof typeof sizeClasses;
 };
 
+/**
+ * Runs an action on the current page.
+ *
+ * Use when:
+ * - submitting or cancelling a form
+ * - an action on the current page or item, such as Save, Export, Publish
+ *
+ * Don't use when:
+ * - asking the user to confirm a destructive action before running it: use ConfirmDialog
+ *
+ * @kind action
+ */
 export function Button({ variant = "secondary", size = "md", ...props }: ButtonProps) {
   return (
     <BaseButton

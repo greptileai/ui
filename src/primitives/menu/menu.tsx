@@ -10,6 +10,23 @@ const toneClasses = {
   danger: "text-danger",
 } as const;
 
+/**
+ * A list of actions that opens from a button, such as a row's Duplicate, Move, Remove.
+ *
+ * Use when:
+ * - several actions on one item that don't each need a visible button, such as a row's overflow menu
+ * - related commands grouped behind one button, such as Export as CSV and Export as PDF
+ *
+ * Don't use when:
+ * - choosing a value that stays selected and shows in the field, such as a status or an owner: use Select
+ * - anything besides actions, such as help text or a small form: use Popover
+ * - one or two actions that fit on the surface: use Button
+ * - confirming the destructive action an item starts: the item opens it: use ConfirmDialog
+ * - turning a setting on or off: use Switch
+ * - switching between views of the same page: use Tabs
+ *
+ * @kind overlay
+ */
 export function Root(props: BaseMenu.Root.Props) {
   return <BaseMenu.Root {...strip(props)} />;
 }
@@ -26,7 +43,7 @@ export function Content({
 }: Part<BaseMenu.Popup.Props> & Pick<BaseMenu.Positioner.Props, "side" | "align">) {
   return (
     <BaseMenu.Portal>
-      {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-1 token. */}
+      {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
       <BaseMenu.Positioner side={side} align={align} sideOffset={4}>
         <BaseMenu.Popup
           {...strip(props)}

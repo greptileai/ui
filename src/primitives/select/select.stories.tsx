@@ -1,8 +1,6 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as Field from "../field/field";
 import * as Select from "./select";
-
-export default { title: "Select", component: Select.Root } satisfies Meta;
 
 const roles = [
   { value: "viewer", label: "Viewer" },

@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as Tabs from "./tabs";
-
-export default { title: "Tabs", component: Tabs.Root } satisfies Meta;
 
 export const Default: Story = {
   render: () => (

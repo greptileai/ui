@@ -25,6 +25,19 @@ const sideClasses = {
 
 const SideContext = createContext<Side>("right");
 
+/**
+ * A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context.
+ *
+ * Use when:
+ * - viewing or editing the details of an item picked from a list
+ * - filters or settings that apply to the current page
+ *
+ * Don't use when:
+ * - a short task that should block the page: use Dialog
+ * - confirming a destructive action: use ConfirmDialog
+ *
+ * @kind overlay
+ */
 export function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "swipeDirection"> & { side?: Side }) {
   return (
     <SideContext.Provider value={side}>

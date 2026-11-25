@@ -17,13 +17,27 @@ export type TooltipProps = {
   defaultOpen?: boolean;
 };
 
-/** A short text label shown when the user hovers over or focuses `children`. */
+/**
+ * A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens.
+ *
+ * Use when:
+ * - naming a button that shows only an icon
+ * - a hint that helps but isn't needed, such as a keyboard shortcut or the full text of a truncated label
+ *
+ * Don't use when:
+ * - information the user needs to finish the task, or that touch-screen users must see: use Popover
+ * - anything besides plain text, such as a link, a button, or a heading: use Popover
+ * - explaining a form field or showing its error: use Field
+ * - a status that should always be visible, such as Draft or Paused: use Badge
+ *
+ * @kind overlay
+ */
 export function Tooltip({ content, children, side = "top", defaultOpen }: TooltipProps) {
   return (
     <BaseTooltip.Root defaultOpen={defaultOpen}>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal>
-        {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-1 token. */}
+        {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
         <BaseTooltip.Positioner side={side} sideOffset={4}>
           <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-caption text-ink shadow-raised transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
             {content}

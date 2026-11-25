@@ -6,7 +6,7 @@
 // A static build:   see [--dist <dir>]   serves the folder an SPA's own build wrote (default dist/); it builds nothing
 // In the library:   see --story <component>/<Story>
 //                   renders one story from src/<layer>/<component>/<component>.stories.tsx at the viewport
-//                   its parameters ask for
+//                   it asks for
 //
 // --click "<text>"  clicks the first element with that text (buttons first), in order, e.g. to open a menu,
 //                   dialog or panel before the screenshot. Repeatable.
@@ -15,15 +15,14 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
-import { audit, buildStories, describeViolation, isSerious, openStory, serve, settle, storyViewport, viewports, watchErrors, type Violation } from "./harness";
+import { audit, buildStoryPage, describeViolation, isSerious, openStory, serve, settle, storyViewport, viewports, watchErrors, type Violation } from "./harness";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
-/** The last value given, so one passed after a script's own (`bun run ui:see --url ...`) wins. */
-const value = (name: string) => (args.includes(name) ? args[args.lastIndexOf(name) + 1] : undefined);
+const lastValue = (name: string) => (args.includes(name) ? args[args.lastIndexOf(name) + 1] : undefined);
 const clicks = args.flatMap((arg, i) => (arg === "--click" && args[i + 1] ? [args[i + 1]] : []));
-const story = value("--story");
-const url = value("--url");
+const story = lastValue("--story");
+const url = lastValue("--url");
 const root = process.cwd();
 const outDir = join(root, ".see");
 mkdirSync(outDir, { recursive: true });
@@ -41,11 +40,11 @@ if (story) {
   }
   const stories = await import(join(root, "src", layer, component, `${component}.stories.tsx`));
   if (!flag("--mobile")) viewport = viewports[storyViewport(stories[name])];
-  const server = await serve(await buildStories(root));
+  const server = await serve(await buildStoryPage(root));
   target = server.url;
   close = server.close;
 } else if (!url) {
-  const dir = resolve(root, value("--dist") ?? "dist");
+  const dir = resolve(root, lastValue("--dist") ?? "dist");
   if (!existsSync(join(dir, "index.html"))) {
     console.error(
       `Nothing to show: no index.html in ${dir}.\n` +
@@ -91,7 +90,7 @@ try {
   const label = [name, ...clicks].join("-").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
   screenshot = join(outDir, `${label}${viewport === viewports.mobile ? "-mobile" : ""}.png`);
   await page.screenshot({ path: screenshot, fullPage: true });
-  violations = await audit(page, { story: Boolean(story) });
+  violations = await audit(page, { storyPage: Boolean(story) });
 } finally {
   await browser.close();
   close();
