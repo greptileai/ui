@@ -37,11 +37,11 @@ export function Detail({ children, error = false }: { children: ReactNode; error
 
 export function Transcript({ text, placeholder }: { text: string; placeholder: string }) {
   return (
-    <section aria-label="Transcript" className="min-h-16 min-w-0">
+    <div className="min-h-16 min-w-0">
       <p className={text ? "text-body break-words whitespace-pre-wrap" : "text-body text-composer-muted"}>
         {text || placeholder}
       </p>
-    </section>
+    </div>
   );
 }
 
