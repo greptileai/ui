@@ -1,5 +1,6 @@
+"use client";
+
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { cx } from "../../cx";
 import type { Part } from "../../part";
 
 const triggerClasses =
@@ -12,19 +13,19 @@ const itemClasses =
   "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-md text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
 /** Single selection only. Pass `items` so `Value` shows the selected item's label instead of its raw value. */
-function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
+export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
   return <BaseSelect.Root {...props} />;
 }
 
 /** The visible label. Inside a `Field.Root`, use this rather than `Field.Label`. */
-function Label({ className, ...props }: Part<BaseSelect.Label.Props>) {
-  return <BaseSelect.Label {...props} className={cx("cursor-default text-md font-medium text-ink", className)} />;
+export function Label(props: Part<BaseSelect.Label.Props>) {
+  return <BaseSelect.Label {...props} className="cursor-default text-md font-medium text-ink" />;
 }
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
-function Trigger({ className, children, ...props }: Part<BaseSelect.Trigger.Props>) {
+export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) {
   return (
-    <BaseSelect.Trigger {...props} className={cx(triggerClasses, className)}>
+    <BaseSelect.Trigger {...props} className={triggerClasses}>
       {children}
       <BaseSelect.Icon className="flex shrink-0 text-ink-muted">
         <ChevronsIcon />
@@ -34,16 +35,16 @@ function Trigger({ className, children, ...props }: Part<BaseSelect.Trigger.Prop
 }
 
 /** The selected item's label, or `placeholder` when nothing is selected. */
-function Value({ className, ...props }: Part<BaseSelect.Value.Props>) {
-  return <BaseSelect.Value {...props} className={cx("min-w-0 flex-1 truncate data-placeholder:text-ink-muted", className)} />;
+export function Value(props: Part<BaseSelect.Value.Props>) {
+  return <BaseSelect.Value {...props} className="min-w-0 flex-1 truncate data-placeholder:text-ink-muted" />;
 }
 
 /** The dropdown list. Opens below the trigger, or above it when there's no room. */
-function Content({ className, children, ...props }: Part<BaseSelect.Popup.Props>) {
+export function Content({ children, ...props }: Part<BaseSelect.Popup.Props>) {
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={4} className="outline-none">
-        <BaseSelect.Popup {...props} className={cx(popupClasses, className)}>
+        <BaseSelect.Popup {...props} className={popupClasses}>
           <BaseSelect.List className="max-h-(--available-height) overflow-y-auto p-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
@@ -52,9 +53,9 @@ function Content({ className, children, ...props }: Part<BaseSelect.Popup.Props>
 }
 
 /** One option. Its children are the label shown in the list. */
-function Item({ className, children, ...props }: Part<BaseSelect.Item.Props>) {
+export function Item({ children, ...props }: Part<BaseSelect.Item.Props>) {
   return (
-    <BaseSelect.Item {...props} className={cx(itemClasses, className)}>
+    <BaseSelect.Item {...props} className={itemClasses}>
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0">
         <CheckIcon />
@@ -78,5 +79,3 @@ function CheckIcon() {
     </svg>
   );
 }
-
-export const Select = Object.freeze({ Root, Label, Trigger, Value, Content, Item });

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cx } from "../../cx";
 import type { Styling } from "../../part";
@@ -21,7 +23,7 @@ export type ButtonProps = Omit<BaseButton.Props, "className" | "style"> &
     size?: keyof typeof sizeClasses;
   };
 
-export function Button({ variant = "secondary", size = "md", className, ...props }: ButtonProps) {
+export function Button({ variant = "secondary", size = "md", ...props }: ButtonProps) {
   return (
     <BaseButton
       {...props}
@@ -29,11 +31,10 @@ export function Button({ variant = "secondary", size = "md", className, ...props
         "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap outline-none select-none transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],
-        className,
       )}
     />
   );
 }
 
 /** Props for parts that render as a Button (triggers and close buttons). */
-export type ButtonLook = Pick<ButtonProps, "variant" | "size" | "className">;
+export type ButtonLook = Pick<ButtonProps, "variant" | "size">;

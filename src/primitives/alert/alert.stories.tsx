@@ -1,6 +1,6 @@
 import type { Meta, Story } from "../../stories";
 import { Button } from "../button/button";
-import { Alert } from "./alert";
+import * as Alert from "./alert";
 
 export default { title: "Alert", component: Alert.Root } satisfies Meta;
 

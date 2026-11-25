@@ -1,5 +1,0 @@
-{
-  "see": "bun node_modules/@greptile/ui/tools/see.ts",
-  "lint": "bun --bun oxlint",
-  "check": "bun node_modules/@greptile/ui/lint/canary.ts && bun --bun oxlint && tsc --noEmit && vite build && bun node_modules/@greptile/ui/tools/see.ts --no-build --strict && bun node_modules/@greptile/ui/lint/gaps.ts"
-}

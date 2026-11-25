@@ -1,7 +1,7 @@
-<!-- Generated from src/composites/*/*.contract.ts and src/primitives/*/*.contract.ts by scripts/generate.ts. Do not edit. -->
+<!-- Generated from the contracts and examples in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->
 # @greptile/ui components
 
-Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read "Don't use when" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).
+Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read "Don't use when" before picking one. If nothing here fits, build the smallest stand-in in `src/ui-local/` and record it in `ui-gaps.md` (see SKILL.md).
 
 | Component | Layer | What it's for |
 | --- | --- | --- |
@@ -40,32 +40,50 @@ The standard prompt before a destructive or irreversible action: a question, an 
 - anything beyond confirm or cancel, such as a form: use [Dialog](#dialog)
 
 ```tsx
-// With its own button
-<ConfirmDialog
-  trigger="Delete project"
-  title='Delete "Website redesign"?'
-  description="This deletes the project and its history. It can't be undone."
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>
+"use client";
 
-// Opened from a Menu item
-const [deleting, setDeleting] = useState(false);
+import { ConfirmDialog, Menu } from "@greptile/ui";
+import { useState } from "react";
 
-<Menu.Root>
-  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
-  <Menu.Content align="end">
-    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
-  </Menu.Content>
-</Menu.Root>
-<ConfirmDialog
-  open={deleting}
-  onOpenChange={setDeleting}
-  title='Delete "Website redesign"?'
-  description="This deletes the project and its history. It can't be undone."
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>
+/** With its own button. */
+export function DeleteProject({ onDelete }: { onDelete: () => void }) {
+  return (
+    <ConfirmDialog
+      trigger="Delete project"
+      title='Delete "Website redesign"?'
+      description="This deletes the project and its history. It can't be undone."
+      confirmLabel="Delete project"
+      onConfirm={onDelete}
+    />
+  );
+}
+
+/** Opened from a Menu item: no trigger, and `open` is controlled. */
+export function ProjectMenu({ onDelete }: { onDelete: () => void }) {
+  const [deleting, setDeleting] = useState(false);
+  return (
+    <>
+      <Menu.Root>
+        <Menu.Trigger variant="ghost" size="sm">
+          Actions
+        </Menu.Trigger>
+        <Menu.Content align="end">
+          <Menu.Item tone="danger" onClick={() => setDeleting(true)}>
+            Delete
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Root>
+      <ConfirmDialog
+        open={deleting}
+        onOpenChange={setDeleting}
+        title='Delete "Website redesign"?'
+        description="This deletes the project and its history. It can't be undone."
+        confirmLabel="Delete project"
+        onConfirm={onDelete}
+      />
+    </>
+  );
+}
 ```
 
 ## Primitives
@@ -89,13 +107,20 @@ An inline message that stays on the page until the condition behind it changes, 
 - a hint about one control, shown on hover or focus: use [Tooltip](#tooltip)
 
 ```tsx
-<Alert.Root tone="danger">
-  <Alert.Title>Couldn't save changes</Alert.Title>
-  <Alert.Description>Check your connection and try again. Your edits are still here.</Alert.Description>
-  <Alert.Actions>
-    <Button onClick={save}>Try again</Button>
-  </Alert.Actions>
-</Alert.Root>
+import { Alert, Button } from "@greptile/ui";
+
+/** Shown after a save fails, so `live` announces it. */
+export function SaveFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <Alert.Root tone="danger" live>
+      <Alert.Title>Couldn't save changes</Alert.Title>
+      <Alert.Description>Check your connection and try again. Your edits are still here.</Alert.Description>
+      <Alert.Actions>
+        <Button onClick={onRetry}>Try again</Button>
+      </Alert.Actions>
+    </Alert.Root>
+  );
+}
 ```
 
 ### AlertDialog
@@ -110,23 +135,34 @@ Asks the user to confirm or cancel an important action, usually destructive or i
 - anything more than a confirm/cancel choice, such as a form: use [Dialog](#dialog)
 
 ```tsx
-const [typed, setTyped] = useState("");
+"use client";
 
-<AlertDialog.Root>
-  <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
-  <AlertDialog.Content>
-    <AlertDialog.Title>Delete "Acme"?</AlertDialog.Title>
-    <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
-    <Field.Root>
-      <Field.Label>Type the workspace's name to confirm</Field.Label>
-      <Field.Input value={typed} onValueChange={setTyped} />
-    </Field.Root>
-    <AlertDialog.Footer>
-      <AlertDialog.Close>Cancel</AlertDialog.Close>
-      <AlertDialog.Close variant="danger" disabled={typed !== "Acme"} onClick={remove}>Delete workspace</AlertDialog.Close>
-    </AlertDialog.Footer>
-  </AlertDialog.Content>
-</AlertDialog.Root>
+import { AlertDialog, Field } from "@greptile/ui";
+import { useState } from "react";
+
+/** Typing the name to confirm, which ConfirmDialog doesn't do. */
+export function DeleteWorkspace({ name, onDelete }: { name: string; onDelete: () => void }) {
+  const [typed, setTyped] = useState("");
+  return (
+    <AlertDialog.Root>
+      <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
+      <AlertDialog.Content>
+        <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
+        <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
+        <Field.Root>
+          <Field.Label>Type the workspace's name to confirm</Field.Label>
+          <Field.Input value={typed} onValueChange={setTyped} />
+        </Field.Root>
+        <AlertDialog.Footer>
+          <AlertDialog.Close>Cancel</AlertDialog.Close>
+          <AlertDialog.Close variant="danger" disabled={typed !== name} onClick={onDelete}>
+            Delete workspace
+          </AlertDialog.Close>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
+  );
+}
 ```
 
 ### Badge
@@ -144,9 +180,13 @@ A short, non-interactive label that shows an item's status or category, such as 
 - extra detail about a control, shown on hover or focus: use [Tooltip](#tooltip)
 
 ```tsx
-<Badge>Draft</Badge>
-<Badge tone="success">Paid</Badge>
-<Badge tone="danger">Overdue</Badge>
+import { Badge } from "@greptile/ui";
+
+export function InvoiceStatus({ status }: { status: "draft" | "paid" | "overdue" }) {
+  if (status === "paid") return <Badge tone="success">Paid</Badge>;
+  if (status === "overdue") return <Badge tone="danger">Overdue</Badge>;
+  return <Badge>Draft</Badge>;
+}
 ```
 
 ### Button
@@ -161,8 +201,18 @@ Runs an action on the current page.
 - asking the user to confirm a destructive action before running it: use [ConfirmDialog](#confirmdialog)
 
 ```tsx
-<Button variant="primary" onClick={save}>Save changes</Button>
-<Button variant="danger" onClick={remove}>Delete project</Button>
+import { Button } from "@greptile/ui";
+
+export function FormActions({ onCancel, onSave }: { onCancel: () => void; onSave: () => void }) {
+  return (
+    <div className="flex justify-end gap-2">
+      <Button onClick={onCancel}>Cancel</Button>
+      <Button variant="primary" onClick={onSave}>
+        Save changes
+      </Button>
+    </div>
+  );
+}
 ```
 
 ### Checkbox
@@ -179,13 +229,20 @@ A labelled yes/no choice that's saved when the form it belongs to is submitted.
 - running an action right away, such as Export: use [Button](#button)
 
 ```tsx
-<Checkbox name="notifyOnComment" label="Email me when someone comments" defaultChecked />
+import { Checkbox, Field } from "@greptile/ui";
 
-{/* Inside Field.Root to show a validation error */}
-<Field.Root name="terms">
-  <Checkbox label="I agree to the terms of service" required />
-  <Field.Error match="valueMissing">Accept the terms to continue.</Field.Error>
-</Field.Root>
+export function SignupOptions() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Checkbox name="notifyOnComment" label="Email me when someone comments" defaultChecked />
+      {/* Inside Field.Root to show a validation error */}
+      <Field.Root name="terms">
+        <Checkbox label="I agree to the terms of service" required />
+        <Field.Error match="valueMissing">Accept the terms to continue.</Field.Error>
+      </Field.Root>
+    </div>
+  );
+}
 ```
 
 ### Dialog
@@ -201,18 +258,29 @@ A focused task in a centered window that blocks the page until it's done or dism
 - showing an item's details while keeping the page in context: use [Drawer](#drawer)
 
 ```tsx
-<Dialog.Root>
-  <Dialog.Trigger variant="primary">New project</Dialog.Trigger>
-  <Dialog.Content>
-    <Dialog.Title>New project</Dialog.Title>
-    <Dialog.Description>Projects group related work.</Dialog.Description>
-    {/* form fields */}
-    <Dialog.Footer>
-      <Dialog.Close>Cancel</Dialog.Close>
-      <Button variant="primary" onClick={create}>Create project</Button>
-    </Dialog.Footer>
-  </Dialog.Content>
-</Dialog.Root>
+import { Button, Dialog, Field } from "@greptile/ui";
+
+export function NewProject({ onCreate }: { onCreate: () => void }) {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger variant="primary">New project</Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Title>New project</Dialog.Title>
+        <Dialog.Description>Projects group related work.</Dialog.Description>
+        <Field.Root name="name">
+          <Field.Label>Name</Field.Label>
+          <Field.Input placeholder="Website redesign" />
+        </Field.Root>
+        <Dialog.Footer>
+          <Dialog.Close>Cancel</Dialog.Close>
+          <Button variant="primary" onClick={onCreate}>
+            Create project
+          </Button>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
 ```
 
 ### Drawer
@@ -228,18 +296,25 @@ A panel that slides in from the left or right edge for details or a secondary ta
 - confirming a destructive action: use [ConfirmDialog](#confirmdialog)
 
 ```tsx
-const [project, setProject] = useState<Project | null>(null);
+import { Drawer } from "@greptile/ui";
 
-<Drawer.Root open={project !== null} onOpenChange={(open) => !open && setProject(null)}>
-  <Drawer.Content>
-    <Drawer.Title>{project?.name}</Drawer.Title>
-    <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
-    {/* details */}
-    <Drawer.Footer>
-      <Drawer.Close>Close</Drawer.Close>
-    </Drawer.Footer>
-  </Drawer.Content>
-</Drawer.Root>
+type Project = { name: string; owner: string; summary: string };
+
+/** Open while `project` is set, such as after a row's "View details" button. */
+export function ProjectDetails({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  return (
+    <Drawer.Root open={project !== null} onOpenChange={(open) => !open && onClose()}>
+      <Drawer.Content>
+        <Drawer.Title>{project?.name}</Drawer.Title>
+        <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
+        <p className="text-md text-ink">{project?.summary}</p>
+        <Drawer.Footer>
+          <Drawer.Close>Close</Drawer.Close>
+        </Drawer.Footer>
+      </Drawer.Content>
+    </Drawer.Root>
+  );
+}
 ```
 
 ### Field
@@ -258,17 +333,24 @@ A labelled text control, single-line (Input) or multi-line (Textarea), with an o
 - an error about the whole form or page rather than one value, such as a failed save: use [Alert](#alert)
 
 ```tsx
-<Field.Root name="projectName" invalid={nameError !== null}>
-  <Field.Label>Project name</Field.Label>
-  <Field.Input placeholder="Website redesign" />
-  <Field.Description>Shown to everyone in the workspace.</Field.Description>
-  <Field.Error>{nameError}</Field.Error>
-</Field.Root>
+import { Field } from "@greptile/ui";
 
-<Field.Root name="summary">
-  <Field.Label>Summary</Field.Label>
-  <Field.Textarea rows={4} />
-</Field.Root>
+export function ProjectFields({ nameError }: { nameError: string | null }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <Field.Root name="projectName" invalid={nameError !== null}>
+        <Field.Label>Project name</Field.Label>
+        <Field.Input placeholder="Website redesign" />
+        <Field.Description>Shown to everyone in the workspace.</Field.Description>
+        <Field.Error>{nameError}</Field.Error>
+      </Field.Root>
+      <Field.Root name="summary">
+        <Field.Label>Summary</Field.Label>
+        <Field.Textarea rows={4} />
+      </Field.Root>
+    </div>
+  );
+}
 ```
 
 ### Menu
@@ -288,25 +370,40 @@ A list of actions that opens from a button, such as a row's Duplicate, Move, Rem
 - switching between views of the same page: use [Tabs](#tabs)
 
 ```tsx
-const [deleting, setDeleting] = useState(false);
+"use client";
 
-<Menu.Root>
-  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
-  <Menu.Content align="end">
-    <Menu.Item onClick={duplicate}>Duplicate</Menu.Item>
-    <Menu.Item onClick={move}>Move</Menu.Item>
-    <Menu.Separator />
-    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
-  </Menu.Content>
-</Menu.Root>
+import { ConfirmDialog, Menu } from "@greptile/ui";
+import { useState } from "react";
 
-<ConfirmDialog
-  open={deleting}
-  onOpenChange={setDeleting}
-  title='Delete "Website redesign"?'
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>
+type Actions = { onDuplicate: () => void; onMove: () => void; onDelete: () => void };
+
+export function ProjectActions({ onDuplicate, onMove, onDelete }: Actions) {
+  const [deleting, setDeleting] = useState(false);
+  return (
+    <>
+      <Menu.Root>
+        <Menu.Trigger variant="ghost" size="sm">
+          Actions
+        </Menu.Trigger>
+        <Menu.Content align="end">
+          <Menu.Item onClick={onDuplicate}>Duplicate</Menu.Item>
+          <Menu.Item onClick={onMove}>Move</Menu.Item>
+          <Menu.Separator />
+          <Menu.Item tone="danger" onClick={() => setDeleting(true)}>
+            Delete
+          </Menu.Item>
+        </Menu.Content>
+      </Menu.Root>
+      <ConfirmDialog
+        open={deleting}
+        onOpenChange={setDeleting}
+        title='Delete "Website redesign"?'
+        confirmLabel="Delete project"
+        onConfirm={onDelete}
+      />
+    </>
+  );
+}
 ```
 
 ### Popover
@@ -326,18 +423,31 @@ A small panel that opens from a button and stays anchored to it, for help text o
 - an item's full details, or content long enough to scroll: use [Drawer](#drawer)
 
 ```tsx
-<Popover.Root>
-  <Popover.Trigger variant="ghost" size="sm">Due date</Popover.Trigger>
-  <Popover.Content align="start">
-    <Popover.Title>Due date</Popover.Title>
-    <Popover.Description>Everyone on the project sees this date.</Popover.Description>
-    {/* one or two fields */}
-    <div className="flex justify-end gap-2">
-      <Popover.Close>Cancel</Popover.Close>
-      <Popover.Close variant="primary" onClick={save}>Save</Popover.Close>
-    </div>
-  </Popover.Content>
-</Popover.Root>
+import { Field, Popover } from "@greptile/ui";
+
+export function DueDate({ onSave }: { onSave: () => void }) {
+  return (
+    <Popover.Root>
+      <Popover.Trigger variant="ghost" size="sm">
+        Due date
+      </Popover.Trigger>
+      <Popover.Content align="start">
+        <Popover.Title>Due date</Popover.Title>
+        <Popover.Description>Everyone on the project sees this date.</Popover.Description>
+        <Field.Root name="dueDate">
+          <Field.Label>Date</Field.Label>
+          <Field.Input type="date" />
+        </Field.Root>
+        <div className="flex justify-end gap-2">
+          <Popover.Close>Cancel</Popover.Close>
+          <Popover.Close variant="primary" onClick={onSave}>
+            Save
+          </Popover.Close>
+        </div>
+      </Popover.Content>
+    </Popover.Root>
+  );
+}
 ```
 
 ### Select
@@ -356,27 +466,35 @@ Picks one value from a short, fixed list of options shown in a dropdown.
 - switching between views or panels of content on the same page: use [Tabs](#tabs)
 
 ```tsx
+import { Field, Select } from "@greptile/ui";
+
 const roles = [
   { value: "viewer", label: "Viewer" },
   { value: "editor", label: "Editor" },
   { value: "admin", label: "Admin" },
 ];
 
-{/* Field.Root adds the description and error; Select.Label is the label. */}
-<Field.Root name="role">
-  <Select.Root items={roles} defaultValue="viewer">
-    <Select.Label>Role</Select.Label>
-    <Select.Trigger>
-      <Select.Value placeholder="Choose a role" />
-    </Select.Trigger>
-    <Select.Content>
-      {roles.map((role) => (
-        <Select.Item key={role.value} value={role.value}>{role.label}</Select.Item>
-      ))}
-    </Select.Content>
-  </Select.Root>
-  <Field.Description>Admins can invite and remove people.</Field.Description>
-</Field.Root>
+export function RoleField() {
+  return (
+    // Field.Root adds the description and error; Select.Label is the label.
+    <Field.Root name="role">
+      <Select.Root items={roles} defaultValue="viewer">
+        <Select.Label>Role</Select.Label>
+        <Select.Trigger>
+          <Select.Value placeholder="Choose a role" />
+        </Select.Trigger>
+        <Select.Content>
+          {roles.map((role) => (
+            <Select.Item key={role.value} value={role.value}>
+              {role.label}
+            </Select.Item>
+          ))}
+        </Select.Content>
+      </Select.Root>
+      <Field.Description>Admins can invite and remove people.</Field.Description>
+    </Field.Root>
+  );
+}
 ```
 
 ### Switch
@@ -394,11 +512,20 @@ Turns a setting on or off, taking effect as soon as it's flipped.
 - an action that runs once, such as Publish or Export: use [Button](#button)
 
 ```tsx
-<Switch
-  label="Email notifications"
-  checked={settings.emailNotifications}
-  onCheckedChange={(on) => saveSettings({ emailNotifications: on })}
-/>
+import { Switch } from "@greptile/ui";
+
+type Settings = { emailNotifications: boolean };
+
+/** A switch saves as soon as it flips; there's no Save button. */
+export function EmailSetting({ settings, onSave }: { settings: Settings; onSave: (changes: Partial<Settings>) => void }) {
+  return (
+    <Switch
+      label="Email notifications"
+      checked={settings.emailNotifications}
+      onCheckedChange={(on) => onSave({ emailNotifications: on })}
+    />
+  );
+}
 ```
 
 ### Tabs
@@ -415,16 +542,22 @@ Switches between a few related views of the same page or item, showing one panel
 - a list of actions to run on the page or item: use [Menu](#menu)
 
 ```tsx
-<Tabs.Root defaultValue="overview">
-  <Tabs.List>
-    <Tabs.Tab value="overview">Overview</Tabs.Tab>
-    <Tabs.Tab value="activity">Activity</Tabs.Tab>
-    <Tabs.Tab value="settings">Settings</Tabs.Tab>
-  </Tabs.List>
-  <Tabs.Panel value="overview">{/* overview */}</Tabs.Panel>
-  <Tabs.Panel value="activity">{/* activity */}</Tabs.Panel>
-  <Tabs.Panel value="settings">{/* settings */}</Tabs.Panel>
-</Tabs.Root>
+import { Tabs } from "@greptile/ui";
+
+export function ProjectTabs() {
+  return (
+    <Tabs.Root defaultValue="overview">
+      <Tabs.List>
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="activity">Activity</Tabs.Tab>
+        <Tabs.Tab value="settings">Settings</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="overview">The project's goal, owner and due date.</Tabs.Panel>
+      <Tabs.Panel value="activity">Recent changes, newest first.</Tabs.Panel>
+      <Tabs.Panel value="settings">Who can see and edit the project.</Tabs.Panel>
+    </Tabs.Root>
+  );
+}
 ```
 
 ### Tooltip
@@ -442,9 +575,24 @@ A short text label that appears when the user hovers over or focuses an element,
 - a status that should always be visible, such as Draft or Paused: use [Badge](#badge)
 
 ```tsx
-<Tooltip content="Pin project">
-  <Button variant="ghost" size="sm" aria-label="Pin project">
-    <PinIcon />
-  </Button>
-</Tooltip>
+import { Button, Tooltip } from "@greptile/ui";
+
+/** An icon-only button: its aria-label matches the tooltip. */
+export function PinButton({ onPin }: { onPin: () => void }) {
+  return (
+    <Tooltip content="Pin project">
+      <Button variant="ghost" size="sm" aria-label="Pin project" onClick={onPin}>
+        <PinIcon />
+      </Button>
+    </Tooltip>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
+      <path d="M6 2h4l-.5 4 2.5 2v1H4V8l2.5-2zM8 9v5" />
+    </svg>
+  );
+}
 ```

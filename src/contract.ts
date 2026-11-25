@@ -1,4 +1,7 @@
-/** What a component is for. One per component folder; read by agents and by the checks. */
+/**
+ * What a component is for. One per component folder; read by agents and by the checks.
+ * The canonical usage lives next to it in `<name>.example.tsx`, as code that typechecks.
+ */
 export type Contract = {
   name: string;
   kind: Kind;
@@ -7,8 +10,6 @@ export type Contract = {
   useWhen: string[];
   /** Each case names the existing component to use instead. */
   avoidWhen: { when: string; use: string }[];
-  /** The canonical usage. Agents copy this. */
-  example: string;
 };
 
 export type Kind = "action" | "overlay" | "input" | "collection" | "feedback" | "layout";

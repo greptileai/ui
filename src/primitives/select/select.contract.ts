@@ -15,25 +15,4 @@ export default {
     { when: "an on/off setting that takes effect immediately", use: "Switch" },
     { when: "switching between views or panels of content on the same page", use: "Tabs" },
   ],
-  example: `const roles = [
-  { value: "viewer", label: "Viewer" },
-  { value: "editor", label: "Editor" },
-  { value: "admin", label: "Admin" },
-];
-
-{/* Field.Root adds the description and error; Select.Label is the label. */}
-<Field.Root name="role">
-  <Select.Root items={roles} defaultValue="viewer">
-    <Select.Label>Role</Select.Label>
-    <Select.Trigger>
-      <Select.Value placeholder="Choose a role" />
-    </Select.Trigger>
-    <Select.Content>
-      {roles.map((role) => (
-        <Select.Item key={role.value} value={role.value}>{role.label}</Select.Item>
-      ))}
-    </Select.Content>
-  </Select.Root>
-  <Field.Description>Admins can invite and remove people.</Field.Description>
-</Field.Root>`,
 } satisfies Contract;

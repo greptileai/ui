@@ -1,6 +1,6 @@
 import type { Meta, Story } from "../../stories";
 import { Button } from "../button/button";
-import { Dialog } from "./dialog";
+import * as Dialog from "./dialog";
 
 export default { title: "Dialog", component: Dialog.Root } satisfies Meta;
 

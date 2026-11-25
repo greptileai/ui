@@ -1,5 +1,5 @@
 import type { Meta, Story } from "../../stories";
-import { Menu } from "./menu";
+import * as Menu from "./menu";
 
 export default { title: "Menu", component: Menu.Root } satisfies Meta;
 

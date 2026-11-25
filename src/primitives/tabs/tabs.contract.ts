@@ -13,14 +13,4 @@ export default {
     { when: "turning one setting on or off", use: "Switch" },
     { when: "a list of actions to run on the page or item", use: "Menu" },
   ],
-  example: `<Tabs.Root defaultValue="overview">
-  <Tabs.List>
-    <Tabs.Tab value="overview">Overview</Tabs.Tab>
-    <Tabs.Tab value="activity">Activity</Tabs.Tab>
-    <Tabs.Tab value="settings">Settings</Tabs.Tab>
-  </Tabs.List>
-  <Tabs.Panel value="overview">{/* overview */}</Tabs.Panel>
-  <Tabs.Panel value="activity">{/* activity */}</Tabs.Panel>
-  <Tabs.Panel value="settings">{/* settings */}</Tabs.Panel>
-</Tabs.Root>`,
 } satisfies Contract;

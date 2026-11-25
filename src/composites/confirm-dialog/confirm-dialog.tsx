@@ -1,5 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { AlertDialog } from "../../primitives/alert-dialog/alert-dialog";
+import * as AlertDialog from "../../primitives/alert-dialog/alert-dialog";
 
 /** The confirm button's look for each tone. */
 const confirmVariants = { danger: "danger", default: "primary" } as const;

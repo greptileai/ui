@@ -15,9 +15,4 @@ export default {
     { when: "explaining a form field or showing its error", use: "Field" },
     { when: "a status that should always be visible, such as Draft or Paused", use: "Badge" },
   ],
-  example: `<Tooltip content="Pin project">
-  <Button variant="ghost" size="sm" aria-label="Pin project">
-    <PinIcon />
-  </Button>
-</Tooltip>`,
 } satisfies Contract;

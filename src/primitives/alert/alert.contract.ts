@@ -17,11 +17,4 @@ export default {
     { when: "an error about one form field's value", use: "Field" },
     { when: "a hint about one control, shown on hover or focus", use: "Tooltip" },
   ],
-  example: `<Alert.Root tone="danger">
-  <Alert.Title>Couldn't save changes</Alert.Title>
-  <Alert.Description>Check your connection and try again. Your edits are still here.</Alert.Description>
-  <Alert.Actions>
-    <Button onClick={save}>Try again</Button>
-  </Alert.Actions>
-</Alert.Root>`,
 } satisfies Contract;

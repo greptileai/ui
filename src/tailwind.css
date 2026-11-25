@@ -1,3 +1,4 @@
-/* Apps import this one file: Tailwind plus the @greptile/ui tokens, and nothing else. */
+/* Apps import this one file: Tailwind, the @greptile/ui tokens, and the library's sources to scan for classes. */
 @import "tailwindcss";
 @import "./theme.css";
+@source "./";

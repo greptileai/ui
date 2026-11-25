@@ -13,16 +13,4 @@ export default {
     { when: "a short task that should block the page", use: "Dialog" },
     { when: "confirming a destructive action", use: "ConfirmDialog" },
   ],
-  example: `const [project, setProject] = useState<Project | null>(null);
-
-<Drawer.Root open={project !== null} onOpenChange={(open) => !open && setProject(null)}>
-  <Drawer.Content>
-    <Drawer.Title>{project?.name}</Drawer.Title>
-    <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
-    {/* details */}
-    <Drawer.Footer>
-      <Drawer.Close>Close</Drawer.Close>
-    </Drawer.Footer>
-  </Drawer.Content>
-</Drawer.Root>`,
 } satisfies Contract;

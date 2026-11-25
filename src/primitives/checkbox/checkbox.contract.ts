@@ -13,11 +13,4 @@ export default {
     { when: "choosing exactly one option from a list", use: "Select" },
     { when: "running an action right away, such as Export", use: "Button" },
   ],
-  example: `<Checkbox name="notifyOnComment" label="Email me when someone comments" defaultChecked />
-
-{/* Inside Field.Root to show a validation error */}
-<Field.Root name="terms">
-  <Checkbox label="I agree to the terms of service" required />
-  <Field.Error match="valueMissing">Accept the terms to continue.</Field.Error>
-</Field.Root>`,
 } satisfies Contract;

@@ -15,30 +15,4 @@ export default {
     { when: "the prompt needs custom content, such as typing the project's name to confirm", use: "AlertDialog" },
     { when: "anything beyond confirm or cancel, such as a form", use: "Dialog" },
   ],
-  example: `// With its own button
-<ConfirmDialog
-  trigger="Delete project"
-  title='Delete "Website redesign"?'
-  description="This deletes the project and its history. It can't be undone."
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>
-
-// Opened from a Menu item
-const [deleting, setDeleting] = useState(false);
-
-<Menu.Root>
-  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
-  <Menu.Content align="end">
-    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
-  </Menu.Content>
-</Menu.Root>
-<ConfirmDialog
-  open={deleting}
-  onOpenChange={setDeleting}
-  title='Delete "Website redesign"?'
-  description="This deletes the project and its history. It can't be undone."
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>`,
 } satisfies Contract;

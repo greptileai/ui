@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu } from "../../primitives/menu/menu";
+import * as Menu from "../../primitives/menu/menu";
 import type { Meta, Story } from "../../stories";
 import { ConfirmDialog } from "./confirm-dialog";
 

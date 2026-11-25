@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Meta, Story } from "../../stories";
-import { Popover } from "./popover";
+import * as Popover from "./popover";
 
 export default { title: "Popover", component: Popover.Root } satisfies Meta;
 

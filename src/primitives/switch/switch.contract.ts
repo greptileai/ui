@@ -14,9 +14,4 @@ export default {
     { when: "switching between views or panels of content", use: "Tabs" },
     { when: "an action that runs once, such as Publish or Export", use: "Button" },
   ],
-  example: `<Switch
-  label="Email notifications"
-  checked={settings.emailNotifications}
-  onCheckedChange={(on) => saveSettings({ emailNotifications: on })}
-/>`,
 } satisfies Contract;

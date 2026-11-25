@@ -1,5 +1,5 @@
 import type { Meta, Story } from "../../stories";
-import { Field } from "./field";
+import * as Field from "./field";
 
 export default { title: "Field", component: Field.Root } satisfies Meta;
 

@@ -124,14 +124,17 @@ function replaceBlock(text: string, name: string, body: string): string {
 
 // ---------- contracts ----------
 // The layer comes from the folder a contract lives in. Composites are listed first: agents should prefer one when it fits.
-type Entry = Contract & { layer: Layer };
+// Each entry carries its example's source, inlined as written so agents copy code that typechecks.
+type Entry = Contract & { layer: Layer; example: string };
 const contracts: Entry[] = [];
 for (const layer of layers) {
   const dir = join(root, `src/${layer}s`);
   const found: Entry[] = [];
   for (const name of existsSync(dir) ? readdirSync(dir).sort() : []) {
     const file = join(dir, name, `${name}.contract.ts`);
-    if (existsSync(file)) found.push({ ...(await import(file)).default, layer });
+    const example = join(dir, name, `${name}.example.tsx`);
+    if (!existsSync(file)) continue;
+    found.push({ ...(await import(file)).default, layer, example: existsSync(example) ? readFileSync(example, "utf8").trimEnd() : "" });
   }
   contracts.push(...found.sort((a, b) => a.name.localeCompare(b.name)));
 }
@@ -144,10 +147,10 @@ const sections: Record<Layer, { title: string; intro: string }> = {
 
 function componentsMd(): string {
   const out = [
-    "<!-- Generated from src/composites/*/*.contract.ts and src/primitives/*/*.contract.ts by scripts/generate.ts. Do not edit. -->",
+    "<!-- Generated from the contracts and examples in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->",
     "# @greptile/ui components",
     "",
-    "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read \"Don't use when\" before picking one. If nothing here fits, don't build it: record a gap (see SKILL.md).",
+    "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read \"Don't use when\" before picking one. If nothing here fits, build the smallest stand-in in `src/ui-local/` and record it in `ui-gaps.md` (see SKILL.md).",
     "",
     "| Component | Layer | What it's for |",
     "| --- | --- | --- |",

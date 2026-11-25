@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "greptile-ui": "./tools/greptile-ui.ts"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./tailwind.css": "./src/tailwind.css",
@@ -22,7 +25,8 @@
     "generate": "bun scripts/generate.ts",
     "see": "bun tools/see.ts",
     "lint": "bun --bun oxlint",
-    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && bun lint/canary.ts && bun --bun oxlint && tsc --noEmit && tsc --noEmit -p tsconfig.tools.json"
+    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && bun lint/canary.ts && bun --bun oxlint && tsc --noEmit && tsc --noEmit -p tsconfig.tools.json && bun tools/stories.ts",
+    "stories": "bun tools/stories.ts"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -32,6 +36,7 @@
   },
   "peerDependencies": {
     "react": ">=19",
+    "react-dom": ">=19",
     "tailwindcss": ">=4.1",
     "oxlint": ">=1.95"
   },

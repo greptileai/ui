@@ -11,6 +11,4 @@ export default {
   avoidWhen: [
     { when: "asking the user to confirm a destructive action before running it", use: "ConfirmDialog" },
   ],
-  example: `<Button variant="primary" onClick={save}>Save changes</Button>
-<Button variant="danger" onClick={remove}>Delete project</Button>`,
 } satisfies Contract;

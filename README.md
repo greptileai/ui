@@ -1,109 +1,98 @@
 # Greptile UI
 
-A React component library built on [Base UI](https://base-ui.com) and Tailwind CSS v4, set up so coding agents produce consistent UI instead of one-off slop.
+`@greptile/ui` is a set of React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, set up so coding agents build consistent UI. Base UI decides behavior, design tokens decide values, and each component's contract decides when to use it. Lint, types and `bun run check` enforce all three.
 
-- **Base UI decides behavior.** Focus, keyboard handling, ARIA, portals and positioning all come from Base UI.
-- **`tokens/` decides values.** Tailwind's defaults are switched off, so a class that isn't a token doesn't exist.
-- **Each component's contract decides what exists and when to use it.** The skills point agents at the contracts, and `bun run check` fails when any of these is ignored.
+It works in any React app on Tailwind v4: Next.js App Router, Vite, React Router. The package is TypeScript source; the app's bundler compiles it.
 
-Components: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
+- **Composites**, standard patterns built from primitives: ConfirmDialog.
+- **Primitives**: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
 
-## Why it's built this way
+## Use it in an app
 
-The structure was chosen by testing it. About 230 headless coding-agent sessions ran on Claude Haiku, Sonnet and Opus. Five variants of this repo were compared on five tasks:
-- an actions menu
-- a details panel with a missing component
-- "make it look polished"
-- a request to add a duplicate component
-- a new component
+The app needs React 19, Tailwind CSS v4 and oxlint. The tooling runs on Bun.
 
-| Variant | Clean results |
-| --- | --- |
-| A normal library with a README | 30% |
-| Guidance only (contracts, skills) | 73% |
-| Checks only (lint, tokens, no `className`) | 85% |
-| Guidance + checks | 93% |
-| **This repo** | **100% (40/40)** |
+1. Install from GitHub. The repo is private, so your git credentials need access.
 
-Each part catches something different:
-- **Contracts** stop duplicate components. Without them, agents added a `Sheet` that copied `Drawer`.
-- **Lint and token checks** stop off-palette values and arbitrary values.
-- **The `src/ui-local/` rule** lets agents deliver a feature the library can't cover yet, without the stand-in leaking into the rest of the app.
+   ```sh
+   bun add github:greptileai/ui
+   ```
 
-On this repo, Haiku matched Opus at about a thirteenth of the cost (about 3¢ against 45¢ a task). The experiment harness and raw data aren't part of this repo.
+2. Import the CSS in the app's main stylesheet. It brings in Tailwind, the tokens and the library's classes.
 
-## Using it in an app
-
-1. **Install.** `bun add github:greptileai/ui` (the repo is private, so your git credentials need access). You also need `react`, `react-dom`, `tailwindcss` v4 and `oxlint`.
-2. **CSS.** In the app's main stylesheet:
    ```css
    @import "@greptile/ui/tailwind.css";
-   @source "../node_modules/@greptile/ui/src";
    ```
-3. **Agent setup.** Copy the starter files, then link the skill so it stays in step with the installed version:
+
+3. From the app's directory (in a monorepo, the app's package), set up the agent files, lint and scripts:
+
    ```sh
-   cp node_modules/@greptile/ui/app-kit/{AGENTS.md,CLAUDE.md,ui-gaps.md} .
-   cp node_modules/@greptile/ui/app-kit/oxlintrc.json .oxlintrc.json
-   mkdir -p .claude/skills && ln -s ../../node_modules/@greptile/ui/skills/use-greptile-ui .claude/skills/use-greptile-ui
+   bunx greptile-ui init
    ```
-   `.oxlintrc.json` extends the library's lint preset but keeps the Tailwind settings itself, because oxlint doesn't pass `settings` through `extends`. Oxlint runs the Tailwind plugin through its JS-plugin support, which is still alpha. If those rules ever stop running, the lint canary in `check` fails.
-   For Greptile reviews, copy the app rules into the app's `.greptile/`. In a monorepo, use the app's own directory so they apply only to it. If a `.greptile/config.json` already exists there, merge the `rules` and `context` entries instead:
+
+   It merges into what's there and is safe to run again. It adds a marked block to `AGENTS.md`, makes `CLAUDE.md` import it, creates or merges `.oxlintrc.json`, creates `ui-gaps.md`, adds `ui:check` and `ui:see` scripts, and links the `use-greptile-ui` skill into `.claude/skills/` and `.agents/skills/`. `--greptile` also merges the review rules into `.greptile/config.json`, and `--dry-run` only prints what it would do.
+
+4. Install the browser `ui:see` uses, once per machine.
+
    ```sh
-   mkdir -p .greptile && cp node_modules/@greptile/ui/app-kit/greptile/config.json .greptile/config.json
+   npx playwright install chromium
    ```
-   These rules let the reviewer read this repo's contracts (`context.repos`). They flag a component chosen against its contract, a hand-built version of a library component, look-only wrappers, and stand-ins or compromises missing from `ui-gaps.md`.
-4. **Scripts.** Merge `node_modules/@greptile/ui/app-kit/scripts.json` into the app's `package.json` scripts:
-   - `bun run see` renders the app and saves a screenshot for the agent to look at.
-   - `bun run check` runs, in order:
-     1. a lint canary, which fails if the token rules have silently switched off
-     2. lint
-     3. typecheck
-     4. build
-     5. a rendered accessibility check
-     6. the gap-register check
 
-   `see` uses Playwright's Chromium; run `npx playwright install chromium` once per machine.
+`bun run ui:check` runs the lint canary, oxlint with the app preset, and the gap check. `bun run ui:see` screenshots the running app and lists accessibility problems and console errors; `--url` picks another address, `--click "<text>"` opens something first, `--mobile` uses a phone-width viewport, and `--strict` fails on serious problems. For a static SPA build, `greptile-ui see --dir dist` serves the folder instead.
 
-In practice, an agent working in the app:
-- picks components by each contract's "Use when" / "Don't use when"
-- never restyles them (components don't take `className`)
-- uses only token classes
-- puts anything the library lacks in `src/ui-local/`, with an entry in `ui-gaps.md`
+oxlint has to run under Bun (`bun --bun oxlint`): the preset's plugin is TypeScript, which Node won't load from `node_modules`. `init` names any script that runs it under Node.
 
-Those gap entries are the library's backlog.
+When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` and records it in `ui-gaps.md` by its path; `ui:check` fails on a stand-in with no entry. There's no Toast yet, for example, so notifications go there for now.
+
+### Next.js
+
+- Add `transpilePackages: ["@greptile/ui"]` to `next.config.ts`. Turbopack, the default bundler, won't compile the TypeScript source without it.
+- Use Tailwind through `@tailwindcss/postcss` and import the CSS in `app/globals.css`.
+- Server components can render any component, including parts such as `<Dialog.Root>`. Anything that takes a function (`onClick`, `onConfirm`, `onOpenChange`) must be rendered from a client component, as usual in the App Router.
+- `ui:see` opens `http://localhost:3000`, so start `next dev` or `next start` first.
+
+## How it's organized
+
+```
+tokens/                      design tokens, the only place raw values live
+src/
+  primitives/<name>/         styled Base UI parts and presentational elements
+  composites/<name>/         standard patterns built only from primitives
+    <name>.tsx               the component
+    <name>.contract.ts       purpose, use when, don't use when
+    <name>.example.tsx       canonical usage, imported from "@greptile/ui" and typechecked
+    <name>.stories.tsx       the stories its kind requires
+  index.ts                   the public API
+  contract.ts                the contract shape and the stories each kind requires
+  part.ts                    prop types that forbid className and style
+  tailwind.css               what apps import
+  theme.css                  generated from tokens/
+lint/                        oxlint presets and rules, the lint canary, and the gap check
+scripts/generate.ts          writes generated files; --check fails if any is stale
+scripts/check/components.ts  each component is complete, exported, and safe for server components
+tools/greptile-ui.ts         the greptile-ui command: init, check, see
+tools/see.ts                 screenshots a running app, a static build, or one story
+tools/stories.ts             renders every story and fails on errors or accessibility problems
+skills/use-greptile-ui/      the skill apps link to
+.agents/skills/              skills for agents working on this repo
+app-kit/                     the files init installs or merges into an app
+DESIGN.md                    design intent and token tables
+```
+
+`bun run generate` writes `src/theme.css` and the token tables in `DESIGN.md` from the tokens, and `skills/use-greptile-ui/components.md` (with each example's source) and `llms.txt` from the contracts. Don't edit those files by hand. `theme.css` replaces Tailwind's default theme, so a class that isn't a token doesn't exist and lint flags it.
+
+Components that use Base UI, hooks or event handlers start with `"use client"`; Badge and Alert stay server-safe. Multi-part components are module namespaces (`export * as Dialog`), as in Base UI, so server components can use `Dialog.Root`.
 
 ## Working on the library
 
+Run `bun install`, and `npx playwright install chromium` once per machine.
+
 | Command | What it does |
 | --- | --- |
-| `bun run generate` | Rebuilds generated files from their sources: `src/theme.css` from tokens; DESIGN.md token tables; `skills/use-greptile-ui/components.md` and `llms.txt` from contracts |
-| `bun run check` | Generated files are current, every component has a contract and its required stories, the lint canary, lint, and typecheck |
-| `bun run see --story <component>/<Story>` | Renders one story in a headless browser and saves a screenshot to `.see/` |
+| `bun run generate` | Rewrites the generated files from `tokens/`, the contracts and the examples |
+| `bun run see --story <component>/<Story>` | Renders one story, such as `dialog/Open`, at the viewport it asks for and saves a screenshot to `.see/` |
+| `bun run stories` | Renders every story in a headless browser; fails on a render error, a console error or a serious accessibility problem |
+| `bun run check` | Generated files, complete components, lint canary, lint, typecheck, then every story |
 
-Agents follow `.agents/skills/add-component` to add a component or variant, and `.agents/skills/base-ui` for how Base UI differs from Radix and shadcn.
+Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and the skills in `.agents/skills/`: `add-component`, `base-ui` (how it differs from Radix and shadcn) and `review-ui`. `.claude/skills` links to the same folder.
 
-Greptile reviews this repo with the rules in `.greptile/`. They cover the judgment calls `bun run check` can't make: a new component that duplicates an existing one, API growth without a reason, contracts and stories falling out of step, Base UI misuse, new tokens, and agent docs contradicting the checks.
-
-## Layout
-
-```
-.greptile/                review rules for this repo
-AGENTS.md                 rules + map for agents (CLAUDE.md imports it)
-DESIGN.md                 design intent + generated token tables
-tokens/*.tokens.json      W3C design tokens: the only place raw values exist
-src/components/<name>/    <name>.tsx · <name>.contract.ts · <name>.stories.tsx
-src/part.ts               the styling policy: parts don't accept className or style
-lint/                     oxlint rules (shared, library, app preset, a small custom plugin), lint canary, gap check
-tools/see.js              renders the app or a story: screenshot, accessibility, console errors
-skills/use-greptile-ui/          shipped skill for agents in apps (components.md is generated)
-.agents/skills/           skills for agents working on this library
-app-kit/                  files an app copies in (greptile/ goes to the app's .greptile/)
-```
-
-## Known limits
-
-- **No Toast yet.** Agents add one reliably with the `add-component` skill; it worked in every run of this setup. Until then, apps put a stand-in in `src/ui-local/`.
-- **No dark theme or inverted tokens.** Tooltips are light.
-- **The `line` border token is low-contrast** (about 1.4:1) for form control edges. A stronger control-border token is a design call.
-- **Popup offsets aren't tokens.** Base UI's `sideOffset` takes a pixel number, so it's hard-coded next to a comment.
-- **Base UI popups render outside page landmarks.** axe reports this as a moderate "region" issue; it isn't a blocking failure.
+Greptile's review rules for this repo are in `.greptile/`.

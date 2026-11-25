@@ -10,7 +10,8 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "types": []
+    "types": [],
+    "paths": { "@greptile/ui": ["./src/index.ts"] }
   },
   "include": ["src"]
 }

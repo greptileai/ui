@@ -12,21 +12,4 @@ export default {
     { when: "the standard prompt: a question, a sentence, and confirm and cancel buttons", use: "ConfirmDialog" },
     { when: "anything more than a confirm/cancel choice, such as a form", use: "Dialog" },
   ],
-  example: `const [typed, setTyped] = useState("");
-
-<AlertDialog.Root>
-  <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
-  <AlertDialog.Content>
-    <AlertDialog.Title>Delete "Acme"?</AlertDialog.Title>
-    <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
-    <Field.Root>
-      <Field.Label>Type the workspace's name to confirm</Field.Label>
-      <Field.Input value={typed} onValueChange={setTyped} />
-    </Field.Root>
-    <AlertDialog.Footer>
-      <AlertDialog.Close>Cancel</AlertDialog.Close>
-      <AlertDialog.Close variant="danger" disabled={typed !== "Acme"} onClick={remove}>Delete workspace</AlertDialog.Close>
-    </AlertDialog.Footer>
-  </AlertDialog.Content>
-</AlertDialog.Root>`,
 } satisfies Contract;

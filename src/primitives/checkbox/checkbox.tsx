@@ -1,6 +1,7 @@
+"use client";
+
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { ReactNode } from "react";
-import { cx } from "../../cx";
 import type { Part } from "../../part";
 
 const boxClasses =
@@ -11,9 +12,9 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "in
   label: ReactNode;
 };
 
-export function Checkbox({ label, className, ...props }: CheckboxProps) {
+export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
-    <label className={cx("flex w-fit items-start gap-2 text-md text-ink has-data-disabled:opacity-50", className)}>
+    <label className="flex w-fit items-start gap-2 text-md text-ink has-data-disabled:opacity-50">
       {/* As tall as one line of text, so the box lines up with the first line of a wrapping label. */}
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...props} className={boxClasses}>

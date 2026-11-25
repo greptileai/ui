@@ -1,6 +1,7 @@
+"use client";
+
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import type { ReactNode } from "react";
-import { cx } from "../../cx";
 import type { Part } from "../../part";
 
 const trackClasses =
@@ -12,9 +13,9 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props>, "children"> & {
 };
 
 /** Takes effect immediately: save the new value in `onCheckedChange`. */
-export function Switch({ label, className, ...props }: SwitchProps) {
+export function Switch({ label, ...props }: SwitchProps) {
   return (
-    <label className={cx("flex w-fit items-start gap-2 text-md text-ink has-data-disabled:opacity-50", className)}>
+    <label className="flex w-fit items-start gap-2 text-md text-ink has-data-disabled:opacity-50">
       <BaseSwitch.Root {...props} className={trackClasses}>
         <BaseSwitch.Thumb className="size-4 rounded-full bg-surface shadow-raised transition data-checked:translate-x-3" />
       </BaseSwitch.Root>

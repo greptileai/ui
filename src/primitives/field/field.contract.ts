@@ -16,15 +16,4 @@ export default {
     { when: "an on/off setting that takes effect as soon as it's flipped", use: "Switch" },
     { when: "an error about the whole form or page rather than one value, such as a failed save", use: "Alert" },
   ],
-  example: `<Field.Root name="projectName" invalid={nameError !== null}>
-  <Field.Label>Project name</Field.Label>
-  <Field.Input placeholder="Website redesign" />
-  <Field.Description>Shown to everyone in the workspace.</Field.Description>
-  <Field.Error>{nameError}</Field.Error>
-</Field.Root>
-
-<Field.Root name="summary">
-  <Field.Label>Summary</Field.Label>
-  <Field.Textarea rows={4} />
-</Field.Root>`,
 } satisfies Contract;

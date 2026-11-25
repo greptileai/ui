@@ -17,16 +17,4 @@ export default {
     { when: "asking the user to confirm a destructive action", use: "ConfirmDialog" },
     { when: "an item's full details, or content long enough to scroll", use: "Drawer" },
   ],
-  example: `<Popover.Root>
-  <Popover.Trigger variant="ghost" size="sm">Due date</Popover.Trigger>
-  <Popover.Content align="start">
-    <Popover.Title>Due date</Popover.Title>
-    <Popover.Description>Everyone on the project sees this date.</Popover.Description>
-    {/* one or two fields */}
-    <div className="flex justify-end gap-2">
-      <Popover.Close>Cancel</Popover.Close>
-      <Popover.Close variant="primary" onClick={save}>Save</Popover.Close>
-    </div>
-  </Popover.Content>
-</Popover.Root>`,
 } satisfies Contract;

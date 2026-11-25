@@ -1,7 +1,9 @@
+"use client";
+
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
-import type { Part, Styling } from "../../part";
+import type { Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
 type Side = "right" | "left";
@@ -23,7 +25,7 @@ const sideClasses = {
 
 const SideContext = createContext<Side>("right");
 
-function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "swipeDirection"> & { side?: Side }) {
+export function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "swipeDirection"> & { side?: Side }) {
   return (
     <SideContext.Provider value={side}>
       <BaseDrawer.Root {...props} swipeDirection={side} />
@@ -31,13 +33,12 @@ function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "swipeDi
   );
 }
 
-function Trigger({ variant, size, className, ...props }: Part<BaseDrawer.Trigger.Props> & ButtonLook) {
-  return <BaseDrawer.Trigger {...props} render={<Button variant={variant} size={size} className={className} />} />;
+export function Trigger({ variant, size, ...props }: Part<BaseDrawer.Trigger.Props> & ButtonLook) {
+  return <BaseDrawer.Trigger {...props} render={<Button variant={variant} size={size} />} />;
 }
 
-function Content({
+export function Content({
   size = "md",
-  className,
   children,
   ...props
 }: Part<BaseDrawer.Popup.Props> & { size?: keyof typeof widthClasses; children?: ReactNode }) {
@@ -52,7 +53,6 @@ function Content({
             "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
-            className,
           )}
         >
           <BaseDrawer.Content className="flex min-h-full flex-col gap-4 p-6">{children}</BaseDrawer.Content>
@@ -62,21 +62,19 @@ function Content({
   );
 }
 
-function Title({ className, ...props }: Part<BaseDrawer.Title.Props>) {
-  return <BaseDrawer.Title {...props} className={cx("text-lg font-semibold text-ink", className)} />;
+export function Title(props: Part<BaseDrawer.Title.Props>) {
+  return <BaseDrawer.Title {...props} className="text-lg font-semibold text-ink" />;
 }
 
-function Description({ className, ...props }: Part<BaseDrawer.Description.Props>) {
-  return <BaseDrawer.Description {...props} className={cx("text-md text-ink-muted", className)} />;
+export function Description(props: Part<BaseDrawer.Description.Props>) {
+  return <BaseDrawer.Description {...props} className="text-md text-ink-muted" />;
 }
 
 /** Sticks to the bottom of the drawer. */
-function Footer({ children, className }: { children: ReactNode } & Styling) {
-  return <div className={cx("mt-auto flex justify-end gap-2 border-t border-line pt-4", className)}>{children}</div>;
+export function Footer({ children }: { children: ReactNode }) {
+  return <div className="mt-auto flex justify-end gap-2 border-t border-line pt-4">{children}</div>;
 }
 
-function Close({ variant, size, className, ...props }: Part<BaseDrawer.Close.Props> & ButtonLook) {
-  return <BaseDrawer.Close {...props} render={<Button variant={variant} size={size} className={className} />} />;
+export function Close({ variant, size, ...props }: Part<BaseDrawer.Close.Props> & ButtonLook) {
+  return <BaseDrawer.Close {...props} render={<Button variant={variant} size={size} />} />;
 }
-
-export const Drawer = Object.freeze({ Root, Trigger, Content, Title, Description, Footer, Close });

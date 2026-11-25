@@ -1,19 +1,21 @@
 # @greptile/ui
 
-React components built on Base UI. Base UI decides behavior, `tokens/` decides values, and each component's contract decides what exists and when to use it.
+React components built on Base UI, for any React app on Tailwind v4 (Next.js App Router, Vite, React Router). The package ships TypeScript source. Base UI decides behavior, `tokens/` decides values, and each component's contract decides what exists and when to use it.
 
 ## Layers
 
-- **Primitives** style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives.
-- **Composites** assemble primitives into a standard pattern, such as ConfirmDialog. They import only primitives and other composites, never `@base-ui/react`, and add no styling: only layout classes (flex, grid, gap, spacing, sizing, alignment). If a composite needs a look no primitive offers, add a variant to the primitive. Lint enforces both.
+- **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives. Today: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
+- **Composites** (`src/composites/`) assemble primitives into a standard pattern. They import only primitives and other composites, never `@base-ui/react`, and add no styling: only layout classes (flex, grid, gap, spacing, sizing, alignment). If a composite needs a look no primitive offers, add a variant to the primitive. Lint enforces both. Today: ConfirmDialog.
 
 ## Rules
 
 - Raw values (colors, sizes, shadows, timing) exist only in `tokens/`. Components use the Tailwind classes generated from them (`DESIGN.md` lists them). No arbitrary values.
 - Behavior (focus, keyboard, ARIA, portals, positioning, dismissal) comes from `@base-ui/react`, through primitives. Don't write it by hand or add another headless library.
-- A primitive is a folder `src/primitives/<name>/`, and a composite a folder `src/composites/<name>/`. Each has `<name>.tsx`, `<name>.contract.ts`, and `<name>.stories.tsx`. The folder decides the layer. Write the contract before the code.
+- A component is a folder, `src/primitives/<name>/` or `src/composites/<name>/`, with `<name>.tsx`, `<name>.contract.ts`, `<name>.example.tsx` and `<name>.stories.tsx`. The folder decides the layer. Write the contract before the code.
+- The example is real code: a small component showing canonical usage that imports from `"@greptile/ui"` exactly as an app would (`tsconfig.json` maps it to `src/index.ts`). `tsc` checks it, and `bun run generate` copies it into the app skill.
 - Before adding a component, read every contract in both layers. Extending an existing component (a new prop value) beats adding one that overlaps.
-- Components don't accept `className` or `style`. Appearance changes only through props such as `variant` and `size`.
+- Components don't accept `className` or `style`. Appearance changes only through props such as `variant` and `size`. A part sets its own `className` after spreading its props, so one passed around the types is ignored.
+- Components must work in React Server Components. A module that uses Base UI, hooks, context, or creates an event handler starts with `"use client"`; presentational ones (Badge, Alert) stay server-safe. A multi-part component exports its parts by name (`export function Root`) and `src/index.ts` re-exports the module as a namespace (`export * as Dialog from ...`), so a server component can render `<Dialog.Root>`. Never export an object of parts. Inside the library, import parts the same way: `import * as AlertDialog from ...`.
 - Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`, `llms.txt`. Edit their sources and run `bun run generate`.
 
 ## Skills
@@ -25,5 +27,6 @@ React components built on Base UI. Base UI decides behavior, `tokens/` decides v
 ## Commands
 
 - `bun run generate`: rebuild generated files
-- `bun run see --story <component>/<Story>`: render one story from either layer and save a screenshot to look at
-- `bun run check`: everything; it must pass before you finish
+- `bun run see --story <component>/<Story>`: render one story from either layer, at the viewport it asks for, and save a screenshot to look at
+- `bun run stories`: render every story in a headless browser; fails on a render error, a console error, or a serious accessibility problem
+- `bun run check`: everything, including the stories; it must pass before you finish

@@ -1,5 +1,5 @@
 import type { Meta, Story } from "../../stories";
-import { AlertDialog } from "./alert-dialog";
+import * as AlertDialog from "./alert-dialog";
 
 export default { title: "AlertDialog", component: AlertDialog.Root } satisfies Meta;
 

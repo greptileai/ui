@@ -16,23 +16,4 @@ export default {
     { when: "turning a setting on or off", use: "Switch" },
     { when: "switching between views of the same page", use: "Tabs" },
   ],
-  example: `const [deleting, setDeleting] = useState(false);
-
-<Menu.Root>
-  <Menu.Trigger variant="ghost" size="sm">Actions</Menu.Trigger>
-  <Menu.Content align="end">
-    <Menu.Item onClick={duplicate}>Duplicate</Menu.Item>
-    <Menu.Item onClick={move}>Move</Menu.Item>
-    <Menu.Separator />
-    <Menu.Item tone="danger" onClick={() => setDeleting(true)}>Delete</Menu.Item>
-  </Menu.Content>
-</Menu.Root>
-
-<ConfirmDialog
-  open={deleting}
-  onOpenChange={setDeleting}
-  title='Delete "Website redesign"?'
-  confirmLabel="Delete project"
-  onConfirm={remove}
-/>`,
 } satisfies Contract;

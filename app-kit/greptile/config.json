@@ -1,6 +1,6 @@
 {
   "context": { "repos": ["greptileai/ui"] },
-  "instructions": "This app builds its UI with @greptile/ui (repo greptileai/ui). Each component has a contract saying when to use it and when not to; the index is skills/use-greptile-ui/components.md in greptileai/ui. The app's lint and `bun run check` already enforce token-only classes, no className or style on library components, no direct @base-ui/react imports outside src/ui-local/, and a ui-gaps.md entry for every file in src/ui-local/. Don't repeat those; review the judgment calls.",
+  "instructions": "This app builds its UI with @greptile/ui (repo greptileai/ui). Each component has a contract saying when to use it and when not to; the index is skills/use-greptile-ui/components.md in greptileai/ui. The app's `ui:check` (lint and the gap register) already enforces token-only classes, no className or style on library components, no direct @base-ui/react imports outside src/ui-local/, and a ui-gaps.md entry naming every file in src/ui-local/. Don't repeat those; review the judgment calls.",
   "rules": [
     {
       "id": "ui-component-choice",
