@@ -134,8 +134,16 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Shared transition easing */
   --transition-duration-standard: 180ms; /* Default duration */
   --transition-duration-control: 140ms; /* Immediate selection and toggle feedback */
+  --animate-control-exit: control-exit var(--transition-duration-control) var(--ease-standard) both; /* Compact removable controls */
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+
+  @keyframes control-exit {
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
 }
 
 /* Interpolate control colors while keeping focus rings immediate. */
