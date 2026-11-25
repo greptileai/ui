@@ -4,10 +4,13 @@ import { createPortal } from "react-dom"; // expect: no-restricted-imports
 import s from "./card.module.css"; // expect: no-restricted-imports
 import "./theme.scss"; // expect: no-restricted-imports
 import styled from "styled-components"; // expect: no-restricted-imports
+import { createElement } from "react";
 
 declare const save: () => void;
 declare const open: boolean;
 declare const someRole: string;
+declare const someType: string;
+declare const fields: object;
 declare const styles: object;
 declare const makeClasses: () => string;
 declare const Card: (props: { bodyClasses: string }) => null;
@@ -66,7 +69,13 @@ export const ClickableDiv = () => <div onClick={save} />; // expect: no-static-e
 export const KeyedDiv = () => <div onClick={save} onKeyDown={save} tabIndex={0} />; // expect: no-static-element-interactions
 export const ClickableItem = () => <li onClick={save} onKeyDown={save} />; // expect: no-noninteractive-element-interactions
 export const PointerDiv = () => <div onPointerDown={save} />; // expect: no-static-element-interactions
-export const BareInput = () => <input aria-label="Name" />; // expect: forbid-elements
+export const BareInput = () => <input aria-label="Name" />; // expect: no-bare-input
+export const TextInput = () => <input type="text" aria-label="Name" />; // expect: no-bare-input
+export const FileInput = () => <input type="file" aria-label="Attachment" />; // expect: no-bare-input
+export const InputTypeVariable = () => <input type={someType} aria-label="Name" />; // expect: no-bare-input
+export const HiddenThenSpread = () => <input type="hidden" {...fields} />; // expect: no-bare-input
+export const SpreadType = () => <input {...{ type: "checkbox" }} aria-label="Done" />; // expect: no-bare-input
+export const CreatedInput = () => createElement("input", { type: "text" }); // expect: no-bare-input
 export const BareSelect = () => <select aria-label="Plan" />; // expect: forbid-elements
 export const BareTextarea = () => <textarea aria-label="Notes" />; // expect: forbid-elements
 export const BareDialog = () => <dialog open />; // expect: forbid-elements
@@ -84,7 +93,7 @@ export const Confirm = () => confirm("Delete?"); // expect: no-restricted-global
 // 6. Disable comments. The directive hides the next line from lint, so the canary flags the comment itself.
 // oxlint-disable-next-line greptile-ui/class-source -- expect: disable-comment
 export const Silenced = () => <div className={row} />;
-// eslint-disable-next-line react/forbid-elements -- expect: disable-comment
+// eslint-disable-next-line greptile-ui/no-bare-input -- expect: disable-comment
 export const SilencedInput = () => <input aria-label="Name" />;
 // @ts-ignore -- expect: disable-comment
 // @ts-expect-error -- expect: disable-comment

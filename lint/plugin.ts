@@ -16,6 +16,7 @@ type Node = {
   arguments?: Node[];
   callee?: Node;
   object?: Node;
+  property?: Node;
   operator?: string;
   left?: Node;
   right?: Node;
@@ -297,7 +298,7 @@ const noRawColors: Rule = {
 // --- no-widget-roles ----------------------------------------------------------------------------------------
 
 /** Widget roles mean hand-written interactive behavior. Each maps to what to use instead. */
-const stopgap = "@greptile/ui has no component for it yet: build a stand-in from Base UI in src/ui-local/ and record it in ui-gaps.md.";
+const stopgap = "@greptile/ui has no component for it yet: build a stand-in from Base UI in the app's ui-local/ folder and record it in ui-gaps.md.";
 const widgetRoles: Record<string, string> = {
   dialog: "Use Dialog or Drawer from @greptile/ui.",
   alertdialog: "Use AlertDialog or ConfirmDialog from @greptile/ui.",
@@ -359,10 +360,80 @@ const noWidgetRoles: Rule = {
   },
 };
 
+// --- no-bare-input ------------------------------------------------------------------------------------------
+
+const inputMessages = {
+  file: "@greptile/ui has no file input yet: build one in the app's ui-local/ folder (src/ui-local/, or ui-local/ in an app without src/) and record it in ui-gaps.md.",
+  other:
+    'Use Field.Input for text, Checkbox or Switch for on/off, or Select for a choice, from @greptile/ui. A bare <input> may only be type="hidden".',
+};
+
+/**
+ * The `type` an input ends up with: the last one written wins, and a spread may replace it. Undefined when lint can't
+ * tell, such as after `{...props}` or for `type={kind}`.
+ */
+function inputTypes(sources: { name: string | undefined; value: Node | undefined; spread?: Node }[]): string[] | undefined {
+  let types: string[] | undefined = [];
+  for (const source of sources) {
+    if (source.spread) {
+      const spread = unwrap(source.spread);
+      if (spread.type !== "ObjectExpression") types = undefined;
+      else for (const property of spread.properties ?? []) {
+        if (property.type !== "Property" || property.computed) types = undefined;
+        else if (keyName(property.key) === "type") types = staticStrings(property.value as Node);
+      }
+    } else if (source.name === "type") {
+      types = source.value ? staticStrings(source.value) : undefined;
+    }
+  }
+  return types;
+}
+
+/**
+ * A bare <input> re-creates a library control. Only `type="hidden"` is allowed, plus the types in `allow`
+ * (the stand-in folder allows `file`, which the library doesn't have yet).
+ */
+const noBareInput: Rule = {
+  meta: {
+    type: "problem",
+    schema: [{ type: "object", properties: { allow: { type: "array", items: { type: "string" } } }, additionalProperties: false }],
+  },
+  create(context) {
+    const allow = new Set(["hidden", ...((context.options[0] as { allow?: string[] } | undefined)?.allow ?? [])]);
+    const check = (node: Node, types: string[] | undefined) => {
+      const written = types?.map((type) => type.trim().toLowerCase());
+      if (written?.length && written.every((type) => allow.has(type))) return;
+      context.report({ node, message: written?.length && written.every((type) => type === "file") ? inputMessages.file : inputMessages.other });
+    };
+    return {
+      JSXOpeningElement(element) {
+        const name = element.name as Node | undefined;
+        if (name?.type !== "JSXIdentifier" || name.name !== "input") return;
+        const sources = (element.attributes ?? []).map((attribute) => {
+          if (attribute.type === "JSXSpreadAttribute") return { name: undefined, value: undefined, spread: attribute.argument };
+          let value = (attribute.value as Node | null) ?? undefined;
+          if (value?.type === "JSXExpressionContainer") value = value.expression;
+          return { name: keyName(attribute.name as Node), value };
+        });
+        check(element, inputTypes(sources));
+      },
+      // createElement("input", { type: "text" }), as react/forbid-elements also checks.
+      CallExpression(node) {
+        const callee = node.callee && unwrap(node.callee);
+        const name = callee?.type === "MemberExpression" ? keyName(callee.property) : callee?.type === "Identifier" ? (callee.name as string) : undefined;
+        const [tag, props] = node.arguments ?? [];
+        if (name !== "createElement" || tag?.type !== "Literal" || tag.value !== "input") return;
+        check(node, props ? inputTypes([{ name: undefined, value: undefined, spread: props }]) : []);
+      },
+    };
+  },
+};
+
 export default {
   meta: { name: "greptile-ui" },
   rules: {
     "class-source": classSource,
+    "no-bare-input": noBareInput,
     "no-inline-style": noInlineStyle,
     "no-raw-colors": noRawColors,
     "no-widget-roles": noWidgetRoles,

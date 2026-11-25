@@ -42,15 +42,15 @@ The app needs React 19 and Tailwind CSS v4. The guardrail tooling runs on Bun, a
 
 oxlint has to run under Bun (`bun --bun oxlint`): the preset's plugin is TypeScript, which Node won't load from `node_modules`. `init` names any script that runs it under Node.
 
-When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` and records it in `ui-gaps.md` by its path. There's no Toast yet, for example, so notifications go there for now.
+When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` (or `ui-local/` in an app without `src/`) and records it in `ui-gaps.md` by its path. A file input, for example, goes there for now.
 
 `ui:check` fails on:
 
 - a class that isn't a token (`DESIGN.md`), checked against `lint/strict.css` (Tailwind with only the tokens), a timing class, an arbitrary value, a `!` override, a `*:` child selector, or decoration: gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than pointing an icon
 - a `className` that isn't a string, a template, `cx`/`cn`/`clsx` of those, or a lookup into a `*Classes` object, and a `style` that sets anything but CSS variables (`--x`)
-- a bare `input`, `select`, `textarea` or `dialog`, and Base UI or another headless library outside `src/ui-local/`
-- a disable comment: `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error`
-- a file in `src/ui-local/` that `ui-gaps.md` doesn't name
+- a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside the stand-in folder
+- a disable comment in any source file: `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error`
+- a stand-in that `ui-gaps.md` doesn't name
 
 ### Next.js
 

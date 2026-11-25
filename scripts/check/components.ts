@@ -74,8 +74,8 @@ for (const layer of layers) {
 // The shipped app skill must be whole: instructions plus the generated component index.
 if (!existsSync(join(root, "skills/use-greptile-ui/SKILL.md"))) problems.push("skills/use-greptile-ui/SKILL.md is missing: apps would get a skill with no instructions");
 // The gap register template must not name a stand-in, or an app's real file of that name would pass unregistered.
-if (/src\/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"))) {
-  problems.push("app-kit/ui-gaps.md names a file in src/ui-local/; lint/gaps.ts would accept an app's file of that name without an entry");
+if (/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"))) {
+  problems.push("app-kit/ui-gaps.md names a file in a ui-local/ folder; lint/gaps.ts would accept an app's file of that name without an entry");
 }
 
 const names = new Set(contracts.map((c) => c.name));

@@ -68,10 +68,6 @@
       {
         "forbid": [
           {
-            "element": "input",
-            "message": "Use Field.Input for text, Checkbox or Switch for on/off, or Select for a choice, from @greptile/ui."
-          },
-          {
             "element": "select",
             "message": "Use Select from @greptile/ui."
           },
@@ -86,6 +82,7 @@
         ]
       }
     ],
+    "greptile-ui/no-bare-input": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -117,7 +114,7 @@
               "@base-ui/react",
               "@base-ui/react/*"
             ],
-            "message": "Apps use @greptile/ui, not Base UI directly. If @greptile/ui has nothing that fits, build a stand-in in src/ui-local/ and record it in ui-gaps.md (see the use-greptile-ui skill)."
+            "message": "Apps use @greptile/ui, not Base UI directly. If @greptile/ui has nothing that fits, build a stand-in in the app's ui-local/ folder (src/ui-local/, or ui-local/ in an app without src/) and record it in ui-gaps.md (see the use-greptile-ui skill)."
           },
           {
             "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
@@ -142,9 +139,18 @@
   "overrides": [
     {
       "files": [
-        "src/ui-local/**"
+        "src/ui-local/**",
+        "ui-local/**"
       ],
       "rules": {
+        "greptile-ui/no-bare-input": [
+          "error",
+          {
+            "allow": [
+              "file"
+            ]
+          }
+        ],
         "no-restricted-imports": [
           "error",
           {

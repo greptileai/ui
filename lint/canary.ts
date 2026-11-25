@@ -2,10 +2,12 @@
 // Fails when lint can't be trusted. Run from the project root, before oxlint.
 // - The token rules aren't running. The Tailwind plugin disables itself with only a warning when it can't resolve
 //   Tailwind or find its settings, and oxlint's JS plugin support is still alpha, so a passing lint alone proves nothing.
-// - A file in src/ has a disable comment. oxlint can't be told to ignore them, so a single one can silence any rule.
+// - A source file has a disable comment. oxlint can't be told to ignore them, so a single one can silence any rule.
+//   Every source file counts, wherever it lives (src/, app/, the root), except build output, node_modules, and paths
+//   git or the oxlint config ignores.
 // - In the library only: the app preset misses an escape in lint/fixtures/, or flags the clean code there.
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 type Diagnostic = { code: string; message: string; help?: string; filename: string; labels?: { span: { line: number } }[] };
@@ -24,7 +26,7 @@ function lint(args: string[], cwd = "."): Finding[] {
   }
   try {
     return (JSON.parse(output).diagnostics as Diagnostic[]).map((d) => ({
-      file: d.filename,
+      file: d.filename.replace(/^\.\//, ""),
       line: d.labels?.[0]?.span.line ?? 0,
       code: d.code,
       text: `${d.message}${d.help ? ` ${d.help}` : ""}`,
@@ -35,20 +37,64 @@ function lint(args: string[], cwd = "."): Finding[] {
   }
 }
 
-const sourceFiles = (dir: string): string[] =>
-  existsSync(dir)
-    ? readdirSync(dir, { recursive: true })
-        .map(String)
-        .filter((file) => /\.[cm]?[jt]sx?$/.test(file) && !file.split("/").includes("node_modules"))
-        .map((file) => join(dir, file))
-    : [];
+/** Folders that hold build output or dependencies, never source. */
+const skipped = new Set(["node_modules", ".git", ".next", "dist", "build", ".see"]);
+const isSource = (path: string) => /\.[cm]?[jt]sx?$/.test(path) && !path.split("/").some((part) => skipped.has(part));
+
+/** Files under `dir`, relative to it: the ones git doesn't ignore, or every file outside a git repository. */
+function listFiles(dir: string): string[] {
+  const git = spawnSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], { cwd: dir, encoding: "utf8" });
+  if (git.status === 0) return git.stdout.split("\0").filter((path) => path && existsSync(join(dir, path)));
+  const walk = (sub: string): string[] =>
+    readdirSync(join(dir, sub), { withFileTypes: true }).flatMap((entry) => {
+      const path = sub ? `${sub}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) return skipped.has(entry.name) ? [] : walk(path);
+      return entry.isFile() ? [path] : [];
+    });
+  return walk("");
+}
+
+/** The `ignorePatterns` of the oxlint config in `dir`, if it parses (full-line comments are allowed). */
+function oxlintIgnores(dir: string): string[] {
+  const path = join(dir, ".oxlintrc.json");
+  if (!existsSync(path)) return [];
+  try {
+    const config = JSON.parse(readFileSync(path, "utf8").replace(/^\s*\/\/.*$/gm, ""));
+    return ((config.ignorePatterns ?? []) as string[]).filter((pattern) => !pattern.startsWith("!"));
+  } catch {
+    return [];
+  }
+}
+
+/** Whether a path matches an ignore pattern: a bare name matches at any depth, a path matches from the root. */
+function ignoredBy(patterns: string[]): (path: string) => boolean {
+  const globs = patterns.map((pattern) => {
+    const trimmed = pattern.replace(/^\.?\//, "").replace(/\/$/, "");
+    return { glob: new Bun.Glob(trimmed), anyDepth: !trimmed.includes("/") };
+  });
+  return (path) => {
+    const parts = path.split("/");
+    return globs.some(({ glob, anyDepth }) =>
+      parts.some((part, i) => glob.match(parts.slice(0, i + 1).join("/")) || (anyDepth && glob.match(part))),
+    );
+  };
+}
+
+// This file names the directives it looks for.
+const self = realpathSync(import.meta.path);
+
+/** Source files under `dir`, relative to it, that lint would check. */
+function sourceFiles(dir: string): string[] {
+  const ignored = ignoredBy(oxlintIgnores(dir));
+  return listFiles(dir).filter((path) => isSource(path) && !ignored(path) && realpathSync(join(dir, path)) !== self);
+}
 
 // Includes @ts-expect-error: it lets className through to a library component whose props type forbids it.
 const directive = /oxlint-disable|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error/i;
 /** Comments that switch lint or type checks off. */
 function disableComments(dir: string): Finding[] {
   return sourceFiles(dir).flatMap((file) =>
-    readFileSync(file, "utf8")
+    readFileSync(join(dir, file), "utf8")
       .split("\n")
       .flatMap((text, index) => {
         const match = directive.exec(text);
@@ -57,9 +103,8 @@ function disableComments(dir: string): Finding[] {
   );
 }
 
-// 1. The token rules run under this project's config.
-const probe = join("src", "__lint_canary__.tsx");
-mkdirSync("src", { recursive: true });
+// 1. The token rules run under this project's config. The probe sits at the root, so it leaves no folder behind.
+const probe = "__lint_canary__.tsx";
 writeFileSync(probe, 'export const Probe = () => <div className="bg-blue-500 p-[3px]" />;\n');
 let probeCodes: string[];
 try {
@@ -74,10 +119,10 @@ if (missing.length) {
   );
 }
 
-// 2. Nothing in src/ switches checks off.
-for (const found of disableComments("src")) {
+// 2. No source file switches checks off.
+for (const found of disableComments(".")) {
   failures.push(
-    `${found.file}:${found.line} has \`${found.text}\`. Disable comments hide problems from lint and types; fix the code instead. If a rule is wrong for this code, say so rather than silencing it.`,
+    `${found.file}:${found.line} has \`${found.text}\`. Disable comments hide problems from lint and types; fix the code instead. If a rule is wrong for this code, say so rather than silencing it. If the file is generated, add it to ignorePatterns in .oxlintrc.json.`,
   );
 }
 
@@ -88,14 +133,13 @@ const expectedLines = new Set<string>();
 if (inLibrary) {
   const findings = [
     // Run from the fixtures folder, as an app runs from its root: the Tailwind entry point resolves from the working directory.
-    ...lint(["-c", "oxlintrc.json", "src"], fixtures),
-    ...disableComments(join(fixtures, "src")).map((found) => ({ ...found, file: found.file.slice(fixtures.length + 1) })),
+    ...lint(["-c", "oxlintrc.json", "."], fixtures),
+    ...disableComments(fixtures),
   ];
   const at = (file: string, line: number) => findings.filter((found) => found.file === file && found.line === line);
 
-  for (const path of sourceFiles(join(fixtures, "src"))) {
-    const file = path.slice(fixtures.length + 1);
-    readFileSync(path, "utf8")
+  for (const file of sourceFiles(fixtures)) {
+    readFileSync(join(fixtures, file), "utf8")
       .split("\n")
       .forEach((text, index) => {
         const expect = /\bexpect:\s*([\w\-, ]+)$/.exec(text.trim());
@@ -124,6 +168,6 @@ if (failures.length) {
 }
 console.log(
   inLibrary
-    ? `lint canary: token rules are active, src/ has no disable comments, and the app preset flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
-    : "lint canary: token rules are active and src/ has no disable comments",
+    ? `lint canary: token rules are active, no source file has a disable comment, and the app preset flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
+    : "lint canary: token rules are active and no source file has a disable comment",
 );

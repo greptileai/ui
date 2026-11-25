@@ -47,6 +47,9 @@ export function Links({ visible }: { visible: boolean }) {
 export function Form({ save }: { save: () => void }) {
   return (
     <form className="flex flex-col gap-4">
+      {/* A hidden input carries a value with the form; it isn't a control. */}
+      <input type="hidden" name="projectId" value="p1" />
+      <input type={"hidden"} name="version" value="3" />
       <Field.Root>
         <Field.Label>Name</Field.Label>
         <Field.Input />
