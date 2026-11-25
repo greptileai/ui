@@ -305,3 +305,21 @@
   --color-segment-selected: light-dark(#ececec, #343434); /* Selected segment fill */
   --color-segment-ink: light-dark(#303030, #ededed); /* Selected segment text */
 }
+
+/* Preserve the selected surface before the sliding indicator is measured. */
+@utility segment-track {
+  &:not([data-segment-positioned]) [data-segment-item][data-checked] {
+    @apply bg-segment-selected shadow-surface-control;
+  }
+}
+
+@utility segment-indicator {
+  width: var(--segment-width);
+  height: var(--segment-height);
+  translate: var(--segment-x) var(--segment-y);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: translate, width, height;
+    @apply ease-standard duration-standard;
+  }
+}
