@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Button",
@@ -11,4 +11,4 @@ export default {
   avoidWhen: [
     { when: "asking the user to confirm a destructive action before running it", use: "ConfirmDialog" },
   ],
-} satisfies Contract;
+} satisfies Guide;

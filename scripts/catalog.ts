@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
-// The catalog: a local site that shows the theme's colors and type, and each component's contract, example and
+// The catalog: a local site that shows the theme's colors and type, and each component's guide, example and
 // stories. `bun run catalog` builds and serves it, and rebuilds it when src/ or catalog/ changes; reload the page to see
 // a change.
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CatalogComponent, CatalogData, Token } from "../catalog/types";
-import { layers } from "../src/contract";
-import { buildStories, bundle, serve, storyViewport } from "../tools/harness";
+import { layers } from "../src/guide";
+import { buildStoryPage, bundle, serve, storyViewport } from "../tools/harness";
 
 const root = join(import.meta.dir, "..");
 const dist = join(root, ".see", "catalog");
@@ -23,7 +23,7 @@ function themeTokens(): Token[] {
   }));
 }
 
-/** Every component with a contract, sorted by name. Bun caches imports, so each build imports with a fresh query. */
+/** Every component with a guide, sorted by name. Bun caches imports, so each build imports with a fresh query. */
 async function catalogData(storyPage: string): Promise<CatalogData> {
   const load = (file: string) => import(`${file}?${Date.now()}`);
   const components: CatalogComponent[] = [];
@@ -31,12 +31,12 @@ async function catalogData(storyPage: string): Promise<CatalogData> {
     const dir = join(root, "src", `${layer}s`);
     for (const id of existsSync(dir) ? readdirSync(dir) : []) {
       const file = (suffix: string) => join(dir, id, `${id}.${suffix}`);
-      if (!existsSync(file("contract.ts"))) continue;
+      if (!existsSync(file("guide.ts"))) continue;
       const stories = existsSync(file("stories.tsx")) ? await load(file("stories.tsx")) : {};
       components.push({
         id,
         layer,
-        contract: (await load(file("contract.ts"))).default,
+        guide: (await load(file("guide.ts"))).default,
         example: existsSync(file("example.tsx")) ? readFileSync(file("example.tsx"), "utf8").trimEnd() : "",
         stories: Object.keys(stories)
           .filter((name) => name !== "default")
@@ -44,7 +44,7 @@ async function catalogData(storyPage: string): Promise<CatalogData> {
       });
     }
   }
-  components.sort((a, b) => a.contract.name.localeCompare(b.contract.name));
+  components.sort((a, b) => a.guide.name.localeCompare(b.guide.name));
   return { storyPage, components, tokens: themeTokens() };
 }
 
@@ -57,7 +57,7 @@ async function buildCatalog(storyPage: string): Promise<void> {
   renameSync(next, dist);
 }
 
-const storyPage = await serve(await buildStories(root));
+const storyPage = await serve(await buildStoryPage(root));
 await buildCatalog(storyPage.url);
 const { url } = await serve(dist);
 console.log(`The catalog is at ${url}. It rebuilds when src/ or catalog/ changes; reload to see it. Ctrl-C stops it.`);
@@ -70,7 +70,7 @@ for (const dir of ["src", "catalog"]) {
     clearTimeout(timer);
     timer = setTimeout(() => {
       building = building
-        .then(() => buildStories(root))
+        .then(() => buildStoryPage(root))
         .then(() => buildCatalog(storyPage.url))
         .then(() => console.log("Rebuilt the catalog."), console.error);
     }, 100);

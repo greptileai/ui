@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Alert",
@@ -17,4 +17,4 @@ export default {
     { when: "an error about one form field's value", use: "Field" },
     { when: "a hint about one control, shown on hover or focus", use: "Tooltip" },
   ],
-} satisfies Contract;
+} satisfies Guide;

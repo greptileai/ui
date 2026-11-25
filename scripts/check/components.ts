@@ -1,11 +1,11 @@
-// Every component folder, in either layer, is complete: component, contract, example, and the stories its kind requires.
+// Every component folder, in either layer, is complete: component, guide, example, and the stories its kind requires.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { layers, requiredStories, type Contract } from "../../src/contract";
+import { layers, requiredStories, type Guide } from "../../src/guide";
 
 const root = join(import.meta.dir, "../..");
 const problems: string[] = [];
-const contracts: Contract[] = [];
+const guides: Guide[] = [];
 const folders = new Map<string, string>();
 
 /**
@@ -32,7 +32,7 @@ for (const layer of layers) {
     folders.set(name, path);
 
     const at = (suffix: string) => join(dir, name, `${name}${suffix}`);
-    for (const suffix of [".tsx", ".contract.ts", ".example.tsx", ".stories.tsx"]) {
+    for (const suffix of [".tsx", ".guide.ts", ".example.tsx", ".stories.tsx"]) {
       if (!existsSync(at(suffix))) problems.push(`${path}: missing ${name}${suffix}`);
     }
 
@@ -57,22 +57,22 @@ for (const layer of layers) {
     if (existsSync(at(".example.tsx")) && !readFileSync(at(".example.tsx"), "utf8").includes('from "@greptile/ui"')) {
       problems.push(`${name}.example.tsx: import components from "@greptile/ui", exactly as an app would`);
     }
-    if (!existsSync(at(".contract.ts"))) continue;
+    if (!existsSync(at(".guide.ts"))) continue;
 
-    const contract: Contract = (await import(at(".contract.ts"))).default;
-    contracts.push(contract);
-    if (!contract.purpose?.trim()) problems.push(`${name}.contract.ts: "purpose" is empty`);
-    if (!contract.useWhen?.length) problems.push(`${name}.contract.ts: "useWhen" is empty`);
+    const guide: Guide = (await import(at(".guide.ts"))).default;
+    guides.push(guide);
+    if (!guide.purpose?.trim()) problems.push(`${name}.guide.ts: "purpose" is empty`);
+    if (!guide.useWhen?.length) problems.push(`${name}.guide.ts: "useWhen" is empty`);
 
-    const required = requiredStories[contract.kind];
+    const required = requiredStories[guide.kind];
     if (!required) {
-      problems.push(`${name}.contract.ts: unknown kind "${contract.kind}"`);
+      problems.push(`${name}.guide.ts: unknown kind "${guide.kind}"`);
       continue;
     }
     if (!existsSync(at(".stories.tsx"))) continue;
     const stories = await import(at(".stories.tsx"));
     for (const story of required) {
-      if (!(story in stories)) problems.push(`${name}.stories.tsx: missing the "${story}" story every ${contract.kind} component needs`);
+      if (!(story in stories)) problems.push(`${name}.stories.tsx: missing the "${story}" story every ${guide.kind} component needs`);
     }
   }
 }
@@ -84,13 +84,13 @@ if (/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"
   problems.push("app-kit/ui-gaps.md names a file in a ui-local/ folder; lint/gaps.ts would accept an app's file of that name without an entry");
 }
 
-const names = new Set(contracts.map((c) => c.name));
+const names = new Set(guides.map((g) => g.name));
 const index = readFileSync(join(root, "src/index.ts"), "utf8");
-for (const c of contracts) {
-  for (const a of c.avoidWhen) {
-    if (!names.has(a.use)) problems.push(`${c.name} contract: avoidWhen points to "${a.use}", which isn't a component`);
+for (const g of guides) {
+  for (const a of g.avoidWhen) {
+    if (!names.has(a.use)) problems.push(`${g.name} guide: avoidWhen points to "${a.use}", which isn't a component`);
   }
-  if (!new RegExp(`\\b${c.name}\\b`).test(index)) problems.push(`${c.name} isn't exported from src/index.ts`);
+  if (!new RegExp(`\\b${g.name}\\b`).test(index)) problems.push(`${g.name} isn't exported from src/index.ts`);
 }
 
 if (problems.length) {
@@ -98,4 +98,4 @@ if (problems.length) {
   console.error("\nSee .agents/skills/add-component/SKILL.md.");
   process.exit(1);
 }
-console.log(`components: ${contracts.length} complete`);
+console.log(`components: ${guides.length} complete`);

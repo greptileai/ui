@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Dialog",
@@ -12,4 +12,4 @@ export default {
     { when: "confirming a destructive or irreversible action", use: "ConfirmDialog" },
     { when: "showing an item's details while keeping the page in context", use: "Drawer" },
   ],
-} satisfies Contract;
+} satisfies Guide;

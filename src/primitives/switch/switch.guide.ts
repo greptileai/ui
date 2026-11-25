@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Switch",
@@ -14,4 +14,4 @@ export default {
     { when: "switching between views or panels of content", use: "Tabs" },
     { when: "an action that runs once, such as Publish or Export", use: "Button" },
   ],
-} satisfies Contract;
+} satisfies Guide;

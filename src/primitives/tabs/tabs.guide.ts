@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Tabs",
@@ -13,4 +13,4 @@ export default {
     { when: "turning one setting on or off", use: "Switch" },
     { when: "a list of actions to run on the page or item", use: "Menu" },
   ],
-} satisfies Contract;
+} satisfies Guide;

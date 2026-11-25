@@ -1,8 +1,8 @@
 import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { layers, type Layer } from "../src/contract";
+import { layers, type Layer } from "../src/guide";
 import { cx } from "../src/cx";
-import { ComponentPage } from "./component-pages";
+import { ComponentPage } from "./component-page";
 import { ColorPage, TypographyPage } from "./foundations";
 import type { CatalogData } from "./types";
 
@@ -49,9 +49,9 @@ function Catalog() {
             <div key={layer}>
               <p className="px-3 py-2 text-caption font-medium text-ink-muted">{sections[layer]}</p>
               <ul>
-                {components.filter((entry) => entry.layer === layer).map(({ id, contract }) => (
+                {components.filter((entry) => entry.layer === layer).map(({ id, guide }) => (
                   <NavLink key={id} href={`?component=${encodeURIComponent(id)}`} current={component?.id === id}>
-                    {contract.name}
+                    {guide.name}
                   </NavLink>
                 ))}
               </ul>
@@ -74,6 +74,6 @@ function Catalog() {
   );
 }
 
-document.title = `${component?.contract.name ?? (typography ? "Typography" : "Color")} · Greptile UI`;
+document.title = `${component?.guide.name ?? (typography ? "Typography" : "Color")} · Greptile UI`;
 const root = document.getElementById("root");
 if (root) createRoot(root).render(<StrictMode><Catalog /></StrictMode>);

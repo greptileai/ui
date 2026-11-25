@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Tooltip",
@@ -15,4 +15,4 @@ export default {
     { when: "explaining a form field or showing its error", use: "Field" },
     { when: "a status that should always be visible, such as Draft or Paused", use: "Badge" },
   ],
-} satisfies Contract;
+} satisfies Guide;

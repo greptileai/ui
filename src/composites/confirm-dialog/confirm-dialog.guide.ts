@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "ConfirmDialog",
@@ -15,4 +15,4 @@ export default {
     { when: "the prompt needs custom content, such as typing the project's name to confirm", use: "AlertDialog" },
     { when: "anything beyond confirm or cancel, such as a form", use: "Dialog" },
   ],
-} satisfies Contract;
+} satisfies Guide;

@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
-import { audit, buildStories, describeViolation, isSerious, openStory, serve, settle, storyViewport, viewports, watchErrors, type Violation } from "./harness";
+import { audit, buildStoryPage, describeViolation, isSerious, openStory, serve, settle, storyViewport, viewports, watchErrors, type Violation } from "./harness";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -41,7 +41,7 @@ if (story) {
   }
   const stories = await import(join(root, "src", layer, component, `${component}.stories.tsx`));
   if (!flag("--mobile")) viewport = viewports[storyViewport(stories[name])];
-  const server = await serve(await buildStories(root));
+  const server = await serve(await buildStoryPage(root));
   target = server.url;
   close = server.close;
 } else if (!url) {
@@ -91,7 +91,7 @@ try {
   const label = [name, ...clicks].join("-").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
   screenshot = join(outDir, `${label}${viewport === viewports.mobile ? "-mobile" : ""}.png`);
   await page.screenshot({ path: screenshot, fullPage: true });
-  violations = await audit(page, { story: Boolean(story) });
+  violations = await audit(page, { storyPage: Boolean(story) });
 } finally {
   await browser.close();
   close();

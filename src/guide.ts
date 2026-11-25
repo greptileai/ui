@@ -1,8 +1,8 @@
 /**
- * What a component is for. One per component folder; read by agents and by the checks.
- * The canonical usage lives next to it in `<name>.example.tsx`, as code that typechecks.
+ * When to use a component, and when to use another one instead. Each component folder has one, `<name>.guide.ts`, next
+ * to `<name>.example.tsx`, the code to copy. `bun run generate` turns them into the app skill's component list.
  */
-export type Contract = {
+export type Guide = {
   name: string;
   kind: Kind;
   /** One sentence: what job this component does. */

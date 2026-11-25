@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "AlertDialog",
@@ -12,4 +12,4 @@ export default {
     { when: "the standard prompt: a question, a sentence, and confirm and cancel buttons", use: "ConfirmDialog" },
     { when: "anything more than a confirm/cancel choice, such as a form", use: "Dialog" },
   ],
-} satisfies Contract;
+} satisfies Guide;

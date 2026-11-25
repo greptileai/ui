@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Badge",
@@ -14,4 +14,4 @@ export default {
     { when: "a state people can change, such as on or off", use: "Switch" },
     { when: "extra detail about a control, shown on hover or focus", use: "Tooltip" },
   ],
-} satisfies Contract;
+} satisfies Guide;

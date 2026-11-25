@@ -1,4 +1,4 @@
-import type { Contract, Layer } from "../src/contract";
+import type { Guide, Layer } from "../src/guide";
 
 /** What the catalog page renders: data.json, which scripts/catalog.ts writes next to the build. */
 export type CatalogData = {
@@ -11,7 +11,7 @@ export type CatalogData = {
 export type CatalogComponent = {
   id: string;
   layer: Layer;
-  contract: Contract;
+  guide: Guide;
   example: string;
   stories: { name: string; viewport: "desktop" | "mobile" }[];
 };

@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Select",
@@ -15,4 +15,4 @@ export default {
     { when: "an on/off setting that takes effect immediately", use: "Switch" },
     { when: "switching between views or panels of content on the same page", use: "Tabs" },
   ],
-} satisfies Contract;
+} satisfies Guide;

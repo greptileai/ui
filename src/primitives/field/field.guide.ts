@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Field",
@@ -16,4 +16,4 @@ export default {
     { when: "an on/off setting that takes effect as soon as it's flipped", use: "Switch" },
     { when: "an error about the whole form or page rather than one value, such as a failed save", use: "Alert" },
   ],
-} satisfies Contract;
+} satisfies Guide;

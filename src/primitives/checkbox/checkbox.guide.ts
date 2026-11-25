@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Checkbox",
@@ -13,4 +13,4 @@ export default {
     { when: "choosing exactly one option from a list", use: "Select" },
     { when: "running an action right away, such as Export", use: "Button" },
   ],
-} satisfies Contract;
+} satisfies Guide;

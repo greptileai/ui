@@ -1,4 +1,4 @@
-import type { Contract } from "../../contract";
+import type { Guide } from "../../guide";
 
 export default {
   name: "Popover",
@@ -17,4 +17,4 @@ export default {
     { when: "asking the user to confirm a destructive action", use: "ConfirmDialog" },
     { when: "an item's full details, or content long enough to scroll", use: "Drawer" },
   ],
-} satisfies Contract;
+} satisfies Guide;

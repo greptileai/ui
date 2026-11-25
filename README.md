@@ -62,15 +62,15 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its guide (when to use it), an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 
 Run `bun install`, and `npx playwright install chromium` once per machine.
 
-- The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the contracts.
+- The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the guides and examples.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`.
-- `bun run catalog` serves a local site with the theme's colors and type and each component's contract, example and stories, and rebuilds it as you edit.
+- `bun run catalog` serves a local site with the theme's colors and type and each component's guide, example and stories, and rebuilds it as you edit.
 - `bun run check` runs everything, including every story in a headless browser.
 
 Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and `.agents/skills/`. Greptile's review rules are in `.greptile/`.
