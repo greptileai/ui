@@ -39,3 +39,13 @@ export const Studio: Story = {
     </div>
   ),
 };
+
+export const Limits: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      <Progress label="Within budget" value={72} />
+      <Progress label="Approaching limit" value={90} tone="warning" />
+      <Progress label="Limit reached" value={100} tone="danger" />
+    </div>
+  ),
+};

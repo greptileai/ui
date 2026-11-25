@@ -240,6 +240,8 @@
 @theme inline {
   --color-surface-inset: light-dark(#f7f7f7, #1f1f1f); /* Neutral inset surfaces and placeholders */
   --color-progress-fill: light-dark(#00b97c, #28e99f); /* Greptile Green 400 and 300 */
+  --color-progress-fill-warning: light-dark(#977a00, #facc15); /* Warm Yellow 500 and 200 */
+  --color-progress-fill-danger: light-dark(var(--color-danger), #ff6d6d); /* Bloom Red 600 and 400 */
 }
 
 @utility progress-track {
@@ -249,6 +251,6 @@
 }
 
 @utility progress-segment-fill {
-  @apply absolute inset-y-0 start-0 rounded-progress-segment bg-progress-fill shadow-progress-fill;
+  @apply absolute inset-y-0 start-0 rounded-progress-segment shadow-progress-fill;
   inline-size: var(--progress-fill);
 }
