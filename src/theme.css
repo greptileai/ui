@@ -293,3 +293,11 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+
+@theme {
+  --spacing-tab: 0.625rem; /* 10px horizontal tab inset */
+}
+@theme inline {
+  --color-tab-idle: light-dark(#e6e6e6, #262626); /* Inactive tab surface */
+}

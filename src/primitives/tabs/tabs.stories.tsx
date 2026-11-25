@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Tabs from "./tabs";
 
@@ -73,6 +74,31 @@ export const LongLabels: Story = {
           <p>Who receives invoices, and every invoice since you signed up.</p>
         </Tabs.Panel>
       </Tabs.Root>
+    </div>
+  ),
+};
+
+function StudioTabs() {
+  const [activity, setActivity] = useState(true);
+  return (
+    <Tabs.Root defaultValue="overview">
+      <Tabs.List aria-label="Project sections">
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="settings">Settings</Tabs.Tab>
+        {activity && <Tabs.Tab value="activity" closeLabel="Close Activity tab" onClose={() => setActivity(false)}>Activity</Tabs.Tab>}
+      </Tabs.List>
+      <Tabs.Panel value="overview">Project overview</Tabs.Panel>
+      <Tabs.Panel value="settings">Project settings</Tabs.Panel>
+      {activity && <Tabs.Panel value="activity">Project activity</Tabs.Panel>}
+    </Tabs.Root>
+  );
+}
+
+export const Studio: Story = {
+  render: () => (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section data-field-preview="Light" className="grid gap-4 rounded-lg p-4 scheme-light"><h2 className="text-caption text-field-muted">Light</h2><StudioTabs /></section>
+      <section data-field-preview="Dark" className="grid gap-4 rounded-lg p-4 scheme-dark"><h2 className="text-caption text-field-muted">Dark</h2><StudioTabs /></section>
     </div>
   ),
 };

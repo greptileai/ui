@@ -1,9 +1,10 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
+import { ContextMenu } from "@base-ui/react/context-menu";
+import { XIcon } from "@phosphor-icons/react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { strip, type Part } from "../../part";
-
-export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
 
 /**
  * Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only.
@@ -19,40 +20,68 @@ export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
  *
  * @kind layout
  */
-export function Root(props: RootProps) {
+export function Root(props: Omit<Part<BaseTabs.Root.Props>, "orientation">) {
   return <BaseTabs.Root {...strip(props)} className="flex min-w-0 flex-col gap-4" />;
 }
 
-export type ListProps = Part<BaseTabs.List.Props>;
-
-/** The row of tabs. It scrolls sideways when the tabs don't fit, and draws the active tab's underline. */
-export function List({ children, ...props }: ListProps) {
-  return (
-    <BaseTabs.List {...strip(props)} className="relative flex gap-4 overflow-x-auto border-b border-line">
-      {children}
-      <BaseTabs.Indicator className="absolute bottom-0 left-0 w-(--active-tab-width) translate-x-(--active-tab-left) border-b-2 border-ink transition-all ease-standard duration-standard" />
-    </BaseTabs.List>
-  );
+/** A row of tabs that scrolls horizontally when its labels need more room. */
+export function List(props: Part<BaseTabs.List.Props>) {
+  return <BaseTabs.List {...strip(props)} className="flex items-center gap-2 overflow-x-auto p-1" />;
 }
 
-export type TabProps = Part<BaseTabs.Tab.Props>;
+type CloseAction =
+  | { onClose: () => void; closeLabel: string }
+  | { onClose?: undefined; closeLabel?: never };
 
-export function Tab(props: TabProps) {
-  return (
+export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.Tab.Props> & CloseAction) {
+  const closable = Boolean(onClose && !disabled);
+  const tab = (
     <BaseTabs.Tab
       {...strip(props)}
-      className="flex h-10 shrink-0 items-center rounded-sm px-1 text-body font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset data-active:text-ink data-disabled:opacity-50"
+      disabled={disabled}
+      className="flex min-h-8 items-center rounded-lg px-tab text-field-value whitespace-nowrap text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus"
     />
+  );
+
+  return (
+    <ContextMenu.Root>
+      <div className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-field-surface has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
+        {closable ? <ContextMenu.Trigger render={tab} /> : tab}
+        {onClose && (
+          <BaseButton
+            type="button"
+            disabled={disabled}
+            aria-hidden
+            tabIndex={-1}
+            title={closeLabel}
+            onMouseDown={event => event.preventDefault()}
+            onClick={onClose}
+            className="flex w-6 shrink-0 items-center justify-center rounded-lg text-field-muted hover:text-field-ink"
+          >
+            <XIcon aria-hidden className="size-3" />
+          </BaseButton>
+        )}
+      </div>
+      {closable && (
+        <ContextMenu.Portal>
+          <ContextMenu.Positioner>
+            <ContextMenu.Popup className="rounded-lg bg-field-surface p-1 text-field-ink shadow-surface-raised outline-none">
+              <ContextMenu.Item onClick={onClose} className="rounded-sm px-2 py-1 text-field-value outline-none data-highlighted:bg-tab-idle">
+                {closeLabel}
+              </ContextMenu.Item>
+            </ContextMenu.Popup>
+          </ContextMenu.Positioner>
+        </ContextMenu.Portal>
+      )}
+    </ContextMenu.Root>
   );
 }
 
-export type PanelProps = Part<BaseTabs.Panel.Props>;
-
-export function Panel(props: PanelProps) {
+export function Panel(props: Part<BaseTabs.Panel.Props>) {
   return (
     <BaseTabs.Panel
       {...strip(props)}
-      className="rounded-sm text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+      className="rounded-sm text-body text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus"
     />
   );
 }
