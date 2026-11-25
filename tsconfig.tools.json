@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["bun", "vite/client"],
+    "types": ["bun"],
     "lib": ["ES2022", "DOM"]
   },
   "include": ["tools", "lint", "scripts", "catalog"],

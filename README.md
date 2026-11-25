@@ -70,6 +70,7 @@ Run `bun install`, and `npx playwright install chromium` once per machine.
 
 - The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the contracts.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`.
+- `bun run catalog` serves a local site with the theme's colors and type and each component's contract, example and stories, and rebuilds it as you edit.
 - `bun run check` runs everything, including every story in a headless browser.
 
 Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and `.agents/skills/`. Greptile's review rules are in `.greptile/`.
