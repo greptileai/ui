@@ -17,6 +17,7 @@
 /* The library's components, so Tailwind generates the classes they use. */
 @source "./";
 
+/* Greptile Sans, the font-heading font, ships with the library (SIL Open Font License: fonts/greptile-sans-OFL.txt). */
 @font-face {
   font-family: "Greptile Sans";
   src: url("./fonts/GreptileSans-Variable.woff2") format("woff2");
@@ -115,8 +116,9 @@
   --text-h1--line-height: calc(38 / 32);
 
   /*
-   * Font family: font-heading, font-sans, font-mono. The library doesn't load these fonts; where an app hasn't loaded
-   * them, text falls back to the system's own interface and code fonts.
+   * Font family: font-heading, font-sans, font-mono. The library loads Greptile Sans (the @font-face rules above) but
+   * not DM Sans or Space Mono; where an app hasn't loaded those, text falls back to the system's own interface and code
+   * fonts.
    */
   /* Interface and body text */
   --font-sans:
