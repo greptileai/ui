@@ -18,6 +18,8 @@ const declaresClient = /^"use client";/;
 const readsClassName = /\bclassName\b(?!\s*=)/;
 /** A spread after the component's own className would let a passed-in one win. */
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
+/** A composite is built from primitives, so it imports at least one. */
+const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 
 for (const layer of layers) {
   const dir = join(root, `src/${layer}s`);
@@ -40,6 +42,11 @@ for (const layer of layers) {
       const code = source.replace(/"className"/g, "").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       if (readsClassName.test(code)) problems.push(`${name}.tsx: reads a className prop; components set their own and accept none`);
       if (classNameBeforeSpread.test(code)) problems.push(`${name}.tsx: spreads props after className, so a passed-in className would win`);
+      if (layer === "composite" && !importsPrimitive.test(code)) {
+        problems.push(
+          `${name}.tsx: a composite assembles primitives, but this one imports none from src/primitives/. If it's a new Base UI part or element, it's a primitive.`,
+        );
+      }
     }
     if (existsSync(at(".example.tsx")) && !readFileSync(at(".example.tsx"), "utf8").includes('from "@greptile/ui"')) {
       problems.push(`${name}.example.tsx: import components from "@greptile/ui", exactly as an app would`);

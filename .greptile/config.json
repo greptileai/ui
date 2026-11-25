@@ -1,5 +1,5 @@
 {
-  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, tokens/ decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into standard patterns. `bun run check` already enforces token-only classes, no arbitrary values or raw colors, no className or style on components, no other headless libraries, no Base UI imports or styling classes in composites, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
+  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, tokens/ decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into patterns that recur across apps. The library must not change how an app behaves just by being installed or imported: the CSS apps import (src/theme.css) only adds names Tailwind doesn't have, and strictness lives in the opt-in lint preset (lint/strict.css as its Tailwind entry point). `bun run check` already enforces token-only classes, no arbitrary values or raw colors, tokens that reuse a Tailwind name only with Tailwind's value, no className or style on components, no other headless libraries, no Base UI imports or styling classes in composites, a primitive import in every composite, no composite imports in primitives, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
   "ignorePatterns": "skills/use-greptile-ui/components.md\nsrc/theme.css\nlint/strict.css\nbun.lock",
   "rules": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "id": "composite-layering",
-      "rule": "Composites (src/composites/) must be built from primitives only and add no styling of their own: layout classes only, and a look no primitive offers becomes a new variant on that primitive. Flag a composite that restyles a primitive or hand-writes behavior its primitives already provide, a new composite that is a one-off arrangement for one screen rather than a pattern that recurs, and a new primitive that only arranges existing primitives (it belongs in src/composites/).",
+      "rule": "Composites (src/composites/) must be built from primitives only and add no styling of their own: layout classes only, and a look no primitive offers becomes a new variant on that primitive. Flag a composite that restyles a primitive, holds behavior beyond wiring primitives and simple state, or forwards every prop of its primitives instead of exposing the pattern's choices. Flag a new composite that is one app's or one screen's arrangement (a DeleteProjectDialog: the app renders ConfirmDialog) unless the PR says the pattern recurs across apps or points to ui-gaps.md entries from two or more apps. Flag a new primitive that only arranges existing primitives (it belongs in src/composites/), and a new component that is only a look (a DangerButton: use Button variant=\"danger\").",
       "scope": ["src/composites/**", "src/primitives/**", "src/index.ts"],
       "severity": "medium"
     },
@@ -40,8 +40,8 @@
     },
     {
       "id": "agent-docs-in-step",
-      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, src/contract.ts, scripts/check/, tools/, app-kit/), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
-      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "src/contract.ts", "scripts/check/**", "tools/**", "app-kit/**", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
+      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, src/contract.ts, scripts/, tools/, app-kit/, tokens/), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
+      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "src/contract.ts", "scripts/**", "tools/**", "app-kit/**", "tokens/**", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
       "severity": "medium"
     }
   ]

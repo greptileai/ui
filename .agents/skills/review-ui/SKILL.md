@@ -5,11 +5,12 @@ description: Use when reviewing a change to @greptile/ui components, tokens, or 
 
 # Reviewing a UI change
 
-The checks cover tokens, imports, contracts, examples that typecheck, required stories that render without errors or serious accessibility problems, `"use client"` where a module needs it, generated files, and the layer rules (composites import no Base UI and use only layout classes). Look for what they can't see:
+The checks cover tokens, imports, contracts, examples that typecheck, required stories that render without errors or serious accessibility problems, `"use client"` where a module needs it, generated files, and the layer rules: composites import no Base UI, use only layout classes, and import at least one primitive; primitives never import composites. They also keep the token theme additive: a token can't reuse a Tailwind name with a different value. Look for what they can't see:
 
 1. **Overlap.** Does a new component do a job an existing contract already covers, in either layer? Would a new prop on that component be enough?
-2. **Layer.** Is a new primitive really a new Base UI part or presentational element, not an arrangement of existing primitives? Is a new composite a pattern that recurs across apps, not one screen's layout? Does a composite need a look that should be a variant on the primitive instead?
-3. **API growth.** Each new prop or variant needs a reason; booleans that combine badly and one-off variants are the usual problems. A composite should expose the pattern's choices, not every prop of the primitives inside it.
-4. **Behavior.** Does a primitive use Base UI's parts as its doc's Anatomy shows, rather than re-creating focus, keyboard, or dismissal handling? Does a composite leave behavior to its primitives?
+2. **Layer.** Walk the decision table at the top of the `add-component` skill. Is a new primitive really a new Base UI part or presentational element, not an arrangement of existing primitives? Is a new composite a pattern that recurs across apps (the PR says who asked, or points to `ui-gaps.md` entries from two or more apps), not one screen's layout such as a `DeleteProjectDialog`? Is a new component only a look (a `DangerButton`) that should be a variant?
+3. **API growth.** Each new prop or variant needs a reason; booleans that combine badly and one-off variants are the usual problems. A composite should expose the pattern's choices, not forward every prop of the primitives inside it.
+4. **Behavior.** Does a primitive use Base UI's parts as its doc's Anatomy shows, rather than re-creating focus, keyboard, or dismissal handling? Does a composite stop at wiring primitives and simple state?
 5. **States.** Do the stories show what really happens with long text, no data, and a narrow screen?
 6. **Contract honesty.** Do `useWhen` and `avoidWhen` match what the component actually does? Is the example the usage you'd want copied everywhere? Are other contracts updated if this one takes over a case? A new composite usually takes over the standard case of the primitive it's built from.
+7. **Apps.** Would the change alter an app that only installs or imports the library: a new global style, a token that shadows a Tailwind name, a default the app sets? Strictness belongs in lint, not in the CSS apps import.

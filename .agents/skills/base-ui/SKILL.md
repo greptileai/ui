@@ -1,9 +1,11 @@
 ---
 name: base-ui
-description: Use when writing or changing code that imports @base-ui/react. Covers how Base UI differs from Radix and shadcn, and where the docs for the installed version are.
+description: Use when writing or changing a primitive in src/primitives/, the only code in @greptile/ui that imports @base-ui/react. Covers how Base UI differs from Radix and shadcn, and where the docs for the installed version are.
 ---
 
 # Base UI
+
+This applies to primitives (`src/primitives/`) only. Composites never touch Base UI: they import primitives, and lint rejects a Base UI import there.
 
 The installed docs are authoritative: `node_modules/@base-ui/react/docs/react/` (`components/`, `handbook/`). Read the component's doc before writing code; don't rely on memory of Radix or older Base UI versions.
 

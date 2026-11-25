@@ -6,8 +6,9 @@ This is a library: installing or importing it must not change how an app behaves
 
 ## Layers
 
-- **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives. Today: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
-- **Composites** (`src/composites/`) assemble primitives into a standard pattern. They import only primitives and other composites, never `@base-ui/react`, and add no styling: only layout classes (flex, grid, gap, spacing, sizing, alignment). If a composite needs a look no primitive offers, add a variant to the primitive. Lint enforces both. Today: ConfirmDialog.
+- **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives, never a composite. Today: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
+- **Composites** (`src/composites/`) assemble primitives into a pattern that recurs across apps. Each imports at least one primitive and never `@base-ui/react`, adds no styling (only layout classes: flex, grid, gap, spacing, sizing, alignment) and no behavior beyond wiring and simple state. If a composite needs a look no primitive offers, add a variant to the primitive. Lint and `scripts/check/components.ts` enforce the layer rules. Today: ConfirmDialog.
+- An arrangement one app or screen needs belongs in that app, not here. The `add-component` skill opens with the table for choosing.
 
 ## Rules
 
@@ -24,8 +25,8 @@ This is a library: installing or importing it must not change how an app behaves
 
 ## Skills
 
-- `add-component`: the steps for adding a primitive or composite, or a variant or prop
-- `base-ui`: how Base UI differs from Radix and shadcn, and where its docs are
+- `add-component`: whether a request is a variant, a primitive, a composite or app code, and the steps for each
+- `base-ui`: for primitives only; how Base UI differs from Radix and shadcn, and where its docs are
 - `review-ui`: what to check in a UI change
 
 ## Commands
