@@ -3,24 +3,27 @@ name: Screenshots
 # Comments on a pull request with before-and-after screenshots of every story of each component it changes, in light
 # and dark, and updates that comment on each push. Before is the base branch; after is the pull request merged into
 # it, the commit GitHub checks out for a pull request. scripts/screenshots/ decides what changed and renders it.
+#
+# Rendering installs packages and runs story code, so it gets a read-only token. Only the publish job, which installs
+# and renders nothing, can push the images and post the comment.
 on:
   pull_request:
 
 permissions:
-  contents: write # push the images to refs/ui-screenshots/pr-<number>
-  pull-requests: write # post the comment
+  contents: read
 
 concurrency:
   group: screenshots-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  screenshots:
+  render:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2 # the merge commit and its parents: the base and the pull request's head
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - name: Check out the base
@@ -42,13 +45,26 @@ jobs:
           --base "$BASE_REF at $(git rev-parse --short HEAD^1)"
           --head "this pull request at $(git rev-parse --short HEAD^2), merged into $BASE_REF"
       - uses: actions/upload-artifact@v4
-        if: steps.affected.outputs.components != ''
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+
+  publish:
+    needs: render
+    # A fork's pull request gets a read-only token: it keeps the artifact and gets no comment.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the images to refs/ui-screenshots/pr-<number>
+      pull-requests: write # post the comment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
         with:
           name: screenshots
           path: ${{ runner.temp }}/screenshots
       - name: Post them
-        # A fork's pull request gets a read-only token: it keeps the artifact and gets no comment.
-        if: github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}

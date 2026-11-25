@@ -157,6 +157,11 @@ if (import.meta.main) {
     } finally {
       await browser.close();
     }
+    // A side that couldn't build has no stories to list, so mark the other side's as failed there rather than new.
+    for (const [side, other] of [["before", "after"], ["after", "before"]] as const) {
+      const error = results.errors[side];
+      if (error) for (const id of sides[other].keys()) sides[side].set(id, Object.fromEntries(schemes.map((s) => [s, { error }])));
+    }
     for (const component of changed) {
       const names = [...sides.after.keys(), ...sides.before.keys()]
         .filter((id) => id.startsWith(`${component.name}/`))

@@ -22,9 +22,13 @@ type Row = { label: string; schemes: Scheme[] };
 const imageOf = (shot?: Shot) => (shot && "image" in shot ? shot.image : undefined);
 const shotsOf = (shots?: Shots) => Object.values(shots ?? {});
 const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
-/** Text safe inside a table cell: no HTML, no pipes, one line. */
-const cellText = (text: string) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "&#124;").replace(/\s+/g, " ");
+/**
+ * Text from a checkout (story, component and branch names, errors) made safe anywhere in the comment: one line, and
+ * everything but letters, digits, spaces and hyphens as a character reference, so it can't become markdown, HTML, a
+ * link or a table cell's end. GitHub finds mentions after decoding references, so a zero-width space follows each @.
+ */
+const text = (value: string) =>
+  value.replace(/\s+/g, " ").replace(/[^A-Za-z0-9 -]/gu, (c) => (c === "@" ? "&#64;&#8203;" : `&#${c.codePointAt(0)};`));
 
 function statusOf({ before, after }: StoryResult, schemes: readonly Scheme[]): Status {
   if ([...shotsOf(before), ...shotsOf(after)].some((shot) => "error" in shot)) return "failed";
@@ -36,7 +40,7 @@ function statusOf({ before, after }: StoryResult, schemes: readonly Scheme[]): S
 /** One row per scheme, or one for all of them when every side renders the same in each. */
 function rowsOf({ before, after }: StoryResult, schemes: readonly Scheme[]): Row[] {
   const alike = [before, after].every((shots) => {
-    if (!shots) return true;
+    if (!shots || shotsOf(shots).every((shot) => "error" in shot)) return true;
     const first = imageOf(shots[schemes[0]]);
     return first !== undefined && schemes.every((scheme) => imageOf(shots[scheme]) === first);
   });
@@ -46,8 +50,8 @@ function rowsOf({ before, after }: StoryResult, schemes: readonly Scheme[]): Row
 
 function cell(shot: Shot | undefined, alt: string, max: number, url: string): string {
   if (!shot) return "—";
-  if ("error" in shot) return `Couldn't render: ${cellText(shot.error)}`;
-  return `<img src="${url}/${shot.image}" width="${Math.min(shot.width, max)}" alt="${cellText(alt)}">`;
+  if ("error" in shot) return `Couldn't render: ${text(shot.error)}`;
+  return `<img src="${url}/${shot.image}" width="${Math.min(shot.width, max)}" alt="${text(alt)}">`;
 }
 
 function table(header: string[], rows: string[][]): string {
@@ -63,7 +67,7 @@ function compared(component: string, story: StoryResult, status: Status, schemes
     ...sides.map((side) => cell(story[side]![row.schemes[0]], `${component} ${story.name}, ${row.label}, ${side}`, max, url)),
   ]);
   const note = { different: "looks different", new: "new", removed: "removed", failed: "didn't render", same: "" }[status];
-  return `**${story.name}** · ${note}\n\n${table(["", ...sides.map(capitalize)], rows)}`;
+  return `**${text(story.name)}** · ${note}\n\n${table(["", ...sides.map(capitalize)], rows)}`;
 }
 
 /** A story that looks the same before and after: one image per scheme, side by side. */
@@ -71,10 +75,11 @@ function unchanged(component: string, story: StoryResult, schemes: readonly Sche
   const rows = rowsOf(story, schemes);
   const max = Math.floor(rowWidth / rows.length);
   const images = rows.map((row) => cell(story.after![row.schemes[0]], `${component} ${story.name}, ${row.label}`, max, url));
-  return `**${story.name}**\n\n${table(rows.map((row) => row.label), [images])}`;
+  return `**${text(story.name)}**\n\n${table(rows.map((row) => row.label), [images])}`;
 }
 
 function summaryOf(stories: { status: Status }[]): string {
+  if (!stories.length) return "no story rendered";
   const count = (status: Status) => stories.filter((s) => s.status === status).length;
   if (stories.length && count("new") === stories.length) return "new";
   if (stories.length && count("removed") === stories.length) return "removed";
@@ -93,9 +98,9 @@ function section(component: ComponentResult, schemes: readonly Scheme[], url: st
   const stories = component.stories.map((story) => ({ story, status: statusOf(story, schemes) }));
   const shown = stories.filter((s) => s.status !== "same");
   const same = stories.filter((s) => s.status === "same");
-  const parts = [`### ${name}`, `${capitalize(summaryOf(stories))}.`, ...shown.map((s) => compared(name, s.story, s.status, schemes, url))];
+  const parts = [`### ${text(name)}`, `${capitalize(summaryOf(stories))}.`, ...shown.map((s) => compared(name, s.story, s.status, schemes, url))];
   if (same.length) {
-    const summary = `${same.length} ${same.length === 1 ? "story looks" : "stories look"} the same: ${same.map((s) => s.story.name).join(", ")}`;
+    const summary = `${same.length} ${same.length === 1 ? "story looks" : "stories look"} the same: ${same.map((s) => text(s.story.name)).join(", ")}`;
     parts.push(
       compact
         ? `${summary}.`
@@ -115,12 +120,12 @@ export function report(results: Results, url: string, runUrl?: string): string {
     marker,
     "## Screenshots",
     results.components.length
-      ? `Every story of the components this pull request changes, in ${schemes.join(" and ")}. **Before** is ${results.base}; **after** is ${results.head}.`
+      ? `Every story of the components this pull request changes, in ${schemes.join(" and ")}. **Before** is ${text(results.base)}; **after** is ${text(results.head)}.`
       : "This pull request doesn't change any component.",
     ...(["before", "after"] as const).flatMap((side) =>
-      results.errors[side] ? [`> [!WARNING]\n> Couldn't render the stories ${side} this change: ${results.errors[side]}`] : [],
+      results.errors[side] ? [`> [!WARNING]\n> Couldn't render the stories ${side} this change: ${text(results.errors[side])}`] : [],
     ),
-    components.map((c) => `- **${componentName(c.name)}**: ${summaryOf(c.stories.map((s) => ({ status: statusOf(s, schemes) })))}`).join("\n"),
+    components.map((c) => `- **${text(componentName(c.name))}**: ${summaryOf(c.stories.map((s) => ({ status: statusOf(s, schemes) })))}`).join("\n"),
   ];
   const run = runUrl ? `[the workflow run](${runUrl})` : "the workflow run";
   const outro = `<sub>Rendered by ${run}. To see one story locally: \`bun run see --story <component>/<Story> --dark\`.</sub>`;

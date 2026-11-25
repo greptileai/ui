@@ -40,7 +40,13 @@ function imports(root: string, entry: string): string[] {
     if (seen.has(file)) return;
     seen.add(file);
     if (!/\.[jt]sx?$/.test(file)) return;
-    for (const { path } of transpiler.scanImports(readFileSync(file, "utf8"))) {
+    let found: { path: string }[];
+    try {
+      found = transpiler.scanImports(readFileSync(file, "utf8"));
+    } catch {
+      return; // it doesn't parse: its content still counts, and the story page reports the error
+    }
+    for (const { path } of found) {
       let resolved: string;
       try {
         resolved = Bun.resolveSync(path, dirname(file));
