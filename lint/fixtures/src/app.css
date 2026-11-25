@@ -1,0 +1,41 @@
+/* An app's main stylesheet, with the ways it can take over the theme. Each marked line must be flagged by the check it names. */
+@import "tailwindcss";
+@import "@greptile/ui/theme.css";
+@config "../tailwind.config.ts"; /* expect: config-directive */
+
+/* The app's own tokens. A variable that isn't a token, such as --header-height, is fine. */
+@theme {
+  --header-height: 3.5rem;
+  --color-brand: #7c3aed; /* expect: app-token */
+  --text-display: 3rem; /* expect: app-token */
+  --text-display--line-height: 1.1; /* expect: app-token */
+  --spacing: 0.3rem; /* expect: app-token */
+}
+
+/* A shadcn-style theme: the library's own names, so its components change. */
+@theme inline {
+  --radius-md: calc(var(--radius) - 2px); /* expect: theme-clash */
+  --color-primary: var(--primary); /* expect: theme-clash */
+  --font-sans: var(--font-geist-sans); /* expect: theme-clash */
+}
+
+@theme {
+  --color-*: initial; /* expect: theme-clash */
+}
+
+/* Outside @theme, only the library's names matter: they still restyle components through the cascade. */
+:root {
+  --radius: 0.625rem;
+  --primary: oklch(0.205 0 0);
+  --color-surface: #fafafa; /* expect: theme-clash */
+}
+
+@media (prefers-color-scheme: dark) {
+  .dark {
+    --color-ink: #fafafa; /* expect: theme-clash */
+  }
+}
+
+.card::before {
+  content: "{ --color-line: red; }";
+}

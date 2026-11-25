@@ -5,10 +5,13 @@
 // - A source file has a disable comment. oxlint can't be told to ignore them, so a single one can silence any rule.
 //   Every source file counts, wherever it lives (src/, app/, the root), except build output, node_modules, and paths
 //   git or the oxlint config ignores.
-// - In the library only: the app preset misses an escape in lint/fixtures/, or flags the clean code there.
-import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+// - In the library only: the app preset or the CSS check (css.ts) misses an escape in lint/fixtures/, or flags the clean
+//   code there.
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { checkCss } from "./css";
+import { inSkipped, listFiles } from "./files";
 
 type Diagnostic = { code: string; message: string; help?: string; filename: string; labels?: { span: { line: number } }[] };
 type Finding = { file: string; line: number; code: string; text: string };
@@ -37,22 +40,7 @@ function lint(args: string[], cwd = "."): Finding[] {
   }
 }
 
-/** Folders that hold build output or dependencies, never source. */
-const skipped = new Set(["node_modules", ".git", ".next", "dist", "build", ".see"]);
-const isSource = (path: string) => /\.[cm]?[jt]sx?$/.test(path) && !path.split("/").some((part) => skipped.has(part));
-
-/** Files under `dir`, relative to it: the ones git doesn't ignore, or every file outside a git repository. */
-function listFiles(dir: string): string[] {
-  const git = spawnSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], { cwd: dir, encoding: "utf8" });
-  if (git.status === 0) return git.stdout.split("\0").filter((path) => path && existsSync(join(dir, path)));
-  const walk = (sub: string): string[] =>
-    readdirSync(join(dir, sub), { withFileTypes: true }).flatMap((entry) => {
-      const path = sub ? `${sub}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) return skipped.has(entry.name) ? [] : walk(path);
-      return entry.isFile() ? [path] : [];
-    });
-  return walk("");
-}
+const isSource = (path: string) => /\.[cm]?[jt]sx?$/.test(path) && !inSkipped(path);
 
 /** The `ignorePatterns` of the oxlint config in `dir`, if it parses (full-line comments are allowed). */
 function oxlintIgnores(dir: string): string[] {
@@ -126,7 +114,7 @@ for (const found of disableComments(".")) {
   );
 }
 
-// 3. In the library: the app preset catches every known escape and accepts the clean code.
+// 3. In the library: the app preset and the CSS check catch every known escape and accept the clean code.
 const fixtures = join(import.meta.dir, "fixtures");
 const inLibrary = existsSync(fixtures) && realpathSync(resolve(import.meta.dir, "..")) === realpathSync(process.cwd());
 const expectedLines = new Set<string>();
@@ -135,14 +123,15 @@ if (inLibrary) {
     // Run from the fixtures folder, as an app runs from its root: the Tailwind entry point resolves from the working directory.
     ...lint(["-c", "oxlintrc.json", "."], fixtures),
     ...disableComments(fixtures),
+    ...checkCss(fixtures).findings.map((found) => ({ ...found, text: found.name ?? found.code })),
   ];
   const at = (file: string, line: number) => findings.filter((found) => found.file === file && found.line === line);
 
-  for (const file of sourceFiles(fixtures)) {
+  for (const file of [...sourceFiles(fixtures), ...listFiles(fixtures).filter((path) => path.endsWith(".css"))]) {
     readFileSync(join(fixtures, file), "utf8")
       .split("\n")
       .forEach((text, index) => {
-        const expect = /\bexpect:\s*([\w\-, ]+)$/.exec(text.trim());
+        const expect = /\bexpect:\s*([\w\-, ]+?)\s*(?:\*\/)?$/.exec(text.trim());
         if (!expect) return;
         expectedLines.add(`${file}:${index + 1}`);
         const got = at(file, index + 1);
@@ -168,6 +157,6 @@ if (failures.length) {
 }
 console.log(
   inLibrary
-    ? `lint canary: token rules are active, no source file has a disable comment, and the app preset flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
+    ? `lint canary: token rules are active, no source file has a disable comment, and the app preset and the CSS check flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
     : "lint canary: token rules are active and no source file has a disable comment",
 );

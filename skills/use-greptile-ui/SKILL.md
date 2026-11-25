@@ -14,10 +14,11 @@ description: Use when building or changing UI in an app that depends on @greptil
    - `className` is a string, a template, `cx`/`cn`/`clsx` of those, or a lookup into a `*Classes` object of strings.
    - `style` may set only CSS variables, such as `style={{ "--progress": "40%" }}`.
    - Use the library's controls, not a bare `<input>`, `<select>`, `<textarea>` or `<dialog>`. `<input type="hidden">` is fine anywhere.
+   - Don't define tokens. The theme is `@greptile/ui/theme.css`: the app's CSS doesn't set its token names (`--color-primary`, `--radius-md`, `--font-sans`), which would restyle the components, or add tokens of its own (`--color-brand` in `@theme`, a `tailwind.config.*`, `@config`). `ui:check` fails on all of these. A missing token is a request to the library: record it in `ui-gaps.md`.
 7. **When the library can't do it** (no component for the job, or one lacks a variant you need):
    - Build the smallest version you need in the app's stand-in folder: `src/ui-local/<name>.tsx`, or `ui-local/<name>.tsx` at the root in an app without `src/` (a Next.js app with `app/` at the root). It's the only place the app may import `@base-ui/react` or render `<input type="file">`; token classes still apply.
    - Add an entry to `ui-gaps.md` that names the file by its full path, such as `src/ui-local/toast.tsx`: what it does, where it's used, which components you ruled out and why, and the library component it should become.
-   - Record compromises too: if a library limit made you change what the user asked for, add that to `ui-gaps.md`.
+   - Record compromises too: if a library limit made you change what the user asked for, or a token you needed is missing, add that to `ui-gaps.md`.
 8. **Look at it.** With the app running (`bun run dev`), run `bun run ui:see`: it opens the app in a headless browser and saves a screenshot to `.see/`. Pass `--url` for another address or page (or `--dist <dir>` to serve an SPA's existing build), `--click "<button text>"` (repeatable) to open menus, dialogs, or panels first, and `--mobile` for a phone-width view. Open the screenshot with your Read tool and fix anything that looks wrong: spacing, alignment, clipped text, missing states. Fix any serious accessibility problems it lists.
 9. **Don't switch checks off.** `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck` and `@ts-expect-error` comments fail `ui:check`, in any source file. Fix the cause, or record the gap.
 10. Run `bun run ui:check` and the app's own checks before you finish. They must pass.

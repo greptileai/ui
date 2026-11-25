@@ -2,13 +2,14 @@
 // The `greptile-ui` command, run from an app's directory (in a monorepo, the app's package).
 //
 //   greptile-ui init [--greptile] [--dry-run]   set the app up: agent docs, lint, gap register, scripts, skill
-//   greptile-ui check                           lint canary, oxlint, gap register (the app's `ui:check`)
+//   greptile-ui check                           lint canary, the app's CSS, oxlint, gap register (the app's `ui:check`)
 //   greptile-ui see [options]                   screenshot and check the app (see tools/see.ts)
 //
 // The tooling these need is optional for apps that only use the components; init installs it.
 import { spawnSync } from "node:child_process";
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { checkCss, describe } from "../lint/css";
 
 const library = resolve(import.meta.dir, "..");
 const [command, ...rest] = process.argv.slice(2);
@@ -44,6 +45,7 @@ if (command === "see") process.exit(run(["bun", join(library, "tools/see.ts"), .
 if (command === "check") {
   for (const step of [
     ["bun", join(library, "lint/canary.ts")],
+    ["bun", join(library, "lint/css.ts")],
     ["bun", "--bun", "oxlint"],
     ["bun", join(library, "lint/gaps.ts")],
   ]) {
@@ -273,27 +275,6 @@ function installTooling() {
   note("installed", specs.join(" "), `(${install.slice(0, 2).join(" ")})`);
 }
 
-/** Stylesheets that import the library's CSS (`theme.css`), or the retired `tailwind.css`; init can't know which file is the app's main one. */
-function cssImports(): { current: string[]; retired: string[] } {
-  const found = { current: [] as string[], retired: [] as string[] };
-  const scan = (dir: string, depth: number) => {
-    if (!existsSync(dir)) return;
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
-      const path = join(dir, entry.name);
-      if (entry.isDirectory()) {
-        if (depth > 0) scan(path, depth - 1);
-      } else if (entry.name.endsWith(".css")) {
-        const css = readFileSync(path, "utf8");
-        if (css.includes("@greptile/ui/theme.css")) found.current.push(relative(app, path));
-        if (css.includes("@greptile/ui/tailwind.css")) found.retired.push(relative(app, path));
-      }
-    }
-  };
-  scan(app, 4);
-  return found;
-}
-
 agentsMd();
 claudeMd();
 oxlintrc();
@@ -307,11 +288,12 @@ installTooling();
 console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, library at ${lib}`);
 console.log(report.join("\n"));
 const next = ["npx playwright install chromium   (once per machine, for ui:see)"];
-const css = cssImports();
+// The app's CSS, checked as `ui:check` checks it: here only a warning. It also shows which stylesheets import the theme.
+const css = checkCss(app);
 for (const file of css.retired) {
   next.unshift(`In ${file}, replace @import "@greptile/ui/tailwind.css"; with @import "tailwindcss"; then @import "@greptile/ui/theme.css"; (the old file is gone)`);
 }
-if (!css.current.length && !css.retired.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
+if (!css.imports.length && !css.retired.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
 // The preset's lint plugin is TypeScript, which Node won't load from node_modules: oxlint has to run under Bun.
 const appScripts = (parseJson(read("package.json") ?? "")?.scripts ?? {}) as Record<string, string>;
 for (const [name, script] of Object.entries(appScripts)) {
@@ -320,3 +302,6 @@ for (const [name, script] of Object.entries(appScripts)) {
   }
 }
 console.log(`\nNext:\n${next.map((step) => `  - ${step}`).join("\n")}`);
+if (css.findings.length) {
+  console.log(`\nWarning: \`ui:check\` fails on the app's CSS until these are fixed:\n${describe(css.findings).map((message) => `  - ${message}`).join("\n")}`);
+}

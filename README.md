@@ -33,19 +33,20 @@ The app needs React 19 and Tailwind CSS v4.
    - `ui:check` and `ui:see` scripts, and their tooling as devDependencies
    - the `use-greptile-ui` skill, linked into `.claude/skills/` and `.agents/skills/`
 
-   `--greptile` also merges review rules into `.greptile/config.json`; `--dry-run` only prints what it would do.
+   It warns when the app's CSS defines one of the theme's token names, naming the file and the variables: the app's definition would restyle the components. `--greptile` also merges review rules into `.greptile/config.json`; `--dry-run` only prints what it would do.
 
 4. Once per machine, for `ui:see`: `npx playwright install chromium`.
 
 ### Checks
 
-`bun run ui:check` runs the lint canary, oxlint with the app preset, and the gap check. It fails on:
+`bun run ui:check` runs the lint canary, the CSS check, oxlint with the app preset, and the gap check. It fails on:
 
 - a class that isn't a token (`src/theme.css`), an arbitrary value, `!`, `*:`, decoration or a timing class
 - a `className` lint can't read, or a `style` that sets more than CSS variables
 - a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside the stand-in folder
 - a lint or type disable comment in any source file
 - a stand-in that `ui-gaps.md` doesn't name
+- CSS that defines one of the theme's token names, or tokens of the app's own in an `@theme` block, a `tailwind.config.*` file or an `@config` directive
 
 Lint's Tailwind entry point, `lint/strict.css`, has only the tokens, so it flags `bg-blue-500` though the class still works at runtime. oxlint must run under Bun (`bun --bun oxlint`) to load the preset's TypeScript plugin.
 
@@ -61,7 +62,7 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin and the canary; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 
