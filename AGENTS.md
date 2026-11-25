@@ -13,6 +13,7 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 ## Rules
 
 - Raw values (colors, sizes, shadows, timing, fonts) exist only in `src/theme.css`, written by hand, each token with a short comment on what it's for. Components use the classes Tailwind makes from them. No arbitrary values.
+- When a primitive needs a color for a role or state the theme doesn't cover, add a semantic color token to `src/theme.css` using an approved Greptile palette step. Reuse an existing token when it represents the same role.
 - `src/theme.css` sets every token explicitly, including names Tailwind's default theme also has (`p-4`, `rounded-md`, `max-w-sm`); nothing is left to Tailwind's defaults. Sizes that scale with the root font are rem: text, spacing, radius, widths, breakpoints. Hairlines and shadow offsets may be px.
 - `lint/strict.css` is Tailwind's preflight and utilities without its default theme, then `src/theme.css`. Lint uses it, so a class that isn't a token fails though Tailwind's defaults still work at runtime.
 - Components inherit the theme's font from the page. A transition states its timing: `transition ease-standard duration-standard`.

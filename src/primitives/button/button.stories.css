@@ -1,0 +1,8 @@
+[data-button-preview="dark"] {
+  background-color: #171717;
+  color: #eeeeee;
+}
+
+[data-button-preview="black"] {
+  background-color: #000000; /* Backdrop of the Figma dark pastel study */
+}

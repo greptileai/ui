@@ -36,6 +36,12 @@
   font-display: swap;
 }
 
+@layer base {
+  :where(:root) {
+    color-scheme: light;
+  }
+}
+
 @theme {
   /*
    * Color: bg-*, text-*, border-*, ring-*. Everyday surfaces and actions are neutral; color carries meaning, and the
@@ -51,19 +57,40 @@
   --color-primary: #2a2a2a; /* The one primary action on a surface (neutral 900) */
   --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
   --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
+  --color-primary-label: color-mix(in srgb, var(--color-on-primary) 96%, var(--color-ink)); /* Soft white for charcoal buttons */
   --color-danger: #ba2b35; /* Destructive actions and errors (Bloom red 600) */
   --color-danger-hover: #a0011f; /* Hovered destructive action (Bloom red 700) */
   --color-on-danger: #fefefe; /* Text on danger (neutral 50) */
   --color-danger-subtle: #ffe8e7; /* Background of an error message (Bloom red 100) */
   --color-scrim: #2a2a2a66; /* Backdrop behind dialogs and drawers (neutral 900 at 40%) */
-  --color-success: #004a2e; /* Success text and icons (Greptile green 800) */
+  --color-greptile-green-800: #004a2e; /* Shared Greptile Green 800 palette step */
+  --color-success: var(--color-greptile-green-800); /* Success text and icons */
   --color-success-subtle: #cafce0; /* Background of a success message (Greptile green 100) */
   --color-warning: #4b3b00; /* Warning text and icons (Warm yellow 800) */
   --color-warning-subtle: #fdeec0; /* Background of a warning message (Warm yellow 100) */
-  --color-info: #14269f; /* Informational text and icons (Pond blue 800) */
+  --color-pond-800: #14269f; /* Shared Pond Blue 800 palette step */
+  --color-info: var(--color-pond-800); /* Informational text and icons */
   --color-info-subtle: #e7eeff; /* Background of an informational message (Pond blue 100) */
   --color-accent: #611562; /* Expressive accent text and icons, used sparingly (Axolotl lilac 800) */
   --color-accent-subtle: #ffcffe; /* Background of an expressive accent (Axolotl lilac 200) */
+  --color-accent-pressed: #ef9def; /* Hovered and pressed lilac actions (Axolotl lilac 300) */
+
+  /* Pastel action fills. Keep everyday actions neutral and reserve Warm Yellow for warnings. */
+  --color-greptile-green-tint: #28e99f; /* Greptile Green action tint (Greptile Green 300) */
+  --color-greptile-green-pressed: #00b97c; /* Hovered and pressed green tint (Greptile Green 400) */
+  --color-greptile-green-ink: var(--color-greptile-green-800); /* Greptile Green action label */
+  --color-seafoam-subtle: #c5ffd6; /* Seafoam action fill (Seafoam 100, Lichen) */
+  --color-seafoam-pressed: #b0e9c1; /* Hovered and pressed seafoam actions (Seafoam 200) */
+  --color-seafoam-ink: #104929; /* Seafoam action label (Seafoam 800) */
+  --color-pollen-subtle: #ecffa3; /* Pollen action fill (Pollen Yellow 100) */
+  --color-pollen-pressed: #d2e489; /* Hovered and pressed pollen actions (Pollen Yellow 200) */
+  --color-pollen-ink: #394300; /* Pollen action label (Pollen Yellow 800) */
+  --color-pond-tint: #5882ff; /* Hue for pastel pond surfaces (Pond Blue 500) */
+  --color-pond-pressed: #385bd5; /* Hovered and pressed pond tint (Pond Blue 600) */
+  --color-pond-ink: var(--color-pond-800); /* Pond action label */
+  --color-lavender-tint: #756cf5; /* Hue for pastel lavender surfaces (Lavender 500) */
+  --color-lavender-pressed: #5d4fd5; /* Hovered and pressed lavender tint (Lavender 600) */
+  --color-lavender-ink: #37139f; /* Lavender action label (Lavender 800) */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -81,11 +108,14 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-control-glyph: 0.875rem; /* 14px: compact control icon */
+  --spacing-control-compact: 1.625rem; /* 26px: compact filled and ghost controls */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
   --radius-md: 0.375rem; /* 6px: buttons, inputs */
   --radius-lg: 0.5rem; /* 8px: dialogs, cards */
+  --radius-control-compact: 0.40625rem; /* 6.5px: compact Studio buttons */
 
   /* Width: max-w-*, w-*. */
   --container-3xs: 16rem; /* 256px: tooltips, menus */
@@ -102,6 +132,8 @@
   /* Text size: text-* sets the size and its line height together. Line heights land on even pixels. */
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
+  --text-control-compact: 0.6875rem; /* 11px on 16px: compact Studio button labels */
+  --text-control-compact--line-height: calc(16 / 11);
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
   --text-body--line-height: calc(20 / 14);
   --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
@@ -150,22 +182,129 @@
     0px 1px 3px color-mix(in srgb, var(--color-ink) 3.5%, transparent),
     0px 7px 22px color-mix(in srgb, var(--color-ink) 4.5%, transparent);
 
-  /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
-  --transition-duration-standard: 180ms; /* Every transition's duration */
-  --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
-  --default-transition-duration: var(--transition-duration-standard); /* Likewise */
-}
-
-/* Pair with a semantic background color. The linear sheen leaves the base fill visible through the middle. */
-@utility surface-control {
-  @apply shadow-surface-control;
-  background-image: linear-gradient(
+  /* Neutral sheen layered over a semantic fill. */
+  --background-image-control-sheen: linear-gradient(
     180deg,
     color-mix(in srgb, var(--color-surface) 18%, transparent),
     transparent 45%,
     color-mix(in srgb, var(--color-surface) 4.5%, transparent)
   );
+
+  /* Primary control: translucent charcoal lets the underlying surface show through. */
+  --background-image-primary-surface: linear-gradient(
+    180deg,
+    rgb(from var(--color-primary) r g b / 94%),
+    rgb(from var(--color-primary) r g b / 87%)
+  );
+  --background-image-primary-surface-hover: linear-gradient(
+    180deg,
+    rgb(from var(--color-primary-hover) r g b / 94%),
+    rgb(from var(--color-primary-hover) r g b / 87%)
+  );
+  --inset-shadow-primary-rim: inset 0px 0px 0px 0.5px color-mix(in srgb, var(--color-surface) 5.5%, transparent); /* Optical edge on charcoal */
+
+  /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
+  --transition-duration-standard: 180ms; /* Every transition's duration */
+  --animate-control-spin: control-spin 800ms linear infinite; /* Loading indicator for a control */
+
+  @keyframes control-spin {
+    to { transform: rotate(1turn); }
+  }
+  --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
+  --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@theme inline {
+  /* Button roles follow the surrounding color scheme. */
+  --color-button-ink: light-dark(var(--color-ink), #eeeeee);
+  --color-button-muted: light-dark(var(--color-surface-muted), var(--color-primary));
+  --color-button-pressed: light-dark(var(--color-surface-pressed), var(--color-primary-hover));
+  --color-button-focus: light-dark(var(--color-focus), #9d9d9d);
+  --color-button-secondary: light-dark(
+    color-mix(in srgb, var(--color-surface-muted) 99%, var(--color-ink)),
+    color-mix(in srgb, var(--color-primary) 47%, var(--color-primary-hover))
+  );
+  --color-button-secondary-ink: light-dark(color-mix(in srgb, var(--color-ink) 97%, var(--color-surface-muted)), #eeeeee);
+  --color-button-danger: light-dark(var(--color-danger-subtle), color-mix(in srgb, #4d0009 94%, var(--color-danger)));
+  --color-button-danger-ink: light-dark(#770014, #ffcac7);
+  --color-button-danger-hover: light-dark(var(--color-danger-hover), var(--color-danger-subtle));
+
+  /* Dark controls use a fixed light highlight and a short, darker shadow. */
+  --shadow-button-control:
+    inset 0px 1px 1px color-mix(in srgb, light-dark(var(--color-surface), var(--color-on-primary)) 16%, transparent),
+    inset 0px -1px 1px color-mix(in srgb, light-dark(var(--color-ink), #0d0d0d) 10%, transparent),
+    0px 2px 6px color-mix(in srgb, light-dark(var(--color-ink), #0d0d0d) 11%, transparent);
+
+  /* Light Danger uses a sheen and warm lift. Dark Danger uses a thin edge and even glow. */
+  --shadow-button-danger:
+    inset 0px 1px 1px light-dark(color-mix(in srgb, var(--color-surface) 44%, transparent), transparent),
+    0px 1px 2px light-dark(color-mix(in srgb, var(--color-ink) 6%, transparent), transparent),
+    0px 4px 12px light-dark(color-mix(in srgb, var(--color-danger) 15%, transparent), transparent),
+    inset 0px 0px 0px 0.65px light-dark(transparent, color-mix(in srgb, var(--color-danger) 25%, transparent)),
+    0px 0px 6px light-dark(transparent, color-mix(in srgb, var(--color-danger) 9%, transparent));
+
+  /* Pastel controls: inside stroke, inner highlight, and three shadows, tinted per element. */
+  --shadow-surface-tinted:
+    inset 0px 0px 0px 0.65px light-dark(rgb(from var(--surface-tint) r g b / 22%), rgb(from var(--surface-tint) r g b / 20%)),
+    inset 0px 1px 1px color-mix(in srgb, var(--color-on-primary) 34%, transparent),
+    0px 1px 4px light-dark(rgb(from var(--surface-tint) r g b / 14%), rgb(from var(--surface-tint) r g b / 7.7%)),
+    0px 2px 9px light-dark(rgb(from var(--surface-tint) r g b / 12%), rgb(from var(--surface-tint) r g b / 6.6%)),
+    0px 3px 18px 0.5px light-dark(rgb(from var(--surface-tint) r g b / 4.5%), rgb(from var(--surface-tint) r g b / 2.475%));
+}
+
+/* Compact Studio type uses the same DM Sans optical size as the Figma labels. */
+@utility control-label-compact {
+  font-variation-settings: "opsz" 14;
+}
+
+/* Supply a readable fallback when the translucent gradient cannot render. */
+@utility surface-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+
+  @supports (color: rgb(from currentColor r g b)) {
+    background-color: transparent;
+    color: var(--color-primary-label);
+  }
+}
+
+/* Pair with a semantic background color. The linear sheen leaves the base fill visible through the middle. */
+@utility surface-control {
+  @apply shadow-surface-control;
+  background-image: var(--background-image-control-sheen);
+}
+
+/* Use over the soft destructive fill. */
+@utility surface-danger {
+  @apply shadow-button-danger;
+  background-image: linear-gradient(
+    180deg,
+    light-dark(color-mix(in srgb, var(--color-surface) 18%, transparent), transparent),
+    transparent 45%,
+    light-dark(color-mix(in srgb, var(--color-surface) 4.5%, transparent), transparent)
+  );
+}
+
+/* Select the tint from the theme so the fill, outline, and shadows share a hue. */
+@utility surface-tint-* {
+  --surface-tint: --value(--color-*);
+}
+
+@utility surface-ink-* {
+  --surface-tint-ink: --value(--color-*);
+}
+
+@utility surface-tinted {
+  @apply shadow-surface-tinted;
+  /* CSS clips outer shadows at the border box. Carry their combined tint through the translucent face. */
+  background-color: light-dark(rgb(from var(--surface-tint) r g b / 24%), rgb(from var(--surface-tint) r g b / 28%));
+  background-image: linear-gradient(
+    180deg,
+    light-dark(rgb(from var(--surface-tint) r g b / 20%), rgb(from var(--surface-tint) r g b / 14%)),
+    light-dark(rgb(from var(--surface-tint) r g b / 9%), rgb(from var(--surface-tint) r g b / 5%))
+  );
+  color: light-dark(var(--surface-tint-ink, var(--color-ink)), color-mix(in srgb, var(--surface-tint) 55%, var(--color-on-primary)));
 }
 
 /* A rim and soft lift for icon controls, cards, chips, and panels with solid fills. */
