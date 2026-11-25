@@ -1,9 +1,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["bun"],
+    "types": ["bun", "vite/client"],
     "lib": ["ES2022", "DOM"]
   },
-  "include": ["tools", "lint", "scripts"],
+  "include": ["tools", "lint", "scripts", "catalog"],
   "exclude": ["lint/fixtures"]
 }

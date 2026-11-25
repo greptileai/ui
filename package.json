@@ -21,6 +21,7 @@
     "DESIGN.md"
   ],
   "scripts": {
+    "catalog": "vite --config catalog/vite.config.ts",
     "generate": "bun scripts/generate.ts",
     "see": "bun tools/see.ts",
     "lint": "bun --bun oxlint",
