@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Field from "../field/field";
 import * as Select from "./select";
+import { EnvironmentField } from "./select.example";
 
 const roles = [
   { value: "viewer", label: "Viewer" },
@@ -135,3 +136,10 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+function IconExample() {
+  const [value, setValue] = useState<string | null>("development");
+  return <div className="max-w-sm"><EnvironmentField value={value} onValueChange={setValue} /></div>;
+}
+
+export const WithIcons: Story = { render: () => <IconExample /> };
