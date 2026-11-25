@@ -3,10 +3,10 @@ import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Tooltip, type TooltipProps } from "./tooltip";
 
-function Example({ content }: Pick<TooltipProps, "content">) {
+function Example({ content, defaultOpen = true }: Pick<TooltipProps, "content" | "defaultOpen">) {
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <Tooltip content={content} defaultOpen>
+      <Tooltip content={content} defaultOpen={defaultOpen}>
         <Button variant="ghost" size="sm">
           Share
         </Button>
@@ -52,3 +52,5 @@ export const Studio: Story = {
 };
 
 export const StudioDark: Story = { render: () => <StudioPanel dark /> };
+
+export const Hover: Story = { render: () => <Example content="Copies a link to this project" defaultOpen={false} /> };
