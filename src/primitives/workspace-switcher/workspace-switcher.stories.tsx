@@ -1,14 +1,17 @@
+import { UserIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 
-const options = [{ id: "studio", name: "Greptile Studio", detail: "12 teammates" }, { id: "personal", name: "Personal workspace" }];
+const options = [{ id: "studio", name: "Greptile Studio", detail: "12 teammates" }, { id: "personal", name: "Personal workspace", avatar: <UserIcon className="size-4" /> }];
 
 function Example({ dark = false, open = true, long = false }: { dark?: boolean; open?: boolean; long?: boolean }) {
   const [value, setValue] = useState("studio");
+  const [createRequested, setCreateRequested] = useState(false);
   return (
     <section data-field-preview={dark ? "Dark" : "Light"} className={dark ? "min-h-screen p-4 scheme-dark" : "min-h-screen p-4 scheme-light"}>
-      <WorkspaceSwitcher options={long ? [...options, { id: "infra", name: "Shared infrastructure and developer productivity workspace" }] : options} value={value} onValueChange={setValue} onCreate={() => setValue("personal")} defaultOpen={open} />
+      <WorkspaceSwitcher options={long ? [...options, { id: "infra", name: "Shared infrastructure and developer productivity workspace" }] : options} value={value} onValueChange={setValue} onCreate={() => setCreateRequested(true)} defaultOpen={open} />
+      {createRequested && <output className="mt-2 block text-field-message text-field-muted">Create workspace requested</output>}
     </section>
   );
 }
