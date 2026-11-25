@@ -33,5 +33,5 @@ export function Root({ name, initials, src, variant = "person", ...props }: Avat
 }
 
 export function Group({ children }: { children: ReactNode }) {
-  return <div className="inline-flex -space-x-2 rtl:space-x-reverse">{children}</div>;
+  return <div className="isolate inline-flex -space-x-2 *:relative *:shadow-raised *:ring-2 *:ring-field-surface rtl:space-x-reverse">{children}</div>;
 }
