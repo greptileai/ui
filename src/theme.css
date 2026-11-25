@@ -190,3 +190,37 @@
 @utility surface-raised {
   @apply shadow-surface-raised;
 }
+
+@theme static {
+  --color-seafoam-100: #c5ffd6; /* Lichen */
+  --color-green-300: #28e99f; /* Greptile Green */
+  --color-pollen-100: #ecffa3; /* Pollen Yellow */
+  --color-bloom-400: #ff6d6d; /* Bloom Red */
+  --color-lilac-300: #ef9def; /* Axolotl Lilac */
+  --color-pond-400: #7097ff; /* Pond Blue */
+
+  /* Each effect can be combined independently with a semantic surface color. */
+  --background-image-spectrum: linear-gradient(
+    90deg,
+    var(--color-seafoam-100),
+    var(--color-green-300) 26%,
+    var(--color-pollen-100) 47%,
+    var(--color-bloom-400) 64%,
+    var(--color-lilac-300) 82%,
+    var(--color-pond-400)
+  );
+  --shadow-emitted-lift:
+    0 2px 6px color-mix(in srgb, var(--color-ink) 5%, transparent),
+    0 14px 32px color-mix(in srgb, var(--color-success) 8%, transparent);
+  --inset-shadow-emitted-rim:
+    inset 0 1px 1px color-mix(in srgb, var(--color-surface) 26%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+
+@theme inline {
+  /* Localized emitted light layered over a neutral fill. */
+  --background-image-emitted-light:
+    radial-gradient(ellipse at 20% 105%, light-dark(color-mix(in srgb, var(--color-green-300) 16%, transparent), color-mix(in srgb, var(--color-green-300) 25%, transparent)), transparent 47%),
+    radial-gradient(ellipse at 80% 115%, light-dark(color-mix(in srgb, var(--color-lilac-300) 17%, transparent), color-mix(in srgb, var(--color-lilac-300) 22%, transparent)), transparent 45%),
+    radial-gradient(ellipse at 62% 28%, light-dark(color-mix(in srgb, var(--color-pollen-100) 16%, transparent), color-mix(in srgb, var(--color-pollen-100) 8%, transparent)), transparent 47%);
+}

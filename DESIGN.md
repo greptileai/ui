@@ -21,3 +21,5 @@ Use `transition-control-colors` for selection fills, borders, and text. Use `tra
 Use `motion-safe:animate-control-exit` for a short fade and scale before removing a compact control.
 
 Use `transition-progress-fill` for measured progress and `motion-safe:animate-progress-pending` for indeterminate progress.
+
+Use `bg-spectrum` for a continuous multi-color accent and `bg-emitted-light` for the softer wash over a neutral surface. Apply `shadow-emitted-lift` and `inset-shadow-emitted-rim` independently for outer lift and an inner edge. Use `surface-raised` for ordinary raised cards.
