@@ -29,10 +29,12 @@ The theme replaces Tailwind's defaults. Translate what you'd usually write:
 
 | Tailwind habit | Token |
 | --- | --- |
-| `text-xs` | `text-caption` (13px) |
+| `text-xs` | `text-caption` (12px) |
 | `text-sm`, or `text-base` for body text | `text-body` (14px) |
-| `text-base` or `text-lg` for a dialog or section title | `text-title` (16px) |
-| `text-xl`, `text-2xl` and up | `text-heading` (20px) |
+| `text-base` or `text-lg` for body copy or a dialog or section title | `text-title` (16px) |
+| `text-xl` | `text-h3` for a subsection heading, otherwise `text-heading` (20px) |
+| `text-2xl` | `text-h2` (24px) |
+| `text-3xl` and up | `text-h1` (32px) |
 | `font-normal`, `font-light` | `font-regular` |
 | `font-bold`, `font-extrabold` | `font-semibold` |
 | `text-gray-700` to `-950`, `text-black` | `text-ink` |

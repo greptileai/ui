@@ -62,7 +62,7 @@
           },
           {
             "pattern": "^(?:.*:)?text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:/[^:]*)?$",
-            "message": "Tailwind's text sizes aren't tokens. Use text-caption (13px, metadata and captions) for text-xs; text-body (14px, body text and controls) for text-sm or text-base; text-title (16px, dialog and section titles) for text-base or text-lg; text-heading (20px, page titles) for text-xl and up."
+            "message": "Tailwind's text sizes aren't tokens. Use text-caption (12px, compact controls, metadata and captions) for text-xs; text-body (14px, body text and controls) for text-sm or text-base; text-title (16px, body copy, dialog and section titles) for text-base or text-lg; text-h3 (20px, subsection headings) or text-heading (20px, large text) for text-xl; text-h2 (24px, section headings) for text-2xl; text-h1 (32px, page headings) for text-3xl and up."
           },
           {
             "pattern": "^(?:.*:)?font-(?:thin|extralight|light|normal|bold|extrabold|black)$",
