@@ -34,7 +34,7 @@ On this repo, Haiku matched Opus at about a thirteenth of the cost (about 3¢ ag
 
 ## Using it in an app
 
-1. **Install.** `bun add github:greptileai/ui` (the repo is private, so your git credentials need access). You also need `react`, `react-dom`, `tailwindcss` v4, `eslint` and `typescript-eslint`.
+1. **Install.** `bun add github:greptileai/ui` (the repo is private, so your git credentials need access). You also need `react`, `react-dom`, `tailwindcss` v4 and `oxlint`.
 2. **CSS.** In the app's main stylesheet:
    ```css
    @import "@greptile/ui/tailwind.css";
@@ -42,9 +42,11 @@ On this repo, Haiku matched Opus at about a thirteenth of the cost (about 3¢ ag
    ```
 3. **Agent setup.** Copy the starter files, then link the skill so it stays in step with the installed version:
    ```sh
-   cp node_modules/@greptile/ui/app-kit/{AGENTS.md,CLAUDE.md,eslint.config.js,ui-gaps.md} .
+   cp node_modules/@greptile/ui/app-kit/{AGENTS.md,CLAUDE.md,ui-gaps.md} .
+   cp node_modules/@greptile/ui/app-kit/oxlintrc.json .oxlintrc.json
    mkdir -p .claude/skills && ln -s ../../node_modules/@greptile/ui/skills/use-greptile-ui .claude/skills/use-greptile-ui
    ```
+   `.oxlintrc.json` extends the library's lint preset but keeps the Tailwind settings itself, because oxlint doesn't pass `settings` through `extends`. Oxlint runs the Tailwind plugin through its JS-plugin support, which is still alpha. If those rules ever stop running, the lint canary in `check` fails.
    For Greptile reviews, copy the app rules into the app's `.greptile/`. In a monorepo, use the app's own directory so they apply only to it. If a `.greptile/config.json` already exists there, merge the `rules` and `context` entries instead:
    ```sh
    mkdir -p .greptile && cp node_modules/@greptile/ui/app-kit/greptile/config.json .greptile/config.json
@@ -91,7 +93,7 @@ DESIGN.md                 design intent + generated token tables
 tokens/*.tokens.json      W3C design tokens: the only place raw values exist
 src/components/<name>/    <name>.tsx · <name>.contract.ts · <name>.stories.tsx
 src/part.ts               the styling policy: parts don't accept className or style
-eslint/                   token + behavior rules, the app preset, lint canary, gap check
+lint/                     oxlint rules (shared, library, app preset, a small custom plugin), lint canary, gap check
 tools/see.js              renders the app or a story: screenshot, accessibility, console errors
 skills/use-greptile-ui/          shipped skill for agents in apps (components.md is generated)
 .agents/skills/           skills for agents working on this library

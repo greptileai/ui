@@ -7,12 +7,12 @@
     ".": "./src/index.ts",
     "./tailwind.css": "./src/tailwind.css",
     "./theme.css": "./src/theme.css",
-    "./eslint": "./eslint/app.js"
+    "./lint/app.json": "./lint/app.json"
   },
   "files": [
     "src",
     "app-kit",
-    "eslint",
+    "lint",
     "tools",
     "skills",
     "DESIGN.md",
@@ -21,7 +21,8 @@
   "scripts": {
     "generate": "bun scripts/generate.ts",
     "see": "node tools/see.js",
-    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && node eslint/canary.js && eslint . && tsc --noEmit"
+    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && node lint/canary.js && oxlint && tsc --noEmit",
+    "lint": "oxlint"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",
@@ -32,20 +33,19 @@
   "peerDependencies": {
     "react": ">=19",
     "tailwindcss": ">=4.1",
-    "eslint": ">=9"
+    "oxlint": ">=1.95"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4",
+    "@tailwindcss/vite": "4",
     "@types/react": "19",
     "@types/react-dom": "19",
-    "eslint": "^10.15.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "1.95.0",
     "react": "19",
     "react-dom": "19",
     "tailwindcss": "4",
     "typescript": "5.9",
-    "typescript-eslint": "^8.74.0",
-    "vite": "^8.3.8",
-    "@vitejs/plugin-react": "^6.3.0",
-    "@tailwindcss/vite": "4"
+    "vite": "^8.3.8"
   }
 }

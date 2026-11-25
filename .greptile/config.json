@@ -34,8 +34,8 @@
     },
     {
       "id": "agent-docs-in-step",
-      "rule": "When a rule changes (eslint/, src/part.ts, src/contract.ts, scripts/check/, app-kit/), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, and app-kit/AGENTS.md. Flag a PR that leaves agents being told something the checks now contradict.",
-      "scope": ["eslint/**", "src/part.ts", "src/contract.ts", "scripts/check/**", "app-kit/**", "AGENTS.md", ".agents/**", "skills/**"],
+      "rule": "When a rule changes (lint/, src/part.ts, src/contract.ts, scripts/check/, app-kit/), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, and app-kit/AGENTS.md. Flag a PR that leaves agents being told something the checks now contradict.",
+      "scope": ["lint/**", "src/part.ts", "src/contract.ts", "scripts/check/**", "app-kit/**", "AGENTS.md", ".agents/**", "skills/**"],
       "severity": "medium"
     }
   ]

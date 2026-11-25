@@ -1,4 +1,5 @@
 {
   "see": "node node_modules/@greptile/ui/tools/see.js",
-  "check": "node node_modules/@greptile/ui/eslint/canary.js && eslint . && tsc --noEmit && vite build && node node_modules/@greptile/ui/tools/see.js --no-build --strict && node node_modules/@greptile/ui/eslint/gaps.js"
+  "lint": "oxlint",
+  "check": "node node_modules/@greptile/ui/lint/canary.js && oxlint && tsc --noEmit && vite build && node node_modules/@greptile/ui/tools/see.js --no-build --strict && node node_modules/@greptile/ui/lint/gaps.js"
 }

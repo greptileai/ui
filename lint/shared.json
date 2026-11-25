@@ -1,0 +1,22 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["eslint-plugin-better-tailwindcss", { "name": "greptile-ui", "specifier": "./plugin.js" }],
+  "rules": {
+    "better-tailwindcss/no-unknown-classes": "error",
+    "better-tailwindcss/no-conflicting-classes": "error",
+    "greptile-ui/no-raw-colors": "error",
+    "greptile-ui/no-widget-roles": "error",
+    "no-restricted-globals": [
+      "error",
+      { "name": "confirm", "message": "Use AlertDialog from @greptile/ui." },
+      { "name": "alert", "message": "Use @greptile/ui components, not browser dialogs." },
+      { "name": "prompt", "message": "Use Dialog from @greptile/ui." }
+    ],
+    "no-restricted-properties": [
+      "error",
+      { "object": "window", "property": "confirm", "message": "Use AlertDialog from @greptile/ui." },
+      { "object": "window", "property": "alert", "message": "Use @greptile/ui components, not browser dialogs." },
+      { "object": "window", "property": "prompt", "message": "Use Dialog from @greptile/ui." }
+    ]
+  }
+}
