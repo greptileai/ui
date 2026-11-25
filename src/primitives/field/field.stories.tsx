@@ -28,6 +28,37 @@ export const Sizes: Story = {
   ),
 };
 
+export const Search: Story = {
+  render: () => (
+    <div className="flex w-3xs flex-col gap-4">
+      {(["Empty", "Populated", "Loading"] as const).map((state) => (
+        <Field.Root key={state} name={state}>
+          <Field.Label>{state}</Field.Label>
+          <Field.SearchInput
+            size="lg"
+            placeholder="Search tasks…"
+            defaultValue={state === "Populated" ? "checkout" : undefined}
+            loading={state === "Loading"}
+          />
+        </Field.Root>
+      ))}
+    </div>
+  ),
+};
+
+export const SearchSizes: Story = {
+  render: () => (
+    <div className="flex w-3xs flex-col gap-4">
+      {(["compact", "sm", "md", "lg"] as const).map((size) => (
+        <Field.Root key={size} name={size}>
+          <Field.Label>{size}</Field.Label>
+          <Field.SearchInput size={size} placeholder="Search tasks…" />
+        </Field.Root>
+      ))}
+    </div>
+  ),
+};
+
 export const Textarea: Story = {
   render: () => (
     <div className="w-3xs">

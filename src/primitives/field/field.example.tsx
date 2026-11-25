@@ -16,3 +16,12 @@ export function ProjectFields({ nameError }: { nameError: string | null }) {
     </div>
   );
 }
+
+export function TaskSearch({ query, searching, onQueryChange }: { query: string; searching: boolean; onQueryChange: (query: string) => void }) {
+  return (
+    <Field.Root name="query">
+      <Field.Label>Find work</Field.Label>
+      <Field.SearchInput value={query} onValueChange={onQueryChange} loading={searching} placeholder="Search tasks…" />
+    </Field.Root>
+  );
+}

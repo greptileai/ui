@@ -106,6 +106,7 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-field-status-dot: 0.3125rem; /* 5px: search feedback indicator */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
@@ -262,6 +263,10 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@theme inline {
+  --color-field-search-status: light-dark(var(--color-info), #c1dbff); /* Search progress indicator */
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */

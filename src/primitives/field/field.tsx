@@ -2,6 +2,7 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
@@ -50,6 +51,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
  * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
  *   description and error in Field.Content, so the title labels the control
+ * - asking people to search: use Field.SearchInput with its magnifying glass and an optional loading message
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
@@ -101,6 +103,53 @@ export type InputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onK
 /** A single-line text control. */
 export function Input({ size = "md", ...props }: InputProps) {
   return <BaseInput {...strip(props)} className={cx(controlClasses.base, sizeClasses[size])} />;
+}
+
+export type SearchInputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onKeyDown">, "type" | "size"> & {
+  /**
+   * The control's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a Button, use the Button's size.
+   * @default "md"
+   */
+  size?: keyof typeof sizeClasses;
+  /**
+   * Whether a search is running.
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * The message shown and announced while loading.
+   * @default "Searching…"
+   */
+  loadingLabel?: string;
+};
+
+/** A search input with a decorative magnifying glass and optional progress feedback. */
+export function SearchInput({
+  size = "md",
+  loading = false,
+  loadingLabel = "Searching…",
+  "aria-busy": ariaBusy,
+  ...props
+}: SearchInputProps) {
+  return (
+    <>
+      <div className="relative">
+        <BaseInput
+          {...strip(props)}
+          type="search"
+          aria-busy={loading || ariaBusy}
+          className={cx(controlClasses.base, sizeClasses[size], "peer ps-8 placeholder:text-ink")}
+        />
+        <MagnifyingGlassIcon
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 start-3 my-auto size-4 text-ink-muted peer-data-disabled:opacity-50"
+        />
+      </div>
+      <output className={loading ? "flex items-center gap-2 text-micro text-ink-muted" : "sr-only"}>
+        {loading && <><span aria-hidden="true" className="size-field-status-dot rounded-full bg-field-search-status" />{loadingLabel}</>}
+      </output>
+    </>
+  );
 }
 
 export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown"> & {
