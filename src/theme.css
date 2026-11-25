@@ -293,3 +293,11 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme {
+  --spacing-notification-dot: 0.3125rem; /* 5px notification status dot */
+}
+@theme inline {
+  --color-notification-unread: light-dark(#5882ff, #5882ff); /* Pond Blue 500 signals unread updates */
+  --color-notification-read: light-dark(#009562, #28e99f); /* Greptile Green marks read updates */
+}
