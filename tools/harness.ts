@@ -13,7 +13,7 @@ export type StoryEntry = { id: string; viewport: Viewport };
 export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } } as const;
 
 /** axe rules the story page causes rather than the component: portaled overlays sit outside its one landmark. */
-const storyHarnessRules = ["region", "page-has-heading-one", "landmark-one-main"];
+const storyPageRules = ["region", "page-has-heading-one", "landmark-one-main"];
 const storyDirs = ["composites", "primitives"];
 
 /** Each component's stories file, as `[component, path]`, composites first. */
@@ -47,7 +47,7 @@ export function storyViewport(story: { parameters?: { viewport?: { defaultViewpo
  * Tailwind plugin, and returns its output folder. It's a development build, so React's warnings reach the console.
  * Each story sits in a `<main>` with a visually hidden `<h1>`, like a real page.
  */
-export async function buildStories(root: string): Promise<string> {
+export async function buildStoryPage(root: string): Promise<string> {
   const page = join(root, ".see", "stories");
   rmSync(page, { recursive: true, force: true });
   mkdirSync(page, { recursive: true });
@@ -159,9 +159,9 @@ export async function openStory(page: Page, base: string, id: string): Promise<s
   return undefined;
 }
 
-export async function audit(page: Page, { story }: { story: boolean }): Promise<Violation[]> {
+export async function audit(page: Page, { storyPage }: { storyPage: boolean }): Promise<Violation[]> {
   const builder = new AxeBuilder({ page });
-  if (story) builder.disableRules(storyHarnessRules);
+  if (storyPage) builder.disableRules(storyPageRules);
   return (await builder.analyze()).violations;
 }
 

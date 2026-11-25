@@ -5,7 +5,7 @@
 //
 //   bun tools/stories.ts [<component>...]    only the named components, such as `dialog menu`
 import { chromium, type Browser } from "playwright";
-import { audit, buildStories, describeViolation, isSerious, listStories, openStory, serve, viewports, watchErrors, type StoryEntry } from "./harness";
+import { audit, buildStoryPage, describeViolation, isSerious, listStories, openStory, serve, viewports, watchErrors, type StoryEntry } from "./harness";
 
 const root = process.cwd();
 const only = process.argv.slice(2);
@@ -15,7 +15,7 @@ if (!stories.length) {
   process.exit(1);
 }
 
-const dist = await buildStories(root);
+const dist = await buildStoryPage(root);
 const server = await serve(dist);
 const browser = await chromium.launch();
 const failures: string[] = [];
@@ -31,7 +31,7 @@ async function worker(browser: Browser, queue: StoryEntry[]) {
     const problems: string[] = [];
     const renderError = await openStory(page, server.url, story.id);
     if (renderError) problems.push(`render error: ${renderError}`);
-    else problems.push(...(await audit(page, { story: true })).filter(isSerious).map(describeViolation));
+    else problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
     problems.push(...new Set(errors.map((e) => `console error: ${e.split("\n")[0]}`)));
     if (problems.length) failures.push(`${story.id}${story.viewport === "mobile" ? " (mobile)" : ""}\n    ${problems.join("\n    ")}`);
   }
