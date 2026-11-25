@@ -191,3 +191,7 @@
 @utility surface-raised {
   @apply shadow-surface-raised;
 }
+
+@theme {
+  --radius-mobile-nav: 1.125rem; /* 18px: rounded mobile navigation surface */
+}
