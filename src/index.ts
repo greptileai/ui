@@ -10,6 +10,7 @@ export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
+export { Progress, type ProgressProps } from "./primitives/progress/progress";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
