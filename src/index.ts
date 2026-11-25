@@ -1,5 +1,8 @@
+export { ApprovalCard, type ApprovalCardProps } from "./composites/approval-card/approval-card";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
+export { QuestionCard, type QuestionCardProps } from "./composites/question-card/question-card";
 
+export { AgentCard, type AgentCardProps } from "./primitives/agent-card/agent-card";
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
 export * as Avatar from "./primitives/avatar/avatar";

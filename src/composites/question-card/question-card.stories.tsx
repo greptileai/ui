@@ -1,0 +1,28 @@
+import { useState } from "react";
+import type { Story } from "../../stories";
+import { QuestionCard } from "./question-card";
+
+const choices = [
+  { value: "Single page", label: "Single page" },
+  { value: "Multiple steps", label: "Multiple steps" },
+];
+
+function Example({ freeform = false }: { freeform?: boolean }) {
+  const [answer, setAnswer] = useState("");
+  const title = freeform ? "What should the empty state say?" : "Which payment flow should I use?";
+  if (answer) return <QuestionCard kind="answered" answer={answer} title={title} />;
+  return freeform
+    ? <QuestionCard kind="freeform" title={title} description="I’ll use your answer in the draft." onAnswer={setAnswer} />
+    : <QuestionCard kind="choice" title={title} description="Choose a direction to continue." choices={choices} onAnswer={setAnswer} />;
+}
+
+export const Default: Story = { render: () => <Example /> };
+export const Kinds: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      <Example />
+      <Example freeform />
+      <QuestionCard kind="answered" title="Should I show an order summary?" answer="Yes, above the payment form." />
+    </div>
+  ),
+};
