@@ -5,7 +5,7 @@ const states = ["Default", "Focus", "Error", "Disabled"] as const;
 
 function TextFieldPanel({ mode }: { mode: "Light" | "Dark" }) {
   return (
-    <section aria-label={mode} className="rounded-lg p-4" data-field-preview={mode}>
+    <section aria-label={mode} className={mode === "Light" ? "rounded-lg p-4 scheme-light" : "rounded-lg p-4 scheme-dark"} data-field-preview={mode}>
       <h2 className="mb-4 text-caption text-field-muted">{mode}</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {states.map(state => (
@@ -13,7 +13,7 @@ function TextFieldPanel({ mode }: { mode: "Light" | "Dark" }) {
             <h3 className="mb-2 text-field-message text-field-muted">{state}</h3>
             <Field.Root name="taskName" invalid={state === "Error"} disabled={state === "Disabled"}>
               <Field.Label>Task name</Field.Label>
-              <Field.Input placeholder="Name your task" />
+              <Field.Input controlSize="lg" placeholder="Name your task" />
               {state === "Error" && <Field.Error>Add a name to continue.</Field.Error>}
             </Field.Root>
           </div>
@@ -28,6 +28,19 @@ export const Default: Story = {
     <div className="grid gap-4 lg:grid-cols-2">
       <TextFieldPanel mode="Light" />
       <TextFieldPanel mode="Dark" />
+    </div>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="grid max-w-sm gap-4">
+      {(["compact", "sm", "md", "lg"] as const).map(size => (
+        <Field.Root key={size} name={size}>
+          <Field.Label>{size}</Field.Label>
+          <Field.Input controlSize={size} placeholder="Name your task" />
+        </Field.Root>
+      ))}
     </div>
   ),
 };
