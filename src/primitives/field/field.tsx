@@ -7,10 +7,18 @@ import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
 const controlClasses = {
-  base: "w-full rounded-field border border-field-line bg-field-surface px-3 text-field-value text-field-ink transition-colors ease-standard duration-standard placeholder:text-field-muted focus:border-field-focus focus:outline-hidden data-disabled:opacity-40 data-invalid:border-field-error data-invalid:focus:inset-ring-1 data-invalid:focus:inset-ring-field-focus",
-  input: "h-10",
-  textarea: "resize-y py-2",
+  base: "w-full rounded-field border border-field-line bg-field-surface px-3 text-field-ink transition-colors ease-standard duration-standard placeholder:text-field-muted focus:border-field-focus focus:outline-hidden data-disabled:opacity-40 data-invalid:border-field-error data-invalid:focus:inset-ring-1 data-invalid:focus:inset-ring-field-focus",
+  textarea: "resize-y py-2 text-field-value",
 } as const;
+
+const controlSizeClasses = {
+  compact: "min-h-control-compact text-control-compact",
+  sm: "min-h-7 text-caption",
+  md: "min-h-8 text-field-value",
+  lg: "min-h-10 text-field-value",
+} as const;
+
+type ControlSize = keyof typeof controlSizeClasses;
 
 /**
  * Whether the app marked the field invalid with `Root`'s `invalid` prop.
@@ -53,8 +61,8 @@ export function Label(props: LabelProps) {
 export type InputProps = Part<BaseInput.Props>;
 
 /** A single-line text control. */
-export function Input(props: InputProps) {
-  return <BaseInput {...strip(props)} data-field-text="" className={cx(controlClasses.base, controlClasses.input)} />;
+export function Input({ controlSize = "md", ...props }: InputProps & { controlSize?: ControlSize }) {
+  return <BaseInput {...strip(props)} data-field-text="" className={cx(controlClasses.base, controlSizeClasses[controlSize], "py-1")} />;
 }
 
 export type TextareaProps = Part<BaseField.Control.Props> & {

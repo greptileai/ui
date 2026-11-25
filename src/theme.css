@@ -106,6 +106,7 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-control-compact: 1.625rem; /* 26px: compact filled and ghost controls */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
@@ -130,6 +131,8 @@
   --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
+  --text-control-compact: 0.6875rem; /* 11px on 16px: compact Studio controls */
+  --text-control-compact--line-height: calc(16 / 11);
   --text-field-value: 0.8125rem; /* 13px on 20px: typed values and placeholders */
   --text-field-value--line-height: calc(20 / 13);
   --text-field-message: 0.6875rem; /* 11px on 17px: text field validation messages */
