@@ -5,6 +5,7 @@ export type VoiceComposerProps = {
   state: "listening" | "paused" | "transcribing" | "error";
   transcript: string;
   elapsed?: string;
+  /** Recent audio samples from the recorder, normalized to 0–1. */
   levels?: readonly number[];
   error?: string;
   onPause?: () => void;
@@ -44,7 +45,7 @@ export function VoiceComposer({
         {elapsed && <Surface.Detail>{elapsed}</Surface.Detail>}
       </div>
       <Surface.Transcript text={transcript} placeholder={listening ? "Speak naturally." : "Your transcript will appear here."} />
-      <Surface.Wave levels={levels} active={listening || state === "transcribing"} />
+      <Surface.Wave levels={levels} active={listening} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         {state === "error" && error && <Surface.Detail error>{error}</Surface.Detail>}
         <div className="ms-auto flex flex-wrap gap-2">

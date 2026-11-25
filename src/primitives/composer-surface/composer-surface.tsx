@@ -50,23 +50,20 @@ const quietLevels = Array.from({ length: 36 }, () => 0.17);
 export function Wave({ levels, active = false }: { levels?: readonly number[]; active?: boolean }) {
   const samples = levels?.length ? levels.slice(-48) : quietLevels;
   return (
-    <div aria-hidden className="flex min-h-16 items-end gap-2 overflow-hidden rounded-wave bg-composer-wave bg-emitted-light p-2 inset-shadow-emitted-rim">
-      <span className="voice-orb size-12 shrink-0 self-center bg-composer-artwork" />
-      <div className="flex h-12 min-w-0 flex-1 items-end">
-        {samples.map((sample, index) => (
-          <span
-            key={index}
-            data-moving={active ? "" : undefined}
-            className="voice-pixel-column min-w-0 flex-1 motion-safe:data-moving:animate-voice-pixel"
-            style={{
-              "--wave-level": Number.isFinite(sample) ? Math.max(0.08, Math.min(1, sample)) : 0.08,
-              "--wave-position": `${index / Math.max(1, samples.length - 1) * 100}%`,
-              "--wave-span": `${samples.length * 100}%`,
-              "--wave-phase": index % 8,
-            } as CSSProperties}
-          />
-        ))}
-      </div>
+    <div aria-hidden className="flex h-16 items-end overflow-hidden rounded-wave bg-composer-wave bg-emitted-light p-2 inset-shadow-emitted-rim">
+      {samples.map((sample, index) => (
+        <span
+          key={index}
+          data-moving={active ? "" : undefined}
+          className="voice-pixel-column min-w-0 flex-1 motion-safe:data-moving:animate-voice-pixel"
+          style={{
+            "--wave-level": Number.isFinite(sample) ? Math.max(0.08, Math.min(1, sample)) : 0.08,
+            "--wave-position": `${index / Math.max(1, samples.length - 1) * 100}%`,
+            "--wave-span": `${samples.length * 100}%`,
+            "--wave-phase": index % 8,
+          } as CSSProperties}
+        />
+      ))}
     </div>
   );
 }

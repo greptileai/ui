@@ -316,12 +316,6 @@
   --color-composer-ink: light-dark(#262626, #f7f7f7);
   --color-composer-muted: light-dark(#5c5c5c, #a3a3a3);
   --color-composer-error: light-dark(#770014, #ffcac7);
-  --color-composer-artwork: light-dark(#2b613f, var(--color-seafoam-100));
-}
-
-/* The original Greptile wireframe takes its color from the surrounding scheme. */
-@utility voice-orb {
-  mask: url("./primitives/composer-surface/voice-orb.png") center / contain no-repeat;
 }
 
 @utility voice-pixel-column {
