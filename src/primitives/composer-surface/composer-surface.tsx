@@ -45,25 +45,34 @@ export function Transcript({ text, placeholder }: { text: string; placeholder: s
   );
 }
 
-const quietLevels = Array.from({ length: 36 }, () => 0.17);
+const quietLevels = Array.from({ length: 36 }, () => 0);
 
-export function Wave({ levels, active = false }: { levels?: readonly number[]; active?: boolean }) {
-  const samples = levels?.length ? levels.slice(-48) : quietLevels;
+export function Wave({ levels, state }: {
+  levels?: readonly number[];
+  state: "listening" | "transcribing" | "still";
+}) {
+  const samples = state === "listening" && levels?.length ? levels.slice(-48) : quietLevels;
   return (
-    <div aria-hidden className="flex h-16 items-end overflow-hidden rounded-wave bg-composer-wave bg-emitted-light p-2 inset-shadow-emitted-rim">
-      {samples.map((sample, index) => (
-        <span
-          key={index}
-          data-moving={active ? "" : undefined}
-          className="voice-pixel-column min-w-0 flex-1 motion-safe:data-moving:animate-voice-pixel"
-          style={{
-            "--wave-level": Number.isFinite(sample) ? Math.max(0.08, Math.min(1, sample)) : 0.08,
-            "--wave-position": `${index / Math.max(1, samples.length - 1) * 100}%`,
-            "--wave-span": `${samples.length * 100}%`,
-            "--wave-phase": index % 8,
-          } as CSSProperties}
-        />
-      ))}
+    <div
+      aria-hidden
+      className="-mx-4 -mb-4 flex h-8 items-end justify-center overflow-hidden rounded-b-composer px-3 pb-1"
+    >
+      {samples.map((sample, index) => {
+        const progress = index / Math.max(1, samples.length - 1);
+        return (
+          <span
+            key={index}
+            data-processing={state === "transcribing" ? "" : undefined}
+            className="voice-pixel-column max-w-2 min-w-0 flex-1"
+            style={{
+              "--wave-level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0,
+              "--wave-progress": progress,
+              "--wave-position": `${progress * 100}%`,
+              "--wave-span": `${samples.length * 100}%`,
+            } as CSSProperties}
+          />
+        );
+      })}
     </div>
   );
 }

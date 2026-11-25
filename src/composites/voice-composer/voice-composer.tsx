@@ -45,7 +45,6 @@ export function VoiceComposer({
         {elapsed && <Surface.Detail>{elapsed}</Surface.Detail>}
       </div>
       <Surface.Transcript text={transcript} placeholder={listening ? "Speak naturally." : "Your transcript will appear here."} />
-      <Surface.Wave levels={levels} active={listening} />
       <div className="flex flex-wrap items-center justify-between gap-2">
         {state === "error" && error && <Surface.Detail error>{error}</Surface.Detail>}
         <div className="ms-auto flex flex-wrap gap-2">
@@ -56,6 +55,7 @@ export function VoiceComposer({
           {state === "error" && onRetry && <Button type="button" size="sm" variant="primary" onClick={onRetry}>Try again</Button>}
         </div>
       </div>
+      <Surface.Wave levels={levels} state={listening || state === "transcribing" ? state : "still"} />
     </Surface.Root>
   );
 }
