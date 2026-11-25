@@ -23,8 +23,10 @@ export function StatePanel({ title, description, icon, action }: StatePanelProps
   return (
     <section className="feedback-panel grid w-full max-w-sm justify-items-start gap-3">
       {icon && <span aria-hidden className="flex size-4 items-center justify-center">{icon}</span>}
-      <h2 className="min-w-0 break-words text-field-value">{title}</h2>
-      {description && <p className="min-w-0 break-words text-field-message text-field-muted">{description}</p>}
+      <div className="grid min-w-0 gap-1">
+        <h2 className="break-words text-body font-medium">{title}</h2>
+        {description && <p className="break-words text-description text-field-muted">{description}</p>}
+      </div>
       {action}
     </section>
   );
