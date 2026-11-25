@@ -2,15 +2,15 @@
 
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type { ReactNode } from "react";
-import type { Part } from "../../part";
+import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
 export function Root(props: BaseAlertDialog.Root.Props) {
-  return <BaseAlertDialog.Root {...props} />;
+  return <BaseAlertDialog.Root {...strip(props)} />;
 }
 
 export function Trigger({ variant, size, ...props }: Part<BaseAlertDialog.Trigger.Props> & ButtonLook) {
-  return <BaseAlertDialog.Trigger {...props} render={<Button variant={variant} size={size} />} />;
+  return <BaseAlertDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
 export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
@@ -19,7 +19,7 @@ export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
       <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
-          {...props}
+          {...strip(props)}
           className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
@@ -28,11 +28,11 @@ export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
 }
 
 export function Title(props: Part<BaseAlertDialog.Title.Props>) {
-  return <BaseAlertDialog.Title {...props} className="text-title font-semibold text-ink" />;
+  return <BaseAlertDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
 }
 
 export function Description(props: Part<BaseAlertDialog.Description.Props>) {
-  return <BaseAlertDialog.Description {...props} className="text-body text-ink-muted" />;
+  return <BaseAlertDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
 export function Footer({ children }: { children: ReactNode }) {
@@ -41,5 +41,5 @@ export function Footer({ children }: { children: ReactNode }) {
 
 /** Closes the alert. Give the confirming one `variant="danger"` and an `onClick` that runs the action. */
 export function Close({ variant, size, ...props }: Part<BaseAlertDialog.Close.Props> & ButtonLook) {
-  return <BaseAlertDialog.Close {...props} render={<Button variant={variant} size={size} />} />;
+  return <BaseAlertDialog.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }

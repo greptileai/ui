@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import type { Part } from "../../part";
+import { strip, type Part } from "../../part";
 
 const triggerClasses =
   "flex h-8 w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-left text-body text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:ring-danger data-popup-open:bg-surface-muted";
@@ -14,18 +14,18 @@ const itemClasses =
 
 /** Single selection only. Pass `items` so `Value` shows the selected item's label instead of its raw value. */
 export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
-  return <BaseSelect.Root {...props} />;
+  return <BaseSelect.Root {...strip(props)} />;
 }
 
 /** The visible label. Inside a `Field.Root`, use this rather than `Field.Label`. */
 export function Label(props: Part<BaseSelect.Label.Props>) {
-  return <BaseSelect.Label {...props} className="cursor-default text-body font-medium text-ink" />;
+  return <BaseSelect.Label {...strip(props)} className="cursor-default text-body font-medium text-ink" />;
 }
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
 export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) {
   return (
-    <BaseSelect.Trigger {...props} className={triggerClasses}>
+    <BaseSelect.Trigger {...strip(props)} className={triggerClasses}>
       {children}
       <BaseSelect.Icon className="flex shrink-0 text-ink-muted">
         <ChevronsIcon />
@@ -36,7 +36,7 @@ export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) 
 
 /** The selected item's label, or `placeholder` when nothing is selected. */
 export function Value(props: Part<BaseSelect.Value.Props>) {
-  return <BaseSelect.Value {...props} className="min-w-0 flex-1 truncate data-placeholder:text-ink-muted" />;
+  return <BaseSelect.Value {...strip(props)} className="min-w-0 flex-1 truncate data-placeholder:text-ink-muted" />;
 }
 
 /** The dropdown list. Opens below the trigger, or above it when there's no room. */
@@ -44,7 +44,7 @@ export function Content({ children, ...props }: Part<BaseSelect.Popup.Props>) {
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={4} className="outline-none">
-        <BaseSelect.Popup {...props} className={popupClasses}>
+        <BaseSelect.Popup {...strip(props)} className={popupClasses}>
           <BaseSelect.List className="max-h-(--available-height) overflow-y-auto p-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
@@ -55,7 +55,7 @@ export function Content({ children, ...props }: Part<BaseSelect.Popup.Props>) {
 /** One option. Its children are the label shown in the list. */
 export function Item({ children, ...props }: Part<BaseSelect.Item.Props>) {
   return (
-    <BaseSelect.Item {...props} className={itemClasses}>
+    <BaseSelect.Item {...strip(props)} className={itemClasses}>
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0">
         <CheckIcon />

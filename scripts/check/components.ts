@@ -18,6 +18,8 @@ const declaresClient = /^"use client";/;
 const readsClassName = /\bclassName\b(?!\s*=)/;
 /** A spread after the component's own className would let a passed-in one win. */
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
+/** A primitive passes its props to Base UI only through `strip` (src/part.ts). */
+const unstrippedSpread = /\{\.\.\.(?!strip\()[^}]*\}/;
 /** A composite is built from primitives, so it imports at least one. */
 const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 
@@ -42,6 +44,10 @@ for (const layer of layers) {
       const code = source.replace(/"className"/g, "").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       if (readsClassName.test(code)) problems.push(`${name}.tsx: reads a className prop; components set their own and accept none`);
       if (classNameBeforeSpread.test(code)) problems.push(`${name}.tsx: spreads props after className, so a passed-in className would win`);
+      const bareSpread = layer === "primitive" ? unstrippedSpread.exec(code) : null;
+      if (bareSpread) {
+        problems.push(`${name}.tsx: spreads ${bareSpread[0]} as it is; write {...strip(props)} so a className, style or render cast past the types never reaches Base UI`);
+      }
       if (layer === "composite" && !importsPrimitive.test(code)) {
         problems.push(
           `${name}.tsx: a composite assembles primitives, but this one imports none from src/primitives/. If it's a new Base UI part or element, it's a primitive.`,

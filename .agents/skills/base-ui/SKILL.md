@@ -27,3 +27,5 @@ Common anatomies:
 - Dialog, AlertDialog: `Root` → `Trigger`, `Portal` → `Backdrop`, `Viewport` → `Popup` → `Title`, `Description`, `Close`
 - Drawer: like Dialog, with `Content` inside `Popup`; `swipeDirection` on `Root`; position comes from your styles
 - Popover, Menu, Tooltip, Select: `Root` → `Trigger`, `Portal` → `Positioner` → `Popup` (→ `Arrow`)
+
+Pass a part's props through `strip` from `src/part.ts` before spreading them onto a Base UI part. Base UI sets its own inline styles (positioning, CSS variables) separately, so stripping `style` from props doesn't affect them.

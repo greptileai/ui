@@ -2,7 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { cx } from "../../cx";
-import type { Styling } from "../../part";
+import { strip, type Part } from "../../part";
 
 const variantClasses = {
   primary: "bg-primary text-on-primary hover:not-data-disabled:bg-primary-hover",
@@ -17,16 +17,15 @@ const sizeClasses = {
   md: "h-8 px-3 text-body",
 } as const;
 
-export type ButtonProps = Omit<BaseButton.Props, "className" | "style"> &
-  Styling & {
-    variant?: keyof typeof variantClasses;
-    size?: keyof typeof sizeClasses;
-  };
+export type ButtonProps = Part<BaseButton.Props> & {
+  variant?: keyof typeof variantClasses;
+  size?: keyof typeof sizeClasses;
+};
 
 export function Button({ variant = "secondary", size = "md", ...props }: ButtonProps) {
   return (
     <BaseButton
-      {...props}
+      {...strip(props)}
       className={cx(
         "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap outline-none select-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50",
         variantClasses[variant],

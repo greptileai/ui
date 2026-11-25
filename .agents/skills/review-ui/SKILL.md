@@ -5,7 +5,7 @@ description: Use when reviewing a change to @greptile/ui components, tokens, or 
 
 # Reviewing a UI change
 
-The checks cover tokens, imports, contracts, examples that typecheck, required stories that render without errors or serious accessibility problems, `"use client"` where a module needs it, generated files, and the layer rules: composites import no Base UI, use only layout classes, and import at least one primitive; primitives never import composites. They also keep the token theme additive: a token can't reuse a Tailwind name with a different value. Look for what they can't see:
+The checks cover tokens, imports, contracts, examples that typecheck, required stories that render without errors or serious accessibility problems, `"use client"` where a module needs it, generated files, and the layer rules: composites import no Base UI, use only layout classes, and import at least one primitive; primitives never import composites and spread props only through `strip`. They also keep the token theme additive: a token can't reuse a Tailwind name with a different value. Look for what they can't see:
 
 1. **Overlap.** Does a new component do a job an existing contract already covers, in either layer? Would a new prop on that component be enough?
 2. **Layer.** Walk the decision table at the top of the `add-component` skill. Is a new primitive really a new Base UI part or presentational element, not an arrangement of existing primitives? Is a new composite a pattern that recurs across apps (the PR says who asked, or points to `ui-gaps.md` entries from two or more apps), not one screen's layout such as a `DeleteProjectDialog`? Is a new component only a look (a `DangerButton`) that should be a variant?
