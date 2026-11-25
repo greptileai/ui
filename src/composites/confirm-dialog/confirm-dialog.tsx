@@ -5,15 +5,19 @@ import * as AlertDialog from "../../primitives/alert-dialog/alert-dialog";
 
 const confirmVariants = { danger: "danger", default: "primary" } as const;
 
-export type ConfirmDialogProps = Pick<Parameters<typeof AlertDialog.Root>[0], "open" | "defaultOpen" | "onOpenChange"> & {
+export type ConfirmDialogProps = Pick<AlertDialog.RootProps, "open" | "defaultOpen" | "onOpenChange"> & {
   /** The question, such as `Delete "Website redesign"?` */
   title: ReactNode;
   /** One sentence on what happens, such as "It can't be undone." */
   description?: ReactNode;
   /** Names the action, such as "Delete project". Never "OK" or "Confirm". */
   confirmLabel: string;
+  /** @default "Cancel" */
   cancelLabel?: string;
-  /** `danger` for a destructive action; `default` for an irreversible one that destroys nothing, such as publishing. */
+  /**
+   * `danger` for a destructive action; `default` for an irreversible one that destroys nothing, such as publishing.
+   * @default "danger"
+   */
   tone?: keyof typeof confirmVariants;
   /** Runs when the confirm button is clicked. The dialog then closes. */
   onConfirm: () => void;

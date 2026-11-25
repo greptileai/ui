@@ -10,6 +10,10 @@ const toneClasses = {
 } as const;
 
 export type BadgeProps = {
+  /**
+   * The badge's color, which carries its meaning, such as `danger` for Overdue.
+   * @default "neutral"
+   */
   tone?: keyof typeof toneClasses;
   /** A word or two. Longer text wraps inside the badge rather than being cut off. */
   children: ReactNode;

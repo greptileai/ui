@@ -23,6 +23,7 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 - Before adding a component, read the doc comment of every component in both layers. Extending an existing component (a new prop value) beats adding one that overlaps.
 - Components don't accept `className`, `style` or `render`. Appearance changes only through props such as `variant` and `size`. A part spreads its props through `strip` (`src/part.ts`), which drops those three even when a cast gets them past the types, and sets its own `className` after the spread.
 - Components must work in React Server Components. A module that uses Base UI, hooks, context, or creates an event handler starts with `"use client"`; presentational ones (Badge, Alert) stay server-safe. A multi-part component exports its parts by name (`export function Root`) and `src/index.ts` re-exports the module as a namespace (`export * as Dialog from ...`), so a server component can render `<Dialog.Root>`. Never export an object of parts. Inside the library, import parts the same way: `import * as AlertDialog from ...`.
+- Every part exports its props type, named after it: `export type ContentProps`, which apps use as `Dialog.ContentProps`, or `BadgeProps` for a one-part component. It goes above the part and its doc comment. Each prop a part adds has a JSDoc comment with its `@default`. The type names what the part accepts; it never widens it.
 - `skills/use-greptile-ui/components.md` is generated from the doc comments. Edit those and run `bun run generate`.
 
 ## Skills

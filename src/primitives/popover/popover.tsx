@@ -4,6 +4,8 @@ import { Popover as BasePopover } from "@base-ui/react/popover";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
+export type RootProps = BasePopover.Root.Props;
+
 /**
  * A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable.
  *
@@ -21,20 +23,31 @@ import { Button, type ButtonLook } from "../button/button";
  *
  * @kind overlay
  */
-export function Root(props: BasePopover.Root.Props) {
+export function Root(props: RootProps) {
   return <BasePopover.Root {...strip(props)} />;
 }
 
-export function Trigger({ variant, size, ...props }: Part<BasePopover.Trigger.Props> & ButtonLook) {
+export type TriggerProps = Part<BasePopover.Trigger.Props> & ButtonLook;
+
+export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BasePopover.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-/** The panel. Opens below the trigger, centered on it, and flips or shifts to stay on screen. */
-export function Content({
-  side = "bottom",
-  align = "center",
-  ...props
-}: Part<BasePopover.Popup.Props> & Pick<BasePopover.Positioner.Props, "side" | "align">) {
+export type ContentProps = Part<BasePopover.Popup.Props> & {
+  /**
+   * The side of the trigger the panel opens on. It flips or shifts to stay on screen.
+   * @default "bottom"
+   */
+  side?: BasePopover.Positioner.Props["side"];
+  /**
+   * Which part of the trigger the panel lines up with.
+   * @default "center"
+   */
+  align?: BasePopover.Positioner.Props["align"];
+};
+
+/** The panel. */
+export function Content({ side = "bottom", align = "center", ...props }: ContentProps) {
   return (
     <BasePopover.Portal>
       {/* Base UI takes sideOffset in pixels, so this repeats the space-2 token. */}
@@ -48,14 +61,20 @@ export function Content({
   );
 }
 
-export function Title(props: Part<BasePopover.Title.Props>) {
+export type TitleProps = Part<BasePopover.Title.Props>;
+
+export function Title(props: TitleProps) {
   return <BasePopover.Title {...strip(props)} className="text-body font-semibold text-ink" />;
 }
 
-export function Description(props: Part<BasePopover.Description.Props>) {
+export type DescriptionProps = Part<BasePopover.Description.Props>;
+
+export function Description(props: DescriptionProps) {
   return <BasePopover.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
-export function Close({ variant, size, ...props }: Part<BasePopover.Close.Props> & ButtonLook) {
+export type CloseProps = Part<BasePopover.Close.Props> & ButtonLook;
+
+export function Close({ variant, size, ...props }: CloseProps) {
   return <BasePopover.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }

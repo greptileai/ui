@@ -12,6 +12,8 @@ const popupClasses =
 const itemClasses =
   "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
+export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
+
 /**
  * Picks one value from a short, fixed list of options shown in a dropdown.
  *
@@ -28,17 +30,21 @@ const itemClasses =
  *
  * @kind input
  */
-export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
+export function Root<Value>(props: RootProps<Value>) {
   return <BaseSelect.Root {...strip(props)} />;
 }
 
+export type LabelProps = Part<BaseSelect.Label.Props>;
+
 /** The visible label. Inside a `Field.Root`, use this rather than `Field.Label`. */
-export function Label(props: Part<BaseSelect.Label.Props>) {
+export function Label(props: LabelProps) {
   return <BaseSelect.Label {...strip(props)} className="cursor-default text-body font-medium text-ink" />;
 }
 
+export type TriggerProps = Part<BaseSelect.Trigger.Props>;
+
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
-export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) {
+export function Trigger({ children, ...props }: TriggerProps) {
   return (
     <BaseSelect.Trigger {...strip(props)} className={triggerClasses}>
       {children}
@@ -49,13 +55,17 @@ export function Trigger({ children, ...props }: Part<BaseSelect.Trigger.Props>) 
   );
 }
 
+export type ValueProps = Part<BaseSelect.Value.Props>;
+
 /** The selected item's label, or `placeholder` when nothing is selected. Pass `items` to `Root` so it shows the label, not the raw value. */
-export function Value(props: Part<BaseSelect.Value.Props>) {
+export function Value(props: ValueProps) {
   return <BaseSelect.Value {...strip(props)} className="min-w-0 flex-1 truncate data-placeholder:text-ink-muted" />;
 }
 
+export type ContentProps = Part<BaseSelect.Popup.Props>;
+
 /** The dropdown list. Opens below the trigger, or above it when there's no room. */
-export function Content({ children, ...props }: Part<BaseSelect.Popup.Props>) {
+export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseSelect.Portal>
       <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={4} className="outline-none">
@@ -67,8 +77,10 @@ export function Content({ children, ...props }: Part<BaseSelect.Popup.Props>) {
   );
 }
 
+export type ItemProps = Part<BaseSelect.Item.Props>;
+
 /** One option. Its children are the label shown in the list. */
-export function Item({ children, ...props }: Part<BaseSelect.Item.Props>) {
+export function Item({ children, ...props }: ItemProps) {
   return (
     <BaseSelect.Item {...strip(props)} className={itemClasses}>
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>

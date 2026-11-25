@@ -3,6 +3,8 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { strip, type Part } from "../../part";
 
+export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
+
 /**
  * Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only.
  *
@@ -17,12 +19,14 @@ import { strip, type Part } from "../../part";
  *
  * @kind layout
  */
-export function Root(props: Omit<Part<BaseTabs.Root.Props>, "orientation">) {
+export function Root(props: RootProps) {
   return <BaseTabs.Root {...strip(props)} className="flex min-w-0 flex-col gap-4" />;
 }
 
+export type ListProps = Part<BaseTabs.List.Props>;
+
 /** The row of tabs. It scrolls sideways when the tabs don't fit, and draws the active tab's underline. */
-export function List({ children, ...props }: Part<BaseTabs.List.Props>) {
+export function List({ children, ...props }: ListProps) {
   return (
     <BaseTabs.List {...strip(props)} className="relative flex gap-4 overflow-x-auto border-b border-line">
       {children}
@@ -31,7 +35,9 @@ export function List({ children, ...props }: Part<BaseTabs.List.Props>) {
   );
 }
 
-export function Tab(props: Part<BaseTabs.Tab.Props>) {
+export type TabProps = Part<BaseTabs.Tab.Props>;
+
+export function Tab(props: TabProps) {
   return (
     <BaseTabs.Tab
       {...strip(props)}
@@ -40,7 +46,9 @@ export function Tab(props: Part<BaseTabs.Tab.Props>) {
   );
 }
 
-export function Panel(props: Part<BaseTabs.Panel.Props>) {
+export type PanelProps = Part<BaseTabs.Panel.Props>;
+
+export function Panel(props: PanelProps) {
   return (
     <BaseTabs.Panel
       {...strip(props)}

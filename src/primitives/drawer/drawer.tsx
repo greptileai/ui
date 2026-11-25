@@ -25,6 +25,14 @@ const sideClasses = {
 
 const SideContext = createContext<Side>("right");
 
+export type RootProps = Omit<BaseDrawer.Root.Props, "swipeDirection"> & {
+  /**
+   * The edge the drawer slides in from, and the way it's swiped closed.
+   * @default "right"
+   */
+  side?: Side;
+};
+
 /**
  * A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context.
  *
@@ -38,7 +46,7 @@ const SideContext = createContext<Side>("right");
  *
  * @kind overlay
  */
-export function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "swipeDirection"> & { side?: Side }) {
+export function Root({ side = "right", ...props }: RootProps) {
   return (
     <SideContext.Provider value={side}>
       <BaseDrawer.Root {...strip(props)} swipeDirection={side} />
@@ -46,15 +54,22 @@ export function Root({ side = "right", ...props }: Omit<BaseDrawer.Root.Props, "
   );
 }
 
-export function Trigger({ variant, size, ...props }: Part<BaseDrawer.Trigger.Props> & ButtonLook) {
+export type TriggerProps = Part<BaseDrawer.Trigger.Props> & ButtonLook;
+
+export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseDrawer.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-export function Content({
-  size = "md",
-  children,
-  ...props
-}: Part<BaseDrawer.Popup.Props> & { size?: keyof typeof widthClasses; children?: ReactNode }) {
+export type ContentProps = Part<BaseDrawer.Popup.Props> & {
+  /**
+   * The panel's maximum width: `md` 448px, `lg` 576px. It never gets wider than the screen.
+   * @default "md"
+   */
+  size?: keyof typeof widthClasses;
+  children?: ReactNode;
+};
+
+export function Content({ size = "md", children, ...props }: ContentProps) {
   const side = useContext(SideContext);
   return (
     <BaseDrawer.Portal>
@@ -75,19 +90,27 @@ export function Content({
   );
 }
 
-export function Title(props: Part<BaseDrawer.Title.Props>) {
+export type TitleProps = Part<BaseDrawer.Title.Props>;
+
+export function Title(props: TitleProps) {
   return <BaseDrawer.Title {...strip(props)} className="text-title font-semibold text-ink" />;
 }
 
-export function Description(props: Part<BaseDrawer.Description.Props>) {
+export type DescriptionProps = Part<BaseDrawer.Description.Props>;
+
+export function Description(props: DescriptionProps) {
   return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
+export type FooterProps = { children: ReactNode };
+
 /** Sticks to the bottom of the drawer. */
-export function Footer({ children }: { children: ReactNode }) {
+export function Footer({ children }: FooterProps) {
   return <div className="mt-auto flex justify-end gap-2 border-t border-line pt-4">{children}</div>;
 }
 
-export function Close({ variant, size, ...props }: Part<BaseDrawer.Close.Props> & ButtonLook) {
+export type CloseProps = Part<BaseDrawer.Close.Props> & ButtonLook;
+
+export function Close({ variant, size, ...props }: CloseProps) {
   return <BaseDrawer.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }

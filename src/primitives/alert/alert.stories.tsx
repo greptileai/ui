@@ -2,7 +2,7 @@ import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Alert from "./alert";
 
-type Tone = "neutral" | "info" | "success" | "warning" | "danger";
+type Tone = NonNullable<Alert.RootProps["tone"]>;
 
 const examples: Record<Tone, { title: string; description: string; action?: string }> = {
   neutral: {

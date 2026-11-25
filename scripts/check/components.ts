@@ -13,6 +13,7 @@ const readsClassName = /\bclassName\b(?!\s*=)/;
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
 const unstrippedSpread = /\{\.\.\.(?!strip\()[^}]*\}/;
 const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
+const exportedPart = /^export function (\w+)/gm;
 
 for (const layer of layers) {
   const dir = join(root, `src/${layer}s`);
@@ -38,6 +39,11 @@ for (const layer of layers) {
       const bareSpread = layer === "primitive" ? unstrippedSpread.exec(code) : null;
       if (bareSpread) {
         problems.push(`${name}.tsx: spreads ${bareSpread[0]} as it is; write {...strip(props)} so a className, style or render cast past the types never reaches Base UI`);
+      }
+      for (const [, part] of code.matchAll(exportedPart)) {
+        if (!new RegExp(`^export type ${part}Props\\b`, "m").test(code)) {
+          problems.push(`${name}.tsx: exports ${part} without its props type; add \`export type ${part}Props = ...\` above it and use it in the signature`);
+        }
       }
       if (layer === "composite" && !importsPrimitive.test(code)) {
         problems.push(
