@@ -77,7 +77,7 @@ export function Header({ children, icon, media }: HeaderProps) {
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} data-feedback-title="" className="text-body font-medium text-field-ink" />;
+  return <BaseDialog.Title {...strip(props)} data-feedback-title="" className="text-title font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;

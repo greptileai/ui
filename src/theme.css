@@ -295,8 +295,8 @@
 }
 
 @theme {
-  --text-description: 0.8125rem; /* 13px: supporting copy in panels and overlays */
-  --text-description--line-height: calc(20 / 13);
+  --text-description: var(--text-body); /* Supporting copy in panels and overlays */
+  --text-description--line-height: var(--text-body--line-height);
   --radius-feedback-panel: 1.125rem; /* 18px: raised feedback cards and modal panels */
 }
 
