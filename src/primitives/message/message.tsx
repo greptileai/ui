@@ -42,8 +42,8 @@ export function Message({ author, name, time, state = "complete", status, childr
   return (
     <article
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-2 text-ink",
-        author === "user" && "rounded-lg bg-surface-muted px-4 py-3",
+        "grid max-w-md min-w-0 gap-2 text-ink",
+        author === "user" ? "ms-auto w-fit rounded-lg rounded-ee-sm bg-surface-muted px-4 py-3" : "w-full",
       )}
     >
       {(author === "assistant" || name || time) && (
