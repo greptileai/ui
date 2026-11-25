@@ -41,7 +41,7 @@ export function MentionPicker({ items, onSelect, label = "Find a mention", defau
         />
         <Combobox.Portal container={container}>
           <Combobox.Positioner sideOffset={4} align="start">
-            <Combobox.Popup className="z-10 w-(--anchor-width) rounded-lg border border-line bg-surface p-1 text-body text-ink shadow-overlay">
+            <Combobox.Popup className="z-10 w-(--anchor-width) rounded-lg border border-line bg-surface p-2 text-body text-ink shadow-overlay">
               <Combobox.Empty className="px-2 py-1 text-ink-muted">No mentions found.</Combobox.Empty>
               <Combobox.List className="max-h-(--available-height) overflow-auto">
                 {(item: MentionOption) => (

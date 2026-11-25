@@ -39,7 +39,7 @@ export type ContextChipProps = {
  */
 export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
   return (
-    <span className="inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface px-2 text-caption text-ink shadow-raised">
+    <span className="inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface px-2 text-caption text-ink shadow-surface-raised">
       <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-3 shrink-0">
         {icons[kind]}
       </svg>
