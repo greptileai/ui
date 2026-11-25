@@ -9,7 +9,7 @@ This applies to primitives (`src/primitives/`) only. Composites never touch Base
 
 The installed docs are authoritative: `node_modules/@base-ui/react/docs/react/` (`components/`, `handbook/`). Read the component's doc before writing code; don't rely on memory of Radix or older Base UI versions.
 
-The docs' Tailwind demos use arbitrary values and the default palette. Take their structure, not their classes: map every class to a token class from `DESIGN.md`.
+The docs' Tailwind demos use arbitrary values and the default palette. Take their structure, not their classes: map every class to a token class from `src/theme.css`.
 
 | Radix / shadcn habit | Base UI |
 | --- | --- |

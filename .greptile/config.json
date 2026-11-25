@@ -1,6 +1,6 @@
 {
-  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, tokens/ decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into patterns that recur across apps. The library must not change how an app behaves just by being installed or imported: the CSS apps import (src/theme.css) only adds names Tailwind doesn't have, and strictness lives in the opt-in lint preset (lint/strict.css as its Tailwind entry point). `bun run check` already enforces token-only classes, no arbitrary values or raw colors, tokens that reuse a Tailwind name only with Tailwind's value, no className, style or render on components and props spread through strip(), no other headless libraries, no Base UI imports or styling classes in composites, a primitive import in every composite, no composite imports in primitives, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
-  "ignorePatterns": "skills/use-greptile-ui/components.md\nsrc/theme.css\nlint/strict.css\nbun.lock",
+  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, src/theme.css decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into patterns that recur across apps. The CSS apps import (src/theme.css, hand-written, each token commented) is the app's theme: it sets every token explicitly, including names Tailwind's default theme also has, in rem where sizes scale. Strictness lives in the opt-in lint preset (lint/strict.css, Tailwind without its default theme plus src/theme.css, as its Tailwind entry point). `bun run check` already enforces token-only classes, no arbitrary values or raw colors, no className, style or render on components and props spread through strip(), no other headless libraries, no Base UI imports or styling classes in composites, a primitive import in every composite, no composite imports in primitives, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
+  "ignorePatterns": "skills/use-greptile-ui/components.md\nbun.lock",
   "rules": [
     {
       "id": "no-duplicate-components",
@@ -34,14 +34,14 @@
     },
     {
       "id": "tokens-are-design-decisions",
-      "rule": "A new or changed token is a design decision. Flag it unless the PR explains the need, and flag tokens that duplicate an existing value, exist for one component's one-off case, or add a new hue for decoration rather than meaning.",
-      "scope": ["tokens/**"],
+      "rule": "A new or changed token is a design decision, and since src/theme.css is every app's theme it restyles the apps' own pages too. Flag it unless the PR explains the need, and flag tokens that duplicate an existing value, exist for one component's one-off case, add a new hue for decoration rather than meaning, lack a comment saying what they're for, or use px for a size that should scale with the root font (text, spacing, radius, widths, breakpoints).",
+      "scope": ["src/theme.css", "lint/strict.css"],
       "severity": "medium"
     },
     {
       "id": "agent-docs-in-step",
-      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, src/contract.ts, scripts/, tools/, app-kit/, tokens/), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
-      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "src/contract.ts", "scripts/**", "tools/**", "app-kit/**", "tokens/**", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
+      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, src/contract.ts, scripts/, tools/, app-kit/, src/theme.css), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
+      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "src/contract.ts", "scripts/**", "tools/**", "app-kit/**", "src/theme.css", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
       "severity": "medium"
     }
   ]

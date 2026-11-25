@@ -192,7 +192,7 @@ const noInlineStyle: Rule = {
             context.report({
               node: prop.node,
               message:
-                'Inline styles aren\'t allowed. Use token classes (see @greptile/ui\'s DESIGN.md) or a component prop. A style object written in place may set only CSS custom properties, such as style={{ "--progress": "40%" }}.',
+                'Inline styles aren\'t allowed. Use token classes (see @greptile/ui\'s src/theme.css) or a component prop. A style object written in place may set only CSS custom properties, such as style={{ "--progress": "40%" }}.',
             });
             continue;
           }
@@ -201,7 +201,7 @@ const noInlineStyle: Rule = {
             if (!key?.startsWith("--")) {
               context.report({
                 node: property,
-                message: `Inline style${key ? ` \`${key}\`` : ""} isn't allowed. Use a token class (see @greptile/ui's DESIGN.md); a style object may set only CSS custom properties such as "--progress".`,
+                message: `Inline style${key ? ` \`${key}\`` : ""} isn't allowed. Use a token class (see @greptile/ui's src/theme.css); a style object may set only CSS custom properties such as "--progress".`,
               });
             }
           }
@@ -268,7 +268,7 @@ function inColorContext(node: Node): boolean {
 }
 
 const rawColorMessage =
-  "Raw color. Colors come from tokens: use a semantic class such as text-danger or bg-surface-muted (see @greptile/ui's DESIGN.md), and for SVG use fill-current or stroke-current with a text-* class.";
+  "Raw color. Colors come from tokens: use a semantic class such as text-danger or bg-surface-muted (see @greptile/ui's src/theme.css), and for SVG use fill-current or stroke-current with a text-* class.";
 
 /** Colors come from tokens. A color function anywhere, or a hex or named color used as a color, bypassed them. */
 const noRawColors: Rule = {

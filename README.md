@@ -5,7 +5,7 @@
 - **Composites**, standard patterns built from primitives: ConfirmDialog.
 - **Primitives**: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
 
-Importing the library doesn't change the app: its CSS only adds to Tailwind. The guardrails (lint, a gap register, screenshots) are opt-in, through `greptile-ui init`.
+Its CSS is the app's theme: the tokens in `src/theme.css` set colors, type, spacing, radius, widths, breakpoints, shadows, motion and font, so the components look the same in every app. The guardrails (lint, CSS checks, a gap register, screenshots) are opt-in, through `greptile-ui init`.
 
 ## Use it in an app
 
@@ -24,7 +24,7 @@ The app needs React 19 and Tailwind CSS v4.
    @import "@greptile/ui/theme.css";
    ```
 
-   It adds the token classes and the components' own. Tailwind's defaults, the app's fonts and its transition timing are untouched.
+   The tokens become the app's theme, including names Tailwind also has (`p-4`, `rounded-md`), the font and the default transition timing. Don't define those names in the app's own CSS: that restyles the components. Tailwind's other defaults still work, but lint rejects them.
 
 3. From the app's directory (in a monorepo, the app's package), run `bunx greptile-ui init`. It merges into what's there, is safe to re-run, and sets up:
    - a marked block in `AGENTS.md`, imported from `CLAUDE.md`
@@ -41,7 +41,7 @@ The app needs React 19 and Tailwind CSS v4.
 
 `bun run ui:check` runs the lint canary, oxlint with the app preset, and the gap check. It fails on:
 
-- a class that isn't a token (`DESIGN.md`), an arbitrary value, `!`, `*:`, decoration or a timing class
+- a class that isn't a token (`src/theme.css`), an arbitrary value, `!`, `*:`, decoration or a timing class
 - a `className` lint can't read, or a `style` that sets more than CSS variables
 - a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside the stand-in folder
 - a lint or type disable comment in any source file
@@ -61,13 +61,13 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `tokens/`. `lint/` holds the app preset, its plugin and the canary; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin and the canary; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 
 Run `bun install`, and `npx playwright install chromium` once per machine.
 
-- `bun run generate` writes `src/theme.css`, `lint/strict.css`, the token tables in `DESIGN.md`, and `skills/use-greptile-ui/components.md`. It fails if a token reuses a Tailwind name with a different value.
+- The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the contracts.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`.
 - `bun run check` runs everything, including every story in a headless browser.
 

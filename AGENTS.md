@@ -1,8 +1,8 @@
 # @greptile/ui
 
-React components built on Base UI, for any React app on Tailwind v4 (Next.js App Router, Vite, React Router). The package ships TypeScript source. Base UI decides behavior, `tokens/` decides values, and each component's contract decides what exists and when to use it.
+React components built on Base UI, for any React app on Tailwind v4 (Next.js App Router, Vite, React Router). The package ships TypeScript source. Base UI decides behavior, `src/theme.css` decides values, and each component's contract decides what exists and when to use it.
 
-This is a library: installing or importing it must not change how an app behaves. The CSS apps import only adds to Tailwind. Enforcement is opt-in tooling: `greptile-ui init` and the lint preset it sets up.
+Installing the library changes nothing on its own. The CSS apps import, `src/theme.css`, is the app's theme: it sets every token (colors, type, spacing, radius, widths, breakpoints, shadows, motion and font), including names Tailwind also has, so components look the same in every app. Enforcement is opt-in tooling: `greptile-ui init` and the lint preset and checks it sets up.
 
 ## Layers
 
@@ -12,16 +12,17 @@ This is a library: installing or importing it must not change how an app behaves
 
 ## Rules
 
-- Raw values (colors, sizes, shadows, timing) exist only in `tokens/`. Components use the Tailwind classes generated from them (`DESIGN.md` lists them). No arbitrary values.
-- A token may reuse a Tailwind name (`p-4`, `rounded-md`, `max-w-sm`) only with Tailwind's value; `bun run generate` fails otherwise. `src/theme.css` adds only the names Tailwind doesn't have and sets no fonts or default timing. `lint/strict.css` is Tailwind with its theme reset to the tokens; lint uses it so unknown classes fail without the app's CSS losing Tailwind's defaults.
-- Components inherit the app's font. A transition states its timing: `transition ease-standard duration-standard`.
+- Raw values (colors, sizes, shadows, timing, fonts) exist only in `src/theme.css`, written by hand, each token with a short comment on what it's for. Components use the classes Tailwind makes from them. No arbitrary values.
+- `src/theme.css` sets every token explicitly, including names Tailwind's default theme also has (`p-4`, `rounded-md`, `max-w-sm`); nothing is left to Tailwind's defaults. Sizes that scale with the root font are rem: text, spacing, radius, widths, breakpoints. Hairlines and shadow offsets may be px.
+- `lint/strict.css` is Tailwind's preflight and utilities without its default theme, then `src/theme.css`. Lint uses it, so a class that isn't a token fails though Tailwind's defaults still work at runtime.
+- Components inherit the theme's font from the page. A transition states its timing: `transition ease-standard duration-standard`.
 - Behavior (focus, keyboard, ARIA, portals, positioning, dismissal) comes from `@base-ui/react`, through primitives. Don't write it by hand or add another headless library.
 - A component is a folder, `src/primitives/<name>/` or `src/composites/<name>/`, with `<name>.tsx`, `<name>.contract.ts`, `<name>.example.tsx` and `<name>.stories.tsx`. The folder decides the layer. Write the contract before the code.
 - The example is real code: a small component showing canonical usage that imports from `"@greptile/ui"` exactly as an app would (`tsconfig.json` maps it to `src/index.ts`). `tsc` checks it, and `bun run generate` copies it into the app skill.
 - Before adding a component, read every contract in both layers. Extending an existing component (a new prop value) beats adding one that overlaps.
 - Components don't accept `className`, `style` or `render`. Appearance changes only through props such as `variant` and `size`. A part spreads its props through `strip` (`src/part.ts`), which drops those three even when a cast gets them past the types, and sets its own `className` after the spread.
 - Components must work in React Server Components. A module that uses Base UI, hooks, context, or creates an event handler starts with `"use client"`; presentational ones (Badge, Alert) stay server-safe. A multi-part component exports its parts by name (`export function Root`) and `src/index.ts` re-exports the module as a namespace (`export * as Dialog from ...`), so a server component can render `<Dialog.Root>`. Never export an object of parts. Inside the library, import parts the same way: `import * as AlertDialog from ...`.
-- Generated files: `src/theme.css`, `lint/strict.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`. Edit their sources and run `bun run generate`.
+- `skills/use-greptile-ui/components.md` is generated from the contracts and examples. Edit those and run `bun run generate`.
 
 ## Skills
 
@@ -31,7 +32,7 @@ This is a library: installing or importing it must not change how an app behaves
 
 ## Commands
 
-- `bun run generate`: rebuild generated files
+- `bun run generate`: rebuild `skills/use-greptile-ui/components.md`
 - `bun run see --story <component>/<Story>`: render one story from either layer, at the viewport it asks for, and save a screenshot to look at
 - `bun run stories`: render every story in a headless browser; fails on a render error, a console error, or a serious accessibility problem
 - `bun run check`: everything, including the stories; it must pass before you finish

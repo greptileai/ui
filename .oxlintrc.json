@@ -17,7 +17,7 @@
         "restrict": [
           {
             "pattern": "\\[",
-            "message": "Arbitrary values aren't allowed. Use a token class (see DESIGN.md). If none fits, that's a gap to report, not a value to hard-code."
+            "message": "Arbitrary values aren't allowed. Use a token class (see src/theme.css). If none fits, that's a gap to report, not a value to hard-code."
           },
           {
             "pattern": "\\((?!--[a-z0-9-]+\\)$)",
@@ -37,7 +37,7 @@
           },
           {
             "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-            "message": "Styling is Tailwind token classes in the component (see DESIGN.md). Don't add CSS modules or preprocessor stylesheets."
+            "message": "Styling is Tailwind token classes in the component (see src/theme.css). Don't add CSS modules or preprocessor stylesheets."
           }
         ]
       }
@@ -62,7 +62,7 @@
               },
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-                "message": "Styling is Tailwind token classes in the component (see DESIGN.md). Don't add CSS modules or preprocessor stylesheets."
+                "message": "Styling is Tailwind token classes in the component (see src/theme.css). Don't add CSS modules or preprocessor stylesheets."
               }
             ]
           }
@@ -84,11 +84,11 @@
             "restrict": [
               {
                 "pattern": "\\[",
-                "message": "Arbitrary values aren't allowed. Use a token class (see DESIGN.md). If none fits, that's a gap to report, not a value to hard-code."
+                "message": "Arbitrary values aren't allowed. Use a token class (see src/theme.css). If none fits, that's a gap to report, not a value to hard-code."
               },
               {
                 "pattern": "\\(",
-                "message": "Arbitrary values aren't allowed. Use a token class (see DESIGN.md). If none fits, that's a gap to report, not a value to hard-code."
+                "message": "Arbitrary values aren't allowed. Use a token class (see src/theme.css). If none fits, that's a gap to report, not a value to hard-code."
               },
               {
                 "pattern": "^(?:[^:]+:)*!?-?(?:bg-|shadow|rounded|ring|font-|border|outline|opacity|decoration|divide|fill-|stroke-|italic|underline|overline|line-through|uppercase|lowercase|capitalize|tracking-|leading-)",
@@ -116,7 +116,7 @@
               },
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-                "message": "Styling is Tailwind token classes in the component (see DESIGN.md). Don't add CSS modules or preprocessor stylesheets."
+                "message": "Styling is Tailwind token classes in the component (see src/theme.css). Don't add CSS modules or preprocessor stylesheets."
               }
             ]
           }

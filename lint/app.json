@@ -10,11 +10,11 @@
         "restrict": [
           {
             "pattern": "\\[",
-            "message": "Arbitrary values aren't allowed. Use a token class (see node_modules/@greptile/ui/DESIGN.md). If none fits, that's a gap to record, not a value to hard-code."
+            "message": "Arbitrary values aren't allowed. Use a token class (the tokens are node_modules/@greptile/ui/src/theme.css). If none fits, that's a gap to record, not a value to hard-code."
           },
           {
             "pattern": "\\(",
-            "message": "Arbitrary values aren't allowed. Use a token class (see node_modules/@greptile/ui/DESIGN.md). If none fits, that's a gap to record, not a value to hard-code."
+            "message": "Arbitrary values aren't allowed. Use a token class (the tokens are node_modules/@greptile/ui/src/theme.css). If none fits, that's a gap to record, not a value to hard-code."
           },
           {
             "pattern": "(?:^|:)!|!$",
@@ -58,7 +58,7 @@
           },
           {
             "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
-            "message": "Don't set durations, delays or easing: transition, transition-colors and transition-opacity use the app's default timing. The library's components carry their own."
+            "message": "Don't set durations, delays or easing: transition, transition-colors and transition-opacity use the theme's standard timing, the same as the library's components."
           }
         ]
       }
@@ -118,7 +118,7 @@
           },
           {
             "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-            "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+            "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
           },
           {
             "group": [
@@ -130,7 +130,7 @@
               "@pandacss/*",
               "goober"
             ],
-            "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add a CSS-in-JS library."
+            "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add a CSS-in-JS library."
           }
         ]
       }
@@ -179,7 +179,7 @@
               },
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-                "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+                "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
               },
               {
                 "group": [
@@ -191,7 +191,7 @@
                   "@pandacss/*",
                   "goober"
                 ],
-                "message": "Styling is token classes on the element (see node_modules/@greptile/ui/DESIGN.md). Don't add a CSS-in-JS library."
+                "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add a CSS-in-JS library."
               }
             ]
           }
