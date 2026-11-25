@@ -8,6 +8,19 @@ import { Button, type ButtonLook } from "../button/button";
 
 const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const;
 
+/**
+ * A focused task in a centered window that blocks the page until it's done or dismissed.
+ *
+ * Use when:
+ * - creating or editing one record with a short form
+ * - a choice that needs more than a sentence of explanation
+ *
+ * Don't use when:
+ * - confirming a destructive or irreversible action: use ConfirmDialog
+ * - showing an item's details while keeping the page in context: use Drawer
+ *
+ * @kind overlay
+ */
 export function Root(props: BaseDialog.Root.Props) {
   return <BaseDialog.Root {...strip(props)} />;
 }

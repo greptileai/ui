@@ -9,9 +9,27 @@ const toneClasses = {
   danger: "bg-danger-subtle text-danger",
 } as const;
 
-export type BadgeProps = { tone?: keyof typeof toneClasses; children: ReactNode };
+export type BadgeProps = {
+  tone?: keyof typeof toneClasses;
+  /** A word or two. Longer text wraps inside the badge rather than being cut off. */
+  children: ReactNode;
+};
 
-/** Keep the label to a word or two. Longer text wraps inside the badge rather than being cut off. */
+/**
+ * A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue.
+ *
+ * Use when:
+ * - the status of a row or record in a list or table
+ * - a category or type shown next to an item's name
+ *
+ * Don't use when:
+ * - a message that needs a sentence to explain, such as why a page is read-only or a save failed: use Alert
+ * - something people click to run an action: use Button
+ * - a state people can change, such as on or off: use Switch
+ * - extra detail about a control, shown on hover or focus: use Tooltip
+ *
+ * @kind feedback
+ */
 export function Badge({ tone = "neutral", children }: BadgeProps) {
   return (
     <span className={cx("inline-flex min-h-5 max-w-full items-center rounded-sm px-2 text-caption font-medium", toneClasses[tone])}>

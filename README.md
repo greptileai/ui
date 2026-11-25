@@ -1,6 +1,6 @@
 # Greptile UI
 
-`@greptile/ui` is a set of React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, set up so coding agents build consistent UI. Base UI decides behavior, design tokens decide values, and each component's contract decides when to use it. It works in any React app on Tailwind v4 and ships TypeScript source.
+`@greptile/ui` is a set of React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, set up so coding agents build consistent UI. Base UI decides behavior, design tokens decide values, and each component's doc comment says when to use it. It works in any React app on Tailwind v4 and ships TypeScript source.
 
 - **Composites**, standard patterns built from primitives: ConfirmDialog.
 - **Primitives**: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
@@ -62,13 +62,13 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, its contract, an example and stories. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, an example and stories. A doc comment on the component says when to use it. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin, the canary and the CSS check; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 
 Run `bun install`, and `npx playwright install chromium` once per machine.
 
-- The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the contracts.
+- The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the components' doc comments.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`.
 - `bun run check` runs everything, including every story in a headless browser.
 

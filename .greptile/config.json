@@ -1,10 +1,10 @@
 {
-  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, src/theme.css decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into patterns that recur across apps. The CSS apps import (src/theme.css, hand-written, each token commented) is the app's theme: it sets every token explicitly, including names Tailwind's default theme also has, in rem where sizes scale. Strictness lives in the opt-in lint preset (lint/strict.css, Tailwind without its default theme plus src/theme.css, as its Tailwind entry point). `bun run check` already enforces token-only classes, no arbitrary values or raw colors, no className, style or render on components and props spread through strip(), no other headless libraries, no Base UI imports or styling classes in composites, a primitive import in every composite, no composite imports in primitives, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
+  "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, src/theme.css decides values, and each component's doc comment (above its main export in src/primitives/<name>/<name>.tsx or src/composites/<name>/<name>.tsx) says when to use it and what to use instead. Primitives style Base UI parts; composites assemble primitives into patterns that recur across apps. The CSS apps import (src/theme.css, hand-written, each token commented) is the app's theme: it sets every token explicitly, including names Tailwind's default theme also has, in rem where sizes scale. Strictness lives in the opt-in lint preset (lint/strict.css, Tailwind without its default theme plus src/theme.css, as its Tailwind entry point). `bun run check` already enforces token-only classes, no arbitrary values or raw colors, no className, style or render on components and props spread through strip(), no other headless libraries, no Base UI imports or styling classes in composites, a primitive import in every composite, no composite imports in primitives, \"use client\" on modules that need it, every component having a doc comment in the required format, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
   "ignorePatterns": "skills/use-greptile-ui/components.md\nbun.lock",
   "rules": [
     {
       "id": "no-duplicate-components",
-      "rule": "When a PR adds a component folder under src/primitives/ or src/composites/, compare its purpose with every existing contract in both layers (src/*/*/*.contract.ts). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
+      "rule": "When a PR adds a component folder under src/primitives/ or src/composites/, compare its purpose with the doc comment of every existing component in both layers (skills/use-greptile-ui/components.md lists them). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
       "scope": ["src/primitives/**", "src/composites/**", "src/index.ts"],
       "severity": "high"
     },
@@ -15,8 +15,8 @@
       "severity": "medium"
     },
     {
-      "id": "contract-in-step",
-      "rule": "When a component's props or behavior change, its <name>.contract.ts (purpose, useWhen, avoidWhen), <name>.example.tsx and <name>.stories.tsx must change with it. Flag a new option with no story, an example that no longer matches the props, and a contract whose avoidWhen no longer points to the right neighbor. When a new component takes over a case another contract mentions, that contract must be updated too. Contracts should say what to use instead, never phrase a missing component as a ban.",
+      "id": "doc-comment-in-step",
+      "rule": "When a component's props or behavior change, its doc comment (purpose, \"Use when\", \"Don't use when\"), <name>.example.tsx and <name>.stories.tsx must change with it. Flag a new option with no story, an example that no longer matches the props, and a doc comment whose \"Don't use when\" no longer points to the right neighbor. When a new component takes over a case another component's comment mentions, that comment must be updated too. Comments should say what to use instead, never phrase a missing component as a ban.",
       "scope": ["src/primitives/**", "src/composites/**"],
       "severity": "medium"
     },
@@ -40,8 +40,8 @@
     },
     {
       "id": "agent-docs-in-step",
-      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, src/contract.ts, scripts/, tools/, app-kit/, src/theme.css), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
-      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "src/contract.ts", "scripts/**", "tools/**", "app-kit/**", "src/theme.css", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
+      "rule": "When a rule changes (lint/, .oxlintrc.json, src/part.ts, scripts/, tools/, app-kit/, src/theme.css), the docs agents follow must change with it: AGENTS.md, .agents/skills/, skills/use-greptile-ui/SKILL.md, app-kit/AGENTS.md, and README.md. Flag a PR that leaves agents being told something the checks now contradict.",
+      "scope": ["lint/**", ".oxlintrc.json", "src/part.ts", "scripts/**", "tools/**", "app-kit/**", "src/theme.css", "AGENTS.md", ".agents/**", "skills/**", "README.md"],
       "severity": "medium"
     }
   ]

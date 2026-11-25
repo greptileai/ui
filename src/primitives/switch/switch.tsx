@@ -12,7 +12,21 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props>, "children"> & {
   label: ReactNode;
 };
 
-/** Takes effect immediately: save the new value in `onCheckedChange`. */
+/**
+ * Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`.
+ *
+ * Use when:
+ * - a preference or feature that applies immediately, such as email notifications
+ * - a settings page that saves each change on its own, with no Save button
+ *
+ * Don't use when:
+ * - a yes/no choice that's applied only when a form is submitted: use Checkbox
+ * - choosing between more than two options: use Select
+ * - switching between views or panels of content: use Tabs
+ * - an action that runs once, such as Publish or Export: use Button
+ *
+ * @kind input
+ */
 export function Switch({ label, ...props }: SwitchProps) {
   return (
     <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">

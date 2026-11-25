@@ -3,7 +3,20 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { strip, type Part } from "../../part";
 
-/** Horizontal only: the underline and scrolling list are styled for one row of tabs. */
+/**
+ * Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only.
+ *
+ * Use when:
+ * - splitting an item's details into sections people move between, such as Overview, Activity, and Settings
+ * - a page with a few groups of content that don't need to be seen at the same time
+ *
+ * Don't use when:
+ * - choosing a value that's saved with a form: use Select
+ * - turning one setting on or off: use Switch
+ * - a list of actions to run on the page or item: use Menu
+ *
+ * @kind layout
+ */
 export function Root(props: Omit<Part<BaseTabs.Root.Props>, "orientation">) {
   return <BaseTabs.Root {...strip(props)} className="flex min-w-0 flex-col gap-4" />;
 }

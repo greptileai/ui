@@ -5,6 +5,18 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
+/**
+ * Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it.
+ *
+ * Use when:
+ * - a confirmation that needs more than a question and a sentence, such as typing the workspace's name to confirm
+ *
+ * Don't use when:
+ * - the standard prompt: a question, a sentence, and confirm and cancel buttons: use ConfirmDialog
+ * - anything more than a confirm/cancel choice, such as a form: use Dialog
+ *
+ * @kind overlay
+ */
 export function Root(props: BaseAlertDialog.Root.Props) {
   return <BaseAlertDialog.Root {...strip(props)} />;
 }
