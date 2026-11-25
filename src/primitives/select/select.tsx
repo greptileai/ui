@@ -22,7 +22,7 @@ const popupClasses =
   "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-field border border-field-line bg-field-surface text-field-ink outline-none transition ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0";
 
 const itemClasses =
-  "flex cursor-default items-center gap-2 rounded-sm text-field-value text-field-muted outline-none select-none data-disabled:opacity-40 data-highlighted:bg-field-line data-highlighted:text-field-ink data-selected:text-field-ink";
+  "flex cursor-default items-center gap-2 px-select-options py-1 text-field-value text-field-muted outline-none select-none data-disabled:opacity-40 data-highlighted:bg-field-line data-highlighted:text-field-ink data-selected:text-field-ink";
 
 export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
 
@@ -82,7 +82,7 @@ export function Content({ children, portalContainer, ...props }: ContentProps & 
     <BaseSelect.Portal container={portalContainer}>
       <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={popupOffset} className="outline-none">
         <BaseSelect.Popup {...strip(props)} className={popupClasses}>
-          <BaseSelect.List className="grid max-h-(--available-height) gap-2 overflow-y-auto p-select-options outline-none">{children}</BaseSelect.List>
+          <BaseSelect.List className="max-h-(--available-height) overflow-y-auto py-select-list-inset outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
