@@ -16,6 +16,7 @@
     "src",
     "app-kit",
     "lint",
+    "!lint/fixtures",
     "tools",
     "skills",
     "DESIGN.md",
@@ -29,29 +30,44 @@
     "stories": "bun tools/stories.ts"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
-    "eslint-plugin-better-tailwindcss": "^4.11.0",
-    "playwright": "1.65.1",
-    "@axe-core/playwright": "4.14.1"
+    "@base-ui/react": "1.9.0"
   },
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19",
     "tailwindcss": ">=4.1",
-    "oxlint": ">=1.95"
+    "oxlint": ">=1.95",
+    "eslint-plugin-better-tailwindcss": ">=4.11",
+    "playwright": ">=1.65",
+    "@axe-core/playwright": ">=4.14"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    },
+    "eslint-plugin-better-tailwindcss": {
+      "optional": true
+    },
+    "playwright": {
+      "optional": true
+    },
+    "@axe-core/playwright": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@tailwindcss/cli": "4",
-    "@tailwindcss/vite": "4",
     "@types/bun": "^1.4.5",
     "@types/react": "19",
     "@types/react-dom": "19",
-    "@vitejs/plugin-react": "^6.3.0",
+    "bun-plugin-tailwind": "0.1.2",
+    "eslint-plugin-better-tailwindcss": "^4.11.0",
     "oxlint": "1.95.0",
+    "playwright": "1.65.1",
     "react": "19",
     "react-dom": "19",
     "tailwindcss": "4",
-    "typescript": "5.9",
-    "vite": "^8.3.8"
+    "typescript": "5.9"
   }
 }

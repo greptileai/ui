@@ -9,7 +9,7 @@ It works in any React app on Tailwind v4: Next.js App Router, Vite, React Router
 
 ## Use it in an app
 
-The app needs React 19, Tailwind CSS v4 and oxlint. The tooling runs on Bun.
+The app needs React 19 and Tailwind CSS v4. The guardrail tooling runs on Bun, and `init` installs it.
 
 1. Install from GitHub. The repo is private, so your git credentials need access.
 
@@ -29,7 +29,7 @@ The app needs React 19, Tailwind CSS v4 and oxlint. The tooling runs on Bun.
    bunx greptile-ui init
    ```
 
-   It merges into what's there and is safe to run again. It adds a marked block to `AGENTS.md`, makes `CLAUDE.md` import it, creates or merges `.oxlintrc.json`, creates `ui-gaps.md`, adds `ui:check` and `ui:see` scripts, and links the `use-greptile-ui` skill into `.claude/skills/` and `.agents/skills/`. `--greptile` also merges the review rules into `.greptile/config.json`, and `--dry-run` only prints what it would do.
+   It merges into what's there and is safe to run again. It adds a marked block to `AGENTS.md`, makes `CLAUDE.md` import it, creates or merges `.oxlintrc.json`, creates `ui-gaps.md`, adds `ui:check` and `ui:see` scripts, and links the `use-greptile-ui` skill into `.claude/skills/` and `.agents/skills/`. It also installs the tooling those scripts use (oxlint, the Tailwind lint plugin, Playwright and axe) as devDependencies, with bun if the app has a `bun.lock` and npm otherwise; they're optional peer dependencies, so an app that only uses the components doesn't download them. `--greptile` also merges the review rules into `.greptile/config.json`, and `--dry-run` only prints what it would do.
 
 4. Install the browser `ui:see` uses, once per machine.
 
@@ -37,11 +37,19 @@ The app needs React 19, Tailwind CSS v4 and oxlint. The tooling runs on Bun.
    npx playwright install chromium
    ```
 
-`bun run ui:check` runs the lint canary, oxlint with the app preset, and the gap check. `bun run ui:see` screenshots the running app and lists accessibility problems and console errors; `--url` picks another address, `--click "<text>"` opens something first, `--mobile` uses a phone-width viewport, and `--strict` fails on serious problems. For a static SPA build, `greptile-ui see --dir dist` serves the folder instead.
+`bun run ui:check` runs the lint canary, oxlint with the app preset, and the gap check. `bun run ui:see` screenshots the running app and lists accessibility problems and console errors; `--url` picks another address, `--click "<text>"` opens something first, `--mobile` uses a phone-width viewport, and `--strict` fails on serious problems. For an SPA, `greptile-ui see --dist dist` serves the folder its own build wrote; `see` never builds the app.
 
 oxlint has to run under Bun (`bun --bun oxlint`): the preset's plugin is TypeScript, which Node won't load from `node_modules`. `init` names any script that runs it under Node.
 
-When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` and records it in `ui-gaps.md` by its path; `ui:check` fails on a stand-in with no entry. There's no Toast yet, for example, so notifications go there for now.
+When the library has nothing that fits, the app builds a stand-in in `src/ui-local/` and records it in `ui-gaps.md` by its path. There's no Toast yet, for example, so notifications go there for now.
+
+`ui:check` fails on:
+
+- a class that isn't a token (`DESIGN.md`), an arbitrary value, a `!` override, a `*:` child selector, or decoration: gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than pointing an icon
+- a `className` that isn't a string, a template, `cx`/`cn`/`clsx` of those, or a lookup into a `*Classes` object, and a `style` that sets anything but CSS variables (`--x`)
+- a bare `input`, `select`, `textarea` or `dialog`, and Base UI or another headless library outside `src/ui-local/`
+- a disable comment: `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error`
+- a file in `src/ui-local/` that `ui-gaps.md` doesn't name
 
 ### Next.js
 
@@ -89,7 +97,7 @@ Run `bun install`, and `npx playwright install chromium` once per machine.
 | Command | What it does |
 | --- | --- |
 | `bun run generate` | Rewrites the generated files from `tokens/`, the contracts and the examples |
-| `bun run see --story <component>/<Story>` | Renders one story, such as `dialog/Open`, at the viewport it asks for and saves a screenshot to `.see/` |
+| `bun run see --story <component>/<Story>` | Builds the story page with Bun's bundler, renders one story, such as `dialog/Open`, at the viewport it asks for, and saves a screenshot to `.see/` |
 | `bun run stories` | Renders every story in a headless browser; fails on a render error, a console error or a serious accessibility problem |
 | `bun run check` | Generated files, complete components, lint canary, lint, typecheck, then every story |
 

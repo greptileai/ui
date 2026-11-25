@@ -2,8 +2,8 @@
 // Renders UI in a headless browser and reports what a person would see: a screenshot,
 // accessibility problems (axe), and console errors.
 //
-// A running app:    see --url <url>      any server: next dev, next start, vite dev, a preview deploy
-// A static build:   see [--dir <dir>]    serves an SPA's built folder (default dist/); build it first
+// A running app:    see --url <url>      any server: next dev, next start, another dev server, a preview deploy
+// A static build:   see [--dist <dir>]   serves the folder an SPA's own build wrote (default dist/); it builds nothing
 // In the library:   see --story <component>/<Story>
 //                   renders one story from src/<layer>/<component>/<component>.stories.tsx at the viewport
 //                   its parameters ask for
@@ -45,7 +45,7 @@ if (story) {
   target = server.url;
   close = server.close;
 } else if (!url) {
-  const dir = resolve(root, value("--dir") ?? "dist");
+  const dir = resolve(root, value("--dist") ?? "dist");
   if (!existsSync(join(dir, "index.html"))) {
     console.error(
       `Nothing to show: no index.html in ${dir}.\n` +

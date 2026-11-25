@@ -4,6 +4,8 @@
 //   greptile-ui init [--greptile] [--dry-run]   set the app up: agent docs, lint, gap register, scripts, skill
 //   greptile-ui check                           lint canary, oxlint, gap register (the app's `ui:check`)
 //   greptile-ui see [options]                   screenshot and check the app (see tools/see.ts)
+//
+// The tooling these need is optional for apps that only use the components; init installs it.
 import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -11,10 +13,33 @@ import { dirname, join, relative, resolve } from "node:path";
 const library = resolve(import.meta.dir, "..");
 const [command, ...rest] = process.argv.slice(2);
 
+/** The optional peer dependencies each command needs. */
+const tooling = {
+  check: ["oxlint", "eslint-plugin-better-tailwindcss"],
+  see: ["playwright", "@axe-core/playwright"],
+};
+
 function run(args: string[]): number {
   return spawnSync(args[0], args.slice(1), { stdio: "inherit" }).status ?? 1;
 }
 
+/** Packages not installed in the app's node_modules or any above it (a monorepo root). */
+function missing(names: string[], from = process.cwd()): string[] {
+  return names.filter((name) => {
+    for (let dir = from; ; dir = dirname(dir)) {
+      if (existsSync(join(dir, "node_modules", name, "package.json"))) return false;
+      if (dirname(dir) === dir) return true;
+    }
+  });
+}
+
+if (command === "see" || command === "check") {
+  const absent = missing(tooling[command]);
+  if (absent.length) {
+    console.error(`greptile-ui ${command} needs ${absent.join(" and ")}. Run \`bunx greptile-ui init\` to install them.`);
+    process.exit(1);
+  }
+}
 if (command === "see") process.exit(run(["bun", join(library, "tools/see.ts"), ...rest]));
 if (command === "check") {
   for (const step of [
@@ -107,8 +132,9 @@ function oxlintrc() {
   const dotted = lib.startsWith("..") ? lib : `./${lib}`;
   const preset = `${dotted}/lint/app.json`;
   const template = kit("oxlintrc.json").replace(/(\.\/)?node_modules\/@greptile\/ui\//g, (_, dot) => `${dot ? dotted : lib}/`);
-  const settings = parseJson(template.replace(/^\s*\/\/.*$/gm, ""))?.settings as Record<string, unknown>;
-  const ours = settings["better-tailwindcss"] as { entryPoint: string; selectors: { extends: unknown[] } };
+  const parsed = parseJson(template.replace(/^\s*\/\/.*$/gm, ""))!;
+  const ours = (parsed.settings as Record<string, unknown>)["better-tailwindcss"] as { entryPoint: string; selectors: { extends: unknown[] } };
+  const ourIgnores = (parsed.ignorePatterns as string[] | undefined) ?? [];
   const current = read(".oxlintrc.json");
   if (current === undefined) return write(".oxlintrc.json", template, "created");
 
@@ -119,6 +145,8 @@ function oxlintrc() {
   if (config) {
     const presets = ((config.extends as string[] | undefined) ?? []).filter((entry) => entry === preset || !entry.endsWith("@greptile/ui/lint/app.json"));
     config.extends = presets.includes(preset) ? presets : [...presets, preset];
+    const ignores = (config.ignorePatterns as string[] | undefined) ?? [];
+    config.ignorePatterns = [...ignores, ...ourIgnores.filter((pattern) => !ignores.includes(pattern))];
     const existing = ((config.settings ?? {}) as Record<string, Record<string, unknown>>)["better-tailwindcss"] ?? {};
     const selectors = (existing.selectors as { extends?: unknown[] } | undefined)?.extends ?? [];
     const missing = ours.selectors.extends.filter((own) => !selectors.some((selector) => JSON.stringify(selector) === JSON.stringify(own)));
@@ -131,10 +159,19 @@ function oxlintrc() {
   if (!plain) {
     note("skipped", ".oxlintrc.json", "(it has comments or isn't JSON, so it wasn't rewritten). Add these by hand:");
     report.push(`    "extends": [..., "${preset}"]`);
+    report.push(`    "ignorePatterns": [..., ${ourIgnores.map((pattern) => JSON.stringify(pattern)).join(", ")}]`);
     report.push(`    "settings": { "better-tailwindcss": ${JSON.stringify(ours)} }`);
     return;
   }
   write(".oxlintrc.json", `${JSON.stringify(config, null, indentOf(current))}\n`, "updated", "(merged the preset and its settings)");
+}
+
+/** The port the app's dev server listens on: one its `dev` script sets, Next.js's 3000, or the common 5173. */
+function devPort(pkg: Record<string, unknown>): number {
+  const dev = ((pkg.scripts ?? {}) as Record<string, string>).dev ?? "";
+  const set = dev.match(/(?:--port[= ]|-p |PORT=)(\d+)/)?.[1];
+  if (set) return Number(set);
+  return "next" in { ...(pkg.dependencies as object), ...(pkg.devDependencies as object) } ? 3000 : 5173;
 }
 
 // package.json scripts: added next to the app's own, never replacing them.
@@ -142,9 +179,7 @@ function scripts() {
   const text = read("package.json")!;
   const pkg = parseJson(text);
   if (!pkg) return note("skipped", "package.json", "(couldn't parse it)");
-  const deps = { ...(pkg.dependencies as object), ...(pkg.devDependencies as object) };
-  const port = "next" in deps ? 3000 : "vite" in deps || "@react-router/dev" in deps ? 5173 : 3000;
-  const wanted = { "ui:check": "greptile-ui check", "ui:see": `greptile-ui see --url http://localhost:${port}` };
+  const wanted = { "ui:check": "greptile-ui check", "ui:see": `greptile-ui see --url http://localhost:${devPort(pkg)}` };
   const current = (pkg.scripts ?? {}) as Record<string, string>;
   const added = Object.keys(wanted).filter((name) => !(name in current));
   for (const name of Object.keys(wanted) as (keyof typeof wanted)[]) {
@@ -206,6 +241,28 @@ function greptile() {
   write(".greptile/config.json", `${JSON.stringify(config, null, indentOf(current))}\n`, "updated", "(merged the @greptile/ui review rules)");
 }
 
+// The tooling behind ui:check and ui:see, as devDependencies, with the app's package manager.
+function installTooling() {
+  const absent = missing([...tooling.check, ...tooling.see], app);
+  if (!absent.length) return note("unchanged", "devDependencies", "(the tooling is installed)");
+  const versions = (parseJson(readFileSync(join(library, "package.json"), "utf8"))!.devDependencies ?? {}) as Record<string, string>;
+  const specs = absent.map((name) => (versions[name] ? `${name}@${versions[name]}` : name));
+  let bun = false;
+  for (let dir = app; ; dir = dirname(dir)) {
+    if (existsSync(join(dir, "bun.lock")) || existsSync(join(dir, "bun.lockb"))) bun = true;
+    if (bun || existsSync(join(dir, "package-lock.json")) || dirname(dir) === dir) break;
+  }
+  const install = bun ? ["bun", "add", "--dev", ...specs] : ["npm", "install", "--save-dev", ...specs];
+  if (dryRun) return note("would run", install.join(" "));
+  const result = spawnSync(install[0], install.slice(1), { cwd: app, encoding: "utf8" });
+  if (result.status !== 0) {
+    note("failed", install.join(" "), "(run it yourself)");
+    report.push(`    ${(result.stderr || result.stdout || "").trim().split("\n").slice(-3).join("\n    ")}`);
+    return;
+  }
+  note("installed", specs.join(" "), `(${install.slice(0, 2).join(" ")})`);
+}
+
 /** Whether a stylesheet already imports the library's CSS; init can't know which file is the app's main one. */
 function importsCss(): boolean {
   const seen = (dir: string, depth: number): boolean =>
@@ -227,6 +284,7 @@ scripts();
 skillLink(".claude/skills");
 skillLink(".agents/skills");
 if (rest.includes("--greptile")) greptile();
+installTooling();
 
 console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, library at ${lib}`);
 console.log(report.join("\n"));

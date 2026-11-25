@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { extname, join, resolve } from "node:path";
+import { extname, join, relative, resolve } from "node:path";
 import type { Page } from "playwright";
 
 export type Violation = { id: string; impact?: string | null; help: string; nodes: { target: unknown[] }[] };
@@ -16,19 +16,23 @@ export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { widt
 const storyHarnessRules = ["region", "page-has-heading-one", "landmark-one-main"];
 const storyDirs = ["composites", "primitives"];
 
+/** Each component's stories file, as `[component, path]`, composites first. */
+function storyFiles(root: string): [string, string][] {
+  return storyDirs.flatMap((dir) => {
+    const base = join(root, "src", dir);
+    return (existsSync(base) ? readdirSync(base).sort() : [])
+      .map((component): [string, string] => [component, join(base, component, `${component}.stories.tsx`)])
+      .filter(([, file]) => existsSync(file));
+  });
+}
+
 /** Every story in the library, as `<component>/<Story>`, with the viewport its `parameters` ask for. */
 export async function listStories(root: string): Promise<StoryEntry[]> {
   const entries: StoryEntry[] = [];
-  for (const dir of storyDirs) {
-    const base = join(root, "src", dir);
-    for (const component of existsSync(base) ? readdirSync(base).sort() : []) {
-      const file = join(base, component, `${component}.stories.tsx`);
-      if (!existsSync(file)) continue;
-      const stories: Record<string, { parameters?: { viewport?: { defaultViewport?: string } } }> = await import(file);
-      for (const [name, story] of Object.entries(stories)) {
-        if (name === "default") continue;
-        entries.push({ id: `${component}/${name}`, viewport: storyViewport(story) });
-      }
+  for (const [component, file] of storyFiles(root)) {
+    const stories: Record<string, { parameters?: { viewport?: { defaultViewport?: string } } }> = await import(file);
+    for (const [name, story] of Object.entries(stories)) {
+      if (name !== "default") entries.push({ id: `${component}/${name}`, viewport: storyViewport(story) });
     }
   }
   return entries;
@@ -39,9 +43,9 @@ export function storyViewport(story: { parameters?: { viewport?: { defaultViewpo
 }
 
 /**
- * Builds one page that renders any story, chosen by `?story=<component>/<Story>`, and returns its output folder.
- * It's a development build, so React's warnings reach the console. Each story sits in a `<main>` with a
- * visually hidden `<h1>`, like a real page.
+ * Builds one page that renders any story, chosen by `?story=<component>/<Story>`, with Bun's bundler and the
+ * Tailwind plugin, and returns its output folder. It's a development build, so React's warnings reach the console.
+ * Each story sits in a `<main>` with a visually hidden `<h1>`, like a real page.
  */
 export async function buildStories(root: string): Promise<string> {
   const page = join(root, ".see", "stories");
@@ -49,20 +53,20 @@ export async function buildStories(root: string): Promise<string> {
   mkdirSync(page, { recursive: true });
   writeFileSync(
     join(page, "index.html"),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="./stories.css"></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
   );
   writeFileSync(join(page, "stories.css"), `@import "../../src/tailwind.css";\n`);
+  const files = storyFiles(root);
   writeFileSync(
     join(page, "main.tsx"),
-    `import "./stories.css";
-import { StrictMode, useEffect, type ReactNode } from "react";
+    `import { StrictMode, useEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+${files.map(([, file], i) => `import * as stories${i} from ${JSON.stringify(relative(page, file).replace(/\.tsx$/, ""))};`).join("\n")}
 
 type Story = { render?: () => ReactNode };
-const modules = import.meta.glob(${JSON.stringify(storyDirs.map((dir) => `../../src/${dir}/*/*.stories.tsx`))});
+const modules: Record<string, Record<string, Story>> = { ${files.map(([component], i) => `${JSON.stringify(component)}: stories${i}`).join(", ")} };
 const id = new URLSearchParams(location.search).get("story") ?? "";
 const [component, name] = id.split("/");
-const file = Object.keys(modules).find((path) => path.endsWith(\`/\${component}/\${component}.stories.tsx\`));
 
 function fail(error: unknown) {
   document.body.dataset.story = "error";
@@ -77,8 +81,7 @@ function View({ story }: { story: Required<Story> }) {
   return story.render();
 }
 
-const stories = file ? ((await modules[file]()) as Record<string, Story>) : {};
-const story = stories[name];
+const story = modules[component]?.[name];
 if (!story?.render) fail(\`No story "\${id}"\`);
 else {
   document.title = id;
@@ -93,24 +96,17 @@ else {
 }
 `,
   );
-  const previous = process.env.NODE_ENV;
-  process.env.NODE_ENV = "development";
-  try {
-    const { build } = await import("vite");
-    const react = (await import("@vitejs/plugin-react")).default;
-    const tailwindcss = (await import("@tailwindcss/vite")).default;
-    const dist = join(page, "dist");
-    await build({
-      root: page,
-      logLevel: "error",
-      mode: "development",
-      plugins: [react(), tailwindcss()],
-      build: { outDir: dist, emptyOutDir: true, minify: false, target: "es2022" },
-    });
-    return dist;
-  } finally {
-    process.env.NODE_ENV = previous;
-  }
+  // Only the library builds stories, so the plugin is a devDependency loaded here rather than at the top.
+  const tailwind = (await import("bun-plugin-tailwind")).default;
+  const dist = join(page, "dist");
+  const result = await Bun.build({
+    entrypoints: [join(page, "index.html")],
+    outdir: dist,
+    plugins: [tailwind],
+    define: { "process.env.NODE_ENV": JSON.stringify("development") },
+  });
+  if (!result.success) throw new AggregateError(result.logs, "Couldn't build the story page");
+  return dist;
 }
 
 const types: Record<string, string> = {
