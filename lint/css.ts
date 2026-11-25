@@ -67,20 +67,18 @@ function themeNames(): Set<string> {
 const tokenNamespace =
   /^--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|ease|transition-duration|default)(?:-|$)/;
 
-export function checkCss(dir: string): { findings: CssFinding[]; imports: string[]; retired: string[] } {
+export function checkCss(dir: string): { findings: CssFinding[]; imports: string[] } {
   const ours = themeNames();
   const ownTheme = realpathSync(theme);
   const covers = (name: string) => (name.endsWith("*") ? [...ours].some((own) => own.startsWith(name.slice(0, -1))) : ours.has(name));
   const findings: CssFinding[] = [];
   const imports: string[] = [];
-  const retired: string[] = [];
   for (const file of listFiles(dir).filter((path) => !inSkipped(path))) {
     if (/^tailwind\.config\.[cm]?[jt]s$/.test(basename(file))) findings.push({ file, line: 1, code: "tailwind-config" });
     if (!file.endsWith(".css") || realpathSync(join(dir, file)) === ownTheme) continue;
     const source = readFileSync(join(dir, file), "utf8");
     if (source.includes("/*! tailwindcss v")) continue;
     if (source.includes("@greptile/ui/theme.css")) imports.push(file);
-    if (source.includes("@greptile/ui/tailwind.css")) retired.push(file);
     for (const { text, line, inTheme } of statements(source)) {
       if (/^@config\b/.test(text)) findings.push({ file, line, code: "config-directive" });
       const name = /^(--[\w-]*\*?)\s*:/.exec(text)?.[1];
@@ -89,7 +87,7 @@ export function checkCss(dir: string): { findings: CssFinding[]; imports: string
       else if (inTheme && (name === "--*" || tokenNamespace.test(name))) findings.push({ file, line, code: "app-token", name });
     }
   }
-  return { findings, imports, retired };
+  return { findings, imports };
 }
 
 const request = "a missing token is a request to the library: record it in ui-gaps.md";

@@ -1,23 +1,16 @@
-import type { ReactNode } from "react";
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Tooltip, type TooltipProps } from "./tooltip";
 
-export default { title: "Tooltip", component: Tooltip } satisfies Meta;
-
-function Centered({ children }: { children: ReactNode }) {
-  return <div className="flex min-h-screen items-center justify-center p-4">{children}</div>;
-}
-
-function Example({ content, side }: Pick<TooltipProps, "content" | "side">) {
+function Example({ content }: Pick<TooltipProps, "content">) {
   return (
-    <Centered>
-      <Tooltip content={content} side={side} defaultOpen>
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <Tooltip content={content} defaultOpen>
         <Button variant="ghost" size="sm">
           Share
         </Button>
       </Tooltip>
-    </Centered>
+    </div>
   );
 }
 
@@ -31,11 +24,5 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example content="Copies a link to this project" />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };
-
-export const Bottom: Story = { render: () => <Example side="bottom" content="Copies a link to this project" /> };
-
-export const Left: Story = { render: () => <Example side="left" content="Copies a link to this project" /> };
-
-export const Right: Story = { render: () => <Example side="right" content="Copies a link to this project" /> };

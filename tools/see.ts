@@ -6,7 +6,7 @@
 // A static build:   see [--dist <dir>]   serves the folder an SPA's own build wrote (default dist/); it builds nothing
 // In the library:   see --story <component>/<Story>
 //                   renders one story from src/<layer>/<component>/<component>.stories.tsx at the viewport
-//                   its parameters ask for
+//                   it asks for
 //
 // --click "<text>"  clicks the first element with that text (buttons first), in order, e.g. to open a menu,
 //                   dialog or panel before the screenshot. Repeatable.

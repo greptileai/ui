@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as AlertDialog from "./alert-dialog";
-
-export default { title: "AlertDialog", component: AlertDialog.Root } satisfies Meta;
 
 function Example({ name }: { name: string }) {
   return (
@@ -27,5 +25,5 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example name="Website redesign" />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };
