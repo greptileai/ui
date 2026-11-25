@@ -19,8 +19,7 @@
     "!lint/fixtures",
     "tools",
     "skills",
-    "DESIGN.md",
-    "llms.txt"
+    "DESIGN.md"
   ],
   "scripts": {
     "generate": "bun scripts/generate.ts",

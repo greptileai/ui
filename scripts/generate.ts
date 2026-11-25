@@ -170,35 +170,11 @@ function componentsMd(): string {
   return out.join("\n");
 }
 
-function llmsTxt(): string {
-  return [
-    "# @greptile/ui",
-    "",
-    "> React components built on Base UI and styled only with design tokens. Apps import from `@greptile/ui` and never restyle components.",
-    "",
-    "## Docs",
-    "",
-    "- [Components](skills/use-greptile-ui/components.md): every component, when to use it, when not to, and an example",
-    "- [Rules for apps](skills/use-greptile-ui/SKILL.md): how to build UI with the library and what to do when nothing fits",
-    "- [Design](DESIGN.md): intent and the token classes",
-    "",
-    ...layers.flatMap((layer) => [
-      `## ${sections[layer].title}`,
-      "",
-      sections[layer].intro,
-      "",
-      ...inLayer(layer).map((c) => `- ${c.name}: ${c.purpose}`),
-      "",
-    ]),
-  ].join("\n");
-}
-
 // ---------- write or check ----------
 const outputs = new Map<string, string>([
   ["src/theme.css", themeCss()],
   ["DESIGN.md", replaceBlock(readFileSync(join(root, "DESIGN.md"), "utf8"), "tokens", tokenTables())],
   ["skills/use-greptile-ui/components.md", componentsMd()],
-  ["llms.txt", llmsTxt()],
 ]);
 
 const stale: string[] = [];

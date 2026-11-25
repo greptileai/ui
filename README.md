@@ -86,7 +86,7 @@ app-kit/                     the files init installs or merges into an app
 DESIGN.md                    design intent and token tables
 ```
 
-`bun run generate` writes `src/theme.css` and the token tables in `DESIGN.md` from the tokens, and `skills/use-greptile-ui/components.md` (with each example's source) and `llms.txt` from the contracts. Don't edit those files by hand. `theme.css` replaces Tailwind's default theme, so a class that isn't a token doesn't exist and lint flags it.
+`bun run generate` writes `src/theme.css` and the token tables in `DESIGN.md` from the tokens, and `skills/use-greptile-ui/components.md`, with each example's source, from the contracts. Don't edit those files by hand. `theme.css` replaces Tailwind's default theme, so a class that isn't a token doesn't exist and lint flags it.
 
 Components that use Base UI, hooks or event handlers start with `"use client"`; Badge and Alert stay server-safe. Multi-part components are module namespaces (`export * as Dialog`), as in Base UI, so server components can use `Dialog.Root`.
 

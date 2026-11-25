@@ -16,7 +16,7 @@ React components built on Base UI, for any React app on Tailwind v4 (Next.js App
 - Before adding a component, read every contract in both layers. Extending an existing component (a new prop value) beats adding one that overlaps.
 - Components don't accept `className` or `style`. Appearance changes only through props such as `variant` and `size`. A part sets its own `className` after spreading its props, so one passed around the types is ignored.
 - Components must work in React Server Components. A module that uses Base UI, hooks, context, or creates an event handler starts with `"use client"`; presentational ones (Badge, Alert) stay server-safe. A multi-part component exports its parts by name (`export function Root`) and `src/index.ts` re-exports the module as a namespace (`export * as Dialog from ...`), so a server component can render `<Dialog.Root>`. Never export an object of parts. Inside the library, import parts the same way: `import * as AlertDialog from ...`.
-- Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`, `llms.txt`. Edit their sources and run `bun run generate`.
+- Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`. Edit their sources and run `bun run generate`.
 
 ## Skills
 
