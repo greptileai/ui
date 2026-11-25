@@ -14,6 +14,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
+| Breadcrumb | primitive | The current page and its ancestors, with an optional menu for intermediate links. | `src/primitives/breadcrumb/` |
 | Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |

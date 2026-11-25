@@ -20,5 +20,6 @@ export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
+export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";
