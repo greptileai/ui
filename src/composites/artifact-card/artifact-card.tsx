@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { AgentCard } from "../../primitives/agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 
@@ -22,10 +22,18 @@ export type ArtifactCardProps = {
    */
   description?: string;
   /**
-   * A 16px icon before the title, in place of the kind's icon. It's decorative, so screen readers skip it.
+   * A 16px icon before the title, in place of the kind's icon. A card with `media` shows no icon unless given one.
+   * It's decorative, so screen readers skip it.
    * @default undefined
    */
   icon?: ReactNode;
+  /**
+   * A preview of the artifact across the top of the card, cropped to 16:9, such as an `<img>` of the image with alt
+   * text, or a screenshot of the website. The app supplies it. The open button then sits beside the title, as the
+   * card's primary action.
+   * @default undefined
+   */
+  media?: ReactElement;
   /**
    * Opens the artifact in the app's own viewer. Without it, the card has no open button.
    * @default undefined
@@ -39,6 +47,7 @@ export type ArtifactCardProps = {
  *
  * Use when:
  * - an agent produced code, an image, a running preview or a document
+ * - showing a preview of it, such as the image itself or a screenshot of the website, with its name underneath
  * - the app can open the result in its own viewer
  *
  * Don't use when:
@@ -46,17 +55,22 @@ export type ArtifactCardProps = {
  *
  * @kind layout
  */
-export function ArtifactCard({ kind, title, description, icon, onOpen }: ArtifactCardProps) {
+export function ArtifactCard({ kind, title, description, icon, media, onOpen }: ArtifactCardProps) {
   const { label, Icon } = kinds[kind];
+  const open = onOpen && (
+    <Button type="button" size="sm" variant={media ? "primary" : "secondary"} onClick={onOpen}>
+      {label}
+    </Button>
+  );
   return (
-    <AgentCard title={title} description={description} icon={icon ?? <Icon />}>
-      {onOpen && (
-        <div className="flex justify-end">
-          <Button type="button" size="sm" onClick={onOpen}>
-            {label}
-          </Button>
-        </div>
-      )}
+    <AgentCard
+      title={title}
+      description={description}
+      icon={media ? icon : (icon ?? <Icon />)}
+      media={media}
+      action={media ? open : undefined}
+    >
+      {!media && open && <div className="flex justify-end">{open}</div>}
     </AgentCard>
   );
 }
