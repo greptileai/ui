@@ -295,13 +295,18 @@
 }
 
 @theme inline {
+  --color-divider-dark: color-mix(in srgb, var(--color-ink) 97%, var(--color-surface)); /* Dark-mode divider and outline */
   /* A quiet separator between related items, including table headers. */
   --color-divider: light-dark(
     color-mix(in srgb, var(--color-line) 58%, var(--color-surface)),
-    color-mix(in srgb, var(--color-ink) 97%, var(--color-surface))
+    var(--color-divider-dark)
   );
   --color-table-surface: light-dark(var(--color-surface), #171717); /* Table canvas */
   --color-table-card: light-dark(var(--color-surface), var(--color-ink)); /* Lifted table surface */
+  --color-table-edge: light-dark(
+    color-mix(in srgb, var(--color-line) 30%, var(--color-surface)),
+    var(--color-divider-dark)
+  ); /* Quiet card outline */
   --color-table-ink: light-dark(var(--color-ink), #f7f7f7); /* Table data */
   --color-table-muted: light-dark(var(--color-ink-muted), #a3a3a3); /* Table column labels */
   --color-table-hover: light-dark(
