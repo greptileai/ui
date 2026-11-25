@@ -23,3 +23,5 @@ Use `motion-safe:animate-control-exit` for a short fade and scale before removin
 Use `transition-progress-fill` for measured progress and `motion-safe:animate-progress-pending` for indeterminate progress.
 
 Use `bg-spectrum` for a continuous multi-color accent and `bg-emitted-light` for the softer wash over a neutral surface. Apply `shadow-emitted-lift` and `inset-shadow-emitted-rim` independently for outer lift and an inner edge. Use `surface-raised` for ordinary raised cards.
+
+Use `bg-workspace-canvas bg-workspace-atmosphere` on a workspace page that calls for the broad wash. Both utilities inherit `scheme-light` or `scheme-dark`; neutral cards and controls keep their own surface roles.

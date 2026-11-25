@@ -40,11 +40,11 @@
   --color-success: #004a2e; /* Success text and icons (Greptile green 800) */
   --color-success-subtle: #cafce0; /* Background of a success message (Greptile green 100) */
   --color-warning: #4b3b00; /* Warning text and icons (Warm yellow 800) */
-  --color-warning-subtle: #fdeec0; /* Background of a warning message (Warm yellow 100) */
+  --color-warning-subtle: var(--color-warm-yellow-100); /* Background of a warning message (Warm yellow 100) */
   --color-info: #14269f; /* Informational text and icons (Pond blue 800) */
   --color-info-subtle: #e7eeff; /* Background of an informational message (Pond blue 100) */
   --color-accent: #611562; /* Expressive accent text and icons, used sparingly (Axolotl lilac 800) */
-  --color-accent-subtle: #ffcffe; /* Background of an expressive accent (Axolotl lilac 200) */
+  --color-accent-subtle: var(--color-lilac-200); /* Background of an expressive accent (Axolotl lilac 200) */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -192,6 +192,9 @@
 }
 
 @theme static {
+  --color-neutral-950: #0d0d0d;
+  --color-warm-yellow-100: #fdeec0;
+  --color-lilac-200: #ffcffe; /* Axolotl Lilac */
   --color-seafoam-100: #c5ffd6; /* Lichen */
   --color-green-300: #28e99f; /* Greptile Green */
   --color-pollen-100: #ecffa3; /* Pollen Yellow */
@@ -223,4 +226,20 @@
     radial-gradient(ellipse at 20% 105%, light-dark(color-mix(in srgb, var(--color-green-300) 16%, transparent), color-mix(in srgb, var(--color-green-300) 25%, transparent)), transparent 47%),
     radial-gradient(ellipse at 80% 115%, light-dark(color-mix(in srgb, var(--color-lilac-300) 17%, transparent), color-mix(in srgb, var(--color-lilac-300) 22%, transparent)), transparent 45%),
     radial-gradient(ellipse at 62% 28%, light-dark(color-mix(in srgb, var(--color-pollen-100) 16%, transparent), color-mix(in srgb, var(--color-pollen-100) 8%, transparent)), transparent 47%);
+}
+
+@theme inline {
+  --color-workspace-canvas: light-dark(
+    color-mix(in srgb, var(--color-warm-yellow-100) 8%, var(--color-surface)),
+    color-mix(in srgb, var(--color-ink) 35%, var(--color-neutral-950))
+  );
+
+  /* A broad wash for workspace pages. These stops use shared palette steps in both schemes. */
+  --background-image-workspace-atmosphere:
+    radial-gradient(ellipse 58% 58% at 22% -16%, light-dark(color-mix(in srgb, var(--color-warm-yellow-100) 44%, transparent), transparent), transparent),
+    radial-gradient(ellipse 58% 58% at 83% 9%, light-dark(color-mix(in srgb, var(--color-lilac-200) 24%, transparent), transparent), transparent),
+    radial-gradient(ellipse 58% 58% at 7% 80%, light-dark(color-mix(in srgb, var(--color-seafoam-100) 32%, transparent), transparent), transparent),
+    radial-gradient(ellipse 60% 63% at 0% -8%, light-dark(transparent, color-mix(in srgb, var(--color-bloom-400) 15%, transparent)), transparent),
+    radial-gradient(ellipse 64% 61% at 28% 88%, light-dark(transparent, color-mix(in srgb, var(--color-pond-400) 18%, transparent)), transparent),
+    radial-gradient(ellipse 59% 61% at 92% 18%, light-dark(transparent, color-mix(in srgb, var(--color-green-300) 14%, transparent)), transparent);
 }
