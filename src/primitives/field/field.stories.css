@@ -1,0 +1,13 @@
+[data-field-preview="Light"] {
+  color-scheme: light;
+  background-color: #ffffff;
+}
+
+[data-field-preview="Dark"] {
+  color-scheme: dark;
+  background-color: #171717;
+}
+
+[data-field-preview-focus] [data-field-text] {
+  @apply border-field-focus;
+}

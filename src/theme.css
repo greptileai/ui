@@ -111,6 +111,7 @@
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
   --radius-md: 0.375rem; /* 6px: buttons, inputs */
   --radius-lg: 0.5rem; /* 8px: dialogs, cards */
+  --radius-field: 0.625rem; /* 10px: Studio text fields */
 
   /* Width: max-w-*, w-*. */
   --container-3xs: 16rem; /* 256px: tooltips, menus */
@@ -129,6 +130,10 @@
   --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
+  --text-field-value: 0.8125rem; /* 13px on 20px: typed values and placeholders */
+  --text-field-value--line-height: calc(20 / 13);
+  --text-field-message: 0.6875rem; /* 11px on 17px: text field validation messages */
+  --text-field-message--line-height: calc(17 / 11);
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
   --text-body--line-height: calc(20 / 14);
   --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
@@ -199,6 +204,30 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@theme inline {
+  /* Studio Text Field roles follow the surrounding color scheme. */
+  --color-field-surface: light-dark(#fdfdfd, #1a1a1a);
+  --color-field-line: light-dark(#f1f1f1, #2d2d2d);
+  --color-field-ink: light-dark(#262626, #f7f7f7);
+  --color-field-muted: light-dark(#5c5c5c, #a3a3a3);
+  --color-field-error: light-dark(#770014, #ffcac7);
+}
+
+/* Field also labels other controls. Only text inputs use the Studio text field rhythm. */
+@utility field-text-layout {
+  &:has(> [data-field-text]) {
+    @apply gap-2;
+
+    & > [data-field-label] {
+      @apply text-caption text-field-ink data-disabled:opacity-40;
+    }
+
+    & > [data-field-error] {
+      @apply text-field-message text-field-error;
+    }
+  }
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */

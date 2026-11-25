@@ -7,8 +7,8 @@ import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
 const controlClasses = {
-  base: "w-full rounded-md border border-line bg-surface px-3 text-body text-ink transition-colors ease-standard duration-standard placeholder:text-ink-muted focus:border-field-focus focus:outline-hidden data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus:inset-ring-1 data-invalid:focus:inset-ring-field-focus",
-  input: "h-8",
+  base: "w-full rounded-field border border-field-line bg-field-surface px-3 text-field-value text-field-ink transition-colors ease-standard duration-standard placeholder:text-field-muted focus:border-field-focus focus:outline-hidden data-disabled:opacity-40 data-invalid:border-field-error data-invalid:focus:inset-ring-1 data-invalid:focus:inset-ring-field-focus",
+  input: "h-10",
   textarea: "resize-y py-2",
 } as const;
 
@@ -39,7 +39,7 @@ export type RootProps = Part<BaseField.Root.Props>;
 export function Root({ invalid, ...props }: RootProps) {
   return (
     <InvalidContext.Provider value={invalid === true}>
-      <BaseField.Root {...strip(props)} invalid={invalid} className="flex flex-col gap-1" />
+      <BaseField.Root {...strip(props)} invalid={invalid} className="field-text-layout flex flex-col gap-1" />
     </InvalidContext.Provider>
   );
 }
@@ -47,14 +47,14 @@ export function Root({ invalid, ...props }: RootProps) {
 export type LabelProps = Part<BaseField.Label.Props>;
 
 export function Label(props: LabelProps) {
-  return <BaseField.Label {...strip(props)} className="text-body font-medium text-ink data-disabled:opacity-50" />;
+  return <BaseField.Label {...strip(props)} data-field-label="" className="text-body font-medium text-ink data-disabled:opacity-50" />;
 }
 
 export type InputProps = Part<BaseInput.Props>;
 
 /** A single-line text control. */
 export function Input(props: InputProps) {
-  return <BaseInput {...strip(props)} className={cx(controlClasses.base, controlClasses.input)} />;
+  return <BaseInput {...strip(props)} data-field-text="" className={cx(controlClasses.base, controlClasses.input)} />;
 }
 
 export type TextareaProps = Part<BaseField.Control.Props> & {
@@ -71,6 +71,7 @@ export function Textarea({ rows = 3, ...props }: TextareaProps) {
     <BaseField.Control
       {...strip(props)}
       render={<textarea rows={rows} />}
+      data-field-text=""
       className={cx(controlClasses.base, controlClasses.textarea)}
     />
   );
@@ -90,7 +91,7 @@ export type ErrorProps = Omit<Part<BaseField.Error.Props>, "match"> & {
 /** Shown only while the field is invalid: from `Root`'s `invalid` prop, or from built-in validation such as `required`. */
 function ErrorMessage({ match, ...props }: ErrorProps) {
   const invalid = useContext(InvalidContext);
-  return <BaseField.Error {...strip(props)} match={match ?? (invalid || undefined)} className="text-caption text-danger" />;
+  return <BaseField.Error {...strip(props)} match={match ?? (invalid || undefined)} data-field-error="" className="text-caption text-danger" />;
 }
 
 export { ErrorMessage as Error };
