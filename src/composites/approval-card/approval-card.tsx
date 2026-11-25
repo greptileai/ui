@@ -1,7 +1,6 @@
 "use client";
 
 import { AgentCard } from "../../primitives/agent-card/agent-card";
-import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
 
 export type ApprovalCardProps = {
@@ -28,11 +27,7 @@ export function ApprovalCard(props: ApprovalCardProps) {
       title={title}
       description={description}
       icon={<CheckIcon />}
-      status={state === "pending" ? undefined : (
-        <Badge tone={state === "approved" ? "success" : "danger"}>
-          {state === "approved" ? "Approved" : "Rejected"}
-        </Badge>
-      )}
+      status={state === "pending" ? undefined : state === "approved" ? "Approved" : "Rejected"}
     >
       {props.state === "pending" && (
         <div className="flex flex-wrap justify-end gap-2">

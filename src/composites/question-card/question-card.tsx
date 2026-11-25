@@ -1,7 +1,6 @@
 "use client";
 
 import { AgentCard } from "../../primitives/agent-card/agent-card";
-import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
 import * as Field from "../../primitives/field/field";
 
@@ -30,7 +29,7 @@ export function QuestionCard(props: QuestionCardProps) {
       title={title}
       description={kind === "answered" ? props.answer : description}
       icon={<InfoIcon />}
-      status={kind === "answered" ? <Badge tone="success">Answered</Badge> : undefined}
+      status={kind === "answered" ? "Answered" : undefined}
     >
       {props.kind === "choice" && (
         <div className="flex flex-wrap gap-2">
