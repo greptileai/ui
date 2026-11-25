@@ -13,6 +13,7 @@ export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
+export { StatePanel, type StatePanelProps } from "./primitives/state-panel/state-panel";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
