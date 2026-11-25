@@ -8,6 +8,7 @@ export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
+export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";

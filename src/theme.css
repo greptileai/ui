@@ -293,3 +293,11 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme {
+  --radius-filter-chip: 0.5625rem; /* 9px: filter chip rim */
+}
+
+@theme inline {
+  --color-surface-chip: light-dark(#e6e6e6, #262626); /* Selected chips and neutral identity fills */
+}
