@@ -25,7 +25,7 @@ export function Tooltip({ content, children, side = "top", defaultOpen }: Toolti
       <BaseTooltip.Portal>
         {/* sideOffset is pixels: Base UI takes a number, so this mirrors the space-1 token. */}
         <BaseTooltip.Positioner side={side} sideOffset={4}>
-          <BaseTooltip.Popup className="max-w-xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-sm text-ink shadow-raised transition data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
+          <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-caption text-ink shadow-raised transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
             {content}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>

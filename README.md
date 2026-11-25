@@ -17,10 +17,11 @@ The app needs React 19 and Tailwind CSS v4. The guardrail tooling runs on Bun, a
    bun add github:greptileai/ui
    ```
 
-2. Import the CSS in the app's main stylesheet. It brings in Tailwind, the tokens and the library's classes.
+2. Import the theme after Tailwind in the app's main stylesheet. It only adds: the token classes and the library's own. Tailwind's defaults, the app's fonts and its transition timing stay as they are.
 
    ```css
-   @import "@greptile/ui/tailwind.css";
+   @import "tailwindcss";
+   @import "@greptile/ui/theme.css";
    ```
 
 3. From the app's directory (in a monorepo, the app's package), set up the agent files, lint and scripts:
@@ -45,7 +46,7 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 
 `ui:check` fails on:
 
-- a class that isn't a token (`DESIGN.md`), an arbitrary value, a `!` override, a `*:` child selector, or decoration: gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than pointing an icon
+- a class that isn't a token (`DESIGN.md`), checked against `lint/strict.css` (Tailwind with only the tokens), a timing class, an arbitrary value, a `!` override, a `*:` child selector, or decoration: gradients, `/50`-style modifiers, opacity effects, blur, or rotations other than pointing an icon
 - a `className` that isn't a string, a template, `cx`/`cn`/`clsx` of those, or a lookup into a `*Classes` object, and a `style` that sets anything but CSS variables (`--x`)
 - a bare `input`, `select`, `textarea` or `dialog`, and Base UI or another headless library outside `src/ui-local/`
 - a disable comment: `oxlint-disable`, `eslint-disable`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error`
@@ -54,7 +55,7 @@ When the library has nothing that fits, the app builds a stand-in in `src/ui-loc
 ### Next.js
 
 - Add `transpilePackages: ["@greptile/ui"]` to `next.config.ts`. Turbopack, the default bundler, won't compile the TypeScript source without it.
-- Use Tailwind through `@tailwindcss/postcss` and import the CSS in `app/globals.css`.
+- Use Tailwind through `@tailwindcss/postcss` and put the two imports in `app/globals.css`.
 - Server components can render any component, including parts such as `<Dialog.Root>`. Anything that takes a function (`onClick`, `onConfirm`, `onOpenChange`) must be rendered from a client component, as usual in the App Router.
 - `ui:see` opens `http://localhost:3000`, so start `next dev` or `next start` first.
 
@@ -72,8 +73,7 @@ src/
   index.ts                   the public API
   contract.ts                the contract shape and the stories each kind requires
   part.ts                    prop types that forbid className and style
-  tailwind.css               what apps import
-  theme.css                  generated from tokens/
+  theme.css                  what apps import, generated from tokens/
 lint/                        oxlint presets and rules, the lint canary, and the gap check
 scripts/generate.ts          writes generated files; --check fails if any is stale
 scripts/check/components.ts  each component is complete, exported, and safe for server components
@@ -86,7 +86,7 @@ app-kit/                     the files init installs or merges into an app
 DESIGN.md                    design intent and token tables
 ```
 
-`bun run generate` writes `src/theme.css` and the token tables in `DESIGN.md` from the tokens, and `skills/use-greptile-ui/components.md`, with each example's source, from the contracts. Don't edit those files by hand. `theme.css` replaces Tailwind's default theme, so a class that isn't a token doesn't exist and lint flags it.
+`bun run generate` writes `src/theme.css`, `lint/strict.css` and the token tables in `DESIGN.md` from the tokens, and `skills/use-greptile-ui/components.md`, with each example's source, from the contracts. Don't edit those files by hand. `theme.css` only adds names Tailwind doesn't have; generate fails if a token reuses a Tailwind name with a different value. Lint checks classes against `lint/strict.css`, Tailwind with its theme reset to the tokens.
 
 Components that use Base UI, hooks or event handlers start with `"use client"`; Badge and Alert stay server-safe. Multi-part components are module namespaces (`export * as Dialog`), as in Base UI, so server components can use `Dialog.Root`.
 

@@ -5,7 +5,7 @@ export default { title: "Field", component: Field.Root } satisfies Meta;
 
 export const Default: Story = {
   render: () => (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Field.Root name="projectName">
         <Field.Label>Project name</Field.Label>
         <Field.Input placeholder="Website redesign" />
@@ -18,7 +18,7 @@ export const Default: Story = {
 
 export const Textarea: Story = {
   render: () => (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Field.Root name="summary">
         <Field.Label>Summary</Field.Label>
         <Field.Textarea rows={4} placeholder="What is this project for?" />
@@ -30,7 +30,7 @@ export const Textarea: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <div className="flex w-xs flex-col gap-4">
+    <div className="flex w-3xs flex-col gap-4">
       <Field.Root name="projectName" disabled>
         <Field.Label>Project name</Field.Label>
         <Field.Input defaultValue="Website redesign" />
@@ -46,7 +46,7 @@ export const Disabled: Story = {
 
 export const Invalid: Story = {
   render: () => (
-    <div className="flex w-xs flex-col gap-4">
+    <div className="flex w-3xs flex-col gap-4">
       <Field.Root name="projectName" invalid>
         <Field.Label>Project name</Field.Label>
         <Field.Input defaultValue="Website redesign" />
@@ -64,7 +64,7 @@ export const Invalid: Story = {
 
 export const LongLabel: Story = {
   render: () => (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Field.Root name="billingContact" invalid>
         <Field.Label>Email address of the person who receives invoices and payment reminders</Field.Label>
         <Field.Input defaultValue="accounts-payable-and-procurement@example-holdings-international.com" />

@@ -1,7 +1,7 @@
 <!-- Generated from the contracts and examples in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->
 # @greptile/ui components
 
-Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read "Don't use when" before picking one. If nothing here fits, build the smallest stand-in in `src/ui-local/` and record it in `ui-gaps.md` (see SKILL.md).
+Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read "Don't use when" before picking one. If nothing here fits, build the smallest stand-in in the app's `ui-local/` folder and record it in `ui-gaps.md` (see SKILL.md).
 
 | Component | Layer | What it's for |
 | --- | --- | --- |
@@ -307,7 +307,7 @@ export function ProjectDetails({ project, onClose }: { project: Project | null; 
       <Drawer.Content>
         <Drawer.Title>{project?.name}</Drawer.Title>
         <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
-        <p className="text-md text-ink">{project?.summary}</p>
+        <p className="text-body text-ink">{project?.summary}</p>
         <Drawer.Footer>
           <Drawer.Close>Close</Drawer.Close>
         </Drawer.Footer>

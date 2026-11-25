@@ -9,7 +9,7 @@ export function ProjectDetails({ project, onClose }: { project: Project | null; 
       <Drawer.Content>
         <Drawer.Title>{project?.name}</Drawer.Title>
         <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
-        <p className="text-md text-ink">{project?.summary}</p>
+        <p className="text-body text-ink">{project?.summary}</p>
         <Drawer.Footer>
           <Drawer.Close>Close</Drawer.Close>
         </Drawer.Footer>

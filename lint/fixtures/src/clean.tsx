@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(" ");
 
 const rowClasses = {
-  base: "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-md text-ink transition-colors hover:bg-surface-muted",
+  base: "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-body text-ink transition-colors hover:bg-surface-muted",
   selected: "bg-surface-pressed",
 } as const;
 const iconClasses = { open: "rotate-180", closed: "rotate-0" } as const;
@@ -39,7 +39,7 @@ export function Links({ visible }: { visible: boolean }) {
       <a href="#feed" className="text-ink group-hover/nav:text-ink-muted">Skip to feed</a>
       <a href="#main" className={visible ? "opacity-100" : "opacity-0"}>Main</a>
       <p title="Invoice #1024" className="w-1/2 border-2 z-10">Fixes #123</p>
-      <p className={`text-sm ${visible ? "text-ink" : "text-ink-muted"}`}>{"#feed"}</p>
+      <p className={`text-caption ${visible ? "text-ink" : "text-ink-muted"}`}>{"#feed"}</p>
     </nav>
   );
 }

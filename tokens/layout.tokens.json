@@ -97,19 +97,12 @@
         "unit": "px"
       },
       "$description": "Dialogs, cards"
-    },
-    "full": {
-      "$value": {
-        "value": 9999,
-        "unit": "px"
-      },
-      "$description": "Pills, avatars"
     }
   },
   "container": {
     "$type": "dimension",
     "$description": "Widths for max-w-* and w-*.",
-    "xs": {
+    "3xs": {
       "$value": {
         "value": 16,
         "unit": "rem"
@@ -130,7 +123,7 @@
       },
       "$description": "Dialogs, drawers"
     },
-    "lg": {
+    "xl": {
       "$value": {
         "value": 36,
         "unit": "rem"

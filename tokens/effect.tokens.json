@@ -10,16 +10,18 @@
       "$description": "Dialogs, drawers, popovers"
     }
   },
-  "motion": {
-    "duration": {
-      "$type": "duration",
-      "$value": { "value": 180, "unit": "ms" },
-      "$description": "Default transition duration"
-    },
-    "easing": {
-      "$type": "cubicBezier",
+  "ease": {
+    "$type": "cubicBezier",
+    "standard": {
       "$value": [0.2, 0, 0, 1],
-      "$description": "Default transition easing"
+      "$description": "Every library transition"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "standard": {
+      "$value": { "value": 180, "unit": "ms" },
+      "$description": "Every library transition"
     }
   }
 }

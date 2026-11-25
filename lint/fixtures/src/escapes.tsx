@@ -41,7 +41,7 @@ export const ImportantVariant = () => <div className="hover:!bg-danger" />; // e
 // 3. Decoration built from token names and bare values.
 export const Gradient = () => <div className="bg-linear-to-r from-primary to-danger" />; // expect: no-restricted-classes
 export const ColorOpacity = () => <div className="bg-primary/50" />; // expect: no-restricted-classes
-export const LineHeight = () => <div className="text-sm/6" />; // expect: no-restricted-classes
+export const LineHeight = () => <div className="text-caption/6" />; // expect: no-restricted-classes
 export const Opacity = () => <div className="opacity-37" />; // expect: no-restricted-classes
 export const OpacityVariant = () => <div className="md:hover:opacity-50" />; // expect: no-restricted-classes
 export const ZIndex = () => <div className="z-9999" />; // expect: no-restricted-classes

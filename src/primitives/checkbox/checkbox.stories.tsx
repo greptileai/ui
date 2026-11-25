@@ -33,7 +33,7 @@ export const Invalid: Story = {
 
 export const LongLabel: Story = {
   render: () => (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Checkbox
         label="Email me a weekly summary of every project I follow, including comments, status changes, and new files"
         defaultChecked

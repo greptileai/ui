@@ -45,8 +45,6 @@ function cssValue(t: Token): string {
     case "dimension":
     case "duration":
       return dim(v);
-    case "fontFamily":
-      return (v as string[]).map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
     case "fontWeight":
       return String(v);
     case "cubicBezier":
@@ -59,44 +57,129 @@ function cssValue(t: Token): string {
 }
 
 /** Token group -> Tailwind theme namespace and the utilities it powers. */
-const groups: Record<string, { namespace: string; title: string; utilities: string }> = {
+const groups: Record<string, { namespace: string; title: string; utilities: string; note?: string }> = {
   color: { namespace: "color", title: "Color", utilities: "`bg-*`, `text-*`, `border-*`, `ring-*`" },
   space: { namespace: "spacing", title: "Spacing", utilities: "`p-*`, `m-*`, `gap-*`, `inset-*`, `h-*`, `w-*`, `size-*`" },
-  radius: { namespace: "radius", title: "Radius", utilities: "`rounded-*`" },
+  radius: {
+    namespace: "radius",
+    title: "Radius",
+    utilities: "`rounded-*`",
+    note: "`rounded-full` is allowed too: pills, avatars, switch tracks.",
+  },
   container: { namespace: "container", title: "Width", utilities: "`max-w-*`, `w-*`" },
   breakpoint: { namespace: "breakpoint", title: "Breakpoints", utilities: "`sm:`, `md:`, `lg:`" },
-  font: { namespace: "font", title: "Font family", utilities: "`font-*`" },
   text: { namespace: "text", title: "Text size", utilities: "`text-*` (sets line height too)" },
   weight: { namespace: "font-weight", title: "Font weight", utilities: "`font-*`" },
   shadow: { namespace: "shadow", title: "Shadow", utilities: "`shadow-*`" },
-  motion: { namespace: "", title: "Motion", utilities: "`transition`, `transition-colors`, `transition-opacity` use these defaults" },
+  ease: { namespace: "ease", title: "Easing", utilities: "`ease-*`" },
+  duration: {
+    namespace: "transition-duration",
+    title: "Duration",
+    utilities: "`duration-*`",
+    note: "Library components only. App lint bans `ease-*`, `duration-*` and `delay-*`, so an app's `transition` keeps the app's default timing.",
+  },
 };
 
-function themeCss(): string {
-  const lines: string[] = ["--*: initial;"];
-  for (const t of tokens.values()) {
-    if (t.group === "base") continue;
-    const g = groups[t.group];
-    if (!g) throw new Error(`Token group "${t.group}" has no Tailwind namespace (${t.path})`);
-    if (t.group === "text") {
-      const v = resolve(t.value);
-      lines.push(`--text-${t.name}: ${dim(v.fontSize)};`, `--text-${t.name}--line-height: ${v.lineHeight};`);
-    } else if (t.group === "motion") {
-      const prop = t.name === "duration" ? "--default-transition-duration" : "--default-transition-timing-function";
-      lines.push(`${prop}: ${cssValue(t)};`);
-    } else {
-      lines.push(`--${g.namespace}-${t.name}: ${cssValue(t)};`);
-    }
+/** The theme variables a token defines, as `[name, value]` pairs. */
+function variables(t: Token): [string, string][] {
+  const g = groups[t.group];
+  if (!g) throw new Error(`Token group "${t.group}" has no Tailwind namespace (${t.path})`);
+  if (t.group === "text") {
+    const v = resolve(t.value);
+    return [[`--text-${t.name}`, dim(v.fontSize)], [`--text-${t.name}--line-height`, String(v.lineHeight)]];
   }
-  lines.push("--default-font-family: var(--font-sans);", "--default-mono-font-family: var(--font-mono);");
+  return [[`--${g.namespace}-${t.name}`, cssValue(t)]];
+}
+
+// ---------- Tailwind's own theme ----------
+// The library must not change a class the app already uses. A token whose name Tailwind's default theme also has
+// must have Tailwind's value; theme.css then leaves it to Tailwind and adds only the names Tailwind doesn't have.
+const tailwind = new Map<string, string>();
+const tailwindTheme = readFileSync(join(root, "node_modules/tailwindcss/theme.css"), "utf8");
+for (const [, name, value] of tailwindTheme.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+  if (!tailwind.has(name)) tailwind.set(name, value.replace(/\s+/g, " ").trim());
+}
+
+/** A length in px at the default 16px root, so `16px` and `1rem` compare equal. */
+function px(value: string): number | undefined {
+  const match = /^(-?[\d.]+)(px|rem)$/.exec(value);
+  return match ? Number(match[1]) * (match[2] === "rem" ? 16 : 1) : undefined;
+}
+
+/** Tailwind's default for a theme variable; spacing steps come from its `--spacing` multiplier. */
+function tailwindDefault(name: string): string | undefined {
+  const step = /^--spacing-(\d+)$/.exec(name);
+  if (step) return `${Number(step[1]) * (px(tailwind.get("--spacing")!) ?? 0)}px`;
+  return tailwind.get(name);
+}
+
+/** Whether each token's names are Tailwind's; throws when a shared name would change Tailwind's value. */
+const shared = new Map<Token, boolean>();
+for (const t of tokens.values()) {
+  if (t.group === "base") continue;
+  const defaults = variables(t).map(([name, value]) => ({ name, value, tw: tailwindDefault(name) }));
+  for (const { name, value, tw } of defaults) {
+    if (tw === undefined || tw === value || (px(tw) !== undefined && px(tw) === px(value))) continue;
+    throw new Error(
+      `Token ${t.path} would change Tailwind's ${name} from ${tw} to ${value}, and with it a class apps already use. Rename the token or give it Tailwind's value.`,
+    );
+  }
+  shared.set(t, defaults.every((d) => d.tw !== undefined));
+}
+
+/** The font classes apps keep using with their own values. Lint accepts them; the library never sets them. */
+const appFonts = ["--font-sans", "--font-mono"];
+
+const generatedBy = "/* Generated from tokens/ by scripts/generate.ts. Edit the tokens, then run `bun run generate`. */";
+
+/** What apps import after Tailwind: only names Tailwind doesn't have, plus the library's source for class detection. */
+function themeCss(): string {
+  const lines = [...shared].filter(([, isShared]) => !isShared).flatMap(([t]) => variables(t).map(([name, value]) => `${name}: ${value};`));
   return [
-    "/* Generated from tokens/ by scripts/generate.ts. Edit the tokens, then run `bun run generate`. */",
+    generatedBy,
+    "/*",
+    " * Apps import it after Tailwind:",
+    ' *   @import "tailwindcss";',
+    ' *   @import "@greptile/ui/theme.css";',
+    " * It only adds. Token names Tailwind also has (spacing, radius, breakpoints, some widths and weights) are left to",
+    " * Tailwind, which has the same values, and fonts and default transition timing stay the app's. So no class the app",
+    " * already uses changes. Lint narrows app code to the tokens with lint/strict.css instead.",
+    " */",
+    "",
+    "/* The library's components, so the classes they use are generated. */",
+    '@source "./";',
+    "",
     "@theme {",
     ...lines.map((l) => `  ${l}`),
     "}",
     "",
   ].join("\n");
 }
+
+/** Lint's entry point: Tailwind with its default theme switched off and only the tokens, so lint flags anything else. */
+function strictCss(): string {
+  const lines = [...shared.keys()].flatMap((t) => variables(t).map(([name, value]) => `${name}: ${value};`));
+  const fonts = appFonts.map((name) => `${name}: ${tailwind.get(name)};`);
+  return [
+    generatedBy,
+    "/*",
+    " * The better-tailwindcss `entryPoint` for lint. Nothing imports it at runtime: apps import src/theme.css after",
+    " * Tailwind and keep Tailwind's defaults. Here the default theme is switched off and only the tokens exist, so lint",
+    " * flags a class that isn't a token, such as bg-blue-500.",
+    " */",
+    '@import "tailwindcss";',
+    "",
+    "@theme {",
+    "  --*: initial;",
+    ...lines.map((l) => `  ${l}`),
+    "  /* The app's own fonts, with Tailwind's values: lint accepts font-sans and font-mono; the library sets neither. */",
+    ...fonts.map((l) => `  ${l}`),
+    "}",
+    "",
+  ].join("\n");
+}
+
+const code = (names: string[]) => names.map((n) => `\`${n}\``).join(", ");
 
 function tokenTables(): string {
   const out: string[] = [];
@@ -108,7 +191,20 @@ function tokenTables(): string {
       const value = t.group === "text" ? `${dim(resolve(t.value).fontSize)} / ${resolve(t.value).lineHeight}` : cssValue(t);
       out.push(`| \`${t.name}\` | \`${value}\` | ${t.description ?? ""} |`);
     }
-    out.push("");
+    const own = rows.filter((t) => shared.get(t));
+    const notes = [
+      own.length === rows.length ? "Tailwind's own names and values." : own.length ? `Tailwind's own: ${code(own.map((t) => t.name))}.` : "",
+      g.note ?? "",
+    ].filter(Boolean);
+    out.push(...(notes.length ? ["", notes.join(" ")] : []), "");
+    if (group === "text") {
+      out.push(
+        "### Font family: `font-sans`, `font-mono`",
+        "",
+        "The app's own fonts. The library sets none: components inherit the app's font.",
+        "",
+      );
+    }
   }
   return out.join("\n").trimEnd();
 }
@@ -150,7 +246,7 @@ function componentsMd(): string {
     "<!-- Generated from the contracts and examples in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->",
     "# @greptile/ui components",
     "",
-    "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read \"Don't use when\" before picking one. If nothing here fits, build the smallest stand-in in `src/ui-local/` and record it in `ui-gaps.md` (see SKILL.md).",
+    "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. Read \"Don't use when\" before picking one. If nothing here fits, build the smallest stand-in in the app's `ui-local/` folder and record it in `ui-gaps.md` (see SKILL.md).",
     "",
     "| Component | Layer | What it's for |",
     "| --- | --- | --- |",
@@ -173,6 +269,7 @@ function componentsMd(): string {
 // ---------- write or check ----------
 const outputs = new Map<string, string>([
   ["src/theme.css", themeCss()],
+  ["lint/strict.css", strictCss()],
   ["DESIGN.md", replaceBlock(readFileSync(join(root, "DESIGN.md"), "utf8"), "tokens", tokenTables())],
   ["skills/use-greptile-ui/components.md", componentsMd()],
 ]);

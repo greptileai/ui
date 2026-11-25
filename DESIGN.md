@@ -13,7 +13,7 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 
 ## Tokens
 
-These are the only values available. Tailwind's default palette and scales are switched off, so a class not listed here doesn't exist.
+These are the only classes lint accepts. Tailwind's default palette and scales still exist in the app's CSS, but lint flags any class not listed here. Names Tailwind also has keep Tailwind's values, so the library's CSS changes none of them.
 
 <!-- generated:tokens -->
 ### Color: `bg-*`, `text-*`, `border-*`, `ring-*`
@@ -59,6 +59,8 @@ These are the only values available. Tailwind's default palette and scales are s
 | `12` | `48px` |  |
 | `16` | `64px` |  |
 
+Tailwind's own names and values.
+
 ### Radius: `rounded-*`
 
 | Token | Value | Use |
@@ -66,17 +68,20 @@ These are the only values available. Tailwind's default palette and scales are s
 | `sm` | `4px` | Badges, small controls |
 | `md` | `6px` | Buttons, inputs |
 | `lg` | `8px` | Dialogs, cards |
-| `full` | `9999px` | Pills, avatars |
+
+Tailwind's own names and values. `rounded-full` is allowed too: pills, avatars, switch tracks.
 
 ### Width: `max-w-*`, `w-*`
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `xs` | `16rem` | Tooltips, menus |
+| `3xs` | `16rem` | Tooltips, menus |
 | `sm` | `24rem` | Confirmations |
 | `md` | `28rem` | Dialogs, drawers |
-| `lg` | `36rem` | Wide dialogs and drawers |
+| `xl` | `36rem` | Wide dialogs and drawers |
 | `page` | `64rem` | Page content |
+
+Tailwind's own: `3xs`, `sm`, `md`, `xl`.
 
 ### Breakpoints: `sm:`, `md:`, `lg:`
 
@@ -86,21 +91,20 @@ These are the only values available. Tailwind's default palette and scales are s
 | `md` | `48rem` |  |
 | `lg` | `64rem` |  |
 
-### Font family: `font-*`
-
-| Token | Value | Use |
-| --- | --- | --- |
-| `sans` | `system-ui, -apple-system, "Segoe UI", sans-serif` |  |
-| `mono` | `ui-monospace, SFMono-Regular, Menlo, monospace` |  |
+Tailwind's own names and values.
 
 ### Text size: `text-*` (sets line height too)
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `sm` | `13px / 1.4` | Metadata, captions |
-| `md` | `14px / 1.45` | Body text and controls |
-| `lg` | `16px / 1.5` | Dialog and section titles |
-| `xl` | `20px / 1.4` | Page titles |
+| `caption` | `13px / 1.4` | Metadata, captions |
+| `body` | `14px / 1.45` | Body text and controls |
+| `title` | `16px / 1.5` | Dialog and section titles |
+| `heading` | `20px / 1.4` | Page titles |
+
+### Font family: `font-sans`, `font-mono`
+
+The app's own fonts. The library sets none: components inherit the app's font.
 
 ### Font weight: `font-*`
 
@@ -110,6 +114,8 @@ These are the only values available. Tailwind's default palette and scales are s
 | `medium` | `500` |  |
 | `semibold` | `600` |  |
 
+Tailwind's own: `medium`, `semibold`.
+
 ### Shadow: `shadow-*`
 
 | Token | Value | Use |
@@ -117,10 +123,17 @@ These are the only values available. Tailwind's default palette and scales are s
 | `raised` | `0px 1px 2px 0px #18181b14` | Things that sit slightly above the page |
 | `overlay` | `0px 12px 32px -8px #18181b33` | Dialogs, drawers, popovers |
 
-### Motion: `transition`, `transition-colors`, `transition-opacity` use these defaults
+### Easing: `ease-*`
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `duration` | `180ms` | Default transition duration |
-| `easing` | `cubic-bezier(0.2, 0, 0, 1)` | Default transition easing |
+| `standard` | `cubic-bezier(0.2, 0, 0, 1)` | Every library transition |
+
+### Duration: `duration-*`
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `standard` | `180ms` | Every library transition |
+
+Library components only. App lint bans `ease-*`, `duration-*` and `delay-*`, so an app's `transition` keeps the app's default timing.
 <!-- /generated:tokens -->

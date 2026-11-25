@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { Part } from "../../part";
 
 const boxClasses =
-  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-on-primary outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-checked:border-primary data-checked:bg-primary data-invalid:border-danger";
+  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-on-primary outline-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-checked:border-primary data-checked:bg-primary data-invalid:border-danger";
 
 export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "indeterminate" | "parent"> & {
   /** The visible label. Clicking it toggles the checkbox. */
@@ -14,7 +14,7 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "in
 
 export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
-    <label className="flex w-fit items-start gap-2 text-md text-ink has-data-disabled:opacity-50">
+    <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
       {/* As tall as one line of text, so the box lines up with the first line of a wrapping label. */}
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...props} className={boxClasses}>

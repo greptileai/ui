@@ -33,7 +33,7 @@ export const Invalid: Story = {
 
 export const LongLabel: Story = {
   render: () => (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Switch
         label="Let people outside the workspace view this project, its files, and its comment history with a link"
         defaultChecked

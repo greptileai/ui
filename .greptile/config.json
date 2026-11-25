@@ -1,6 +1,6 @@
 {
   "instructions": "This is @greptile/ui, a React component library on Base UI and Tailwind v4 built so coding agents produce consistent UI. Base UI decides behavior, tokens/ decides values, and each component's contract (src/primitives/<name>/<name>.contract.ts or src/composites/<name>/<name>.contract.ts) decides what exists and when to use it. Primitives style Base UI parts; composites assemble primitives into standard patterns. `bun run check` already enforces token-only classes, no arbitrary values or raw colors, no className or style on components, no other headless libraries, no Base UI imports or styling classes in composites, \"use client\" on modules that need it, every component having a contract, a typechecked example and its required stories, every story rendering without errors or serious accessibility problems, and generated files being current. Don't repeat those; review the judgment calls the checks can't make.",
-  "ignorePatterns": "skills/use-greptile-ui/components.md\nsrc/theme.css\nbun.lock",
+  "ignorePatterns": "skills/use-greptile-ui/components.md\nsrc/theme.css\nlint/strict.css\nbun.lock",
   "rules": [
     {
       "id": "no-duplicate-components",

@@ -8,7 +8,6 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./tailwind.css": "./src/tailwind.css",
     "./theme.css": "./src/theme.css",
     "./lint/app.json": "./lint/app.json"
   },

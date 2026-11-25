@@ -26,7 +26,7 @@ function Example({
   error?: string;
 }) {
   return (
-    <div className="w-xs">
+    <div className="w-3xs">
       <Field.Root name="role" disabled={disabled} invalid={invalid}>
         <Select.Root items={items} defaultValue={defaultValue}>
           <Select.Label>{label}</Select.Label>

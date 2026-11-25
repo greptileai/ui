@@ -10,7 +10,7 @@ function Example({ body, side = "right" }: { body: string; side?: "right" | "lef
       <Drawer.Content>
         <Drawer.Title>Website redesign</Drawer.Title>
         <Drawer.Description>Owned by Maya Chen</Drawer.Description>
-        <p className="text-md text-ink">{body}</p>
+        <p className="text-body text-ink">{body}</p>
         <Drawer.Footer>
           <Drawer.Close>Close</Drawer.Close>
         </Drawer.Footer>

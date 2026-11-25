@@ -4,7 +4,7 @@
   "extends": ["../app.json"],
   "settings": {
     "better-tailwindcss": {
-      "entryPoint": "../../src/tailwind.css",
+      "entryPoint": "../strict.css",
       "selectors": {
         "extends": [{ "kind": "variable", "name": "^.*Classes$", "match": [{ "type": "strings" }, { "type": "objectValues" }] }]
       }

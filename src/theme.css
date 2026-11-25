@@ -1,6 +1,17 @@
 /* Generated from tokens/ by scripts/generate.ts. Edit the tokens, then run `bun run generate`. */
+/*
+ * Apps import it after Tailwind:
+ *   @import "tailwindcss";
+ *   @import "@greptile/ui/theme.css";
+ * It only adds. Token names Tailwind also has (spacing, radius, breakpoints, some widths and weights) are left to
+ * Tailwind, which has the same values, and fonts and default transition timing stay the app's. So no class the app
+ * already uses changes. Lint narrows app code to the tokens with lint/strict.css instead.
+ */
+
+/* The library's components, so the classes they use are generated. */
+@source "./";
+
 @theme {
-  --*: initial;
   --color-surface: #ffffff;
   --color-surface-muted: #f6f6f7;
   --color-surface-pressed: #ebebee;
@@ -24,45 +35,16 @@
   --color-info-subtle: #eef4fd;
   --shadow-raised: 0px 1px 2px 0px #18181b14;
   --shadow-overlay: 0px 12px 32px -8px #18181b33;
-  --default-transition-duration: 180ms;
-  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  --spacing-0: 0px;
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
-  --spacing-7: 28px;
-  --spacing-8: 32px;
-  --spacing-10: 40px;
-  --spacing-12: 48px;
-  --spacing-16: 64px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-full: 9999px;
-  --container-xs: 16rem;
-  --container-sm: 24rem;
-  --container-md: 28rem;
-  --container-lg: 36rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-standard: 180ms;
   --container-page: 64rem;
-  --breakpoint-sm: 40rem;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
-  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --text-sm: 13px;
-  --text-sm--line-height: 1.4;
-  --text-md: 14px;
-  --text-md--line-height: 1.45;
-  --text-lg: 16px;
-  --text-lg--line-height: 1.5;
-  --text-xl: 20px;
-  --text-xl--line-height: 1.4;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-body: 14px;
+  --text-body--line-height: 1.45;
+  --text-title: 16px;
+  --text-title--line-height: 1.5;
+  --text-heading: 20px;
+  --text-heading--line-height: 1.4;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --default-font-family: var(--font-sans);
-  --default-mono-font-family: var(--font-mono);
 }

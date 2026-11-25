@@ -26,7 +26,7 @@ export function Root({
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
-      className={cx("flex flex-col gap-1 rounded-lg p-4 text-md", toneClasses[tone])}
+      className={cx("flex flex-col gap-1 rounded-lg p-4 text-body", toneClasses[tone])}
     >
       {children}
     </div>

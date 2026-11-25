@@ -16,7 +16,7 @@ The docs' Tailwind demos use arbitrary values and the default palette. Take thei
 | `Overlay` | `Backdrop` |
 | Floating content placed directly in `Portal` | `Portal` → `Positioner` (side, align, sideOffset) → `Popup` |
 | `data-[state=open]`, `data-[state=closed]` | `data-open`, `data-closed` |
-| Enter/exit with `animate-in` / `animate-out` | `transition` plus `data-starting-style:` and `data-ending-style:` |
+| Enter/exit with `animate-in` / `animate-out` | `transition ease-standard duration-standard` plus `data-starting-style:` and `data-ending-style:` |
 | `onOpenChange(open)` | `onOpenChange(open, eventDetails)` |
 | `@base-ui-components/react` | `@base-ui/react` |
 

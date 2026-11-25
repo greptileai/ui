@@ -13,8 +13,8 @@ const variantClasses = {
 } as const;
 
 const sizeClasses = {
-  sm: "h-7 px-2 text-sm",
-  md: "h-8 px-3 text-md",
+  sm: "h-7 px-2 text-caption",
+  md: "h-8 px-3 text-body",
 } as const;
 
 export type ButtonProps = Omit<BaseButton.Props, "className" | "style"> &
@@ -28,7 +28,7 @@ export function Button({ variant = "secondary", size = "md", ...props }: ButtonP
     <BaseButton
       {...props}
       className={cx(
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap outline-none select-none transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap outline-none select-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],
       )}

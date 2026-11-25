@@ -8,7 +8,7 @@ import { Button, type ButtonLook } from "../button/button";
 
 type Side = "right" | "left";
 
-const widthClasses = { md: "max-w-md", lg: "max-w-lg" } as const;
+const widthClasses = { md: "max-w-md", lg: "max-w-xl" } as const;
 
 const sideClasses = {
   right: {
@@ -45,12 +45,12 @@ export function Content({
   const side = useContext(SideContext);
   return (
     <BaseDrawer.Portal>
-      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDrawer.Viewport className={cx("fixed inset-0 flex items-stretch", sideClasses[side].viewport)}>
         <BaseDrawer.Popup
           {...props}
           className={cx(
-            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition data-swiping:transition-none",
+            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
           )}
@@ -63,11 +63,11 @@ export function Content({
 }
 
 export function Title(props: Part<BaseDrawer.Title.Props>) {
-  return <BaseDrawer.Title {...props} className="text-lg font-semibold text-ink" />;
+  return <BaseDrawer.Title {...props} className="text-title font-semibold text-ink" />;
 }
 
 export function Description(props: Part<BaseDrawer.Description.Props>) {
-  return <BaseDrawer.Description {...props} className="text-md text-ink-muted" />;
+  return <BaseDrawer.Description {...props} className="text-body text-ink-muted" />;
 }
 
 /** Sticks to the bottom of the drawer. */

@@ -49,7 +49,7 @@ function Example({ tone }: { tone: Tone }) {
 
 export const Tones: Story = {
   render: () => (
-    <div className="flex max-w-lg flex-col gap-4">
+    <div className="flex max-w-xl flex-col gap-4">
       <Example tone="neutral" />
       <Example tone="info" />
       <Example tone="success" />

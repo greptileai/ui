@@ -4,13 +4,13 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import type { Part } from "../../part";
 
 const triggerClasses =
-  "flex h-8 w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-left text-md text-ink outline-none select-none transition-colors hover:not-data-disabled:bg-surface-muted focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:ring-danger data-popup-open:bg-surface-muted";
+  "flex h-8 w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-left text-body text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:ring-danger data-popup-open:bg-surface-muted";
 
 const popupClasses =
-  "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
+  "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
 
 const itemClasses =
-  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-md text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
 /** Single selection only. Pass `items` so `Value` shows the selected item's label instead of its raw value. */
 export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple">) {
@@ -19,7 +19,7 @@ export function Root<Value>(props: Omit<BaseSelect.Root.Props<Value>, "multiple"
 
 /** The visible label. Inside a `Field.Root`, use this rather than `Field.Label`. */
 export function Label(props: Part<BaseSelect.Label.Props>) {
-  return <BaseSelect.Label {...props} className="cursor-default text-md font-medium text-ink" />;
+  return <BaseSelect.Label {...props} className="cursor-default text-body font-medium text-ink" />;
 }
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */

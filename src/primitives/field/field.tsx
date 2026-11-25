@@ -7,7 +7,7 @@ import { cx } from "../../cx";
 import type { Part } from "../../part";
 
 const controlClasses = {
-  base: "w-full rounded-md border border-line bg-surface px-3 text-md text-ink outline-none transition-colors placeholder:text-ink-muted focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:ring-danger",
+  base: "w-full rounded-md border border-line bg-surface px-3 text-body text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:ring-danger",
   input: "h-8",
   textarea: "resize-y py-2",
 } as const;
@@ -27,7 +27,7 @@ export function Root({ invalid, ...props }: Part<BaseField.Root.Props>) {
 }
 
 export function Label(props: Part<BaseField.Label.Props>) {
-  return <BaseField.Label {...props} className="text-md font-medium text-ink data-disabled:opacity-50" />;
+  return <BaseField.Label {...props} className="text-body font-medium text-ink data-disabled:opacity-50" />;
 }
 
 /** A single-line text control. */
@@ -47,7 +47,7 @@ export function Textarea({ rows = 3, ...props }: Part<BaseField.Control.Props> &
 }
 
 export function Description(props: Part<BaseField.Description.Props>) {
-  return <BaseField.Description {...props} className="text-sm text-ink-muted" />;
+  return <BaseField.Description {...props} className="text-caption text-ink-muted" />;
 }
 
 type ErrorProps = Omit<Part<BaseField.Error.Props>, "match"> & {
@@ -58,7 +58,7 @@ type ErrorProps = Omit<Part<BaseField.Error.Props>, "match"> & {
 /** Shown only while the field is invalid: from `Root`'s `invalid` prop, or from built-in validation such as `required`. */
 function ErrorMessage({ match, ...props }: ErrorProps) {
   const invalid = useContext(InvalidContext);
-  return <BaseField.Error {...props} match={match ?? (invalid || undefined)} className="text-sm text-danger" />;
+  return <BaseField.Error {...props} match={match ?? (invalid || undefined)} className="text-caption text-danger" />;
 }
 
 export { ErrorMessage as Error };

@@ -13,7 +13,7 @@ export function List({ children, ...props }: Part<BaseTabs.List.Props>) {
   return (
     <BaseTabs.List {...props} className="relative flex gap-4 overflow-x-auto border-b border-line">
       {children}
-      <BaseTabs.Indicator className="absolute bottom-0 left-0 w-(--active-tab-width) translate-x-(--active-tab-left) border-b-2 border-ink transition-all" />
+      <BaseTabs.Indicator className="absolute bottom-0 left-0 w-(--active-tab-width) translate-x-(--active-tab-left) border-b-2 border-ink transition-all ease-standard duration-standard" />
     </BaseTabs.List>
   );
 }
@@ -22,7 +22,7 @@ export function Tab(props: Part<BaseTabs.Tab.Props>) {
   return (
     <BaseTabs.Tab
       {...props}
-      className="flex h-10 shrink-0 items-center rounded-sm px-1 text-md font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors hover:not-data-disabled:text-ink focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset data-active:text-ink data-disabled:opacity-50"
+      className="flex h-10 shrink-0 items-center rounded-sm px-1 text-body font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset data-active:text-ink data-disabled:opacity-50"
     />
   );
 }
@@ -31,7 +31,7 @@ export function Panel(props: Part<BaseTabs.Panel.Props>) {
   return (
     <BaseTabs.Panel
       {...props}
-      className="rounded-sm text-md text-ink outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+      className="rounded-sm text-body text-ink outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
     />
   );
 }

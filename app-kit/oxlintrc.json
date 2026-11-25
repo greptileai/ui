@@ -4,7 +4,7 @@
   "ignorePatterns": ["node_modules", "dist", ".see"],
   "settings": {
     "better-tailwindcss": {
-      "entryPoint": "node_modules/@greptile/ui/src/tailwind.css",
+      "entryPoint": "node_modules/@greptile/ui/lint/strict.css",
       "selectors": {
         "extends": [{ "kind": "variable", "name": "^.*Classes$", "match": [{ "type": "strings" }, { "type": "objectValues" }] }]
       }

@@ -30,7 +30,7 @@ export function Content({
       <BaseMenu.Positioner side={side} align={align} sideOffset={4}>
         <BaseMenu.Popup
           {...props}
-          className="max-h-(--available-height) max-w-xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -43,7 +43,7 @@ export function Item({ tone = "default", ...props }: Part<BaseMenu.Item.Props> &
     <BaseMenu.Item
       {...props}
       className={cx(
-        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-md outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted",
+        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted",
         toneClasses[tone],
       )}
     />
@@ -60,5 +60,5 @@ export function Group(props: Part<BaseMenu.Group.Props>) {
 
 /** Names a Group. Put it first inside the Group it labels. */
 export function GroupLabel(props: Part<BaseMenu.GroupLabel.Props>) {
-  return <BaseMenu.GroupLabel {...props} className="px-2 py-1 text-sm font-medium text-ink-muted select-none" />;
+  return <BaseMenu.GroupLabel {...props} className="px-2 py-1 text-caption font-medium text-ink-muted select-none" />;
 }

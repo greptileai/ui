@@ -1,0 +1,73 @@
+/* Generated from tokens/ by scripts/generate.ts. Edit the tokens, then run `bun run generate`. */
+/*
+ * The better-tailwindcss `entryPoint` for lint. Nothing imports it at runtime: apps import src/theme.css after
+ * Tailwind and keep Tailwind's defaults. Here the default theme is switched off and only the tokens exist, so lint
+ * flags a class that isn't a token, such as bg-blue-500.
+ */
+@import "tailwindcss";
+
+@theme {
+  --*: initial;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f6f7;
+  --color-surface-pressed: #ebebee;
+  --color-ink: #18181b;
+  --color-ink-muted: #6b6b75;
+  --color-line: #dadade;
+  --color-focus: #18181b;
+  --color-primary: #18181b;
+  --color-primary-hover: #3f3f46;
+  --color-on-primary: #ffffff;
+  --color-danger: #c0362c;
+  --color-danger-hover: #a02c24;
+  --color-on-danger: #ffffff;
+  --color-danger-subtle: #fdf0ef;
+  --color-scrim: #18181b66;
+  --color-success: #237a3b;
+  --color-success-subtle: #eef8f0;
+  --color-warning: #94610a;
+  --color-warning-subtle: #fdf6e7;
+  --color-info: #2357a8;
+  --color-info-subtle: #eef4fd;
+  --shadow-raised: 0px 1px 2px 0px #18181b14;
+  --shadow-overlay: 0px 12px 32px -8px #18181b33;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-standard: 180ms;
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --container-3xs: 16rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-xl: 36rem;
+  --container-page: 64rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+  --text-body: 14px;
+  --text-body--line-height: 1.45;
+  --text-title: 16px;
+  --text-title--line-height: 1.5;
+  --text-heading: 20px;
+  --text-heading--line-height: 1.4;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /* The app's own fonts, with Tailwind's values: lint accepts font-sans and font-mono; the library sets neither. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}

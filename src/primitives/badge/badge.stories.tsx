@@ -27,7 +27,7 @@ export const Danger: Story = { render: () => <Badge tone="danger">Overdue</Badge
 
 export const LongMessage: Story = {
   render: () => (
-    <div className="max-w-xs">
+    <div className="max-w-3xs">
       <Badge tone="warning">Waiting on legal review before the contract can be renewed</Badge>
     </div>
   ),

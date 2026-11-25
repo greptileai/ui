@@ -55,7 +55,8 @@ export async function buildStories(root: string): Promise<string> {
     join(page, "index.html"),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="./stories.css"></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
   );
-  writeFileSync(join(page, "stories.css"), `@import "../../src/tailwind.css";\n`);
+  // Imported the way an app imports it: Tailwind with its defaults, then the library's theme.
+  writeFileSync(join(page, "stories.css"), `@import "tailwindcss";\n@import "../../src/theme.css";\n`);
   const files = storyFiles(root);
   writeFileSync(
     join(page, "main.tsx"),

@@ -30,7 +30,7 @@
           },
           {
             "pattern": "^(?:.*:)?(?!(?:group|peer|@container)/)[^:]*[a-z]/[^:]*$",
-            "message": "A / modifier on a token (bg-primary/50, text-sm/6) makes a value that isn't a token. Use the token as it is; for a quieter color, use a -muted or -subtle token. If none fits, record the gap in ui-gaps.md instead of working around it."
+            "message": "A / modifier on a token (bg-primary/50, text-caption/6) makes a value that isn't a token. Use the token as it is; for a quieter color, use a -muted or -subtle token. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
             "pattern": "^(?:.*:)?opacity-(?!(?:0|100)$)[^:]*$",
@@ -58,7 +58,7 @@
           },
           {
             "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
-            "message": "Timing comes from the motion tokens: transition, transition-colors and transition-opacity already use them. Don't set durations, delays or easing."
+            "message": "Don't set durations, delays or easing: transition, transition-colors and transition-opacity use the app's default timing. The library's components carry their own."
           }
         ]
       }

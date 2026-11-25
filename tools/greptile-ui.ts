@@ -132,17 +132,16 @@ function oxlintrc() {
   const dotted = lib.startsWith("..") ? lib : `./${lib}`;
   const preset = `${dotted}/lint/app.json`;
   const template = kit("oxlintrc.json").replace(/(\.\/)?node_modules\/@greptile\/ui\//g, (_, dot) => `${dot ? dotted : lib}/`);
-  const parsed = parseJson(template.replace(/^\s*\/\/.*$/gm, ""))!;
+  const withoutComments = (text: string) => text.replace(/^\s*\/\/.*$/gm, "");
+  const parsed = parseJson(withoutComments(template))!;
   const ours = (parsed.settings as Record<string, unknown>)["better-tailwindcss"] as { entryPoint: string; selectors: { extends: unknown[] } };
   const ourIgnores = (parsed.ignorePatterns as string[] | undefined) ?? [];
   const current = read(".oxlintrc.json");
   if (current === undefined) return write(".oxlintrc.json", template, "created");
 
-  // Full-line comments are read past, to see whether anything is missing; a file with comments is never rewritten.
-  const plain = parseJson(current);
-  const config = plain ?? parseJson(current.replace(/^\s*\/\/.*$/gm, ""));
-  const before = JSON.stringify(config);
-  if (config) {
+  /** The config with the preset, our ignore patterns and our settings merged in; the app's own entries stay. */
+  function merge(original: Record<string, unknown>): Record<string, unknown> {
+    const config = structuredClone(original);
     const presets = ((config.extends as string[] | undefined) ?? []).filter((entry) => entry === preset || !entry.endsWith("@greptile/ui/lint/app.json"));
     config.extends = presets.includes(preset) ? presets : [...presets, preset];
     const ignores = (config.ignorePatterns as string[] | undefined) ?? [];
@@ -154,16 +153,27 @@ function oxlintrc() {
       ...(config.settings as object),
       "better-tailwindcss": { ...existing, entryPoint: ours.entryPoint, selectors: { ...(existing.selectors as object), extends: [...selectors, ...missing] } },
     };
+    return config;
   }
-  if (config && JSON.stringify(config) === before) return note("unchanged", ".oxlintrc.json");
-  if (!plain) {
-    note("skipped", ".oxlintrc.json", "(it has comments or isn't JSON, so it wasn't rewritten). Add these by hand:");
-    report.push(`    "extends": [..., "${preset}"]`);
-    report.push(`    "ignorePatterns": [..., ${ourIgnores.map((pattern) => JSON.stringify(pattern)).join(", ")}]`);
-    report.push(`    "settings": { "better-tailwindcss": ${JSON.stringify(ours)} }`);
-    return;
+  const complete = (config: Record<string, unknown>) => JSON.stringify(merge(config)) === JSON.stringify(config);
+
+  const plain = parseJson(current);
+  if (plain) {
+    if (complete(plain)) return note("unchanged", ".oxlintrc.json");
+    return write(".oxlintrc.json", `${JSON.stringify(merge(plain), null, indentOf(current))}\n`, "updated", "(merged the preset and its settings)");
   }
-  write(".oxlintrc.json", `${JSON.stringify(config, null, indentOf(current))}\n`, "updated", "(merged the preset and its settings)");
+  // A file with comments, such as the one init creates, is never rewritten as a whole. Its Tailwind entry point is
+  // replaced in place, so an app set up before the entry point moved picks up the new one.
+  const replaced = current.replace(/("entryPoint"\s*:\s*)"[^"]*"/, (_, key: string) => `${key}${JSON.stringify(ours.entryPoint)}`);
+  const config = parseJson(withoutComments(replaced));
+  if (config && complete(config)) {
+    if (replaced === current) return note("unchanged", ".oxlintrc.json");
+    return write(".oxlintrc.json", replaced, "updated", `(the Tailwind entry point is now ${ours.entryPoint})`);
+  }
+  note("skipped", ".oxlintrc.json", "(it has comments or isn't JSON, so it wasn't rewritten). Add these by hand:");
+  report.push(`    "extends": [..., "${preset}"]`);
+  report.push(`    "ignorePatterns": [..., ${ourIgnores.map((pattern) => JSON.stringify(pattern)).join(", ")}]`);
+  report.push(`    "settings": { "better-tailwindcss": ${JSON.stringify(ours)} }`);
 }
 
 /** The port the app's dev server listens on: one its `dev` script sets, Next.js's 3000, or the common 5173. */
@@ -263,17 +273,25 @@ function installTooling() {
   note("installed", specs.join(" "), `(${install.slice(0, 2).join(" ")})`);
 }
 
-/** Whether a stylesheet already imports the library's CSS; init can't know which file is the app's main one. */
-function importsCss(): boolean {
-  const seen = (dir: string, depth: number): boolean =>
-    existsSync(dir) &&
-    readdirSync(dir, { withFileTypes: true }).some((entry) => {
-      if (entry.name === "node_modules" || entry.name.startsWith(".")) return false;
+/** Stylesheets that import the library's CSS (`theme.css`), or the retired `tailwind.css`; init can't know which file is the app's main one. */
+function cssImports(): { current: string[]; retired: string[] } {
+  const found = { current: [] as string[], retired: [] as string[] };
+  const scan = (dir: string, depth: number) => {
+    if (!existsSync(dir)) return;
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === "node_modules" || entry.name.startsWith(".")) continue;
       const path = join(dir, entry.name);
-      if (entry.isDirectory()) return depth > 0 && seen(path, depth - 1);
-      return entry.name.endsWith(".css") && readFileSync(path, "utf8").includes("@greptile/ui/tailwind.css");
-    });
-  return seen(app, 4);
+      if (entry.isDirectory()) {
+        if (depth > 0) scan(path, depth - 1);
+      } else if (entry.name.endsWith(".css")) {
+        const css = readFileSync(path, "utf8");
+        if (css.includes("@greptile/ui/theme.css")) found.current.push(relative(app, path));
+        if (css.includes("@greptile/ui/tailwind.css")) found.retired.push(relative(app, path));
+      }
+    }
+  };
+  scan(app, 4);
+  return found;
 }
 
 agentsMd();
@@ -289,7 +307,11 @@ installTooling();
 console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, library at ${lib}`);
 console.log(report.join("\n"));
 const next = ["npx playwright install chromium   (once per machine, for ui:see)"];
-if (!importsCss()) next.unshift('Add @import "@greptile/ui/tailwind.css"; to the app\'s main stylesheet');
+const css = cssImports();
+for (const file of css.retired) {
+  next.unshift(`In ${file}, replace @import "@greptile/ui/tailwind.css"; with @import "tailwindcss"; then @import "@greptile/ui/theme.css"; (the old file is gone)`);
+}
+if (!css.current.length && !css.retired.length) next.unshift('Add @import "@greptile/ui/theme.css"; after @import "tailwindcss"; in the app\'s main stylesheet');
 // The preset's lint plugin is TypeScript, which Node won't load from node_modules: oxlint has to run under Bun.
 const appScripts = (parseJson(read("package.json") ?? "")?.scripts ?? {}) as Record<string, string>;
 for (const [name, script] of Object.entries(appScripts)) {

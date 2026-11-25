@@ -2,6 +2,8 @@
 
 React components built on Base UI, for any React app on Tailwind v4 (Next.js App Router, Vite, React Router). The package ships TypeScript source. Base UI decides behavior, `tokens/` decides values, and each component's contract decides what exists and when to use it.
 
+This is a library: installing or importing it must not change how an app behaves. The CSS apps import only adds to Tailwind. Enforcement is opt-in tooling: `greptile-ui init` and the lint preset it sets up.
+
 ## Layers
 
 - **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives. Today: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
@@ -10,13 +12,15 @@ React components built on Base UI, for any React app on Tailwind v4 (Next.js App
 ## Rules
 
 - Raw values (colors, sizes, shadows, timing) exist only in `tokens/`. Components use the Tailwind classes generated from them (`DESIGN.md` lists them). No arbitrary values.
+- A token may reuse a Tailwind name (`p-4`, `rounded-md`, `max-w-sm`) only with Tailwind's value; `bun run generate` fails otherwise. `src/theme.css` adds only the names Tailwind doesn't have and sets no fonts or default timing. `lint/strict.css` is Tailwind with its theme reset to the tokens; lint uses it so unknown classes fail without the app's CSS losing Tailwind's defaults.
+- Components inherit the app's font. A transition states its timing: `transition ease-standard duration-standard`.
 - Behavior (focus, keyboard, ARIA, portals, positioning, dismissal) comes from `@base-ui/react`, through primitives. Don't write it by hand or add another headless library.
 - A component is a folder, `src/primitives/<name>/` or `src/composites/<name>/`, with `<name>.tsx`, `<name>.contract.ts`, `<name>.example.tsx` and `<name>.stories.tsx`. The folder decides the layer. Write the contract before the code.
 - The example is real code: a small component showing canonical usage that imports from `"@greptile/ui"` exactly as an app would (`tsconfig.json` maps it to `src/index.ts`). `tsc` checks it, and `bun run generate` copies it into the app skill.
 - Before adding a component, read every contract in both layers. Extending an existing component (a new prop value) beats adding one that overlaps.
 - Components don't accept `className` or `style`. Appearance changes only through props such as `variant` and `size`. A part sets its own `className` after spreading its props, so one passed around the types is ignored.
 - Components must work in React Server Components. A module that uses Base UI, hooks, context, or creates an event handler starts with `"use client"`; presentational ones (Badge, Alert) stay server-safe. A multi-part component exports its parts by name (`export function Root`) and `src/index.ts` re-exports the module as a namespace (`export * as Dialog from ...`), so a server component can render `<Dialog.Root>`. Never export an object of parts. Inside the library, import parts the same way: `import * as AlertDialog from ...`.
-- Generated files: `src/theme.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`. Edit their sources and run `bun run generate`.
+- Generated files: `src/theme.css`, `lint/strict.css`, the token tables in `DESIGN.md`, `skills/use-greptile-ui/components.md`. Edit their sources and run `bun run generate`.
 
 ## Skills
 

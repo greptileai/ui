@@ -16,11 +16,11 @@ export function Trigger({ variant, size, ...props }: Part<BaseAlertDialog.Trigge
 export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
   return (
     <BaseAlertDialog.Portal>
-      <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...props}
-          className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
@@ -28,11 +28,11 @@ export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
 }
 
 export function Title(props: Part<BaseAlertDialog.Title.Props>) {
-  return <BaseAlertDialog.Title {...props} className="text-lg font-semibold text-ink" />;
+  return <BaseAlertDialog.Title {...props} className="text-title font-semibold text-ink" />;
 }
 
 export function Description(props: Part<BaseAlertDialog.Description.Props>) {
-  return <BaseAlertDialog.Description {...props} className="text-md text-ink-muted" />;
+  return <BaseAlertDialog.Description {...props} className="text-body text-ink-muted" />;
 }
 
 export function Footer({ children }: { children: ReactNode }) {

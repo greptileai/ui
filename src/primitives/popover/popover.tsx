@@ -24,7 +24,7 @@ export function Content({
       <BasePopover.Positioner side={side} align={align} sideOffset={8} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...props}
-          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-line bg-surface p-4 text-ink shadow-overlay outline-none transition data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-line bg-surface p-4 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BasePopover.Positioner>
     </BasePopover.Portal>
@@ -32,11 +32,11 @@ export function Content({
 }
 
 export function Title(props: Part<BasePopover.Title.Props>) {
-  return <BasePopover.Title {...props} className="text-md font-semibold text-ink" />;
+  return <BasePopover.Title {...props} className="text-body font-semibold text-ink" />;
 }
 
 export function Description(props: Part<BasePopover.Description.Props>) {
-  return <BasePopover.Description {...props} className="text-md text-ink-muted" />;
+  return <BasePopover.Description {...props} className="text-body text-ink-muted" />;
 }
 
 export function Close({ variant, size, ...props }: Part<BasePopover.Close.Props> & ButtonLook) {

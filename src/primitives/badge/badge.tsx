@@ -14,7 +14,7 @@ export type BadgeProps = { tone?: keyof typeof toneClasses; children: ReactNode 
 /** Keep the label to a word or two. Longer text wraps inside the badge rather than being cut off. */
 export function Badge({ tone = "neutral", children }: BadgeProps) {
   return (
-    <span className={cx("inline-flex min-h-5 max-w-full items-center rounded-sm px-2 text-sm font-medium", toneClasses[tone])}>
+    <span className={cx("inline-flex min-h-5 max-w-full items-center rounded-sm px-2 text-caption font-medium", toneClasses[tone])}>
       {children}
     </span>
   );
