@@ -44,12 +44,12 @@ export function Progress({ label, value, pendingLabel = "Starting…" }: Progres
 
           return (
             <span className="relative rounded-progress-segment bg-surface-inset" key={index}>
-              {fill > 0 && (
-                <span
-                  className={percent === null && index === pendingAccent ? "progress-segment-fill bg-accent-subtle" : "progress-segment-fill"}
-                  style={{ "--progress-fill": `${fill}%` } as CSSProperties}
-                />
-              )}
+              <span
+                data-empty={fill === 0 ? "" : undefined}
+                data-pending={percent === null && fill > 0 ? "" : undefined}
+                className={`progress-segment-fill transition-all ease-standard duration-standard data-empty:opacity-0 motion-safe:data-pending:animate-pulse ${percent === null && index === pendingAccent ? "bg-accent-subtle" : ""}`}
+                style={{ "--progress-fill": `${fill}%` } as CSSProperties}
+              />
             </span>
           );
         })}
