@@ -49,6 +49,7 @@ function Preferences() {
 
 function People() {
   const [resent, setResent] = useState(false);
+  const [expiredResent, setExpiredResent] = useState(false);
   return (
     <>
       <SettingsRow title="Ravina" description="ravina@example.com" action={<Badge tone="info">Owner</Badge>} />
@@ -59,7 +60,7 @@ function People() {
         description={resent ? "Invitation resent" : "Pending · expires in 7 days"}
         action={<Button type="button" size="sm" variant="primary" onClick={() => setResent(true)}>Resend invite</Button>}
       />
-      <SettingsRow title="jules@example.com" description="Invitation expired" action={<Button type="button" size="sm" variant="primary">Resend invite</Button>} />
+      <SettingsRow title="jules@example.com" description={expiredResent ? "Invitation resent" : "Invitation expired"} action={<Button type="button" size="sm" variant="primary" onClick={() => setExpiredResent(true)}>Resend invite</Button>} />
       <SettingsRow title="remy@example.com" description="Joined the workspace" action={<Badge tone="success">Accepted</Badge>} />
     </>
   );
@@ -87,9 +88,9 @@ function Work() {
 function SettingsExamples() {
   return (
     <div className="grid max-w-md gap-4">
-      <section aria-label="Preferences"><Preferences /></section>
-      <section aria-label="People"><People /></section>
-      <section aria-label="Model and shortcuts"><Work /></section>
+      <div><Preferences /></div>
+      <div><People /></div>
+      <div><Work /></div>
     </div>
   );
 }
