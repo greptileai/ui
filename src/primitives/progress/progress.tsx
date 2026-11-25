@@ -33,7 +33,7 @@ export function Progress({ label, value, pendingLabel = "Starting…" }: Progres
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <BaseProgress.Label className="text-field-value text-field-ink">{label}</BaseProgress.Label>
         <BaseProgress.Value className="text-field-message text-field-muted">
-          {(formatted) => formatted ?? pendingLabel}
+          {(formatted) => percent === null ? pendingLabel : formatted}
         </BaseProgress.Value>
       </div>
       <BaseProgress.Track aria-hidden className="progress-track h-4">
