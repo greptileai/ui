@@ -301,3 +301,10 @@
 @utility feedback-panel {
   @apply rounded-feedback-panel bg-field-surface px-4 py-3 text-field-ink shadow-surface-raised;
 }
+
+/* Keep directly adjacent dialog title and description at the compact header spacing. */
+@utility dialog-copy-spacing {
+  & > [data-dialog-title] + [data-dialog-description] {
+    @apply -mt-2;
+  }
+}

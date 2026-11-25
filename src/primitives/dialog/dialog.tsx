@@ -50,7 +50,7 @@ export function Content({ size = "md", portalContainer, ...props }: ContentProps
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "dialog-copy-spacing flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
@@ -59,16 +59,31 @@ export function Content({ size = "md", portalContainer, ...props }: ContentProps
   );
 }
 
+export type HeaderProps = { children: ReactNode; icon?: ReactNode; media?: ReactNode };
+
+/** Groups the title and description, with optional media above and a decorative icon beside the copy. */
+export function Header({ children, icon, media }: HeaderProps) {
+  return (
+    <div className="grid min-w-0 gap-3">
+      {media && <div className="overflow-hidden rounded-lg">{media}</div>}
+      <div className="flex min-w-0 items-start gap-2">
+        {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
+        <div className="grid min-w-0 flex-1 gap-1">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} className="text-field-value font-medium text-field-ink" />;
+  return <BaseDialog.Title {...strip(props)} data-dialog-title="" className="text-field-value font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDialog.Description {...strip(props)} className="text-field-message text-field-muted" />;
+  return <BaseDialog.Description {...strip(props)} data-dialog-description="" className="text-field-message text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
