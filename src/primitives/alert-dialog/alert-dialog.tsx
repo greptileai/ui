@@ -48,7 +48,7 @@ export function Content({ portalContainer, ...props }: ContentProps) {
 export type TitleProps = Part<BaseAlertDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseAlertDialog.Title {...strip(props)} data-feedback-title="" className="text-body font-medium text-field-ink" />;
+  return <BaseAlertDialog.Title {...strip(props)} data-feedback-title="" className="text-title font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
