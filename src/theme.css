@@ -293,3 +293,11 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme {
+  --radius-menu: 1.125rem; /* 18px: raised navigation surfaces */
+}
+
+@theme inline {
+  --color-menu-hover: light-dark(#e6e6e6, #262626); /* Highlighted action row */
+}
