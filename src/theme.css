@@ -293,3 +293,30 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme inline {
+  /* A quiet separator between related items, including table rows. */
+  --color-divider: light-dark(
+    color-mix(in srgb, var(--color-line) 58%, var(--color-surface)),
+    color-mix(in srgb, var(--color-ink) 97%, var(--color-surface))
+  );
+  --color-table-surface: light-dark(var(--color-surface), #171717); /* Table canvas */
+  --color-table-ink: light-dark(var(--color-ink), #f7f7f7); /* Table data */
+  --color-table-muted: light-dark(var(--color-ink-muted), #a3a3a3); /* Table column labels */
+  --color-table-hover: light-dark(
+    color-mix(in srgb, var(--color-surface-muted) 54%, var(--color-surface)),
+    #202020
+  ); /* Active data row */
+}
+
+@utility table-body-rows {
+  & > tr:focus-within {
+    @apply bg-table-hover;
+  }
+
+  @media (hover: hover) {
+    & > tr:hover {
+      @apply bg-table-hover;
+    }
+  }
+}

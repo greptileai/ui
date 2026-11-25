@@ -13,6 +13,7 @@ export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
+export * as Table from "./primitives/table/table";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
 

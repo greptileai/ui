@@ -17,3 +17,5 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 ## Tokens
 
 The tokens are `src/theme.css` (`node_modules/@greptile/ui/src/theme.css` in an app), where each one is commented.
+
+Use `border-divider` for a subtle separation line. Table uses the same theme-aware role for its header and row separators.
