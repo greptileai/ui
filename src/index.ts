@@ -1,6 +1,5 @@
 export { ActivityTimeline, type ActivityTimelineProps } from "./composites/activity-timeline/activity-timeline";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
-export { SessionControls, type SessionControlsProps } from "./composites/session-controls/session-controls";
 
 export { AgentActivity, type AgentActivityProps } from "./primitives/agent-activity/agent-activity";
 export * as Alert from "./primitives/alert/alert";

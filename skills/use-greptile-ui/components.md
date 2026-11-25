@@ -12,7 +12,6 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | --- | --- | --- | --- |
 | ActivityTimeline | composite | A chronological list of steps the agent can surface inside a conversation. | `src/composites/activity-timeline/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
-| SessionControls | composite | Session status and the controls a person can use on an agent run. | `src/composites/session-controls/` |
 | AgentActivity | primitive | An agent-controlled status with an icon, state label, and optional detail. | `src/primitives/agent-activity/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
