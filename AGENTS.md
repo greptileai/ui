@@ -36,6 +36,6 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 ## Commands
 
 - `bun run generate`: rebuild `skills/use-greptile-ui/components.md`
-- `bun run see --story <component>/<Story>`: render one story from either layer, at the viewport it asks for, and save a screenshot to look at
+- `bun run see --story <component>/<Story>`: render one story from either layer, at the viewport it asks for, and save a screenshot to look at; `--dark` renders it in the dark color scheme
 - `bun run stories`: render every story in a headless browser; fails on a render error, a console error, or a serious accessibility problem
 - `bun run check`: everything, including the stories; it must pass before you finish
