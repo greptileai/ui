@@ -1,3 +1,5 @@
+import { useState } from "react";
+import * as Field from "../field/field";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Dialog from "./dialog";
@@ -28,3 +30,45 @@ export const NarrowViewport: Story = {
   render: () => <Example body="The new name is shown to everyone in the workspace." />,
   viewport: "mobile",
 };
+
+function StudioDialog({ dark = false, form = false }: { dark?: boolean; form?: boolean }) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+  const [open, setOpen] = useState(true);
+  const [created, setCreated] = useState(false);
+  return (
+    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "min-h-screen p-4 scheme-dark" : "min-h-screen p-4 scheme-light"}>
+      {container && (
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <Dialog.Trigger size="sm">Create project</Dialog.Trigger>
+          <Dialog.Content size="sm" portalContainer={container}>
+            <Dialog.Title>Create a project</Dialog.Title>
+            <Dialog.Description>Keep related work together in one place.</Dialog.Description>
+            {form ? (
+              <form className="grid gap-3" onSubmit={event => { event.preventDefault(); setCreated(true); setOpen(false); }}>
+                <Field.Root name="projectName">
+                  <Field.Label>Project name</Field.Label>
+                  <Field.Input defaultValue="Checkout improvements" required />
+                </Field.Root>
+                <Dialog.Footer>
+                  <Dialog.Close size="sm" type="button">Cancel</Dialog.Close>
+                  <Button size="sm" variant="primary" type="submit">Create project</Button>
+                </Dialog.Footer>
+              </form>
+            ) : (
+              <Dialog.Footer>
+                <Dialog.Close size="sm">Cancel</Dialog.Close>
+                <Dialog.Close size="sm" variant="primary" onClick={() => setCreated(true)}>Create project</Dialog.Close>
+              </Dialog.Footer>
+            )}
+          </Dialog.Content>
+        </Dialog.Root>
+      )}
+      {created && <output className="block text-field-message text-field-ink">Project created</output>}
+    </section>
+  );
+}
+
+export const Studio: Story = { render: () => <StudioDialog /> };
+export const StudioDark: Story = { render: () => <StudioDialog dark /> };
+export const Form: Story = { render: () => <StudioDialog form /> };
+export const FormDark: Story = { render: () => <StudioDialog form dark /> };

@@ -293,3 +293,11 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+@theme {
+  --radius-feedback-panel: 1.125rem; /* 18px: raised feedback cards and modal panels */
+}
+
+@utility feedback-panel {
+  @apply rounded-feedback-panel bg-field-surface px-4 py-3 text-field-ink shadow-surface-raised;
+}

@@ -39,17 +39,18 @@ export type ContentProps = Part<BaseDialog.Popup.Props> & {
    * @default "md"
    */
   size?: keyof typeof widthClasses;
+  portalContainer?: BaseDialog.Portal.Props["container"];
 };
 
-export function Content({ size = "md", ...props }: ContentProps) {
+export function Content({ size = "md", portalContainer, ...props }: ContentProps) {
   return (
-    <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+    <BaseDialog.Portal container={portalContainer}>
+      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim motion-safe:transition-opacity motion-safe:ease-standard motion-safe:duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "flex max-h-full w-full flex-col gap-4 overflow-y-auto rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
@@ -61,13 +62,13 @@ export function Content({ size = "md", ...props }: ContentProps) {
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseDialog.Title {...strip(props)} className="text-field-value font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
+  return <BaseDialog.Description {...strip(props)} className="text-field-message text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
