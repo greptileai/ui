@@ -18,6 +18,8 @@ const controlClasses = {
  */
 const InvalidContext = createContext(false);
 
+export type RootProps = Part<BaseField.Root.Props>;
+
 /**
  * A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
  *
@@ -34,7 +36,7 @@ const InvalidContext = createContext(false);
  *
  * @kind input
  */
-export function Root({ invalid, ...props }: Part<BaseField.Root.Props>) {
+export function Root({ invalid, ...props }: RootProps) {
   return (
     <InvalidContext.Provider value={invalid === true}>
       <BaseField.Root {...strip(props)} invalid={invalid} className="flex flex-col gap-1" />
@@ -42,17 +44,29 @@ export function Root({ invalid, ...props }: Part<BaseField.Root.Props>) {
   );
 }
 
-export function Label(props: Part<BaseField.Label.Props>) {
+export type LabelProps = Part<BaseField.Label.Props>;
+
+export function Label(props: LabelProps) {
   return <BaseField.Label {...strip(props)} className="text-body font-medium text-ink data-disabled:opacity-50" />;
 }
 
+export type InputProps = Part<BaseInput.Props>;
+
 /** A single-line text control. */
-export function Input(props: Part<BaseInput.Props>) {
+export function Input(props: InputProps) {
   return <BaseInput {...strip(props)} className={cx(controlClasses.base, controlClasses.input)} />;
 }
 
+export type TextareaProps = Part<BaseField.Control.Props> & {
+  /**
+   * How many lines of text it shows before scrolling. People can drag it taller.
+   * @default 3
+   */
+  rows?: number;
+};
+
 /** A multi-line text control. */
-export function Textarea({ rows = 3, ...props }: Part<BaseField.Control.Props> & { rows?: number }) {
+export function Textarea({ rows = 3, ...props }: TextareaProps) {
   return (
     <BaseField.Control
       {...strip(props)}
@@ -62,11 +76,13 @@ export function Textarea({ rows = 3, ...props }: Part<BaseField.Control.Props> &
   );
 }
 
-export function Description(props: Part<BaseField.Description.Props>) {
+export type DescriptionProps = Part<BaseField.Description.Props>;
+
+export function Description(props: DescriptionProps) {
   return <BaseField.Description {...strip(props)} className="text-caption text-ink-muted" />;
 }
 
-type ErrorProps = Omit<Part<BaseField.Error.Props>, "match"> & {
+export type ErrorProps = Omit<Part<BaseField.Error.Props>, "match"> & {
   /** Show only for one kind of built-in validation failure, such as `"valueMissing"`. */
   match?: Exclude<BaseField.Error.Props["match"], boolean>;
 };

@@ -8,6 +8,8 @@ import { Button, type ButtonLook } from "../button/button";
 
 const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const;
 
+export type RootProps = BaseDialog.Root.Props;
+
 /**
  * A focused task in a centered window that blocks the page until it's done or dismissed.
  *
@@ -21,15 +23,25 @@ const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const
  *
  * @kind overlay
  */
-export function Root(props: BaseDialog.Root.Props) {
+export function Root(props: RootProps) {
   return <BaseDialog.Root {...strip(props)} />;
 }
 
-export function Trigger({ variant, size, ...props }: Part<BaseDialog.Trigger.Props> & ButtonLook) {
+export type TriggerProps = Part<BaseDialog.Trigger.Props> & ButtonLook;
+
+export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-export function Content({ size = "md", ...props }: Part<BaseDialog.Popup.Props> & { size?: keyof typeof widthClasses }) {
+export type ContentProps = Part<BaseDialog.Popup.Props> & {
+  /**
+   * The window's maximum width: `sm` 384px, `md` 448px, `lg` 576px. It never gets wider than the screen.
+   * @default "md"
+   */
+  size?: keyof typeof widthClasses;
+};
+
+export function Content({ size = "md", ...props }: ContentProps) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -46,18 +58,26 @@ export function Content({ size = "md", ...props }: Part<BaseDialog.Popup.Props> 
   );
 }
 
-export function Title(props: Part<BaseDialog.Title.Props>) {
+export type TitleProps = Part<BaseDialog.Title.Props>;
+
+export function Title(props: TitleProps) {
   return <BaseDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
 }
 
-export function Description(props: Part<BaseDialog.Description.Props>) {
+export type DescriptionProps = Part<BaseDialog.Description.Props>;
+
+export function Description(props: DescriptionProps) {
   return <BaseDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
-export function Footer({ children }: { children: ReactNode }) {
+export type FooterProps = { children: ReactNode };
+
+export function Footer({ children }: FooterProps) {
   return <div className="flex justify-end gap-2 pt-2">{children}</div>;
 }
 
-export function Close({ variant, size, ...props }: Part<BaseDialog.Close.Props> & ButtonLook) {
+export type CloseProps = Part<BaseDialog.Close.Props> & ButtonLook;
+
+export function Close({ variant, size, ...props }: CloseProps) {
   return <BaseDialog.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }

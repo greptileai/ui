@@ -18,7 +18,13 @@ const sizeClasses = {
 } as const;
 
 export type ButtonProps = Part<BaseButton.Props> & {
+  /**
+   * `primary` for the one main action on a surface, `danger` for a destructive action, `ghost` for an icon button or
+   * a row's menu trigger.
+   * @default "secondary"
+   */
   variant?: keyof typeof variantClasses;
+  /** @default "md" */
   size?: keyof typeof sizeClasses;
 };
 

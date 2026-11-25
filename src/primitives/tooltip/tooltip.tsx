@@ -11,7 +11,10 @@ export type TooltipProps = {
    * visible text, or an `aria-label` that matches `content` when it shows only an icon.
    */
   children: ReactElement;
-  /** Which side of the element the tooltip opens on. Flips if it doesn't fit. */
+  /**
+   * Which side of the element the tooltip opens on. Flips if it doesn't fit.
+   * @default "top"
+   */
   side?: BaseTooltip.Positioner.Props["side"];
   /** Opens the tooltip on first render, for stories and screenshots. */
   defaultOpen?: boolean;

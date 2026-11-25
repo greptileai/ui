@@ -10,6 +10,8 @@ const toneClasses = {
   danger: "text-danger",
 } as const;
 
+export type RootProps = BaseMenu.Root.Props;
+
 /**
  * A list of actions that opens from a button, such as a row's Duplicate, Move, Remove.
  *
@@ -27,20 +29,31 @@ const toneClasses = {
  *
  * @kind overlay
  */
-export function Root(props: BaseMenu.Root.Props) {
+export function Root(props: RootProps) {
   return <BaseMenu.Root {...strip(props)} />;
 }
 
-export function Trigger({ variant, size, ...props }: Part<BaseMenu.Trigger.Props> & ButtonLook) {
+export type TriggerProps = Part<BaseMenu.Trigger.Props> & ButtonLook;
+
+export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseMenu.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-/** The list. Opens below the trigger, lined up with its start edge; use `align="end"` for a trigger at the end of a row. */
-export function Content({
-  side = "bottom",
-  align = "start",
-  ...props
-}: Part<BaseMenu.Popup.Props> & Pick<BaseMenu.Positioner.Props, "side" | "align">) {
+export type ContentProps = Part<BaseMenu.Popup.Props> & {
+  /**
+   * The side of the trigger the list opens on. It flips when there's no room.
+   * @default "bottom"
+   */
+  side?: BaseMenu.Positioner.Props["side"];
+  /**
+   * Which edge of the trigger the list lines up with. Use `end` for a trigger at the end of a row.
+   * @default "start"
+   */
+  align?: BaseMenu.Positioner.Props["align"];
+};
+
+/** The list of items. */
+export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
       {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
@@ -54,8 +67,16 @@ export function Content({
   );
 }
 
+export type ItemProps = Part<BaseMenu.Item.Props> & {
+  /**
+   * `danger` colors an item that destroys something, such as Delete.
+   * @default "default"
+   */
+  tone?: keyof typeof toneClasses;
+};
+
 /** One action. Runs `onClick` and closes the menu. A `danger` item that destroys data should open a ConfirmDialog, not act directly. */
-export function Item({ tone = "default", ...props }: Part<BaseMenu.Item.Props> & { tone?: keyof typeof toneClasses }) {
+export function Item({ tone = "default", ...props }: ItemProps) {
   return (
     <BaseMenu.Item
       {...strip(props)}
@@ -67,15 +88,21 @@ export function Item({ tone = "default", ...props }: Part<BaseMenu.Item.Props> &
   );
 }
 
-export function Separator(props: Part<BaseMenu.Separator.Props>) {
+export type SeparatorProps = Part<BaseMenu.Separator.Props>;
+
+export function Separator(props: SeparatorProps) {
   return <BaseMenu.Separator {...strip(props)} className="my-1 h-px bg-line" />;
 }
 
-export function Group(props: Part<BaseMenu.Group.Props>) {
+export type GroupProps = Part<BaseMenu.Group.Props>;
+
+export function Group(props: GroupProps) {
   return <BaseMenu.Group {...strip(props)} className="flex flex-col" />;
 }
 
+export type GroupLabelProps = Part<BaseMenu.GroupLabel.Props>;
+
 /** Names a Group. Put it first inside the Group it labels. */
-export function GroupLabel(props: Part<BaseMenu.GroupLabel.Props>) {
+export function GroupLabel(props: GroupLabelProps) {
   return <BaseMenu.GroupLabel {...strip(props)} className="px-2 py-1 text-caption font-medium text-ink-muted select-none" />;
 }

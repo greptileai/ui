@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
+export type RootProps = BaseAlertDialog.Root.Props;
+
 /**
  * Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it.
  *
@@ -17,15 +19,19 @@ import { Button, type ButtonLook } from "../button/button";
  *
  * @kind overlay
  */
-export function Root(props: BaseAlertDialog.Root.Props) {
+export function Root(props: RootProps) {
   return <BaseAlertDialog.Root {...strip(props)} />;
 }
 
-export function Trigger({ variant, size, ...props }: Part<BaseAlertDialog.Trigger.Props> & ButtonLook) {
+export type TriggerProps = Part<BaseAlertDialog.Trigger.Props> & ButtonLook;
+
+export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseAlertDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }
 
-export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
+export type ContentProps = Part<BaseAlertDialog.Popup.Props>;
+
+export function Content(props: ContentProps) {
   return (
     <BaseAlertDialog.Portal>
       <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -39,19 +45,27 @@ export function Content(props: Part<BaseAlertDialog.Popup.Props>) {
   );
 }
 
-export function Title(props: Part<BaseAlertDialog.Title.Props>) {
+export type TitleProps = Part<BaseAlertDialog.Title.Props>;
+
+export function Title(props: TitleProps) {
   return <BaseAlertDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
 }
 
-export function Description(props: Part<BaseAlertDialog.Description.Props>) {
+export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
+
+export function Description(props: DescriptionProps) {
   return <BaseAlertDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
-export function Footer({ children }: { children: ReactNode }) {
+export type FooterProps = { children: ReactNode };
+
+export function Footer({ children }: FooterProps) {
   return <div className="flex justify-end gap-2 pt-3">{children}</div>;
 }
 
+export type CloseProps = Part<BaseAlertDialog.Close.Props> & ButtonLook;
+
 /** Closes the alert. Give the confirming one `variant="danger"` and an `onClick` that runs the action. */
-export function Close({ variant, size, ...props }: Part<BaseAlertDialog.Close.Props> & ButtonLook) {
+export function Close({ variant, size, ...props }: CloseProps) {
   return <BaseAlertDialog.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
 }

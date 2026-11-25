@@ -9,6 +9,21 @@ const toneClasses = {
   danger: "bg-danger-subtle text-danger",
 } as const;
 
+export type RootProps = {
+  /**
+   * The message's color, which carries its meaning, such as `danger` for a failed save.
+   * @default "info"
+   */
+  tone?: keyof typeof toneClasses;
+  /**
+   * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
+   * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
+   * @default false
+   */
+  live?: boolean;
+  children: ReactNode;
+};
+
 /**
  * An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save.
  *
@@ -26,19 +41,7 @@ const toneClasses = {
  *
  * @kind feedback
  */
-export function Root({
-  tone = "info",
-  live = false,
-  children,
-}: {
-  tone?: keyof typeof toneClasses;
-  /**
-   * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
-   * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
-   */
-  live?: boolean;
-  children: ReactNode;
-}) {
+export function Root({ tone = "info", live = false, children }: RootProps) {
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
@@ -49,15 +52,21 @@ export function Root({
   );
 }
 
-export function Title({ children }: { children: ReactNode }) {
+export type TitleProps = { children: ReactNode };
+
+export function Title({ children }: TitleProps) {
   return <p className="font-semibold">{children}</p>;
 }
 
-export function Description({ children }: { children: ReactNode }) {
+export type DescriptionProps = { children: ReactNode };
+
+export function Description({ children }: DescriptionProps) {
   return <p className="text-ink">{children}</p>;
 }
 
+export type ActionsProps = { children: ReactNode };
+
 /** Buttons that act on the message, such as Try again or Restore project. */
-export function Actions({ children }: { children: ReactNode }) {
+export function Actions({ children }: ActionsProps) {
   return <div className="flex flex-wrap gap-2 pt-2">{children}</div>;
 }
