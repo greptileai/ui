@@ -83,7 +83,7 @@ export function Title(props: TitleProps) {
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDialog.Description {...strip(props)} data-dialog-description="" className="text-field-message text-field-muted" />;
+  return <BaseDialog.Description {...strip(props)} data-dialog-description="" className="text-caption text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
