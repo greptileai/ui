@@ -116,13 +116,39 @@
   --font-weight-medium: 500; /* Labels and buttons */
   --font-weight-semibold: 600; /* Titles and headings */
 
-  /* Shadow: shadow-*. Only for things that float above the page; borders and spacing separate everything else. */
+  /* Shadow: shadow-*. Surface utilities also use these so Tailwind focus rings can stack with the shadow. */
   --shadow-raised: 0px 1px 2px 0px #18181b14; /* Things that sit slightly above the page */
   --shadow-overlay: 0px 12px 32px -8px #18181b33; /* Dialogs, drawers, popovers */
+  /* Compact filled controls: top highlight, lower inner edge, and short lift. */
+  --shadow-surface-control:
+    inset 0px 1px 1px color-mix(in srgb, var(--color-surface) 16%, transparent),
+    inset 0px -1px 1px color-mix(in srgb, var(--color-ink) 10%, transparent),
+    0px 2px 6px color-mix(in srgb, var(--color-ink) 11%, transparent);
+  /* Solid raised surfaces: top highlight and two soft shadows. */
+  --shadow-surface-raised:
+    inset 0px 1px 1px color-mix(in srgb, var(--color-surface) 13%, transparent),
+    0px 1px 3px color-mix(in srgb, var(--color-ink) 3.5%, transparent),
+    0px 7px 22px color-mix(in srgb, var(--color-ink) 4.5%, transparent);
 
   /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+/* Pair with a semantic background color. The linear sheen leaves the base fill visible through the middle. */
+@utility surface-control {
+  @apply shadow-surface-control;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface) 18%, transparent),
+    transparent 45%,
+    color-mix(in srgb, var(--color-surface) 4.5%, transparent)
+  );
+}
+
+/* A rim and soft lift for icon controls, cards, chips, and panels with solid fills. */
+@utility surface-raised {
+  @apply shadow-surface-raised;
 }
