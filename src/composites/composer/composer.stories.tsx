@@ -28,10 +28,12 @@ function Example({ state = "idle", label = "Message" }: { state?: State; label?:
         controls={
           <>
             <Button type="button" size="sm" variant="secondary" aria-label="Attach a file" disabled={disabled} onClick={() => setAttached(true)}><UploadSimpleIcon aria-hidden className="size-4" /></Button>
-            <Select.Root defaultValue="code" disabled={disabled}>
-              <Select.Trigger aria-label="Mode"><Select.Value /></Select.Trigger>
-              <Select.Content><Select.Item value="code">Code</Select.Item><Select.Item value="plan">Plan</Select.Item></Select.Content>
-            </Select.Root>
+            <div>
+              <Select.Root defaultValue="code" items={{ code: "Code", plan: "Plan" }} disabled={disabled}>
+                <Select.Trigger aria-label="Mode"><Select.Value /></Select.Trigger>
+                <Select.Content><Select.Item value="code">Code</Select.Item><Select.Item value="plan">Plan</Select.Item></Select.Content>
+              </Select.Root>
+            </div>
             <Button type="button" size="sm" variant="secondary" aria-label="Start voice input" disabled={disabled} onClick={() => setVoice(true)}><MicrophoneIcon aria-hidden className="size-4" /></Button>
           </>
         }
