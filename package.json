@@ -24,7 +24,7 @@
     "generate": "bun scripts/generate.ts",
     "see": "bun tools/see.ts",
     "lint": "bun --bun oxlint",
-    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && bun lint/canary.ts && bun --bun oxlint && tsc --noEmit && tsc --noEmit -p tsconfig.tools.json && bun tools/stories.ts",
+    "check": "bun scripts/generate.ts --check && bun scripts/check/components.ts && bun scripts/check/props.ts && bun lint/canary.ts && bun --bun oxlint && tsc --noEmit && tsc --noEmit -p tsconfig.tools.json && bun tools/stories.ts",
     "stories": "bun tools/stories.ts"
   },
   "dependencies": {

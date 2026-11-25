@@ -43,7 +43,7 @@ export function Label(props: LabelProps) {
   return <BaseSelect.Label {...strip(props)} className="cursor-default text-body font-medium text-ink" />;
 }
 
-export type TriggerProps = Part<BaseSelect.Trigger.Props>;
+export type TriggerProps = Part<BaseSelect.Trigger.Props, "onBlur">;
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
 export function Trigger({ children, ...props }: TriggerProps) {
