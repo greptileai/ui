@@ -47,7 +47,7 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
   }
 
   return (
-    <span ref={chipRef} className="inline-flex min-h-7 max-w-full items-stretch rounded-filter-chip border border-transparent bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard data-removing:pointer-events-none data-removing:scale-95 data-removing:opacity-0 has-data-pressed:border-line has-data-pressed:bg-surface-chip has-data-pressed:shadow-none has-data-disabled:opacity-50">
+    <span ref={chipRef} className="inline-flex min-h-7 max-w-full items-stretch rounded-filter-chip border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard data-removing:pointer-events-none data-removing:scale-95 data-removing:opacity-0 has-data-pressed:bg-surface-chip has-data-pressed:shadow-none has-data-disabled:opacity-50">
       <Toggle {...strip(props)} disabled={disabled} className="flex min-w-0 items-center gap-1 rounded-filter-chip px-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus">
         <CheckIcon aria-hidden className="size-3 shrink-0" />
         {label}
