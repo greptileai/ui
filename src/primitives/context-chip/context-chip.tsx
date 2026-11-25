@@ -1,7 +1,7 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
 import type { ReactNode } from "react";
-import { Button } from "../button/button";
 
 const icons = {
   repository: <path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h2.5L8 4.5h4A1.5 1.5 0 0 1 13.5 6v5.5A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5z" />,
@@ -39,15 +39,20 @@ export type ContextChipProps = {
  */
 export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
   return (
-    <span className="inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface px-2 text-caption text-ink shadow-surface-raised">
+    <span className="group inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface px-2 text-caption text-ink shadow-surface-raised">
       <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-3 shrink-0">
         {icons[kind]}
       </svg>
       <span className="min-w-0 wrap-anywhere">{label}</span>
       {onRemove && (
-        <Button type="button" size="sm" aria-label={`Remove ${label}`} onClick={onRemove}>
+        <BaseButton
+          type="button"
+          aria-label={`Remove ${label}`}
+          onClick={onRemove}
+          className="flex size-5 shrink-0 items-center justify-center rounded-sm outline-none transition-opacity ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
+        >
           <XIcon />
-        </Button>
+        </BaseButton>
       )}
     </span>
   );
