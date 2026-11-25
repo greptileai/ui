@@ -3,13 +3,13 @@ import { Pagination } from "./pagination";
 
 import { useState } from "react";
 
-function Example({ initial }: { initial: number }) {
+function Example({ initial, scope }: { initial: number; scope: string }) {
   const [page, setPage] = useState(initial);
-  return <Pagination label={`Example starting on page ${initial}`} page={page} pageCount={8} onPageChange={setPage} />;
+  return <Pagination label={`Example starting on page ${initial}${scope}`} page={page} pageCount={8} onPageChange={setPage} />;
 }
 
-function Examples() {
-  return <div className="grid gap-4"><Example initial={1} /><Example initial={4} /><Example initial={8} /></div>;
+function Examples({ scope = "" }: { scope?: string }) {
+  return <div className="grid gap-4"><Example initial={1} scope={scope} /><Example initial={4} scope={scope} /><Example initial={8} scope={scope} /></div>;
 }
 
 
@@ -23,7 +23,7 @@ export const Studio: Story = {
       </section>
       <section data-field-preview="Dark" className="grid content-start gap-4 rounded-lg p-4 scheme-dark">
         <h2 className="text-caption text-field-muted">Dark</h2>
-        <Examples />
+        <Examples scope=" in dark mode" />
       </section>
     </div>
   ),

@@ -9,7 +9,7 @@ export type PaginationProps = {
   label?: string;
 };
 
-const buttonClasses = "inline-flex min-h-control-compact items-center rounded-md bg-pagination-action px-2 text-control-compact text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus data-disabled:opacity-35";
+const buttonClasses = "inline-flex min-h-control-compact items-center rounded-md px-2 hover:not-data-disabled:bg-pagination-action data-disabled:bg-pagination-action text-control-compact text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus data-disabled:opacity-35";
 
 /**
  * Previous and next controls for a paginated set of results. Pages start at one.
