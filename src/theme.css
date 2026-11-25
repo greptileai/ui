@@ -191,3 +191,11 @@
 @utility surface-raised {
   @apply shadow-surface-raised;
 }
+
+@theme {
+  --spacing-command-results: 16rem; /* Scrollable command results before modal viewport scrolling */
+  --radius-command-palette: 1.125rem; /* 18px: raised command search panel */
+}
+@theme inline {
+  --color-command-highlight: light-dark(#e6e6e6, #262626); /* Keyboard-highlighted command */
+}
