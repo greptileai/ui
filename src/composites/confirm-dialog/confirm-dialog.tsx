@@ -59,8 +59,8 @@ export function ConfirmDialog({
         <AlertDialog.Title>{title}</AlertDialog.Title>
         {description && <AlertDialog.Description>{description}</AlertDialog.Description>}
         <AlertDialog.Footer>
-          <AlertDialog.Close>{cancelLabel}</AlertDialog.Close>
-          <AlertDialog.Close variant={confirmVariants[tone]} onClick={() => onConfirm()}>
+          <AlertDialog.Close size="sm">{cancelLabel}</AlertDialog.Close>
+          <AlertDialog.Close size="sm" variant={confirmVariants[tone]} onClick={() => onConfirm()}>
             {confirmLabel}
           </AlertDialog.Close>
         </AlertDialog.Footer>

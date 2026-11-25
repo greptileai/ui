@@ -38,7 +38,7 @@ export function Content({ portalContainer, ...props }: ContentProps) {
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...strip(props)}
-          className="feedback-panel flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="feedback-copy-spacing feedback-panel flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
@@ -48,19 +48,19 @@ export function Content({ portalContainer, ...props }: ContentProps) {
 export type TitleProps = Part<BaseAlertDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseAlertDialog.Title {...strip(props)} className="text-field-value font-medium text-field-ink" />;
+  return <BaseAlertDialog.Title {...strip(props)} data-feedback-title="" className="text-body font-medium text-field-ink" />;
 }
 
 export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseAlertDialog.Description {...strip(props)} className="text-field-message text-field-muted" />;
+  return <BaseAlertDialog.Description {...strip(props)} data-feedback-description="" className="text-description text-field-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
 
 export function Footer({ children }: FooterProps) {
-  return <div className="flex justify-end gap-2 pt-3">{children}</div>;
+  return <div className="flex justify-end gap-2 pt-2">{children}</div>;
 }
 
 export type CloseProps = Part<BaseAlertDialog.Close.Props, "onClick"> & ButtonLook;
