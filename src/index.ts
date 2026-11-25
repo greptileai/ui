@@ -1,3 +1,5 @@
+export { AgentHandoff, type AgentHandoffProps } from "./composites/agent-handoff/agent-handoff";
+export { ArtifactCard, type ArtifactCardProps } from "./composites/artifact-card/artifact-card";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
 
 export * as Alert from "./primitives/alert/alert";
@@ -31,6 +33,7 @@ export * as Table from "./primitives/table/table";
 export * as Tabs from "./primitives/tabs/tabs";
 export * as Toast from "./primitives/toast/toast";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
+export { ToolCall, type ToolCallProps } from "./primitives/tool-call/tool-call";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";
