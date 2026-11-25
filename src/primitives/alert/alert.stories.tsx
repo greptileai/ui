@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CheckIcon, InfoIcon } from "@phosphor-icons/react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
@@ -94,3 +95,29 @@ export const Studio: Story = {
     </div>
   ),
 };
+
+function ActionBanner() {
+  const [reconnected, setReconnected] = useState(false);
+  return reconnected ? (
+    <Alert.Root tone="success" live icon={<CheckIcon className="size-4" />}>Connection restored.</Alert.Root>
+  ) : (
+    <Alert.Root
+      tone="warning"
+      icon={<InfoIcon className="size-4" />}
+      actions={<Button size="sm" onClick={() => setReconnected(true)}>Reconnect</Button>}
+    >
+      Connection expires soon.
+    </Alert.Root>
+  );
+}
+
+export const Actions: Story = {
+  render: () => (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section data-field-preview="Light" className="grid gap-4 rounded-lg p-4 scheme-light"><h2 className="text-caption text-field-muted">Light</h2><ActionBanner /></section>
+      <section data-field-preview="Dark" className="grid gap-4 rounded-lg p-4 scheme-dark"><h2 className="text-caption text-field-muted">Dark</h2><ActionBanner /></section>
+    </div>
+  ),
+};
+
+export const NarrowActions: Story = { render: () => <ActionBanner />, viewport: "mobile" };

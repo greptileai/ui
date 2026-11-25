@@ -10,6 +10,8 @@ export type RootProps = {
   tone?: AlertTone;
   /** Optional decorative icon shown beside the message. */
   icon?: ReactNode;
+  /** Optional end-aligned actions for a compact banner. They wrap below the message when needed. */
+  actions?: ReactNode;
   /**
    * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
    * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
@@ -36,15 +38,18 @@ export type RootProps = {
  *
  * @kind feedback
  */
-export function Root({ tone = "info", live = false, icon, children }: RootProps) {
+export function Root({ tone = "info", live = false, icon, actions, children }: RootProps) {
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
       data-feedback-tone={tone}
-      className="feedback-tone flex items-start gap-2 rounded-feedback-message p-3 text-field-value"
+      className="feedback-tone flex flex-wrap items-center justify-between gap-2 rounded-feedback-message p-3 text-field-value"
     >
-      {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
-      <div className="grid min-w-0 flex-1 gap-1">{children}</div>
+      <div className="flex min-w-0 flex-auto items-start gap-2">
+        {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
+        <div className="grid min-w-0 flex-1 gap-1 break-words">{children}</div>
+      </div>
+      {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }
