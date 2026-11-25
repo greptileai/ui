@@ -31,6 +31,7 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 - `add-component`: whether a request is a variant, a primitive, a composite or app code, and the steps for each
 - `base-ui`: for primitives only; how Base UI differs from Radix and shadcn, and where its docs are
 - `review-ui`: what to check in a UI change
+- `components-build`: what to take from the components.build spec, and which of its escape hatches the library refuses
 
 ## Commands
 
