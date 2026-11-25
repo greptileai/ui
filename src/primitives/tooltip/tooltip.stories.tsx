@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Tooltip, type TooltipProps } from "./tooltip";
@@ -25,4 +26,27 @@ export const LongContent: Story = {
 export const NarrowViewport: Story = {
   render: () => <Example content="Copies a link to this project" />,
   viewport: "mobile",
+};
+
+function StudioPanel({ dark }: { dark?: boolean }) {
+  const [container, setContainer] = useState<HTMLElement | null>(null);
+  return (
+    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "grid gap-8 rounded-lg p-4 scheme-dark" : "grid gap-8 rounded-lg p-4 scheme-light"}>
+      <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
+      {container && (
+        <div className="flex flex-wrap gap-8 pb-3">
+          <Tooltip content="Open task details" side="bottom" defaultOpen portalContainer={container}>
+            <button type="button" className="text-field-value text-field-ink">Task details</button>
+          </Tooltip>
+          <Tooltip content="New task" shortcut="N" side="bottom" defaultOpen portalContainer={container}>
+            <button type="button" className="text-field-value text-field-ink">New task</button>
+          </Tooltip>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export const Studio: Story = {
+  render: () => <div className="grid gap-4 lg:grid-cols-2"><StudioPanel /><StudioPanel dark /></div>,
 };

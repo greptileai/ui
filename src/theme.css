@@ -106,6 +106,8 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-tooltip-padding-inline: 0.625rem; /* 10px: horizontal tooltip inset */
+  --spacing-tooltip-padding-block: 0.375rem; /* 6px: vertical tooltip inset */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
@@ -262,6 +264,12 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@theme inline {
+  /* Inverse Studio tooltip surface and text. */
+  --color-tooltip-surface: light-dark(#474747, #ececec);
+  --color-tooltip-ink: light-dark(#ffffff, #171717);
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */

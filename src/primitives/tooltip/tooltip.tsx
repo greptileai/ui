@@ -17,6 +17,10 @@ export type TooltipProps = {
    * @default "top"
    */
   side?: BaseTooltip.Positioner.Props["side"];
+  /** An optional shortcut label, such as N. The application implements the shortcut. */
+  shortcut?: string;
+  /** Keep the popup in a local theme scope when it differs from the document. */
+  portalContainer?: BaseTooltip.Portal.Props["container"];
   /** Opens the tooltip on first render, for stories and screenshots. */
   defaultOpen?: boolean;
 };
@@ -36,14 +40,14 @@ export type TooltipProps = {
  *
  * @kind overlay
  */
-export function Tooltip({ content, children, side = "top", defaultOpen }: TooltipProps) {
+export function Tooltip({ content, children, side = "top", defaultOpen, shortcut, portalContainer }: TooltipProps) {
   return (
     <BaseTooltip.Root defaultOpen={defaultOpen}>
       <BaseTooltip.Trigger render={children} delay={hoverOpenDelay} />
-      <BaseTooltip.Portal>
+      <BaseTooltip.Portal container={portalContainer}>
         <BaseTooltip.Positioner side={side} sideOffset={popupOffset}>
-          <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-caption text-ink shadow-raised transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
-            {content}
+          <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-lg bg-tooltip-surface px-tooltip-padding-inline py-tooltip-padding-block text-field-message text-tooltip-ink transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
+            {shortcut ? `${content} · ${shortcut}` : content}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>
       </BaseTooltip.Portal>
