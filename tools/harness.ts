@@ -11,6 +11,10 @@ export type StoryEntry = { id: string; viewport: Viewport };
 
 export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } } as const;
 
+/** The color schemes a story can render in: the story page sets `color-scheme` on its root, so light-dark() follows. */
+export const schemes = ["light", "dark"] as const;
+export type Scheme = (typeof schemes)[number];
+
 /** axe rules the story page causes rather than the component: portaled overlays sit outside its one landmark. */
 const storyPageRules = ["region", "page-has-heading-one", "landmark-one-main"];
 const storyDirs = ["composites", "primitives"];
@@ -57,8 +61,11 @@ ${files.map(([, file], i) => `import * as stories${i} from ${JSON.stringify(rela
 
 type Story = { render?: () => ReactNode };
 const modules: Record<string, Record<string, Story>> = { ${files.map(([component], i) => `${JSON.stringify(component)}: stories${i}`).join(", ")} };
-const id = new URLSearchParams(location.search).get("story") ?? "";
+const params = new URLSearchParams(location.search);
+const id = params.get("story") ?? "";
 const [component, name] = id.split("/");
+const scheme = params.get("scheme");
+if (scheme) document.documentElement.style.colorScheme = scheme;
 
 function fail(error: unknown) {
   document.body.dataset.story = "error";
@@ -136,8 +143,10 @@ export async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
 }
 
-export async function openStory(page: Page, base: string, id: string): Promise<string | undefined> {
-  await page.goto(`${base}?story=${encodeURIComponent(id)}`);
+/** Opens a story, in the light scheme unless asked for another; it returns why the story didn't render, if it didn't. */
+export async function openStory(page: Page, base: string, id: string, scheme?: Scheme): Promise<string | undefined> {
+  await page.emulateMedia({ colorScheme: scheme ?? "light" });
+  await page.goto(`${base}?story=${encodeURIComponent(id)}${scheme ? `&scheme=${scheme}` : ""}`);
   await page.waitForSelector("body[data-story]", { state: "attached", timeout: 10_000 }).catch(() => undefined);
   const state = await page.evaluate(() => ({ story: document.body.dataset.story, error: document.body.dataset.error }));
   if (state.story === undefined) return "the story didn't finish rendering";

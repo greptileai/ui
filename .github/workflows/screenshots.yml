@@ -1,0 +1,55 @@
+name: Screenshots
+
+# Comments on a pull request with before-and-after screenshots of every story of each component it changes, in light
+# and dark, and updates that comment on each push. Before is the base branch; after is the pull request merged into
+# it, the commit GitHub checks out for a pull request. scripts/screenshots/ decides what changed and renders it.
+on:
+  pull_request:
+
+permissions:
+  contents: write # push the images to refs/ui-screenshots/pr-<number>
+  pull-requests: write # post the comment
+
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # the merge commit and its parents: the base and the pull request's head
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Check out the base
+        run: git worktree add --detach "$RUNNER_TEMP/before" HEAD^1
+      - name: Find the changed components
+        id: affected
+        run: echo "components=$(bun scripts/screenshots/affected.ts "$RUNNER_TEMP/before" . | xargs)" >> "$GITHUB_OUTPUT"
+      - name: Install the base's packages
+        if: steps.affected.outputs.components != ''
+        run: cd "$RUNNER_TEMP/before" && bun install --frozen-lockfile
+      - name: Install Chromium
+        if: steps.affected.outputs.components != ''
+        run: bunx playwright install --with-deps chromium
+      - name: Screenshot their stories
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: >-
+          bun scripts/screenshots/compare.ts "$RUNNER_TEMP/before" . "$RUNNER_TEMP/screenshots"
+          --base "$BASE_REF at $(git rev-parse --short HEAD^1)"
+          --head "this pull request at $(git rev-parse --short HEAD^2), merged into $BASE_REF"
+      - uses: actions/upload-artifact@v4
+        if: steps.affected.outputs.components != ''
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/screenshots
+      - name: Post them
+        # A fork's pull request gets a read-only token: it keeps the artifact and gets no comment.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: bun scripts/screenshots/publish.ts "$RUNNER_TEMP/screenshots" "$PR"

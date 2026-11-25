@@ -1,0 +1,88 @@
+// Which components a change affects, decided from two checkouts: a component is affected when anything its stories
+// render with differs, which is every file its stories file imports (directly or not) under src/, the CSS in its
+// folder, and what every story renders with: the theme, its fonts and the installed packages.
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+import { layers, type Layer } from "../component-doc";
+
+export type Component = { name: string; layer: Layer };
+
+/** What every story renders with, so a change to one affects every component. */
+const shared = ["src/theme.css", "src/fonts", "bun.lock"];
+const transpiler = new Bun.Transpiler({ loader: "tsx" });
+
+/** Every component with a stories file, composites first, as the story page lists them. */
+export function components(root: string): Component[] {
+  return layers.flatMap((layer) => {
+    const dir = join(root, "src", `${layer}s`);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir)
+      .sort()
+      .filter((name) => existsSync(join(dir, name, `${name}.stories.tsx`)))
+      .map((name) => ({ name, layer }));
+  });
+}
+
+function filesUnder(path: string): string[] {
+  if (!existsSync(path)) return [];
+  if (!statSync(path).isDirectory()) return [path];
+  return readdirSync(path)
+    .sort()
+    .flatMap((entry) => filesUnder(join(path, entry)));
+}
+
+/** The stories file and every file under src/ it imports, following imports of imports. */
+function imports(root: string, entry: string): string[] {
+  const src = join(root, "src") + sep;
+  const seen = new Set<string>();
+  const visit = (file: string) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    if (!/\.[jt]sx?$/.test(file)) return;
+    for (const { path } of transpiler.scanImports(readFileSync(file, "utf8"))) {
+      let resolved: string;
+      try {
+        resolved = Bun.resolveSync(path, dirname(file));
+      } catch {
+        continue; // a package that isn't installed in this checkout; bun.lock stands for packages
+      }
+      if (resolved.startsWith(src)) visit(resolved);
+    }
+  };
+  visit(entry);
+  return [...seen];
+}
+
+/** A hash of everything the component's stories render with, by path and content. */
+function fingerprint(root: string, { name, layer }: Component): string {
+  const folder = join(root, "src", `${layer}s`, name);
+  const files = new Set([
+    ...imports(root, join(folder, `${name}.stories.tsx`)),
+    ...readdirSync(folder)
+      .filter((file) => file.endsWith(".css"))
+      .map((file) => join(folder, file)),
+    ...shared.flatMap((path) => filesUnder(join(root, path))),
+  ]);
+  const hash = createHash("sha256");
+  for (const file of [...files].sort()) hash.update(`${relative(root, file)}\0`).update(readFileSync(file)).update("\0");
+  return hash.digest("hex");
+}
+
+/** Components whose stories render with different files after the change than before, or exist on one side only. */
+export function affected(before: string, after: string): Component[] {
+  const old = new Map(components(before).map((c) => [c.name, fingerprint(before, c)]));
+  const now = components(after);
+  const removed = components(before).filter((c) => !now.some((n) => n.name === c.name));
+  return [...now.filter((c) => old.get(c.name) !== fingerprint(after, c)), ...removed];
+}
+
+// bun scripts/screenshots/affected.ts <before> <after>   prints the affected components' names, one per line
+if (import.meta.main) {
+  const [before, after] = process.argv.slice(2);
+  if (!before || !after) {
+    console.error("Usage: bun scripts/screenshots/affected.ts <before> <after>");
+    process.exit(1);
+  }
+  for (const { name } of affected(before, after)) console.log(name);
+}

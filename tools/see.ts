@@ -11,6 +11,8 @@
 // --click "<text>"  clicks the first element with that text (buttons first), in order, e.g. to open a menu,
 //                   dialog or panel before the screenshot. Repeatable.
 // --mobile          a phone-sized viewport (390px wide)
+// --dark            the dark color scheme: a story's page root gets `color-scheme: dark`, and an app sees
+//                   prefers-color-scheme: dark
 // --strict          exits 1 on serious accessibility problems or console errors
 import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -30,6 +32,7 @@ mkdirSync(outDir, { recursive: true });
 let target = url;
 let close = () => {};
 let viewport = flag("--mobile") ? viewports.mobile : viewports.desktop;
+const scheme = flag("--dark") ? "dark" : undefined;
 
 if (story) {
   const [component, name] = story.split("/");
@@ -58,14 +61,14 @@ if (story) {
 }
 
 const browser = await chromium.launch();
-const page = await (await browser.newContext({ viewport })).newPage();
+const page = await (await browser.newContext({ viewport, colorScheme: scheme })).newPage();
 const consoleErrors = watchErrors(page);
 const results: string[] = [];
 let screenshot = "";
 let violations: Violation[] = [];
 try {
   if (story) {
-    const error = await openStory(page, target!, story);
+    const error = await openStory(page, target!, story, scheme);
     if (error) consoleErrors.push(`render error: ${error}`);
   } else {
     const loaded = await page.goto(target!, { waitUntil: "load" }).catch((error: Error) => error);
@@ -88,7 +91,7 @@ try {
   }
   const name = story ?? (url ? new URL(url).pathname.replace(/^\/$/, "page") : "page");
   const label = [name, ...clicks].join("-").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
-  screenshot = join(outDir, `${label}${viewport === viewports.mobile ? "-mobile" : ""}.png`);
+  screenshot = join(outDir, `${label}${viewport === viewports.mobile ? "-mobile" : ""}${scheme ? `-${scheme}` : ""}.png`);
   await page.screenshot({ path: screenshot, fullPage: true });
   violations = await audit(page, { storyPage: Boolean(story) });
 } finally {
