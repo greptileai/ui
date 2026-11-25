@@ -43,7 +43,7 @@ function StudioDialog({ dark = false, form = false, header }: { dark?: boolean; 
     </>
   );
   const media = header === "media" ? (
-    <figure className="grid min-h-16 justify-items-center gap-2 bg-field-line p-4 text-field-ink">
+    <figure className="grid min-h-16 w-full justify-items-center gap-2 bg-field-line p-4 text-field-ink">
       <KanbanIcon aria-hidden className="size-8" />
       <figcaption className="text-field-message text-field-muted">Project board preview</figcaption>
     </figure>

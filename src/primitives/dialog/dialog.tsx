@@ -61,15 +61,15 @@ export function Content({ size = "md", portalContainer, ...props }: ContentProps
 
 export type HeaderProps = { children: ReactNode; icon?: ReactNode; media?: ReactNode };
 
-/** Groups the title and description, with optional media above and a decorative icon beside the copy. */
+/** Groups the title and description, with optional media below and a decorative icon beside the copy. */
 export function Header({ children, icon, media }: HeaderProps) {
   return (
     <div className="grid min-w-0 gap-3">
-      {media && <div className="overflow-hidden rounded-lg">{media}</div>}
       <div className="flex min-w-0 items-start gap-2">
         {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
         <div className="grid min-w-0 flex-1 gap-1">{children}</div>
       </div>
+      {media && <div className="grid justify-items-center overflow-hidden rounded-lg">{media}</div>}
     </div>
   );
 }
