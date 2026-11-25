@@ -17,6 +17,24 @@
 /* The library's components, so Tailwind generates the classes they use. */
 @source "./";
 
+@font-face {
+  font-family: "Greptile Sans";
+  src: url("./fonts/GreptileSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Greptile Sans";
+  src: url("./fonts/GreptileSans-Italic-Variable.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
 @theme {
   /*
    * Color: bg-*, text-*, border-*, ring-*. Everyday surfaces and actions are neutral; color carries meaning, and the
