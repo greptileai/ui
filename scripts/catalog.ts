@@ -35,7 +35,6 @@ async function catalogData(storyPage: string): Promise<CatalogData> {
         guide: (await load(file("guide.ts"))).default,
         example: existsSync(file("example.tsx")) ? readFileSync(file("example.tsx"), "utf8").trimEnd() : "",
         stories: Object.keys(stories)
-          .filter((name) => name !== "default")
           .map((name) => ({ name, viewport: storyViewport(stories[name]) })),
       });
     }

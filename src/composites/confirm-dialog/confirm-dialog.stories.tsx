@@ -1,9 +1,7 @@
 import { useState } from "react";
 import * as Menu from "../../primitives/menu/menu";
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { ConfirmDialog } from "./confirm-dialog";
-
-export default { title: "ConfirmDialog", component: ConfirmDialog } satisfies Meta;
 
 function Example({ name }: { name: string }) {
   return (
@@ -26,7 +24,7 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example name="Website redesign" />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };
 
 export const DefaultTone: Story = {

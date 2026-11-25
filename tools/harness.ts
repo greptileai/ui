@@ -27,16 +27,16 @@ function storyFiles(root: string): [string, string][] {
 export async function listStories(root: string): Promise<StoryEntry[]> {
   const entries: StoryEntry[] = [];
   for (const [component, file] of storyFiles(root)) {
-    const stories: Record<string, { parameters?: { viewport?: { defaultViewport?: string } } }> = await import(file);
+    const stories: Record<string, { viewport?: "mobile" }> = await import(file);
     for (const [name, story] of Object.entries(stories)) {
-      if (name !== "default") entries.push({ id: `${component}/${name}`, viewport: storyViewport(story) });
+      entries.push({ id: `${component}/${name}`, viewport: storyViewport(story) });
     }
   }
   return entries;
 }
 
-export function storyViewport(story: { parameters?: { viewport?: { defaultViewport?: string } } } | undefined): Viewport {
-  return story?.parameters?.viewport?.defaultViewport === "mobile" ? "mobile" : "desktop";
+export function storyViewport(story: { viewport?: "mobile" } | undefined): Viewport {
+  return story?.viewport ?? "desktop";
 }
 
 export async function buildStoryPage(root: string): Promise<string> {

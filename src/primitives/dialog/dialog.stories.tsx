@@ -1,8 +1,6 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Dialog from "./dialog";
-
-export default { title: "Dialog", component: Dialog.Root } satisfies Meta;
 
 function Example({ body }: { body: string }) {
   return (
@@ -28,5 +26,5 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example body="The new name is shown to everyone in the workspace." />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };

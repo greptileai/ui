@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import { Button } from "./button";
-
-export default { title: "Button", component: Button } satisfies Meta;
 
 export const Variants: Story = {
   render: () => (

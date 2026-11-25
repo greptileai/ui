@@ -1,7 +1,5 @@
-import type { Meta, Story } from "../../stories";
+import type { Story } from "../../stories";
 import * as Drawer from "./drawer";
-
-export default { title: "Drawer", component: Drawer.Root } satisfies Meta;
 
 function Example({ body, side = "right" }: { body: string; side?: "right" | "left" }) {
   return (
@@ -31,5 +29,5 @@ export const LongContent: Story = {
 
 export const NarrowViewport: Story = {
   render: () => <Example body="Refresh the marketing site for the spring launch." />,
-  parameters: { viewport: { defaultViewport: "mobile" } },
+  viewport: "mobile",
 };
