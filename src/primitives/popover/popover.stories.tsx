@@ -33,7 +33,6 @@ export const NarrowViewport: Story = {
   parameters: { viewport: { defaultViewport: "mobile" } },
 };
 
-/** Placement stories center the trigger so the popover has room on every side. */
 function Centered({ children }: { children: ReactNode }) {
   return <div className="flex min-h-screen items-center justify-center p-4">{children}</div>;
 }

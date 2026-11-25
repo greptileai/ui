@@ -36,7 +36,6 @@ export const NarrowViewport: Story = {
   parameters: { viewport: { defaultViewport: "mobile" } },
 };
 
-/** The `tone` prop on Item. */
 export const Tones: Story = {
   render: () => (
     <Menu.Root defaultOpen>
@@ -71,7 +70,6 @@ export const Groups: Story = {
   ),
 };
 
-/** The `align` prop: a trigger at the end of a row lines the menu up with its end edge. */
 export const AlignEnd: Story = {
   render: () => (
     <div className="flex justify-end p-4">

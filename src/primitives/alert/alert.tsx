@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
-/** The tone colors the background and the title; the description stays in body ink for readability. */
 const toneClasses = {
   neutral: "bg-surface-muted text-ink",
   info: "bg-info-subtle text-info",

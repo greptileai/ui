@@ -1,9 +1,5 @@
 #!/usr/bin/env bun
-// Renders every story of every component in one headless browser and fails on a render error, a console error,
-// or a serious or critical accessibility problem. Stories with `parameters.viewport.defaultViewport: "mobile"`
-// render at phone width (390px).
-//
-//   bun tools/stories.ts [<component>...]    only the named components, such as `dialog menu`
+// bun tools/stories.ts [<component>...]   renders every story, or only the named components' stories, such as `dialog menu`
 import { chromium, type Browser } from "playwright";
 import { audit, buildStoryPage, describeViolation, isSerious, listStories, openStory, serve, viewports, watchErrors, type StoryEntry } from "./harness";
 
@@ -20,7 +16,6 @@ const server = await serve(dist);
 const browser = await chromium.launch();
 const failures: string[] = [];
 
-/** One page per worker; each story gets a fresh load so state from the last one can't leak in. */
 async function worker(browser: Browser, queue: StoryEntry[]) {
   const context = await browser.newContext();
   const page = await context.newPage();

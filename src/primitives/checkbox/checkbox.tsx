@@ -15,7 +15,6 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "in
 export function Checkbox({ label, ...props }: CheckboxProps) {
   return (
     <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
-      {/* As tall as one line of text, so the box lines up with the first line of a wrapping label. */}
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...strip(props)} className={boxClasses}>
           <BaseCheckbox.Indicator className="flex">

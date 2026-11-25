@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import * as AlertDialog from "../../primitives/alert-dialog/alert-dialog";
 
-/** The confirm button's look for each tone. */
 const confirmVariants = { danger: "danger", default: "primary" } as const;
 
 export type ConfirmDialogProps = Pick<Parameters<typeof AlertDialog.Root>[0], "open" | "defaultOpen" | "onOpenChange"> & {
