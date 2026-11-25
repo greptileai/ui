@@ -77,7 +77,7 @@ function PublishAgentStatuses() {
 function AgentExample({ dark = false }: { dark?: boolean }) {
   const [container, setContainer] = useState<HTMLElement | null>(null);
   return (
-    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "min-h-screen rounded-lg p-4 scheme-dark" : "min-h-screen rounded-lg p-4 scheme-light"}>
+    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "fixed inset-0 p-4 scheme-dark" : "fixed inset-0 p-4 scheme-light"}>
       <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
       {container && <Toast.Root portalContainer={container} limit={agentMessages.length}><PublishAgentStatuses /></Toast.Root>}
     </section>
