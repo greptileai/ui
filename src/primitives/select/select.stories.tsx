@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Field from "../field/field";
 import * as Select from "./select";
@@ -64,5 +67,71 @@ export const LongLabel: Story = {
       ]}
       defaultValue="billing"
     />
+  ),
+};
+
+const environments = [
+  { value: "development", label: "Development" },
+  { value: "staging", label: "Staging" },
+  { value: "production", label: "Production" },
+];
+
+function SelectPanel({ mode, showOpen = false }: { mode: "Light" | "Dark"; showOpen?: boolean }) {
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
+  return (
+    <section
+      ref={setPanel}
+      aria-label={mode}
+      className={mode === "Light" ? "relative rounded-lg p-4 scheme-light" : "relative rounded-lg p-4 scheme-dark"}
+      data-field-preview={mode}
+    >
+      <h2 className="mb-4 text-caption text-field-muted">{mode}</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {(["Default", "Open", "Disabled"] as const).map(state => (
+          <div key={state} className="w-full max-w-sm" data-select-preview-open={state === "Open" && showOpen ? "" : undefined}>
+            <h3 className="mb-2 text-field-message text-field-muted">{state}</h3>
+            <Field.Root name="environment" disabled={state === "Disabled"}>
+              <Select.Root items={environments} defaultValue="development" defaultOpen={state === "Open" && showOpen}>
+                <Select.Label>Environment</Select.Label>
+                <Select.Trigger controlSize="lg"><Select.Value /></Select.Trigger>
+                <Select.Content portalContainer={panel}>
+                  {environments.map(item => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
+                </Select.Content>
+              </Select.Root>
+            </Field.Root>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export const Studio: Story = {
+  render: () => (
+    <div className="grid gap-4 lg:grid-cols-2">
+      <SelectPanel mode="Light" />
+      <SelectPanel mode="Dark" />
+    </div>
+  ),
+};
+
+export const OpenLight: Story = { render: () => <SelectPanel mode="Light" showOpen /> };
+export const OpenDark: Story = { render: () => <SelectPanel mode="Dark" showOpen /> };
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="grid max-w-sm gap-4">
+      {(["compact", "sm", "md", "lg"] as const).map(size => (
+        <Field.Root key={size} name={size}>
+          <Select.Root items={environments} defaultValue="development">
+            <Select.Label>{size}</Select.Label>
+            <Select.Trigger controlSize={size}><Select.Value /></Select.Trigger>
+            <Select.Content>
+              {environments.map(item => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
+            </Select.Content>
+          </Select.Root>
+        </Field.Root>
+      ))}
+    </div>
   ),
 };

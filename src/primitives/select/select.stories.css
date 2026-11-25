@@ -1,0 +1,6 @@
+/* Reserve space in the stacked preview for the default-open popup. */
+@media (width < 40rem) {
+  [data-select-preview-open] {
+    padding-block-end: 6.625rem;
+  }
+}
