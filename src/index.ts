@@ -12,6 +12,7 @@ export * as Fieldset from "./primitives/fieldset/fieldset";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
+export * as Radio from "./primitives/radio/radio";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
