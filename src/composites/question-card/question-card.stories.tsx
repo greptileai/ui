@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Message } from "../../primitives/message/message";
 import type { Story } from "../../stories";
 import { QuestionCard } from "./question-card";
 
@@ -25,4 +26,24 @@ export const Kinds: Story = {
       <QuestionCard kind="answered" title="Should I show an order summary?" answer="Yes, above the payment form." />
     </div>
   ),
+};
+
+function ConversationExample() {
+  const [answer, setAnswer] = useState("");
+  const title = "Which payment flow should I use?";
+
+  return (
+    <div role="log" aria-label="Conversation" className="grid w-full max-w-sm gap-4">
+      <Message author="user">Make checkout easier to use.</Message>
+      <Message author="assistant" name="Studio">I can simplify the form. There are two ways to lay it out.</Message>
+      {answer
+        ? <QuestionCard kind="answered" title={title} answer={answer} />
+        : <QuestionCard kind="choice" title={title} description="Choose a direction to continue." choices={choices} onAnswer={setAnswer} />}
+      {answer && <Message author="assistant" name="Studio">I’ll update the draft with that direction.</Message>}
+    </div>
+  );
+}
+
+export const InChat: Story = {
+  render: () => <ConversationExample />,
 };
