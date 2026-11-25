@@ -11,6 +11,7 @@ export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
+export { Message, type MessageProps } from "./primitives/message/message";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
