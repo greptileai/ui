@@ -35,10 +35,10 @@ function StudioPanel({ dark }: { dark?: boolean }) {
       <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
       {container && (
         <div className="flex flex-wrap gap-8 pb-3">
-          <Tooltip content="Open task details" side="bottom" defaultOpen portalContainer={container}>
+          <Tooltip content="Open task details" side="bottom" defaultOpen={!dark} portalContainer={container}>
             <button type="button" className="text-field-value text-field-ink">Task details</button>
           </Tooltip>
-          <Tooltip content="New task" shortcut="N" side="bottom" defaultOpen portalContainer={container}>
+          <Tooltip content="New task" shortcut="N" side="bottom" defaultOpen={dark} portalContainer={container}>
             <button type="button" className="text-field-value text-field-ink">New task</button>
           </Tooltip>
         </div>
@@ -48,5 +48,7 @@ function StudioPanel({ dark }: { dark?: boolean }) {
 }
 
 export const Studio: Story = {
-  render: () => <div className="grid gap-4 lg:grid-cols-2"><StudioPanel /><StudioPanel dark /></div>,
+  render: () => <StudioPanel />,
 };
+
+export const StudioDark: Story = { render: () => <StudioPanel dark /> };
