@@ -44,8 +44,8 @@ export function storyViewport(story: { parameters?: { viewport?: { defaultViewpo
 
 /**
  * Builds one page that renders any story, chosen by `?story=<component>/<Story>`, with Bun's bundler and the
- * Tailwind plugin, and returns its output folder. It's a development build, so React's warnings reach the console.
- * Each story sits in a `<main>` with a visually hidden `<h1>`, like a real page.
+ * Tailwind plugin, and returns its output folder. Each story sits in a `<main>` with a visually hidden `<h1>`, like a
+ * real page.
  */
 export async function buildStories(root: string): Promise<string> {
   const page = join(root, ".see", "stories");
@@ -97,17 +97,22 @@ else {
 }
 `,
   );
-  // Only the library builds stories, so the plugin is a devDependency loaded here rather than at the top.
-  const tailwind = (await import("bun-plugin-tailwind")).default;
   const dist = join(page, "dist");
+  await bundle(join(page, "index.html"), dist);
+  return dist;
+}
+
+/** Bundles a page with Bun and the Tailwind plugin, as a development build so React's warnings reach the console. */
+export async function bundle(html: string, outdir: string): Promise<void> {
+  // Only the library builds pages, so the plugin is a devDependency loaded here rather than at the top.
+  const tailwind = (await import("bun-plugin-tailwind")).default;
   const result = await Bun.build({
-    entrypoints: [join(page, "index.html")],
-    outdir: dist,
+    entrypoints: [html],
+    outdir,
     plugins: [tailwind],
     define: { "process.env.NODE_ENV": JSON.stringify("development") },
   });
-  if (!result.success) throw new AggregateError(result.logs, "Couldn't build the story page");
-  return dist;
+  if (!result.success) throw new AggregateError(result.logs, `Couldn't build ${html}`);
 }
 
 const types: Record<string, string> = {
@@ -124,6 +129,7 @@ export async function serve(dir: string): Promise<{ url: string; close: () => vo
   const server = createServer((req, res) => {
     const path = resolve(dir, `.${decodeURIComponent((req.url ?? "/").split("?")[0])}`);
     const file = path.startsWith(dir) && existsSync(path) && extname(path) ? path : join(dir, "index.html");
+    if (!existsSync(file)) return void res.writeHead(404).end();
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
     res.end(readFileSync(file));
   });

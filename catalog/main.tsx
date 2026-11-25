@@ -2,10 +2,14 @@ import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { layers, type Layer } from "../src/contract";
 import { cx } from "../src/cx";
-import { ComponentPage, storiesOf, StoryPreview } from "./component-pages";
+import { ComponentPage } from "./component-pages";
 import { ColorPage, TypographyPage } from "./foundations";
-import type { CatalogComponent, Token } from "./types";
+import type { CatalogData } from "./types";
 
+const { storyPage, components, tokens } = (await (await fetch("./data.json")).json()) as CatalogData;
+const params = new URLSearchParams(window.location.search);
+const component = components.find(({ id }) => id === params.get("component"));
+const typography = params.get("foundation") === "typography";
 const sections: Record<Layer, string> = { composite: "Composites", primitive: "Primitives" };
 
 function NavLink({ children, href, current }: { children: ReactNode; href: string; current: boolean }) {
@@ -25,15 +29,7 @@ function NavLink({ children, href, current }: { children: ReactNode; href: strin
   );
 }
 
-type CatalogProps = {
-  components: CatalogComponent[];
-  tokens: Token[];
-  component: CatalogComponent | undefined;
-  typography: boolean;
-  storyName: string | null;
-};
-
-function Catalog({ components, tokens, component, typography, storyName }: CatalogProps) {
+function Catalog() {
   return (
     <div className="min-h-screen bg-surface text-ink lg:flex">
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">
@@ -63,10 +59,10 @@ function Catalog({ components, tokens, component, typography, storyName }: Catal
           ))}
         </nav>
       </aside>
-      <main id="content" className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+      <main id="content" aria-label="Catalog" className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
         <div className="mx-auto max-w-page">
           {component ? (
-            <ComponentPage component={component} components={components} storyName={storyName} />
+            <ComponentPage component={component} components={components} storyPage={storyPage} storyName={params.get("story")} />
           ) : typography ? (
             <TypographyPage tokens={tokens} />
           ) : (
@@ -78,28 +74,6 @@ function Catalog({ components, tokens, component, typography, storyName }: Catal
   );
 }
 
-/**
- * Renders the catalog from what scripts/catalog.ts found. `?component=<id>` opens a component, `?foundation=typography`
- * the type page, and `?preview=<id>&story=<Story>` renders one story alone, for the component page's iframe.
- */
-export function renderCatalog(found: CatalogComponent[], tokens: Token[]) {
-  const components = [...found].sort((a, b) => a.contract.name.localeCompare(b.contract.name));
-  const params = new URLSearchParams(window.location.search);
-  const preview = params.get("preview");
-  const component = components.find(({ id }) => id === (preview ?? params.get("component")));
-  const typography = params.get("foundation") === "typography";
-  const storyName = params.get("story");
-  const root = document.getElementById("root");
-  if (!root) return;
-
-  document.title = `${component?.contract.name ?? (typography ? "Typography" : "Color")} · Greptile UI`;
-  createRoot(root).render(
-    <StrictMode>
-      {preview === null ? (
-        <Catalog components={components} tokens={tokens} component={component} typography={typography} storyName={storyName} />
-      ) : (
-        <StoryPreview stories={component ? storiesOf(component) : []} storyName={storyName} />
-      )}
-    </StrictMode>,
-  );
-}
+document.title = `${component?.contract.name ?? (typography ? "Typography" : "Color")} · Greptile UI`;
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<StrictMode><Catalog /></StrictMode>);

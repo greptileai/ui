@@ -1,38 +1,19 @@
 import { requiredStories } from "../src/contract";
-import type { Story } from "../src/stories";
 import type { CatalogComponent } from "./types";
-
-type NamedStory = { name: string; value: Story };
-
-function isStory(value: unknown): value is Story {
-  return typeof value === "object" && value !== null && "render" in value && typeof value.render === "function";
-}
-
-/** A component's stories, from its stories module's exports. */
-export function storiesOf({ stories }: CatalogComponent): NamedStory[] {
-  return Object.entries(stories).flatMap(([name, value]) => (isStory(value) ? [{ name, value }] : []));
-}
 
 const storyLabel = (name: string) => name.replace(/([a-z])([A-Z])/g, "$1 $2");
 const componentUrl = (id: string) => `?component=${encodeURIComponent(id)}`;
-const storyUrl = (id: string, name: string) => `?preview=${encodeURIComponent(id)}&story=${encodeURIComponent(name)}`;
 
-export function StoryPreview({ stories, storyName }: { stories: NamedStory[]; storyName: string | null }) {
-  const Renderer = stories.find(({ name }) => name === storyName)?.value.render;
-  return (
-    <main aria-label="Story preview" className="min-h-screen bg-surface p-4 text-ink">
-      {Renderer ? <Renderer /> : <p>Preview unavailable.</p>}
-    </main>
-  );
-}
+type ComponentPageProps = {
+  component: CatalogComponent;
+  components: CatalogComponent[];
+  storyPage: string;
+  storyName: string | null;
+};
 
-type ComponentPageProps = { component: CatalogComponent; components: CatalogComponent[]; storyName: string | null };
-
-export function ComponentPage({ component, components, storyName }: ComponentPageProps) {
-  const { contract, id, example } = component;
-  const stories = storiesOf(component);
+export function ComponentPage({ component, components, storyPage, storyName }: ComponentPageProps) {
+  const { contract, id, example, stories } = component;
   const selected = stories.find(({ name }) => name === (storyName ?? requiredStories[contract.kind][0])) ?? stories[0];
-  const narrow = selected?.value.parameters?.viewport?.defaultViewport === "mobile";
   return (
     <>
       <header className="pb-8">
@@ -57,8 +38,8 @@ export function ComponentPage({ component, components, storyName }: ComponentPag
           <iframe
             data-story-preview
             title={`${contract.name} · ${storyLabel(selected.name)}`}
-            src={storyUrl(id, selected.name)}
-            className={narrow ? "mt-3 w-full max-w-sm rounded-lg border border-line" : "mt-3 w-full rounded-lg border border-line"}
+            src={`${storyPage}?story=${encodeURIComponent(`${id}/${selected.name}`)}`}
+            className={selected.viewport === "mobile" ? "mt-3 w-full max-w-sm rounded-lg border border-line" : "mt-3 w-full rounded-lg border border-line"}
           />
         </section>
       )}

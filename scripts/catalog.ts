@@ -1,16 +1,16 @@
 #!/usr/bin/env bun
 // The catalog: a local site that shows the theme's colors and type, and each component's contract, example and
-// stories. `bun run catalog` builds it into .see/catalog, serves it, and rebuilds it when src/ or catalog/ changes;
-// reload the page to see a change. `--build` builds it once and exits.
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, watch, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
-import type { Token } from "../catalog/types";
+// stories. `bun run catalog` builds and serves it, and rebuilds it when src/ or catalog/ changes; reload the page to see
+// a change.
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, watch, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type { CatalogComponent, CatalogData, Token } from "../catalog/types";
 import { layers } from "../src/contract";
-import { serve } from "../tools/harness";
+import { buildStories, bundle, serve, storyViewport } from "../tools/harness";
 
 const root = join(import.meta.dir, "..");
-const page = join(root, ".see", "catalog");
-const dist = join(page, "dist");
+const dist = join(root, ".see", "catalog");
+const next = `${dist}-next`;
 
 /** Each variable src/theme.css sets, with the comment after it on the same line. */
 function themeTokens(): Token[] {
@@ -23,69 +23,42 @@ function themeTokens(): Token[] {
   }));
 }
 
-/**
- * Writes the page and its entry, then bundles it with Bun and the Tailwind plugin. Bun has no import.meta.glob, so the
- * entry imports every component's contract and stories by name, the way the story page does (tools/harness.ts).
- */
-async function build(): Promise<boolean> {
-  const components = layers.flatMap((layer) => {
+/** Every component with a contract, sorted by name. Bun caches imports, so each build imports with a fresh query. */
+async function catalogData(storyPage: string): Promise<CatalogData> {
+  const load = (file: string) => import(`${file}?${Date.now()}`);
+  const components: CatalogComponent[] = [];
+  for (const layer of layers) {
     const dir = join(root, "src", `${layer}s`);
-    return (existsSync(dir) ? readdirSync(dir).sort() : []).flatMap((id) => {
+    for (const id of existsSync(dir) ? readdirSync(dir) : []) {
       const file = (suffix: string) => join(dir, id, `${id}.${suffix}`);
-      if (!existsSync(file("contract.ts")) || !existsSync(file("stories.tsx"))) return [];
-      const example = existsSync(file("example.tsx")) ? readFileSync(file("example.tsx"), "utf8").trimEnd() : "";
-      return [{ id, layer, example, contract: file("contract.ts"), stories: file("stories.tsx") }];
-    });
-  });
-
-  rmSync(page, { recursive: true, force: true });
-  mkdirSync(page, { recursive: true });
-  const from = (file: string) => JSON.stringify(relative(page, file).replace(/\.tsx?$/, ""));
-  writeFileSync(
-    join(page, "index.html"),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Greptile UI</title><link rel="icon" href="data:,"><link rel="stylesheet" href="${relative(page, join(root, "catalog", "catalog.css"))}"></head><body><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
-  );
-  writeFileSync(
-    join(page, "main.tsx"),
-    [
-      `import { renderCatalog } from ${from(join(root, "catalog", "main.tsx"))};`,
-      ...components.flatMap(({ contract, stories }, i) => [
-        `import contract${i} from ${from(contract)};`,
-        `import * as stories${i} from ${from(stories)};`,
-      ]),
-      "",
-      "renderCatalog(",
-      "  [",
-      ...components.map(
-        ({ id, layer, example }, i) =>
-          `    { id: ${JSON.stringify(id)}, layer: ${JSON.stringify(layer)}, contract: contract${i}, example: ${JSON.stringify(example)}, stories: stories${i} },`,
-      ),
-      "  ],",
-      `  ${JSON.stringify(themeTokens())},`,
-      ");",
-      "",
-    ].join("\n"),
-  );
-
-  // Only the library builds the catalog, so the plugin is a devDependency loaded here rather than at the top.
-  const tailwind = (await import("bun-plugin-tailwind")).default;
-  const result = await Bun.build({
-    entrypoints: [join(page, "index.html")],
-    outdir: dist,
-    plugins: [tailwind],
-    define: { "process.env.NODE_ENV": JSON.stringify("development") },
-    throw: false,
-  });
-  if (!result.success) console.error(new AggregateError(result.logs, "Couldn't build the catalog"));
-  return result.success;
+      if (!existsSync(file("contract.ts"))) continue;
+      const stories = existsSync(file("stories.tsx")) ? await load(file("stories.tsx")) : {};
+      components.push({
+        id,
+        layer,
+        contract: (await load(file("contract.ts"))).default,
+        example: existsSync(file("example.tsx")) ? readFileSync(file("example.tsx"), "utf8").trimEnd() : "",
+        stories: Object.keys(stories)
+          .filter((name) => name !== "default")
+          .map((name) => ({ name, viewport: storyViewport(stories[name]) })),
+      });
+    }
+  }
+  components.sort((a, b) => a.contract.name.localeCompare(b.contract.name));
+  return { storyPage, components, tokens: themeTokens() };
 }
 
-if (!(await build())) process.exit(1);
-if (process.argv.includes("--build")) {
-  console.log(`Built the catalog into ${relative(root, dist)}/`);
-  process.exit(0);
+/** Builds the catalog beside the one being served and swaps it in, so a failed build leaves the last one up. */
+async function buildCatalog(storyPage: string): Promise<void> {
+  rmSync(next, { recursive: true, force: true });
+  await bundle(join(root, "catalog", "index.html"), next);
+  writeFileSync(join(next, "data.json"), JSON.stringify(await catalogData(storyPage)));
+  rmSync(dist, { recursive: true, force: true });
+  renameSync(next, dist);
 }
 
+const storyPage = await serve(await buildStories(root));
+await buildCatalog(storyPage.url);
 const { url } = await serve(dist);
 console.log(`The catalog is at ${url}. It rebuilds when src/ or catalog/ changes; reload to see it. Ctrl-C stops it.`);
 
@@ -96,9 +69,10 @@ for (const dir of ["src", "catalog"]) {
   watch(join(root, dir), { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      building = building.then(async () => {
-        if (await build()) console.log("Rebuilt the catalog.");
-      });
+      building = building
+        .then(() => buildStories(root))
+        .then(() => buildCatalog(storyPage.url))
+        .then(() => console.log("Rebuilt the catalog."), console.error);
     }, 100);
   });
 }

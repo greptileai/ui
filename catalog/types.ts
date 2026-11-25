@@ -1,12 +1,19 @@
 import type { Contract, Layer } from "../src/contract";
 
-/** One component, as scripts/catalog.ts finds it: its folder, layer, contract, example source and stories module. */
+/** What the catalog page renders: data.json, which scripts/catalog.ts writes next to the build. */
+export type CatalogData = {
+  /** The story page that `see` and `stories` use. It renders `?story=<component>/<Story>`. */
+  storyPage: string;
+  components: CatalogComponent[];
+  tokens: Token[];
+};
+
 export type CatalogComponent = {
   id: string;
   layer: Layer;
   contract: Contract;
   example: string;
-  stories: Record<string, unknown>;
+  stories: { name: string; viewport: "desktop" | "mobile" }[];
 };
 
 /** One variable src/theme.css sets, with the comment written after it. */
