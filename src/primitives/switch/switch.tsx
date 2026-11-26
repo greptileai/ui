@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const trackClasses =
-  "flex h-5 w-switch-track shrink-0 items-center rounded-full border-2 border-transparent bg-switch-off outline-none transition-control-colors focus-visible:ring-1 focus-visible:ring-field-focus data-checked:bg-switch-on data-invalid:border-field-error";
+  "flex h-5 w-8 shrink-0 items-center rounded-full border-2 border-transparent bg-ink-muted outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
 
 export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"> & {
   /**
@@ -34,12 +34,12 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"
 export function Switch({ label, ...props }: SwitchProps) {
   const control = (
     <BaseSwitch.Root {...strip(props)} className={trackClasses}>
-      <BaseSwitch.Thumb className="size-4 rounded-full bg-switch-thumb transition-control-translate data-checked:translate-x-4 rtl:data-checked:-translate-x-4" />
+      <BaseSwitch.Thumb className="size-4 rounded-full bg-surface transition ease-standard duration-standard data-checked:translate-x-3 rtl:data-checked:-translate-x-3" />
     </BaseSwitch.Root>
   );
   if (label === undefined) return control;
   return (
-    <label className="flex w-fit items-start gap-2 text-field-value text-field-ink has-data-disabled:opacity-35">
+    <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
       {control}
       {label}
     </label>

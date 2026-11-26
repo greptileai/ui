@@ -39,17 +39,3 @@ export const LongLabel: Story = {
     </div>
   ),
 };
-
-function Mode({ dark }: { dark?: boolean }) {
-  return (
-    <section data-field-preview={dark ? "Dark" : "Light"} className={dark ? "grid gap-4 rounded-lg p-4 scheme-dark" : "grid gap-4 rounded-lg p-4 scheme-light"}>
-      <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
-      <Default.render />
-      <Disabled.render />
-    </section>
-  );
-}
-
-export const Studio: Story = {
-  render: () => <div className="grid gap-4 lg:grid-cols-2"><Mode /><Mode dark /></div>,
-};
