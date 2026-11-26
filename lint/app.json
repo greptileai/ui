@@ -54,7 +54,7 @@
           },
           {
             "pattern": "^(?:.*:)?-?(?:blur|backdrop|brightness|contrast|grayscale|hue-rotate|invert|saturate|sepia|drop-shadow|filter|mix-blend|bg-blend|text-shadow|inset-shadow)(?:-[^:]*)?$",
-            "message": "Blur, glass and filter effects are decoration; DESIGN.md rules them out. Use flat token colors, and a shadow-* token only for things that float."
+            "message": "Blur, glass and filter effects are decoration; DESIGN.md rules them out. Use flat token colors, and the theme's shadow-* tokens for depth."
           },
           {
             "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",

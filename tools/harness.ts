@@ -143,10 +143,89 @@ export function watchErrors(page: Page): string[] {
   return errors;
 }
 
-/** Waits until enter transitions have run: Base UI starts them a frame after mount, so wait two frames first. */
+/**
+ * Waits until enter transitions have run: Base UI starts them a frame after mount, so wait two frames first. A looping
+ * animation, such as a loading spinner, never finishes, so it isn't waited for.
+ */
 export async function settle(page: Page): Promise<void> {
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((animation) => animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
+  );
+}
+
+/** Buttons whose label contrast is checked: the library's own, enabled and labelled. Tabs, switches and triggers have roles. */
+const checkedButtons = "button:not([role]):not([disabled]):not([data-disabled])";
+
+/**
+ * Checks every visible button label against its fill at 4.5:1, from a screenshot: axe can't read a gradient fill, so it
+ * skips tinted buttons. With `pressed`, each button is held hovered and pressed first. Returns one line per failing label.
+ */
+export async function buttonContrast(page: Page, { pressed }: { pressed: boolean }): Promise<string[]> {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    if (pressed) {
+      await cdp.send("DOM.enable");
+      await cdp.send("CSS.enable");
+      const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
+      const { nodeIds } = await cdp.send("DOM.querySelectorAll", { nodeId: root.nodeId, selector: checkedButtons });
+      for (const nodeId of nodeIds) await cdp.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover", "active"] });
+      await settle(page);
+    }
+    const screenshot = (await page.screenshot()).toString("base64");
+    return await page.evaluate(
+      async ([screenshot, selector]) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${screenshot}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d", { willReadFrequently: true })!;
+        context.drawImage(image, 0, 0);
+        const scale = image.width / innerWidth;
+        const channel = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        const luminance = (c: ArrayLike<number>) => 0.2126 * channel(c[0]) + 0.7152 * channel(c[1]) + 0.0722 * channel(c[2]);
+        const swatch = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+        const rgb = (css: string) => {
+          swatch.clearRect(0, 0, 1, 1);
+          swatch.fillStyle = css;
+          swatch.fillRect(0, 0, 1, 1);
+          return swatch.getImageData(0, 0, 1, 1).data;
+        };
+        const failures: string[] = [];
+        for (const button of Array.from(document.querySelectorAll<HTMLElement>(selector))) {
+          const label = button.textContent?.trim();
+          const box = button.getBoundingClientRect();
+          if (!label || box.top < 0 || box.left < 0 || box.bottom > innerHeight || box.right > innerWidth) continue;
+          // Something on top, such as a dialog's backdrop, means the button isn't what's seen there.
+          if (!button.contains(document.elementFromPoint(box.left + 4, box.top + box.height / 2))) continue;
+          // The fill beside the label: inside the left padding, clear of the 1px edge, across the middle of the button.
+          const fill = [0, 0, 0];
+          let count = 0;
+          for (let y = box.top + box.height * 0.3; y < box.top + box.height * 0.7; y++) {
+            for (let x = box.left + 2; x < box.left + 5; x++) {
+              const pixel = context.getImageData(Math.round(x * scale), Math.round(y * scale), 1, 1).data;
+              fill[0] += pixel[0];
+              fill[1] += pixel[1];
+              fill[2] += pixel[2];
+              count++;
+            }
+          }
+          const a = luminance(fill.map((v) => v / count));
+          const b = luminance(rgb(getComputedStyle(button).color));
+          const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+          if (ratio < 4.5) failures.push(`button "${label}": label contrast ${ratio.toFixed(1)}:1, under 4.5:1`);
+        }
+        return failures;
+      },
+      [screenshot, checkedButtons] as const,
+    );
+  } finally {
+    await cdp.detach();
+  }
 }
 
 /** Opens a story, in the light scheme unless asked for another; it returns why the story didn't render, if it didn't. */

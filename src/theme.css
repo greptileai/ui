@@ -55,19 +55,20 @@
    * comment says otherwise.
    */
   --color-surface: light-dark(#fefefe, #171717); /* Page and panel background (neutral 50) */
-  --color-surface-muted: light-dark(#eeeeee, #262626); /* Hovered rows, sunken areas (neutral 100) */
-  --color-surface-pressed: light-dark(#d6d6d6, #393939); /* Pressed controls (neutral 200) */
+  --color-surface-muted: light-dark(#eeeeee, #343434); /* Hovered rows, sunken areas, secondary controls (neutral 100; dark: Studio's secondary fill) */
+  --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
   --color-ink: light-dark(#2a2a2a, #f7f7f7); /* Primary text and icons (neutral 900) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
-  --color-primary: light-dark(#2a2a2a, #ececec); /* The one primary action on a surface (neutral 900; dark: light with dark text, per Figma's App theme) */
-  --color-primary-hover: light-dark(#3d3d3d, #d5d5d5); /* Hovered primary action (neutral 800; dark: the next step down) */
-  --color-on-primary: light-dark(#fefefe, #171717); /* Text on primary (neutral 50) */
+  --color-primary: #2a2a2a; /* The one primary action on a surface: charcoal in both schemes, as in Figma's Studio library (neutral 900) */
+  --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
+  --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
   --color-danger: light-dark(#ba2b35, #ff6d6d); /* Destructive actions and errors (Bloom red 600; dark: Bloom, since Figma's #e03131 fails contrast in dark) */
   --color-danger-hover: light-dark(#a0011f, #f34949); /* Hovered destructive action (Bloom red 700; dark: Greptilia red 400) */
   --color-on-danger: light-dark(#fefefe, #171717); /* Text on danger (neutral 50) */
-  --color-danger-subtle: light-dark(#ffe8e7, #492228); /* Background of an error message (Bloom red 100) */
+  --color-danger-subtle: light-dark(#ffe8e7, #4d0009); /* Background of an error message or a soft destructive action (Bloom red 100; dark: Studio's danger fill) */
+  --color-on-danger-subtle: light-dark(#770014, #ffcac7); /* Label on a danger-subtle fill, such as a soft destructive button (Studio danger-ink) */
   --color-scrim: light-dark(#2a2a2a66, #00000099); /* Backdrop behind dialogs and drawers (neutral 900 at 40%; dark: black at 60%, not in Figma) */
   --color-success: light-dark(#004a2e, #a7e7bb); /* Success text and icons (Greptile green 800) */
   --color-success-subtle: light-dark(#cafce0, #163b2a); /* Background of a success message (Greptile green 100) */
@@ -79,6 +80,14 @@
   --color-accent-subtle: light-dark(#ffcffe, #353045); /* Background of an expressive accent (Axolotl lilac 200; dark: Studio's lilac action background) */
   --color-highlight: #fefefe; /* The lit top edge of raised controls and surfaces, light in both schemes (neutral 50) */
   --color-shadow: light-dark(#2a2a2a, #000000); /* Shadows and lower edges, dark in both schemes (neutral 900; dark: black, as in Figma) */
+
+  /* Greptile brand colors, named as in the Greptile Brand Library, the same in both schemes. Tinted controls take their hue from these (tint-*). */
+  --color-brand-green: #28e99f; /* Greptile Green */
+  --color-brand-lichen: #c5ffd6; /* Lichen (seafoam) */
+  --color-brand-axolotl: #ffcffe; /* Axolotl */
+  --color-brand-pollen: #ecffa3; /* Pollen */
+  --color-brand-pond: #5882ff; /* Pond */
+  --color-brand-tree-frog: #756cf5; /* Tree Frog */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -115,6 +124,8 @@
   --breakpoint-lg: 64rem; /* 1024px: laptops and up */
 
   /* Text size: text-* sets the size and its line height together. Line heights land on even pixels. */
+  --text-micro: 0.6875rem; /* 11px on 16px: dense controls, such as compact buttons */
+  --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
@@ -151,7 +162,7 @@
   --font-weight-medium: 500; /* Labels and buttons */
   --font-weight-semibold: 600; /* Titles and headings */
 
-  /* Shadow: shadow-*. Surface utilities also use these so Tailwind focus rings can stack with the shadow. */
+  /* Shadow: shadow-*. For things that float, and a soft lift under filled controls and raised cards. */
   --shadow-raised: 0px 1px 2px 0px #18181b14; /* Things that sit slightly above the page */
   --shadow-overlay: 0px 12px 32px -8px #18181b33; /* Dialogs, drawers, popovers */
   /* Compact filled controls: top highlight, lower inner edge, and short lift. */
@@ -164,26 +175,57 @@
     inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 13%, transparent),
     0px 1px 3px color-mix(in srgb, var(--color-shadow) 3.5%, transparent),
     0px 7px 22px color-mix(in srgb, var(--color-shadow) 4.5%, transparent);
+  /*
+   * Tinted controls: a 1px edge, a top highlight and a soft glow, all in the control's hue (--tint, set by tint-*). In the
+   * dark scheme the glow is about half as strong. --tint is unset here at the root; that's fine, because Tailwind copies
+   * a shadow-* value into the class that uses it, so --tint resolves on the control itself.
+   */
+  --shadow-surface-tinted:
+    inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 20%),
+    inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 35%, transparent),
+    0px 1px 4px light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%)),
+    0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
+    0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
 
   /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
+  --animate-spin: spin 1s linear infinite; /* Loading spinners */
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
 }
 
-/* Pair with a semantic background color. The linear sheen leaves the base fill visible through the middle. */
-@utility surface-control {
-  @apply shadow-surface-control;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-highlight) 18%, transparent),
-    transparent 45%,
-    color-mix(in srgb, var(--color-highlight) 4.5%, transparent)
-  );
+/* The hue of a tinted control, from the brand colors: tint-pond. */
+@utility tint-* {
+  --tint: --value(--color-brand-*);
 }
 
-/* A rim and soft lift for icon controls, cards, chips, and panels with solid fills. */
-@utility surface-raised {
-  @apply shadow-surface-raised;
+/*
+ * A control tinted in its hue: the hue over the page at 40% fading to 30%, a matching edge and glow, and a label in the
+ * same hue: dark (lightness 0.35) in the light scheme, pale (lightness 0.95, chroma at most 0.08) in the dark one. Every
+ * brand color's label reads at 4.5:1 or better, at rest and pressed. rgb(from …), not color-mix(): the CSS build swaps a
+ * color-mix() of --tint inside a gradient for the full color.
+ */
+@utility surface-tinted {
+  @apply shadow-surface-tinted;
+  background-image: linear-gradient(180deg, rgb(from var(--tint) r g b / 40%), rgb(from var(--tint) r g b / 30%));
+  color: light-dark(oklch(from var(--tint) 0.35 c h), oklch(from var(--tint) 0.95 min(c, 0.08) h));
+}
+
+/*
+ * A hovered or pressed tinted control: the same gradient in a deeper, richer shade of the hue (chroma doubled up to 0.18,
+ * so pale colors gain the most and strong ones only deepen instead of shifting hue). It changes the color more than the
+ * brightness, so the label keeps its contrast in both schemes.
+ */
+@utility surface-tinted-pressed {
+  background-image: linear-gradient(
+    180deg,
+    oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 40%),
+    oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
+  );
 }
