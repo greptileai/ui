@@ -7,12 +7,12 @@ import { strip, type Part } from "../../part";
 
 const variantClasses = {
   primary:
-    "surface-control bg-primary/90 text-on-primary hover:not-data-disabled:bg-primary-hover/90 active:not-data-disabled:bg-primary-hover/90",
+    "shadow-surface-control bg-primary/90 text-on-primary hover:not-data-disabled:bg-primary-hover/90 active:not-data-disabled:bg-primary-hover/90",
   secondary:
-    "surface-control bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
+    "shadow-surface-control bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
   danger:
-    "surface-control bg-danger-subtle text-on-danger-subtle hover:not-data-disabled:text-danger active:not-data-disabled:text-danger",
+    "shadow-surface-control bg-danger-subtle text-on-danger-subtle hover:not-data-disabled:text-danger active:not-data-disabled:text-danger",
   green:
     "tint-green surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
   lichen:
