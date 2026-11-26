@@ -293,27 +293,3 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
-
-@theme {
-  --radius-feedback-message: 0.75rem; /* 12px: inline and transient feedback surfaces */
-}
-@theme inline {
-  --color-feedback-neutral-bg: light-dark(#f7f7f7, #1f1f1f);
-  --color-feedback-info-bg: light-dark(#e4f0ff, #002351);
-  --color-feedback-info-ink: light-dark(#14269f, #c1dbff);
-  --color-feedback-success-bg: light-dark(#c5ffd6, #002e1b);
-  --color-feedback-success-ink: light-dark(#006441, #74f7b9);
-  --color-feedback-warning-bg: light-dark(#fdeec0, #2f2400); /* Warm Yellow 100 and 900 */
-  --color-feedback-warning-ink: light-dark(#4b3b00, #facc15); /* Warm Yellow 800 and 200 */
-  --color-feedback-danger-bg: light-dark(#ffe8e7, #4d0009);
-  --color-feedback-danger-ink: light-dark(#770014, #ffcac7);
-}
-
-/* Alert and Toast use the same feedback palette. */
-@utility feedback-tone {
-  &[data-feedback-tone="neutral"] { @apply bg-feedback-neutral-bg text-field-ink; }
-  &[data-feedback-tone="info"] { @apply bg-feedback-info-bg text-feedback-info-ink; }
-  &[data-feedback-tone="success"] { @apply bg-feedback-success-bg text-feedback-success-ink; }
-  &[data-feedback-tone="warning"] { @apply bg-feedback-warning-bg text-feedback-warning-ink; }
-  &[data-feedback-tone="danger"] { @apply bg-feedback-danger-bg text-feedback-danger-ink; }
-}
