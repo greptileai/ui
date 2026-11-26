@@ -3,12 +3,16 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Toggle } from "@base-ui/react/toggle";
 import { useRef } from "react";
+import { flushSync } from "react-dom";
 import { strip, type Part } from "../../part";
+
+const focusable = 'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 type Removal =
   | {
       /**
-       * Shows a remove button, and runs after the chip's exit transition: remove the filter here.
+       * Shows a remove button, and runs after the chip's exit transition: remove the filter here. If focus was in the
+       * chip, it moves to the control next to it, or the one before it when the chip was last.
        * @default undefined
        */
       onRemove: () => void;
@@ -47,8 +51,10 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
     chip.dataset.removing = "";
     const finish = () => {
       if (!chip.isConnected) return;
-      delete chip.dataset.removing;
-      onRemove();
+      const next = chip.contains(document.activeElement) ? neighbor(chip) : undefined;
+      flushSync(onRemove);
+      if (chip.isConnected) delete chip.dataset.removing;
+      else if (next?.isConnected) next.focus();
     };
     // Reading the animations applies data-removing, so the exit transitions have started. Like Base UI's dialogs and
     // menus, wait for every finite one to end, not for a named animation.
@@ -86,4 +92,12 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
       )}
     </span>
   );
+}
+
+/** The first control in the element after the chip, or before it when the chip is last. */
+function neighbor(chip: HTMLElement) {
+  for (const sibling of [chip.nextElementSibling, chip.previousElementSibling]) {
+    const target = sibling?.matches(focusable) ? sibling : sibling?.querySelector(focusable);
+    if (target instanceof HTMLElement) return target;
+  }
 }
