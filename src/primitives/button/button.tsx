@@ -17,8 +17,8 @@ const variantClasses = {
     "tint-green surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
   lichen:
     "tint-lichen surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
-  axolotl:
-    "tint-axolotl surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+  pink:
+    "tint-pink surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
   pollen:
     "tint-pollen surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
   pond:
@@ -37,9 +37,9 @@ const sizeClasses = {
 
 export type ButtonProps = Part<BaseButton.Props> & {
   /**
-   * `primary` for the one main action on a surface, `secondary` for the others, `ghost` for toolbars and a row's menu
-   * trigger, `danger` for a destructive action. The colored variants tint the button in a Greptile brand color, for the
-   * occasional expressive action: reach for `green` first.
+   * `primary` (Figma's Black) for the one main action on a surface, `secondary` (Figma's Grey) for the others, `ghost`
+   * for toolbars and a row's menu trigger, `danger` for a destructive action. The colored variants are Figma's soft
+   * buttons, for the occasional expressive action: reach for its lead colors, `lichen` (Seafoam) and `pink`, first.
    * @default "secondary"
    */
   variant?: keyof typeof variantClasses;

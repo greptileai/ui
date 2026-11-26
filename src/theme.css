@@ -81,10 +81,10 @@
   --color-highlight: #fefefe; /* The lit top edge of raised controls and surfaces, light in both schemes (neutral 50) */
   --color-shadow: light-dark(#2a2a2a, #000000); /* Shadows and lower edges, dark in both schemes (neutral 900; dark: black, as in Figma) */
 
-  /* Greptile brand colors, named as in the Figma library, the same in both schemes. Tinted controls take their hue from these (tint-*). */
+  /* Greptile brand colors, named as Figma's Studio soft buttons, the same in both schemes. Tinted controls take their hue from these (tint-*). */
   --color-brand-green: #28e99f; /* Greptile Green */
-  --color-brand-lichen: #c5ffd6; /* Lichen (seafoam) */
-  --color-brand-axolotl: #ffcffe; /* Axolotl */
+  --color-brand-lichen: #c5ffd6; /* Lichen, labelled Seafoam in Figma */
+  --color-brand-pink: #f783a3; /* Pink */
   --color-brand-pollen: #ecffa3; /* Pollen */
   --color-brand-pond: #5882ff; /* Pond */
   --color-brand-tree-frog: #756cf5; /* Tree Frog */
