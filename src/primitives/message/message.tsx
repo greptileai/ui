@@ -15,7 +15,8 @@ export type MessageProps = {
   /** Who sent it: `user` for the person using the app, `assistant` for the agent answering them. */
   author: "user" | "assistant";
   /**
-   * The sender's name, shown above the message. An assistant's message shows "Assistant" without one.
+   * The sender's name, shown above the message. Without one, an assistant's message shows "Assistant", and a person's
+   * message shows no header but tells screen readers it's from "You".
    * @default undefined
    */
   name?: string;
@@ -47,12 +48,18 @@ export type MessageProps = {
 };
 
 /**
- * A conversation message with room for author, time, and a streaming or error state.
+ * One message in a conversation with an assistant, with its author, time, and a streaming or error state. The person's
+ * messages sit in a bubble at the end of the line; the assistant's are plain text under its name. Put a conversation's
+ * messages in an element with `role="log"` and a label, so screen readers announce new ones.
  *
  * Use when:
  * - displaying a message that a person or assistant sent
  * - coloring a person's own messages with the brand color they picked
  * - rendering app-owned streamed content with a separate status line
+ *
+ * Don't use when:
+ * - a message about the page or the result of an action, outside a conversation: use Alert
+ * - writing or recording the next message: use ComposerSurface
  *
  * @kind layout
  */
@@ -69,15 +76,18 @@ export function Message({ author, name, time, state = "complete", status, tone =
           : "w-full text-ink",
       )}
     >
-      {(author === "assistant" || name || time) && (
-        <header
-          className={cx("flex flex-wrap items-baseline justify-between gap-2 text-caption", !tinted && "text-ink-muted")}
-        >
-          {name ?? (author === "assistant" ? "Assistant" : "You")}
-          {time}
-        </header>
-      )}
-      <div className={state === "error" ? "text-body wrap-break-word text-danger" : "text-body wrap-break-word"}>
+      {/* A person's message without a name or time shows no header, but screen readers still hear who sent it. */}
+      <header
+        className={
+          author === "assistant" || name || time
+            ? cx("flex flex-wrap items-baseline justify-between gap-2 text-caption", !tinted && "text-ink-muted")
+            : "sr-only"
+        }
+      >
+        {name ?? (author === "assistant" ? "Assistant" : "You")}
+        {time}
+      </header>
+      <div className={state === "error" ? "text-body wrap-anywhere text-danger" : "text-body wrap-anywhere"}>
         {children}
       </div>
       {(status || state === "streaming") && (

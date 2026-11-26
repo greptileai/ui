@@ -22,7 +22,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
-| Message | primitive | A conversation message with room for author, time, and a streaming or error state. | `src/primitives/message/` |
+| Message | primitive | One message in a conversation with an assistant, with its author, time, and a streaming or error state. The person's messages sit in a bubble at the end of the line; the assistant's are plain text under its name. Put a conversation's messages in an element with `role="log"` and a label, so screen readers announce new ones. | `src/primitives/message/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
