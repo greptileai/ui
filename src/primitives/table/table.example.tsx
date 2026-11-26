@@ -1,62 +1,95 @@
-import type { ReactNode } from "react";
-import { Badge, Button, Table } from "@greptile/ui";
+"use client";
 
-export function Example({
-  sortByRuns,
-  search,
-  filters,
-  actions,
-  rowAction,
+import { Badge, Button, Field, Menu, Table } from "@greptile/ui";
+
+type Member = { id: string; name: string; role: string; runs: number };
+
+/** The app filters and sorts `members`; the table shows them and reports what people asked for. */
+export function MembersTable({
+  members,
+  query,
+  onQueryChange,
+  runsOrder,
+  onSortByRuns,
+  onChangeRole,
+  onInvite,
 }: {
-  sortByRuns?: Table.ColumnHeaderProps["sort"];
-  search?: ReactNode;
-  filters?: ReactNode;
-  actions?: ReactNode;
-  rowAction?: ReactNode;
+  members: Member[];
+  query: string;
+  onQueryChange: (query: string) => void;
+  runsOrder?: "ascending" | "descending";
+  onSortByRuns: () => void;
+  onChangeRole: (id: string) => void;
+  onInvite: () => void;
 }) {
   return (
-    <Table.Root label="Workspace members" search={search} filters={filters} actions={actions}>
+    <Table.Root
+      label="Workspace members"
+      search={
+        <Field.Root>
+          <Field.Input type="search" aria-label="Search members" value={query} onValueChange={onQueryChange} />
+        </Field.Root>
+      }
+    >
       <Table.Head>
         <Table.Row>
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Role</Table.ColumnHeader>
-          <Table.ColumnHeader align="end" sort={sortByRuns}>Runs</Table.ColumnHeader>
-          {rowAction && <Table.ColumnHeader align="end">Actions</Table.ColumnHeader>}
+          <Table.ColumnHeader align="end" sort={{ direction: runsOrder, onToggle: onSortByRuns }}>
+            Runs
+          </Table.ColumnHeader>
+          <Table.ColumnHeader align="end">Actions</Table.ColumnHeader>
         </Table.Row>
       </Table.Head>
       <Table.Body>
-        <Table.Row>
-          <Table.RowHeader>Ravina Patel</Table.RowHeader>
-          <Table.Cell><Badge>Owner</Badge></Table.Cell>
-          <Table.Cell align="end">24</Table.Cell>
-          {rowAction && <Table.Cell align="end">{rowAction}</Table.Cell>}
-        </Table.Row>
+        {members.map((member) => (
+          <Table.Row key={member.id}>
+            <Table.RowHeader>{member.name}</Table.RowHeader>
+            <Table.Cell>
+              <Badge>{member.role}</Badge>
+            </Table.Cell>
+            <Table.Cell align="end">{member.runs}</Table.Cell>
+            <Table.Cell align="end">
+              <Menu.Root>
+                <Menu.Trigger variant="ghost" size="icon" aria-label={`Actions for ${member.name}`}>
+                  <MoreIcon />
+                </Menu.Trigger>
+                <Menu.Content align="end">
+                  <Menu.Item onClick={() => onChangeRole(member.id)}>Change role</Menu.Item>
+                </Menu.Content>
+              </Menu.Root>
+            </Table.Cell>
+          </Table.Row>
+        ))}
+        {members.length === 0 && (
+          <Table.Empty
+            colSpan={4}
+            title={query ? "No matching members" : "No members yet"}
+            description={query ? "Try a different search." : "Invite a teammate to start working together."}
+            action={
+              query ? (
+                <Button size="sm" onClick={() => onQueryChange("")}>
+                  Clear search
+                </Button>
+              ) : (
+                <Button variant="green" size="sm" onClick={onInvite}>
+                  Invite member
+                </Button>
+              )
+            }
+          />
+        )}
       </Table.Body>
     </Table.Root>
   );
 }
 
-export function EmptyExample({ openInvite }: { openInvite: () => void }) {
+function MoreIcon() {
   return (
-    <Table.Root label="Workspace members">
-      <Table.Head>
-        <Table.Row>
-          <Table.ColumnHeader>Name</Table.ColumnHeader>
-          <Table.ColumnHeader>Role</Table.ColumnHeader>
-        </Table.Row>
-      </Table.Head>
-      <Table.Body>
-        <Table.Empty
-          colSpan={2}
-          title="No members yet"
-          description="Invite a teammate to start working together."
-          action={
-            <Button type="button" variant="greptile-green" size="sm" onClick={openInvite}>
-              Invite member
-            </Button>
-          }
-        />
-      </Table.Body>
-    </Table.Root>
+    <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="size-4">
+      <circle cx="3.5" cy="8" r="1.25" />
+      <circle cx="8" cy="8" r="1.25" />
+      <circle cx="12.5" cy="8" r="1.25" />
+    </svg>
   );
 }
