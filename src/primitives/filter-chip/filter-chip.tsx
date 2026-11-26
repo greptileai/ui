@@ -2,28 +2,38 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Toggle } from "@base-ui/react/toggle";
-import { CheckIcon, XIcon } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { strip, type Part } from "../../part";
 
 type Removal =
   | {
-      /** Remove the chip from the rendered list. Runs after the exit transition. */
+      /**
+       * Shows a remove button, and runs after the chip's exit transition: remove the filter here.
+       * @default undefined
+       */
       onRemove: () => void;
+      /** The remove button's accessible name, such as "Remove Assigned to me filter". Required with `onRemove`. */
       removeLabel: string;
     }
   | { onRemove?: undefined; removeLabel?: never };
-export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & { label: string } & Removal;
+
+export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
+  /** The filter's name, such as "Assigned to me". Long names wrap. */
+  label: string;
+} & Removal;
 
 /**
- * An inline filter toggle with an optional separate remove action.
+ * A filter people turn on or off in place, such as "Assigned to me" above a list, with an optional button that
+ * removes it. Pressed, it shows a check and a filled background.
  *
  * Use when:
- * - turning a visible filter criterion on or off
- * - letting people remove a filter criterion without opening a menu
+ * - turning a visible filter on or off, with the list updating right away
+ * - letting people remove a filter they added, without opening a menu
+ *
  * Don't use when:
  * - displaying a static category or status: use Badge
- * - opening a list of options to choose from: use Select
+ * - picking one value from a list of options: use Select
+ * - running an action once, such as Clear filters: use Button
  *
  * @kind action
  */
@@ -47,14 +57,31 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
   }
 
   return (
-    <span ref={chipRef} className="inline-flex min-h-7 max-w-full items-stretch rounded-filter-chip border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard data-removing:pointer-events-none data-removing:scale-95 data-removing:opacity-0 has-data-pressed:bg-surface-chip has-data-pressed:shadow-none has-data-disabled:opacity-50">
-      <Toggle {...strip(props)} disabled={disabled} className="flex min-w-0 items-center gap-1 rounded-filter-chip px-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus">
-        <CheckIcon aria-hidden className="size-3 shrink-0" />
+    <span
+      ref={chipRef}
+      className="inline-flex min-h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50 data-removing:pointer-events-none data-removing:scale-95 data-removing:opacity-0"
+    >
+      <Toggle
+        {...strip(props)}
+        disabled={disabled}
+        className="flex min-w-0 items-center gap-1 rounded-lg px-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+      >
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="hidden size-3 shrink-0 in-data-pressed:block">
+          <path d="m3 8.5 3.5 3.5 6.5-8" />
+        </svg>
         {label}
       </Toggle>
       {onRemove && (
-        <BaseButton type="button" aria-label={removeLabel} disabled={disabled} onClick={remove} className="flex w-7 shrink-0 items-center justify-center rounded-filter-chip outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus">
-          <XIcon aria-hidden className="size-3" />
+        <BaseButton
+          type="button"
+          aria-label={removeLabel}
+          disabled={disabled}
+          onClick={remove}
+          className="flex w-7 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+        >
+          <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-3">
+            <path d="m4 4 8 8m0-8-8 8" />
+          </svg>
         </BaseButton>
       )}
     </span>
