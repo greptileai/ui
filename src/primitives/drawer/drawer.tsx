@@ -78,7 +78,7 @@ export function Content({ size = "md", children, ...props }: ContentProps) {
         <BaseDrawer.Popup
           {...strip(props)}
           className={cx(
-            "h-full w-full overflow-y-auto overscroll-contain border-surface-outline bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
+            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
           )}
