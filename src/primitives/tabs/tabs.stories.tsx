@@ -78,50 +78,55 @@ export const LongLabels: Story = {
   ),
 };
 
-function SectionTabs() {
+function OpenFiles() {
+  const [files, setFiles] = useState(["task.ts", "task.test.ts", "README.md"]);
+  const [selected, setSelected] = useState("task.test.ts");
+
+  function close(file: string) {
+    const remaining = files.filter((name) => name !== file);
+    setFiles(remaining);
+    if (file === selected) setSelected(remaining[Math.max(0, files.indexOf(file) - 1)] ?? "");
+  }
+
   return (
+    <Tabs.Root value={selected} onValueChange={(value) => setSelected(String(value))}>
+      <Tabs.List aria-label="Open files">
+        {files.map((file) => (
+          <Tabs.Tab key={file} value={file} closeLabel={`Close ${file}`} onClose={() => close(file)}>
+            {file}
+          </Tabs.Tab>
+        ))}
+      </Tabs.List>
+      {files.map((file) => (
+        <Tabs.Panel key={file} value={file}>
+          <p>The contents of {file}.</p>
+        </Tabs.Panel>
+      ))}
+    </Tabs.Root>
+  );
+}
+
+export const Closable: Story = { render: () => <OpenFiles /> };
+
+export const Disabled: Story = {
+  render: () => (
     <Tabs.Root defaultValue="overview">
-      <Tabs.List aria-label="Project sections">
+      <Tabs.List>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="activity">Activity</Tabs.Tab>
-        <Tabs.Tab value="settings">Settings</Tabs.Tab>
+        <Tabs.Tab value="billing" disabled>
+          Billing
+        </Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel value="overview">Project overview</Tabs.Panel>
-      <Tabs.Panel value="activity">Project activity</Tabs.Panel>
-      <Tabs.Panel value="settings">Project settings</Tabs.Panel>
+      <Tabs.Panel value="overview">
+        <p>Refresh the marketing site for the spring launch.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="activity">
+        <p>Maya Chen moved the project to In review.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="billing">
+        <p>Only owners can see billing.</p>
+      </Tabs.Panel>
     </Tabs.Root>
-  );
-}
-
-function EditorTabs() {
-  const [hasTests, setHasTests] = useState(true);
-  return (
-    <Tabs.Root defaultValue="task.ts">
-      <Tabs.List aria-label="Open files">
-        <Tabs.Tab value="task.ts">task.ts</Tabs.Tab>
-        {hasTests && <Tabs.Tab value="task.test.ts" closeLabel="Close task.test.ts" onClose={() => setHasTests(false)}>task.test.ts</Tabs.Tab>}
-      </Tabs.List>
-      <Tabs.Panel value="task.ts">Task implementation</Tabs.Panel>
-      {hasTests && <Tabs.Panel value="task.test.ts">Task tests</Tabs.Panel>}
-    </Tabs.Root>
-  );
-}
-
-function Themes({ closable = false }: { closable?: boolean }) {
-  const Example = closable ? EditorTabs : SectionTabs;
-  return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section data-field-preview="Light" className="grid gap-4 rounded-lg p-4 scheme-light">
-        <h2 className="text-caption text-field-muted">Light</h2>
-        <Example />
-      </section>
-      <section data-field-preview="Dark" className="grid gap-4 rounded-lg p-4 scheme-dark">
-        <h2 className="text-caption text-field-muted">Dark</h2>
-        <Example />
-      </section>
-    </div>
-  );
-}
-
-export const Studio: Story = { render: () => <Themes /> };
-export const Closable: Story = { render: () => <Themes closable /> };
+  ),
+};

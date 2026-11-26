@@ -2,10 +2,12 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { ContextMenu } from "@base-ui/react/context-menu";
-import { XIcon } from "@phosphor-icons/react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { useRef } from "react";
+import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
+import * as Menu from "../menu/menu";
+
+export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
 
 /**
  * Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only.
@@ -13,6 +15,7 @@ import { strip, type Part } from "../../part";
  * Use when:
  * - splitting an item's details into sections people move between, such as Overview, Activity, and Settings
  * - a page with a few groups of content that don't need to be seen at the same time
+ * - files or documents someone opens and closes, such as an editor's open files: give each Tab `onClose` and `closeLabel`
  *
  * Don't use when:
  * - choosing a value that's saved with a form: use Select
@@ -21,69 +24,87 @@ import { strip, type Part } from "../../part";
  *
  * @kind layout
  */
-export function Root(props: Omit<Part<BaseTabs.Root.Props>, "orientation">) {
+export function Root(props: RootProps) {
   return <BaseTabs.Root {...strip(props)} className="flex min-w-0 flex-col gap-4" />;
 }
 
-/** A row of tabs that scrolls horizontally when its labels need more room. */
-export function List(props: Part<BaseTabs.List.Props>) {
+export type ListProps = Part<BaseTabs.List.Props>;
+
+/** The row of tabs. It scrolls sideways when the tabs don't fit. */
+export function List(props: ListProps) {
   return <BaseTabs.List {...strip(props)} className="flex items-center gap-2 overflow-x-auto p-1" />;
 }
 
-type CloseAction =
-  | { onClose: () => void; closeLabel: string }
-  | { onClose?: undefined; closeLabel?: never };
+export type TabProps = Part<BaseTabs.Tab.Props> &
+  (
+    | {
+        /**
+         * Makes the tab closable: it shows an X, and its context menu (right click, or the menu key) offers `closeLabel`.
+         * Remove the tab and its panel here, and select another tab if this one was selected.
+         * @default undefined
+         */
+        onClose: () => void;
+        /**
+         * Names the close action for the X's tooltip and the context menu, such as "Close task.test.ts".
+         * @default undefined
+         */
+        closeLabel: string;
+      }
+    | { onClose?: undefined; closeLabel?: undefined }
+  );
 
-export function Tab({ onClose, closeLabel, disabled, ...props }: Part<BaseTabs.Tab.Props> & CloseAction) {
-  const tabContainer = useRef<HTMLDivElement>(null);
-  const closable = Boolean(onClose && !disabled);
+/** One tab. Each sits on a light chip; the selected one is filled and lifted, with a darker label. */
+export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
   const tab = (
     <BaseTabs.Tab
       {...strip(props)}
       disabled={disabled}
-      className="flex min-h-8 items-center rounded-lg px-tab text-field-value whitespace-nowrap text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus"
+      className={cx(
+        "flex min-h-8 items-center pl-3 text-body whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
+        onClose ? "pr-1" : "pr-3",
+      )}
     />
   );
+  const chipClasses =
+    "flex shrink-0 items-stretch rounded-lg bg-surface-muted/50 transition ease-standard duration-standard has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
+  if (!onClose) return <div className={chipClasses}>{tab}</div>;
+
+  // The X is for pointers only: a tab list holds only tabs, so keyboard and screen reader users close the tab from its
+  // context menu instead.
   return (
-    <ContextMenu.Root>
-      <div ref={tabContainer} className="flex shrink-0 items-stretch rounded-lg bg-tab-idle has-data-active:bg-tab-selected has-data-active:shadow-surface-raised has-data-disabled:opacity-35">
-        {closable ? <ContextMenu.Trigger render={tab} /> : tab}
-        {onClose && (
-          <BaseButton
-            type="button"
-            disabled={disabled}
-            aria-hidden
-            tabIndex={-1}
-            title={closeLabel}
-            onMouseDown={event => event.preventDefault()}
-            onClick={onClose}
-            className="flex w-6 shrink-0 items-center justify-center rounded-lg text-field-muted hover:text-field-ink"
-          >
-            <XIcon aria-hidden className="size-3" />
-          </BaseButton>
-        )}
+    <ContextMenu.Root disabled={disabled}>
+      <div className={chipClasses}>
+        <ContextMenu.Trigger render={tab} />
+        <BaseButton
+          type="button"
+          disabled={disabled}
+          aria-hidden
+          tabIndex={-1}
+          title={closeLabel}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={onClose}
+          className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
+        >
+          <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className="size-3">
+            <path d="m4 4 8 8m0-8-8 8" />
+          </svg>
+        </BaseButton>
       </div>
-      {closable && (
-        <ContextMenu.Portal container={tabContainer}>
-          <ContextMenu.Positioner>
-            <ContextMenu.Popup className="rounded-lg bg-field-surface p-1 text-field-ink shadow-surface-raised outline-none">
-              <ContextMenu.Item onClick={onClose} className="rounded-sm px-2 py-1 text-field-value outline-none data-highlighted:bg-tab-idle">
-                {closeLabel}
-              </ContextMenu.Item>
-            </ContextMenu.Popup>
-          </ContextMenu.Positioner>
-        </ContextMenu.Portal>
-      )}
+      <Menu.Content>
+        <Menu.Item onClick={onClose}>{closeLabel}</Menu.Item>
+      </Menu.Content>
     </ContextMenu.Root>
   );
 }
 
-export function Panel(props: Part<BaseTabs.Panel.Props>) {
+export type PanelProps = Part<BaseTabs.Panel.Props>;
+
+export function Panel(props: PanelProps) {
   return (
     <BaseTabs.Panel
       {...strip(props)}
-      className="rounded-sm text-body text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus"
+      className="rounded-sm text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
     />
   );
 }
