@@ -1,83 +1,104 @@
 "use client";
 
-import { Radio } from "@base-ui/react/radio";
+import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { useLayoutEffect, useRef } from "react";
 import { strip, type Part } from "../../part";
 
+export type RootProps = Part<RadioGroup.Props>;
+
 /**
- * A compact, mutually exclusive view setting. Label the group with aria-label or aria-labelledby.
+ * Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`.
  *
  * Use when:
- * - changing how the same content is displayed, such as List or Board
- * - using icons for familiar view choices: give each icon-only Item an aria-label
+ * - changing how the content on screen is shown, such as List or Board, or a chart's Day, Week or Month
+ * - two to five options short enough for a toolbar or a panel header: a word each, or an icon with an `aria-label`
+ *
  * Don't use when:
- * - navigating between content panels: use Tabs
- * - choosing a value that's saved as part of a form: use Select
+ * - moving between sections of content, such as Overview, Activity and Settings: use Tabs
+ * - a choice that's saved when a form is submitted, or too many options for one row: use Select
+ * - turning one setting on or off: use Switch
  *
  * @kind layout
  */
-export function Root({ children, ...props }: Part<RadioGroup.Props>) {
+export function Root({ children, ...props }: RootProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
 
+  // Base UI's radio group has no indicator part, so the pill follows the checked item here: it's measured whenever an
+  // item is checked, disabled, added or resized. Until the first measurement (server HTML, before hydration) the checked
+  // item draws its own pill, so the choice shows from the first paint.
   useLayoutEffect(() => {
     const track = trackRef.current;
-    const indicator = indicatorRef.current;
-    if (!track || !indicator) return;
+    const pill = pillRef.current;
+    if (!track || !pill) return;
 
-    const placeIndicator = () => {
-      const item = track.querySelector<HTMLElement>("[data-segment-item][data-checked]");
+    const place = () => {
+      const item = track.querySelector<HTMLElement>("[data-segment][data-checked]");
       if (!item) {
-        indicator.hidden = true;
+        delete track.dataset.sliding;
         return;
       }
-
-      // Measure in layout coordinates so an ancestor's transform affects both layers equally.
+      // Offsets, not getBoundingClientRect, so a transformed ancestor doesn't skew the position.
       let x = item.offsetLeft;
       let y = item.offsetTop;
       for (let parent = item.offsetParent; parent instanceof HTMLElement && parent !== track; parent = parent.offsetParent) {
         x += parent.offsetLeft;
         y += parent.offsetTop;
       }
-      indicator.style.setProperty("--segment-x", `${x}px`);
-      indicator.style.setProperty("--segment-y", `${y}px`);
-      indicator.style.setProperty("--segment-width", `${item.offsetWidth}px`);
-      indicator.style.setProperty("--segment-height", `${item.offsetHeight}px`);
-      indicator.toggleAttribute("data-disabled", item.hasAttribute("data-disabled"));
-      indicator.hidden = false;
+      pill.style.setProperty("--segment-x", `${x}px`);
+      pill.style.setProperty("--segment-y", `${y}px`);
+      pill.style.setProperty("--segment-width", `${item.offsetWidth}px`);
+      pill.style.setProperty("--segment-height", `${item.offsetHeight}px`);
+      pill.toggleAttribute("data-disabled", item.hasAttribute("data-disabled"));
+      track.dataset.sliding = "";
     };
 
-    const resize = new ResizeObserver(placeIndicator);
+    const sizes = new ResizeObserver(place);
     const observeSizes = () => {
-      resize.disconnect();
-      resize.observe(track);
-      track.querySelectorAll("[data-segment-item]").forEach(item => resize.observe(item));
+      sizes.disconnect();
+      sizes.observe(track);
+      track.querySelectorAll("[data-segment]").forEach((item) => sizes.observe(item));
     };
-
-    const changes = new MutationObserver(records => {
-      if (records.some(record => record.type === "childList")) observeSizes();
-      placeIndicator();
+    const changes = new MutationObserver((records) => {
+      if (records.some((record) => record.type === "childList")) observeSizes();
+      place();
     });
-    observeSizes();
-    placeIndicator();
-    track.dataset.segmentPositioned = "";
-    changes.observe(track, { subtree: true, childList: true, attributeFilter: ["data-checked", "data-disabled"] });
 
+    observeSizes();
+    place();
+    changes.observe(track, { subtree: true, childList: true, attributeFilter: ["data-checked", "data-disabled"] });
     return () => {
       changes.disconnect();
-      resize.disconnect();
+      sizes.disconnect();
     };
   }, []);
 
   return (
-    <RadioGroup {...strip(props)} ref={trackRef} className="segment-track relative isolate inline-flex min-h-8 max-w-full flex-wrap items-center gap-1 rounded-segment-track bg-surface-inset p-segment-inset">
-      <span ref={indicatorRef} aria-hidden hidden className="segment-indicator pointer-events-none absolute top-0 left-0 rounded-segment bg-segment-selected shadow-surface-control data-disabled:opacity-35" />
+    <RadioGroup
+      {...strip(props)}
+      ref={trackRef}
+      className="relative isolate inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface p-1"
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-0 hidden h-(--segment-height) w-(--segment-width) translate-x-(--segment-x) translate-y-(--segment-y) rounded-md bg-surface-muted shadow-surface-control transition-all ease-standard duration-standard in-data-sliding:block data-disabled:opacity-50 motion-reduce:transition-none"
+      />
       {children}
     </RadioGroup>
   );
 }
 
-export function Item(props: Part<Radio.Root.Props>) {
-  return <Radio.Root {...strip(props)} data-segment-item="" className="relative inline-flex min-h-control-compact items-center justify-center rounded-segment px-2 text-control-compact text-field-ink transition-colors ease-standard duration-standard focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-field-focus data-checked:text-segment-ink data-disabled:opacity-35" />;
+export type ItemProps = Omit<Part<BaseRadio.Root.Props>, "nativeButton">;
+
+/** One option: a word, or an icon with an `aria-label` naming the option. */
+export function Item(props: ItemProps) {
+  return (
+    <BaseRadio.Root
+      {...strip(props)}
+      data-segment=""
+      className="relative inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:text-ink data-disabled:opacity-50 not-in-data-sliding:data-checked:bg-surface-muted not-in-data-sliding:data-checked:shadow-surface-control"
+    />
+  );
 }

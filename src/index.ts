@@ -10,10 +10,10 @@ export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
+export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
-export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";
