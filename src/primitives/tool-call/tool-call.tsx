@@ -5,17 +5,15 @@ import type { ReactNode } from "react";
 import { AgentCard } from "../agent-card/agent-card";
 import { Button } from "../button/button";
 
-const statusLabels = {
-  collapsed: "Collapsed",
-  running: "Running",
-  complete: "Complete",
-  failed: "Failed",
-} as const;
+const statusLabels = { running: "Running", complete: "Complete", failed: "Failed" } as const;
 
 export type ToolCallProps = {
   /** What the tool did or is doing, in a short line, such as "Updated the payment form" */
   title: string;
-  /** Where the tool's work stands, shown as a word after the description. */
+  /**
+   * Where the tool's work stands, shown as a word after the description. Whether its details are open is the Tool
+   * details button's own state, not this one.
+   */
   state: keyof typeof statusLabels;
   /**
    * A line of detail under the title, such as what to do about a failure.
@@ -49,7 +47,7 @@ export function ToolCall({ title, state, description, details }: ToolCallProps) 
       {details ? (
         <Collapsible.Root className="grid justify-items-start gap-2">
           <Collapsible.Trigger render={<Button size="sm" />}>Tool details</Collapsible.Trigger>
-          <Collapsible.Panel className="w-full min-w-0 overflow-auto rounded-md border border-line p-2 text-body">
+          <Collapsible.Panel className="w-full min-w-0 overflow-auto rounded-md border border-line p-2 text-body wrap-anywhere">
             {details}
           </Collapsible.Panel>
         </Collapsible.Root>
