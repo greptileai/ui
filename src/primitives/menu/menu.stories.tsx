@@ -67,20 +67,3 @@ export const Groups: Story = {
     </Menu.Root>
   ),
 };
-
-function StudioMenu() {
-  return (
-    <Menu.Root defaultOpen>
-      <Menu.Trigger>Task actions</Menu.Trigger>
-      <Menu.Content>
-        <Menu.Item>Open in new tab</Menu.Item>
-        <Menu.Item>Duplicate</Menu.Item>
-        <Menu.Item>Move to project</Menu.Item>
-        <Menu.Item>Archive task</Menu.Item>
-        <Menu.Item tone="danger">Delete task</Menu.Item>
-      </Menu.Content>
-    </Menu.Root>
-  );
-}
-
-export const Studio: Story = { render: () => <StudioMenu /> };
