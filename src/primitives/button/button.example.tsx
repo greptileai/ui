@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Button } from "@greptile/ui";
 
 export function FormActions({ onCancel, onSave }: { onCancel: () => void; onSave: () => void }) {
@@ -8,5 +9,13 @@ export function FormActions({ onCancel, onSave }: { onCancel: () => void; onSave
         Save changes
       </Button>
     </div>
+  );
+}
+
+export function ExportAction({ icon, exporting, onExport }: { icon: ReactNode; exporting: boolean; onExport: () => void }) {
+  return (
+    <Button leadingIcon={icon} loading={exporting} onClick={onExport}>
+      Export
+    </Button>
   );
 }

@@ -143,10 +143,17 @@ export function watchErrors(page: Page): string[] {
   return errors;
 }
 
-/** Waits until enter transitions have run: Base UI starts them a frame after mount, so wait two frames first. */
+/**
+ * Waits until enter transitions have run: Base UI starts them a frame after mount, so wait two frames first. A looping
+ * animation, such as a loading spinner, never finishes, so it isn't waited for.
+ */
 export async function settle(page: Page): Promise<void> {
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== "running"));
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((animation) => animation.playState !== "running" || animation.effect?.getTiming().iterations === Infinity),
+  );
 }
 
 /** Opens a story, in the light scheme unless asked for another; it returns why the story didn't render, if it didn't. */

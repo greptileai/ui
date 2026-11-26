@@ -68,6 +68,7 @@
   --color-danger-hover: light-dark(#a0011f, #f34949); /* Hovered destructive action (Bloom red 700; dark: Greptilia red 400) */
   --color-on-danger: light-dark(#fefefe, #171717); /* Text on danger (neutral 50) */
   --color-danger-subtle: light-dark(#ffe8e7, #492228); /* Background of an error message (Bloom red 100) */
+  --color-on-danger-subtle: light-dark(#770014, #ffcac7); /* Label on a danger-subtle fill, such as a soft destructive button (Studio danger-ink) */
   --color-scrim: light-dark(#2a2a2a66, #00000099); /* Backdrop behind dialogs and drawers (neutral 900 at 40%; dark: black at 60%, not in Figma) */
   --color-success: light-dark(#004a2e, #a7e7bb); /* Success text and icons (Greptile green 800) */
   --color-success-subtle: light-dark(#cafce0, #163b2a); /* Background of a success message (Greptile green 100) */
@@ -79,6 +80,14 @@
   --color-accent-subtle: light-dark(#ffcffe, #353045); /* Background of an expressive accent (Axolotl lilac 200; dark: Studio's lilac action background) */
   --color-highlight: #fefefe; /* The lit top edge of raised controls and surfaces, light in both schemes (neutral 50) */
   --color-shadow: light-dark(#2a2a2a, #000000); /* Shadows and lower edges, dark in both schemes (neutral 900; dark: black, as in Figma) */
+
+  /* Greptile brand colors, named as in the Figma library, the same in both schemes. Tinted controls take their hue from these (tint-*). */
+  --color-brand-green: #28e99f; /* Greptile Green */
+  --color-brand-lichen: #c5ffd6; /* Lichen (seafoam) */
+  --color-brand-axolotl: #ffcffe; /* Axolotl */
+  --color-brand-pollen: #ecffa3; /* Pollen */
+  --color-brand-pond: #5882ff; /* Pond */
+  --color-brand-tree-frog: #756cf5; /* Tree Frog */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -115,6 +124,8 @@
   --breakpoint-lg: 64rem; /* 1024px: laptops and up */
 
   /* Text size: text-* sets the size and its line height together. Line heights land on even pixels. */
+  --text-micro: 0.6875rem; /* 11px on 16px: dense controls, such as compact buttons */
+  --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
@@ -164,10 +175,26 @@
     inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 13%, transparent),
     0px 1px 3px color-mix(in srgb, var(--color-shadow) 3.5%, transparent),
     0px 7px 22px color-mix(in srgb, var(--color-shadow) 4.5%, transparent);
+  /*
+   * Tinted controls: a 1px edge, a top highlight and a soft glow, all in the control's hue (--tint, set by tint-*). In the
+   * dark scheme the glow is about half as strong.
+   */
+  --shadow-surface-tinted:
+    inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 20%),
+    inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 35%, transparent),
+    0px 1px 4px light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%)),
+    0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
+    0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
 
   /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
+  --animate-spin: spin 1s linear infinite; /* Loading spinners */
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
 }
@@ -186,4 +213,31 @@
 /* A rim and soft lift for icon controls, cards, chips, and panels with solid fills. */
 @utility surface-raised {
   @apply shadow-surface-raised;
+}
+
+/* The hue of a tinted control, from the brand colors: tint-pond. */
+@utility tint-* {
+  --tint: --value(--color-brand-*);
+}
+
+/*
+ * A control tinted in its hue: the hue over the page at 40% fading to 30% (25% to 15% in the dark scheme, where pale
+ * brand colors would otherwise wash out the label), a matching edge and glow, and a label in the same hue: dark
+ * (lightness 0.35) in the light scheme, pale (lightness 0.95, chroma at most 0.08) in the dark one. Every brand color's
+ * label reads at 4.5:1 or better, at rest and pressed. rgb(from …), not color-mix(): the CSS build swaps a color-mix() of
+ * --tint inside a gradient for the full color.
+ */
+@utility surface-tinted {
+  @apply shadow-surface-tinted;
+  background-image: linear-gradient(
+    180deg,
+    light-dark(rgb(from var(--tint) r g b / 40%), rgb(from var(--tint) r g b / 25%)),
+    light-dark(rgb(from var(--tint) r g b / 30%), rgb(from var(--tint) r g b / 15%))
+  );
+  color: light-dark(oklch(from var(--tint) 0.35 c h), oklch(from var(--tint) 0.95 min(c, 0.08) h));
+}
+
+/* A hovered or pressed tinted control: deepens the fill under the gradient, by less in the dark scheme. */
+@utility surface-tinted-pressed {
+  background-color: light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%));
 }
