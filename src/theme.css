@@ -177,7 +177,8 @@
     0px 7px 22px color-mix(in srgb, var(--color-shadow) 4.5%, transparent);
   /*
    * Tinted controls: a 1px edge, a top highlight and a soft glow, all in the control's hue (--tint, set by tint-*). In the
-   * dark scheme the glow is about half as strong.
+   * dark scheme the glow is about half as strong. --tint is unset here at the root; that's fine, because Tailwind copies
+   * a shadow-* value into the class that uses it, so --tint resolves on the control itself.
    */
   --shadow-surface-tinted:
     inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 20%),

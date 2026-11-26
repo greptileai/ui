@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // bun tools/stories.ts [<component>...]   renders every story, or only the named components' stories, such as `dialog menu`
 import { chromium, type Browser } from "playwright";
-import { audit, buildStoryPage, describeViolation, isSerious, listStories, openStory, schemes, serve, viewports, watchErrors, type Scheme, type StoryEntry } from "./harness";
+import { audit, buildStoryPage, buttonContrast, describeViolation, isSerious, listStories, openStory, schemes, serve, viewports, watchErrors, type Scheme, type StoryEntry } from "./harness";
 
 const root = process.cwd();
 const only = process.argv.slice(2);
@@ -26,7 +26,11 @@ async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })
     const problems: string[] = [];
     const renderError = await openStory(page, server.url, story.id, story.scheme);
     if (renderError) problems.push(`render error: ${renderError}`);
-    else problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
+    else {
+      problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
+      problems.push(...(await buttonContrast(page, { pressed: false })));
+      problems.push(...(await buttonContrast(page, { pressed: true })).map((p) => `${p}, pressed`));
+    }
     problems.push(...new Set(errors.map((e) => `console error: ${e.split("\n")[0]}`)));
     if (problems.length) failures.push(`${story.id} (${story.scheme}${story.viewport === "mobile" ? ", mobile" : ""})\n    ${problems.join("\n    ")}`);
   }
@@ -46,4 +50,4 @@ if (failures.length) {
   console.error("\nLook at one with `bun run see --story <component>/<Story>`, adding `--dark` for a dark failure.");
   process.exit(1);
 }
-console.log(`stories: ${stories.length} rendered in light and dark, no errors or serious accessibility problems`);
+console.log(`stories: ${stories.length} rendered in light and dark, no errors, serious accessibility problems or unreadable button labels`);

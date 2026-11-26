@@ -39,7 +39,7 @@ The app needs React 19 and Tailwind CSS v4.
 
 ### Dark mode
 
-Every color in the theme has a light and a dark value, and every component follows the page's color scheme. The page is light until the app chooses:
+Every color in the theme works in light and dark, and every component follows the page's color scheme. The page is light until the app chooses:
 
 ```html
 <html class="scheme-dark">        <!-- dark -->
