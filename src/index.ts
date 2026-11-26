@@ -9,6 +9,7 @@ export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
 export * as Item from "./primitives/item/item";
+export { LinkPreview, type LinkPreviewProps } from "./primitives/link-preview/link-preview";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
