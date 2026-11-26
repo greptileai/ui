@@ -37,8 +37,9 @@ export const Search: Story = {
           <Field.SearchInput
             size="lg"
             placeholder="Search tasks…"
-            defaultValue={state === "Populated" ? "checkout" : undefined}
+            defaultValue={state === "Empty" ? undefined : "checkout"}
             loading={state === "Loading"}
+            loadingLabel="Searching tasks…"
           />
         </Field.Root>
       ))}
@@ -82,6 +83,10 @@ export const Disabled: Story = {
       <Field.Root name="summary" disabled>
         <Field.Label>Summary</Field.Label>
         <Field.Textarea defaultValue="Refresh the marketing site for the spring launch." />
+      </Field.Root>
+      <Field.Root name="query" disabled>
+        <Field.Label>Find work</Field.Label>
+        <Field.SearchInput placeholder="Search tasks…" />
       </Field.Root>
     </div>
   ),

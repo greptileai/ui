@@ -43,7 +43,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
 };
 
 /**
- * A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
+ * A labelled text control, single-line (Input, or SearchInput for a search) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
  *
  * Use when:
  * - any value people type: a name, email address, URL, search term, or comment
@@ -51,7 +51,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
  * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
  *   description and error in Field.Content, so the title labels the control
- * - asking people to search: use Field.SearchInput with its magnifying glass and an optional loading message
+ * - searching: use SearchInput, which adds a magnifying glass and can say that results are loading
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
@@ -112,18 +112,18 @@ export type SearchInputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" 
    */
   size?: keyof typeof sizeClasses;
   /**
-   * Whether a search is running.
+   * Whether results are loading. Shows `loadingLabel` under the control and announces it to screen readers.
    * @default false
    */
   loading?: boolean;
   /**
-   * The message shown and announced while loading.
+   * The message shown while `loading`, such as "Searching tasks…".
    * @default "Searching…"
    */
   loadingLabel?: string;
 };
 
-/** A search input with a decorative magnifying glass and optional progress feedback. */
+/** A single-line control for a search term, with a magnifying glass. */
 export function SearchInput({
   size = "md",
   loading = false,
@@ -138,7 +138,7 @@ export function SearchInput({
           {...strip(props)}
           type="search"
           aria-busy={loading || ariaBusy}
-          className={cx(controlClasses.base, sizeClasses[size], "peer ps-8 placeholder:text-ink")}
+          className={cx(controlClasses.base, sizeClasses[size], "peer ps-8")}
         />
         <MagnifyingGlassIcon
           aria-hidden="true"
@@ -146,7 +146,12 @@ export function SearchInput({
         />
       </div>
       <output className={loading ? "flex items-center gap-2 text-micro text-ink-muted" : "sr-only"}>
-        {loading && <><span aria-hidden="true" className="size-field-status-dot rounded-full bg-field-search-status" />{loadingLabel}</>}
+        {loading && (
+          <>
+            <span aria-hidden="true" className="size-1 shrink-0 rounded-full bg-info" />
+            {loadingLabel}
+          </>
+        )}
       </output>
     </>
   );
