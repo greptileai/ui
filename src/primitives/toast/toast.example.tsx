@@ -1,21 +1,23 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Button, Toast } from "@greptile/ui";
 
-function CopyLink({ url }: { url: string }) {
-  const toast = Toast.useToast();
-  return (
-    <Button onClick={async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        toast.add({ title: "Link copied", data: { tone: "success" } });
-      } catch {
-        toast.add({ title: "Could not copy the link", data: { tone: "danger" } });
-      }
-    }}>Copy link</Button>
-  );
+/** Once, around the whole app, such as in the root layout. */
+export function Providers({ children }: { children: ReactNode }) {
+  return <Toast.Root>{children}</Toast.Root>;
 }
 
-export function ToastExample({ url }: { url: string }) {
-  return <Toast.Root><CopyLink url={url} /></Toast.Root>;
+/** Anywhere inside it. */
+export function CopyLinkButton({ url }: { url: string }) {
+  const toast = Toast.useToast();
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.add({ title: "Link copied", data: { tone: "success" } });
+    } catch {
+      toast.add({ title: "Couldn't copy the link", data: { tone: "danger" } });
+    }
+  }
+  return <Button onClick={copy}>Copy link</Button>;
 }

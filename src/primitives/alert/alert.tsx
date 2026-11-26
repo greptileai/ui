@@ -22,7 +22,7 @@ export type RootProps = {
    */
   icon?: ReactNode;
   /**
-   * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
+   * Announces the message to screen readers when it appears, for messages that show up after an action ("Import finished",
    * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
    * @default false
    */
@@ -37,9 +37,9 @@ export type RootProps = {
  * - the page or item is in a state people need to know about, such as paused or read-only
  * - an action on the page failed and people can retry or fix it
  * - the result of an action people should see, such as a finished import; remove the Alert when it no longer applies
- * - a short confirmation after an action, such as Link copied: use `live` so screen readers announce it, and remove it after a few seconds
  *
  * Don't use when:
+ * - a short confirmation that needn't stay on the page, such as Link copied: use Toast
  * - a one- or two-word status on a row or record, such as Draft or Overdue: use Badge
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - an error about one form field's value: use Field

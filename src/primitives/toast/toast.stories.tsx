@@ -1,88 +1,111 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { Story } from "../../stories";
 import * as Toast from "./toast";
 
-const messages = [
-  { title: "Uploading your file…", data: { tone: "info" }, timeout: 0 },
-  { title: "Pull request created.", data: { tone: "success" }, timeout: 0 },
-  { title: "Upload failed. Try again.", data: { tone: "danger" }, timeout: 0 },
-] as const;
+type Message = Parameters<ReturnType<typeof Toast.useToast>["add"]>[0] & { id: string };
 
-function Publish({ long }: { long?: boolean }) {
+/** Adds the messages once, last first: the newest toast is on top, so they stack in the order written. They stay until dismissed. */
+function Show({ messages }: { messages: readonly Message[] }) {
   const { add } = Toast.useToast();
   useEffect(() => {
-    if (long) {
-      add({ id: "long", title: "Some files could not be uploaded to the shared project", description: "Check your connection. Files that finished uploading are already available in the project.", data: { tone: "danger" }, timeout: 0 });
-    } else {
-      for (const message of messages) add({ id: message.data.tone, title: message.title, data: { tone: message.data.tone }, timeout: message.timeout });
-    }
-  }, [add, long]);
+    for (const message of [...messages].reverse()) add({ timeout: 0, ...message });
+  }, [add, messages]);
   return null;
 }
 
-function Example({ dark = false, long }: { dark?: boolean; long?: boolean }) {
-  const [container, setContainer] = useState<HTMLElement | null>(null);
-  return (
-    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "min-h-screen rounded-lg p-4 scheme-dark" : "min-h-screen rounded-lg p-4 scheme-light"}>
-      <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
-      {container && <Toast.Root portalContainer={container}><Publish long={long} /></Toast.Root>}
-    </section>
-  );
-}
+const tones: Message[] = [
+  { id: "danger", title: "Upload failed. Try again.", data: { tone: "danger" } },
+  { id: "success", title: "Pull request created.", data: { tone: "success" } },
+  { id: "info", title: "Uploading your file…", data: { tone: "info" } },
+];
 
-export const Tones: Story = { render: () => <Example /> };
-export const LongMessage: Story = { render: () => <Example long />, viewport: "mobile" };
-export const Studio: Story = Tones;
-export const StudioDark: Story = { render: () => <Example dark /> };
+export const Tones: Story = {
+  render: () => (
+    <Toast.Root>
+      <Show messages={tones} />
+    </Toast.Root>
+  ),
+};
 
-type ToastVisualTone = Extract<Toast.ToastStatusVisual, { kind: "pixels" }>["cells"][number];
-
-const agentMessages = [
-  { title: "Tests passed", description: "52 in 1m 12s", visual: { kind: "pixels", cells: Array<ToastVisualTone>(27).fill("success") } },
-  { title: "PR #482 merged", description: "fix/checkout-flake → main", visual: { kind: "steps", steps: ["neutral", "accent", "accent", "accent"] } },
-  { title: "Deploy failed", description: "Migration timed out", visual: { kind: "steps", steps: ["success", "success", "danger", "neutral", "neutral"] } },
+const long: Message[] = [
   {
+    id: "long",
+    title: "Some files could not be uploaded to the shared project",
+    description: "Check your connection. Files that finished uploading are already available in the project.",
+    actionProps: { children: "Retry upload" },
+    data: { tone: "danger" },
+  },
+];
+
+export const LongMessage: Story = {
+  render: () => (
+    <Toast.Root>
+      <Show messages={long} />
+    </Toast.Root>
+  ),
+  viewport: "mobile",
+};
+
+type CellTone = Extract<Toast.StatusVisual, { kind: "pixels" }>["cells"][number];
+const cells = (tone: CellTone, count: number) => Array<CellTone>(count).fill(tone);
+
+const statuses: Message[] = [
+  {
+    id: "tests",
+    title: "Tests passed",
+    description: "52 in 1m 12s",
+    data: { visual: { kind: "pixels", cells: cells("success", 27) } },
+  },
+  {
+    id: "merged",
+    title: "PR #482 merged",
+    description: "fix/checkout-flake → main",
+    data: { visual: { kind: "steps", steps: ["neutral", "accent", "accent", "accent"] } },
+  },
+  {
+    id: "deploy",
+    title: "Deploy failed",
+    description: "Migration timed out",
+    data: { visual: { kind: "steps", steps: ["success", "success", "danger", "neutral", "neutral"] } },
+  },
+  {
+    id: "build",
     title: "Build 40% faster",
     description: "52s, usually 1m 26s",
-    visual: {
-      kind: "bars",
-      bars: [
-        { value: 0.76 }, { value: 0.93 }, { value: 0.82 }, { value: 0.86 },
-        { value: 0.73 }, { value: 0.78 }, { value: 0.5, tone: "success" },
-      ],
+    data: {
+      visual: {
+        kind: "bars",
+        bars: [
+          { value: 0.76 },
+          { value: 0.93 },
+          { value: 0.82 },
+          { value: 0.86 },
+          { value: 0.73 },
+          { value: 0.78 },
+          { value: 0.5, tone: "success" },
+        ],
+      },
     },
   },
   {
+    id: "context",
     title: "Context almost full",
     description: "184k of 200k",
-    visual: { kind: "pixels", cells: [...Array<ToastVisualTone>(25).fill("warning"), "neutral", "neutral"] },
+    data: { visual: { kind: "pixels", cells: [...cells("warning", 25), ...cells("neutral", 2)] } },
   },
   {
+    id: "session",
     title: "Session finished",
     description: "Auth refactor · +142 −38",
-    visual: { kind: "pixels", cells: [...Array<ToastVisualTone>(17).fill("success"), ...Array<ToastVisualTone>(4).fill("danger"), ...Array<ToastVisualTone>(6).fill("neutral")] },
+    data: { visual: { kind: "pixels", cells: [...cells("success", 17), ...cells("danger", 4), ...cells("neutral", 6)] } },
   },
-] satisfies readonly { title: string; description: string; visual: Toast.ToastStatusVisual }[];
+];
 
-function PublishAgentStatuses() {
-  const { add } = Toast.useToast();
-  useEffect(() => {
-    for (const { title, description, visual } of [...agentMessages].reverse()) {
-      add({ id: title, title, description, data: { visual }, timeout: 0 });
-    }
-  }, [add]);
-  return null;
-}
-
-function AgentExample({ dark = false }: { dark?: boolean }) {
-  const [container, setContainer] = useState<HTMLElement | null>(null);
-  return (
-    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "fixed inset-0 p-4 scheme-dark" : "fixed inset-0 p-4 scheme-light"}>
-      <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
-      {container && <Toast.Root portalContainer={container} limit={agentMessages.length}><PublishAgentStatuses /></Toast.Root>}
-    </section>
-  );
-}
-
-export const AgentStatus: Story = { render: () => <AgentExample /> };
-export const AgentStatusDark: Story = { render: () => <AgentExample dark /> };
+/** Agent statuses, each with a small picture of it on a plain card. */
+export const Visuals: Story = {
+  render: () => (
+    <Toast.Root limit={statuses.length}>
+      <Show messages={statuses} />
+    </Toast.Root>
+  ),
+};
