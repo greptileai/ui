@@ -11,7 +11,10 @@ export type StoryEntry = { id: string; viewport: Viewport };
 
 export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } } as const;
 
-/** The color schemes a story can render in: the story page sets `color-scheme` on its root, so light-dark() follows. */
+/**
+ * The color schemes a story can render in. The story page puts `scheme-light` or `scheme-dark` on its root: a class, not an
+ * inline style, because builds that rewrite light-dark() for older browsers only follow a color-scheme set in CSS.
+ */
 export const schemes = ["light", "dark"] as const;
 export type Scheme = (typeof schemes)[number];
 
@@ -51,7 +54,10 @@ export async function buildStoryPage(root: string): Promise<string> {
     join(page, "index.html"),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="./stories.css"></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
   );
-  writeFileSync(join(page, "stories.css"), `@import "tailwindcss";\n@import "../../src/theme.css";\n`);
+  writeFileSync(
+    join(page, "stories.css"),
+    `@import "tailwindcss";\n@import "../../src/theme.css";\n@source inline("scheme-light scheme-dark");\n`,
+  );
   const files = storyFiles(root);
   writeFileSync(
     join(page, "main.tsx"),
@@ -65,7 +71,7 @@ const params = new URLSearchParams(location.search);
 const id = params.get("story") ?? "";
 const [component, name] = id.split("/");
 const scheme = params.get("scheme");
-if (scheme) document.documentElement.style.colorScheme = scheme;
+if (scheme) document.documentElement.classList.add("scheme-" + scheme);
 
 function fail(error: unknown) {
   document.body.dataset.story = "error";

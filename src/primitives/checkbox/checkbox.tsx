@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const boxClasses =
-  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-on-primary outline-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-checked:border-primary data-checked:bg-primary data-invalid:border-danger";
+  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-on-primary outline-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface data-checked:border-primary data-checked:bg-primary data-invalid:border-danger";
 
 export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "indeterminate" | "parent"> & {
   /** The visible label. Clicking it toggles the checkbox. */

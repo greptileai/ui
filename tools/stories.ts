@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // bun tools/stories.ts [<component>...]   renders every story, or only the named components' stories, such as `dialog menu`
 import { chromium, type Browser } from "playwright";
-import { audit, buildStoryPage, describeViolation, isSerious, listStories, openStory, serve, viewports, watchErrors, type StoryEntry } from "./harness";
+import { audit, buildStoryPage, describeViolation, isSerious, listStories, openStory, schemes, serve, viewports, watchErrors, type Scheme, type StoryEntry } from "./harness";
 
 const root = process.cwd();
 const only = process.argv.slice(2);
@@ -16,7 +16,7 @@ const server = await serve(dist);
 const browser = await chromium.launch();
 const failures: string[] = [];
 
-async function worker(browser: Browser, queue: StoryEntry[]) {
+async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })[]) {
   const context = await browser.newContext();
   const page = await context.newPage();
   const errors = watchErrors(page);
@@ -24,17 +24,17 @@ async function worker(browser: Browser, queue: StoryEntry[]) {
     errors.length = 0;
     await page.setViewportSize(viewports[story.viewport]);
     const problems: string[] = [];
-    const renderError = await openStory(page, server.url, story.id);
+    const renderError = await openStory(page, server.url, story.id, story.scheme);
     if (renderError) problems.push(`render error: ${renderError}`);
     else problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
     problems.push(...new Set(errors.map((e) => `console error: ${e.split("\n")[0]}`)));
-    if (problems.length) failures.push(`${story.id}${story.viewport === "mobile" ? " (mobile)" : ""}\n    ${problems.join("\n    ")}`);
+    if (problems.length) failures.push(`${story.id} (${story.scheme}${story.viewport === "mobile" ? ", mobile" : ""})\n    ${problems.join("\n    ")}`);
   }
   await context.close();
 }
 
 try {
-  const queue = [...stories];
+  const queue = stories.flatMap((story) => schemes.map((scheme) => ({ ...story, scheme })));
   await Promise.all(Array.from({ length: 4 }, () => worker(browser, queue)));
 } finally {
   await browser.close();
@@ -42,8 +42,8 @@ try {
 }
 
 if (failures.length) {
-  console.error(`stories: ${failures.length} of ${stories.length} failed\n  ${failures.join("\n  ")}`);
-  console.error("\nLook at one with `bun run see --story <component>/<Story>`.");
+  console.error(`stories: ${failures.length} of ${stories.length * schemes.length} renders failed\n  ${failures.join("\n  ")}`);
+  console.error("\nLook at one with `bun run see --story <component>/<Story>`, adding `--dark` for a dark failure.");
   process.exit(1);
 }
-console.log(`stories: ${stories.length} rendered, no errors or serious accessibility problems`);
+console.log(`stories: ${stories.length} rendered in light and dark, no errors or serious accessibility problems`);

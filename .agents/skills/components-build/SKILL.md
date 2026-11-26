@@ -50,13 +50,13 @@ Our "primitive" is the spec's "component". Translate when you read the spec.
 
 **Accessibility.** Base UI implements the keyboard maps, focus trapping and focus return, roles and ARIA states the spec writes out by hand, following the WAI-ARIA Authoring Practices. Don't write the spec's `onKeyDown` menus, focus traps or roving tab index. The library still owns:
 
-- A visible focus state on everything focusable: `focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2`. Base UI moves focus but doesn't draw it.
+- A visible focus state on everything focusable: `focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface`. Base UI moves focus but doesn't draw it. The offset color matters: Tailwind's default is white, a halo in dark mode.
 - Contrast: 4.5:1 for text, and 3:1 for a control's boundary and other non-text marks people need to see (WCAG 1.4.3 and 1.4.11). Check a new color pairing before using it.
 - Labels: Checkbox and Switch require `label`; Field and Select have `Label` parts. An icon-only Button needs an `aria-label`, and a Tooltip with the same text.
 - Announcements: Alert's `live` sets `role="status"`, or `role="alert"` for the `danger` tone.
 - A disabled button people can still reach: Base UI's `focusableWhenDisabled` keeps it focusable.
 
-**Design tokens.** Tokens have semantic names, as the spec asks: `surface`, `ink`, `primary` and `on-primary` do the job of its `background`, `foreground`, `primary` and `primary-foreground`. Values go straight into `@theme` in `src/theme.css`. The spec maps `:root` variables through `@theme inline` so apps can swap them; here apps can't, so that indirection isn't used.
+**Design tokens.** Tokens have semantic names, as the spec asks: `surface`, `ink`, `primary` and `on-primary` do the job of its `background`, `foreground`, `primary` and `primary-foreground`. Values go straight into `@theme` in `src/theme.css`. The spec maps `:root` variables through `@theme inline` so apps can swap them; here apps can't, so that indirection isn't used. The colors do sit in an `@theme inline` block, for another reason: each is `light-dark(light, dark)`, and inline puts that pair in every utility, so a `scheme-dark` section of a light page turns dark even where a build rewrites `light-dark()` for older browsers.
 
 **Data attributes.** In a primitive's classes, style state through the attributes Base UI sets, with Tailwind v4's data variants: `data-open:`, `data-closed:`, `data-checked:`, `data-disabled:`, `data-highlighted:`, `data-active:`, `data-popup-open:`, `data-invalid:`, `data-placeholder:`, `data-starting-style:`, `data-ending-style:`. Each part's attributes are listed in its doc in `node_modules/@base-ui/react/docs/react/components/`. For a state Base UI doesn't expose, set a `data-*` attribute on the part yourself and style it the same way.
 
