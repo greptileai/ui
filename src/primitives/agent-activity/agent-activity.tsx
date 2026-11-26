@@ -22,6 +22,7 @@ const stateIcons = {
   failed: "x",
 } as const;
 
+/** The mark's color. Only the mark pulses while the agent works, so the text keeps its contrast. */
 const stateClasses = {
   idle: "text-ink-muted",
   thinking: "text-info motion-safe:animate-pulse",
@@ -34,23 +35,48 @@ const stateClasses = {
 } as const;
 
 export type AgentActivityProps = {
+  /** Where the agent stands. It picks the mark, its color, and the word after the title. */
   state: keyof typeof stateLabels;
+  /**
+   * Who or what the status is about, such as the agent's name or a step: "Studio Agent", "Run checks".
+   * @default undefined
+   */
   title?: string;
+  /**
+   * A line of detail under the title, such as what the agent is doing or what it needs: "Needs your answer".
+   * @default undefined
+   */
   description?: string;
+  /**
+   * Announces changes to screen readers: the title, state and detail are read together when the state or detail
+   * changes. Turn it on where the app updates the status in place while people read the conversation.
+   * @default false
+   */
   live?: boolean;
+  /**
+   * The word after the title, in place of the state's own, such as "Live" or "Running".
+   * @default undefined
+   */
   statusLabel?: string;
 };
 
 /**
- * An agent-controlled status with an icon, state label, and optional detail.
+ * A line in a conversation saying where an agent or one of its steps stands: a colored mark, the state in a word, and
+ * an optional title and line of detail.
  *
  * Use when:
- * - an agent reports what it is doing or why it is waiting inside a conversation
- * - a run or timeline step needs the same status language
+ * - an agent reports what it is doing, or why it is waiting, inside a conversation
+ * - a run or a step of a run needs the same status words and marks as the agent
+ *
+ * Don't use when:
+ * - listing the steps of a run in order: use ActivityTimeline
+ * - reporting a tool the agent ran, with its details: use ToolCall
+ * - a one- or two-word status on a row or record, outside a conversation: use Badge
  *
  * @kind layout
  */
 export function AgentActivity({ state, title, description, live = false, statusLabel }: AgentActivityProps) {
+  // An <output> is a status region (role="status"), as in Message and ComposerSurface.
   const Detail = live ? "output" : "div";
   return (
     <div className="flex min-w-0 items-start gap-2 text-ink">

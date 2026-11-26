@@ -1,21 +1,34 @@
 import { AgentActivity, type AgentActivityProps } from "../../primitives/agent-activity/agent-activity";
 
 export type ActivityTimelineProps = {
+  /**
+   * The run's steps, in order. `id` stays the same while a step's state changes; `state` is `idle` for a step that
+   * hasn't started.
+   */
   steps: readonly {
     id: string;
     title: string;
     state: Extract<AgentActivityProps["state"], "idle" | "working" | "complete" | "failed">;
     description?: string;
   }[];
+  /**
+   * The list's name for screen readers, such as "Checkout update steps".
+   * @default "Activity timeline"
+   */
   label?: string;
 };
 
 /**
- * A chronological list of steps the agent can surface inside a conversation.
+ * The steps of an agent's run, in order, inside a conversation: each step's mark, title, state and optional detail.
+ * Screen readers announce a step when its state changes.
  *
  * Use when:
- * - showing work as a sequence of upcoming, running, completed, or failed steps
- * - keeping the order and results available after the run ends
+ * - showing an agent's work as a sequence of upcoming, running, finished or failed steps
+ * - keeping the steps and their results in the conversation after the run ends
+ *
+ * Don't use when:
+ * - one status line for the agent or a run: use AgentActivity
+ * - one tool the agent ran, with its details: use ToolCall
  *
  * @kind layout
  */
@@ -23,7 +36,9 @@ export function ActivityTimeline({ steps, label = "Activity timeline" }: Activit
   return (
     <ol aria-label={label} className="grid gap-2">
       {steps.map(({ id, title, state, description }) => (
-        <li key={id}><AgentActivity title={title} state={state} description={description} /></li>
+        <li key={id}>
+          <AgentActivity title={title} state={state} description={description} live />
+        </li>
       ))}
     </ol>
   );

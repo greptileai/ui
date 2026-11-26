@@ -6,6 +6,7 @@ function Example({ outcome }: { outcome: "working" | "complete" | "failed" }) {
     { id: "read", title: "Read the project", state: "complete" },
     { id: "update", title: "Update checkout", state: "complete" },
     { id: "checks", title: "Run checks", state: outcome },
+    { id: "pull-request", title: "Open a pull request", state: outcome === "complete" ? "complete" : "idle" },
   ];
   return <ActivityTimeline steps={steps} />;
 }
