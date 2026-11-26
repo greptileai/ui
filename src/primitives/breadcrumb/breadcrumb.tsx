@@ -1,62 +1,99 @@
 "use client";
 
-import { Menu } from "@base-ui/react/menu";
-import { useRef, type ReactNode } from "react";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
+import * as Menu from "../menu/menu";
 
-type Crumb = { href: string; label: string };
 export type BreadcrumbProps = {
-  ancestors: readonly Crumb[];
+  /** The pages above the current one, from the top of the hierarchy down. Each is a link. */
+  ancestors: readonly {
+    /**
+     * Where the link goes: a URL the app builds, such as a route path, never text people typed, since a
+     * `javascript:` URL would run. It renders a plain `<a href>`, so following it loads the page rather than a
+     * client-side route.
+     */
+    href: string;
+    /** The page's name. Long names wrap. */
+    label: string;
+  }[];
+  /** The page people are on. It ends the trail as text, not a link. */
   current: string;
-  /** A decorative icon beside the first ancestor link. */
-  firstIcon?: ReactNode;
+  /**
+   * Shows only the first ancestor and puts the rest in a menu behind "…", for a header without room for the whole
+   * trail. It has no effect with fewer than two ancestors.
+   * @default false
+   */
   collapse?: boolean;
+  /**
+   * Names the navigation for screen readers. Change it when a page has more than one breadcrumb trail.
+   * @default "Breadcrumb"
+   */
   label?: string;
 };
 
 /**
- * The current page and its ancestors, with an optional menu for intermediate links.
+ * The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle
+ * pages into a menu.
  *
  * Use when:
- * - moving back up a hierarchy such as Studio, Checkout, Task details
- * - collapsing intermediate ancestors in a constrained header
+ * - showing where a page sits in a hierarchy and linking back up it, such as Studio, Checkout, Task details
+ * - a narrow header that has room for only the first and last pages of the trail
+ *
+ * Don't use when:
+ * - switching between views of the same page or item: use Tabs
  *
  * @kind layout
  */
-export function Breadcrumb({ ancestors, current, firstIcon, collapse = false, label = "Breadcrumb" }: BreadcrumbProps) {
-  const container = useRef<HTMLElement>(null);
+export function Breadcrumb({ ancestors, current, collapse = false, label = "Breadcrumb" }: BreadcrumbProps) {
   const collapsed = collapse && ancestors.length > 1;
   const visible = collapsed ? ancestors.slice(0, 1) : ancestors;
+  const separator = (
+    <span aria-hidden="true" className="shrink-0 select-none">
+      /
+    </span>
+  );
 
   return (
-    <nav ref={container} aria-label={label}>
-      <ol className="flex flex-wrap items-center gap-2 text-field-message text-field-muted">
-        {visible.map((crumb, index) => (
-          <li key={crumb.href} className="flex items-center gap-2">
-            <a href={crumb.href} className="inline-flex items-center gap-1 rounded-sm outline-none hover:text-field-ink focus-visible:ring-1 focus-visible:ring-field-focus">
-              {index === 0 && firstIcon && (
-                <span aria-hidden className="flex size-3 shrink-0 items-center justify-center">{firstIcon}</span>
-              )}
+    <nav aria-label={label}>
+      <ol className="flex flex-wrap items-center gap-2 text-micro text-ink-muted">
+        {visible.map((crumb) => (
+          <li key={crumb.href} className="flex min-w-0 items-center gap-2">
+            <a
+              href={crumb.href}
+              className="min-w-0 rounded-sm wrap-break-word no-underline outline-none transition-colors ease-standard duration-standard hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+            >
               {crumb.label}
             </a>
-            <span aria-hidden className="shrink-0 select-none">/</span>
+            {separator}
           </li>
         ))}
         {collapsed && (
           <li className="flex items-center gap-2">
             <Menu.Root>
-              <Menu.Trigger aria-label="Show ancestor pages" className="rounded-sm outline-none hover:text-field-ink focus-visible:ring-1 focus-visible:ring-field-focus">…</Menu.Trigger>
-              <Menu.Portal container={container}>
-                <Menu.Positioner side="bottom" align="start">
-                  <Menu.Popup className="rounded-lg bg-field-surface p-2 text-field-value text-field-ink shadow-surface-raised outline-none">
-                    {ancestors.slice(1).map(crumb => <Menu.LinkItem key={crumb.href} href={crumb.href} className="block rounded-sm p-2 outline-none data-highlighted:underline">{crumb.label}</Menu.LinkItem>)}
-                  </Menu.Popup>
-                </Menu.Positioner>
-              </Menu.Portal>
+              <BaseMenu.Trigger
+                aria-label="Show the pages in between"
+                className="rounded-sm outline-none transition-colors ease-standard duration-standard hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:text-ink"
+              >
+                …
+              </BaseMenu.Trigger>
+              <Menu.Content>
+                {ancestors.slice(1).map((crumb) => (
+                  <BaseMenu.LinkItem
+                    key={crumb.href}
+                    href={crumb.href}
+                    closeOnClick
+                    className="flex min-h-8 items-center rounded-sm px-2 py-1 text-body wrap-break-word text-ink no-underline outline-none data-highlighted:bg-surface-muted"
+                  >
+                    {crumb.label}
+                  </BaseMenu.LinkItem>
+                ))}
+              </Menu.Content>
             </Menu.Root>
-            <span aria-hidden className="shrink-0 select-none">/</span>
+            {separator}
           </li>
         )}
-        <li aria-current="page" className="text-field-ink">{current}</li>
+        <li aria-current="page" className="min-w-0 wrap-break-word text-ink">
+          {current}
+        </li>
       </ol>
     </nav>
   );
