@@ -62,24 +62,23 @@ export function Trigger({ variant, size, ...props }: TriggerProps) {
 
 export type ContentProps = Part<BaseDrawer.Popup.Props> & {
   /**
-   * The panel's maximum width: `md` 448px, `lg` 576px. It never gets wider than the screen.
+   * The panel's maximum width: `sm` 384px, `md` 448px, `lg` 576px. It never gets wider than the screen.
    * @default "md"
    */
   size?: keyof typeof widthClasses;
   children?: ReactNode;
-  portalContainer?: BaseDrawer.Portal.Props["container"];
 };
 
-export function Content({ size = "md", children, portalContainer, ...props }: ContentProps) {
+export function Content({ size = "md", children, ...props }: ContentProps) {
   const side = useContext(SideContext);
   return (
-    <BaseDrawer.Portal container={portalContainer}>
-      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim motion-safe:transition-opacity motion-safe:ease-standard motion-safe:duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+    <BaseDrawer.Portal>
+      <BaseDrawer.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDrawer.Viewport className={cx("fixed inset-0 flex items-stretch", sideClasses[side].viewport)}>
         <BaseDrawer.Popup
           {...strip(props)}
           className={cx(
-            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-surface-raised outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-swiping:transition-none",
+            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
           )}
