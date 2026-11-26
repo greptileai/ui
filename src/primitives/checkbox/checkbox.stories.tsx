@@ -40,23 +40,15 @@ export const LongLabel: Story = {
   ),
 };
 
-function StudioPanel({ dark = false }: { dark?: boolean }) {
-  const mode = dark ? "Dark" : "Light";
-  return (
-    <section aria-label={mode} data-field-preview={mode} className={dark ? "rounded-lg p-4 scheme-dark" : "rounded-lg p-4 scheme-light"}>
-      <h2 className="mb-4 text-caption text-field-muted">{mode}</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {(["Unchecked", "Checked", "Mixed", "Disabled"] as const).map(state => (
-          <div key={state}>
-            <h3 className="mb-2 text-field-message text-field-muted">{state}</h3>
-            <Checkbox label="Include related files" defaultChecked={state === "Checked"} indeterminate={state === "Mixed"} disabled={state === "Disabled"} />
-          </div>
-        ))}
+export const Indeterminate: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      <Checkbox label="All files" indeterminate />
+      <div className="flex flex-col gap-2 pl-6">
+        <Checkbox label="Source files" defaultChecked />
+        <Checkbox label="Test files" />
       </div>
-    </section>
-  );
-}
-
-export const Studio: Story = {
-  render: () => <div className="grid gap-4 lg:grid-cols-2"><StudioPanel /><StudioPanel dark /></div>,
+      <Checkbox label="Disabled" indeterminate disabled />
+    </div>
+  ),
 };

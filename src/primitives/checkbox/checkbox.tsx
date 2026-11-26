@@ -1,7 +1,6 @@
 "use client";
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import { CheckIcon, MinusIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
@@ -19,7 +18,7 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props, "onBlur">, "child
  * Use when:
  * - accepting terms or opting in to something as part of a form
  * - choosing any number of options from a short list: one Checkbox per option
- * - showing a partially selected group: set indeterminate
+ * - a box that selects a whole list, when only some of it is selected: set indeterminate
  *
  * Don't use when:
  * - an on/off setting that takes effect immediately, with no Save button: use Switch
@@ -30,15 +29,23 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props, "onBlur">, "child
  */
 export function Checkbox({ label, indeterminate, ...props }: CheckboxProps) {
   return (
-    <label className="flex w-fit items-start gap-2 text-field-value text-field-ink has-data-disabled:opacity-35">
+    <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...strip(props)} indeterminate={indeterminate} className={boxClasses}>
-          <BaseCheckbox.Indicator className="flex items-center justify-center">
-            {indeterminate ? <MinusIcon aria-hidden className="size-3" /> : <CheckIcon aria-hidden className="size-3" />}
+          <BaseCheckbox.Indicator className="flex">
+            <Mark indeterminate={indeterminate} />
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
       </span>
       {label}
     </label>
+  );
+}
+
+function Mark({ indeterminate }: { indeterminate?: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3">
+      <path d={indeterminate ? "M4 8h8" : "m3 8.5 3.5 3.5 6.5-8"} />
+    </svg>
   );
 }
