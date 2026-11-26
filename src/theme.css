@@ -293,11 +293,3 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
-
-@theme {
-  --spacing-notification-dot: 0.3125rem; /* 5px notification status dot */
-}
-@theme inline {
-  --color-notification-unread: light-dark(#2543bb, #a3beff); /* Pond Blue 700 and 300 for unread status text and dot */
-  --color-notification-read: light-dark(#006441, #28e99f); /* Greptile Green 700 and 300 for read status text and dot */
-}
