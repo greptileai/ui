@@ -50,6 +50,7 @@ export type AgentCardProps = {
  * - reporting a tool the agent ran: use ToolCall
  * - showing something the agent made, such as code, an image or a document: use ArtifactCard
  * - recording work the agent handed to another agent: use AgentHandoff
+ * - a file the person attached, with its upload state: use Attachment
  * - a message a person or the assistant sent: use Message
  * - a message about the page, outside a conversation: use Alert
  *
