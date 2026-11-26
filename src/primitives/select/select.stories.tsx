@@ -1,5 +1,6 @@
 "use client";
 
+import { CodeIcon, FlaskIcon, RocketLaunchIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Field from "../field/field";
@@ -72,63 +73,47 @@ export const LongLabel: Story = {
 };
 
 const environments = [
-  { value: "development", label: "Development" },
-  { value: "staging", label: "Staging" },
-  { value: "production", label: "Production" },
+  { value: "development", label: "Development", icon: <CodeIcon className="size-4" /> },
+  { value: "staging", label: "Staging", icon: <FlaskIcon className="size-4" /> },
+  { value: "production", label: "Production", icon: <RocketLaunchIcon className="size-4" /> },
 ];
 
-function SelectPanel({ mode, showOpen = false }: { mode: "Light" | "Dark"; showOpen?: boolean }) {
-  const [panel, setPanel] = useState<HTMLElement | null>(null);
-  return (
-    <section
-      ref={setPanel}
-      aria-label={mode}
-      className={mode === "Light" ? "relative rounded-lg p-4 scheme-light" : "relative rounded-lg p-4 scheme-dark"}
-      data-field-preview={mode}
-    >
-      <h2 className="mb-4 text-caption text-field-muted">{mode}</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {(["Default", "Open", "Disabled"] as const).map(state => (
-          <div key={state} className="w-full max-w-sm" data-select-preview-open={state === "Open" && showOpen ? "" : undefined}>
-            <h3 className="mb-2 text-field-message text-field-muted">{state}</h3>
-            <Field.Root name="environment" disabled={state === "Disabled"}>
-              <Select.Root items={environments} defaultValue="development" defaultOpen={state === "Open" && showOpen}>
-                <Select.Label>Environment</Select.Label>
-                <Select.Trigger controlSize="lg"><Select.Value /></Select.Trigger>
-                <Select.Content portalContainer={panel}>
-                  {environments.map(item => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
-                </Select.Content>
-              </Select.Root>
-            </Field.Root>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export const Studio: Story = {
+export const Open: Story = {
   render: () => (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <SelectPanel mode="Light" />
-      <SelectPanel mode="Dark" />
+    <div className="w-3xs">
+      <Select.Root items={roles} defaultValue="editor" defaultOpen>
+        <Select.Label>Role</Select.Label>
+        <Select.Trigger>
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content>
+          {roles.map((role) => (
+            <Select.Item key={role.value} value={role.value}>
+              {role.label}
+            </Select.Item>
+          ))}
+        </Select.Content>
+      </Select.Root>
     </div>
   ),
 };
 
-export const OpenLight: Story = { render: () => <SelectPanel mode="Light" showOpen /> };
-export const OpenDark: Story = { render: () => <SelectPanel mode="Dark" showOpen /> };
-
 export const Sizes: Story = {
   render: () => (
-    <div className="grid max-w-sm gap-4">
-      {(["compact", "sm", "md", "lg"] as const).map(size => (
+    <div className="flex w-3xs flex-col gap-4">
+      {(["compact", "sm", "md", "lg"] as const).map((size) => (
         <Field.Root key={size} name={size}>
-          <Select.Root items={environments} defaultValue="development">
+          <Select.Root items={roles} defaultValue="editor">
             <Select.Label>{size}</Select.Label>
-            <Select.Trigger controlSize={size}><Select.Value /></Select.Trigger>
+            <Select.Trigger size={size}>
+              <Select.Value />
+            </Select.Trigger>
             <Select.Content>
-              {environments.map(item => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
+              {roles.map((role) => (
+                <Select.Item key={role.value} value={role.value}>
+                  {role.label}
+                </Select.Item>
+              ))}
             </Select.Content>
           </Select.Root>
         </Field.Root>
@@ -137,9 +122,13 @@ export const Sizes: Story = {
   ),
 };
 
-function IconExample() {
+function IconsExample() {
   const [value, setValue] = useState<string | null>("development");
-  return <div className="max-w-sm"><EnvironmentField value={value} onValueChange={setValue} /></div>;
+  return (
+    <div className="w-3xs">
+      <EnvironmentField environments={environments} value={value} onValueChange={setValue} />
+    </div>
+  );
 }
 
-export const WithIcons: Story = { render: () => <IconExample /> };
+export const Icons: Story = { render: () => <IconsExample /> };
