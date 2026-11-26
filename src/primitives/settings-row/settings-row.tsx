@@ -1,8 +1,18 @@
 import type { ReactNode } from "react";
 
 export type SettingsRowProps = {
+  /** The setting's name, such as Task notifications. Give the control in `action` the same text as its `aria-label`. */
   title: string;
+  /**
+   * A short line under the title: what the setting does, or a detail such as a member's email address.
+   * @default undefined
+   */
   description?: string;
+  /**
+   * The control or value at the end of the row: a Switch, Select, Field.Input, Button, Badge or a short value. When the
+   * title would get less than two-fifths of the row, the action moves below it.
+   * @default undefined
+   */
   action?: ReactNode;
 };
 
@@ -10,19 +20,22 @@ export type SettingsRowProps = {
  * A settings entry with context on the left and a control or value on the right.
  *
  * Use when:
- * - pairing a setting's title and description with a switch, field, select, or action
- * - presenting members, invitations, and keyboard shortcuts in a consistent settings layout
+ * - a settings page that lists one setting per row, each with a switch, select, field, or button at the end
+ * - a list of members, invitations, or keyboard shortcuts, each with a role, status, or key at the end
+ *
+ * Don't use when:
+ * - a form whose values are saved together, or a control that shows a validation error: use Field
  *
  * @kind layout
  */
 export function SettingsRow({ title, description, action }: SettingsRowProps) {
   return (
-    <div className="flex min-w-0 items-center gap-3 py-2">
-      <div className="min-w-0 flex-1">
-        <p className="break-words text-body text-field-ink">{title}</p>
-        {description && <p className="mt-1 break-words text-caption text-field-muted">{description}</p>}
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
+      <div className="min-w-0 grow basis-2/5">
+        <p className="text-body break-words text-ink">{title}</p>
+        {description && <p className="mt-1 text-caption break-words text-ink-muted">{description}</p>}
       </div>
-      {action && <div className="min-w-0 max-w-1/2 shrink-0">{action}</div>}
+      {action && <div className="max-w-full">{action}</div>}
     </div>
   );
 }

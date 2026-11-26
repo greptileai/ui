@@ -11,9 +11,9 @@ export * as Field from "./primitives/field/field";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
+export { SettingsRow, type SettingsRowProps } from "./primitives/settings-row/settings-row";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
-export { SettingsRow, type SettingsRowProps } from "./primitives/settings-row/settings-row";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";

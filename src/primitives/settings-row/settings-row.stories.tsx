@@ -58,9 +58,9 @@ function People() {
       <SettingsRow
         title="taylor@example.com"
         description={resent ? "Invitation resent" : "Pending · expires in 7 days"}
-        action={<Button type="button" size="sm" variant="primary" onClick={() => setResent(true)}>Resend invite</Button>}
+        action={<Button type="button" size="sm" onClick={() => setResent(true)}>Resend invite</Button>}
       />
-      <SettingsRow title="jules@example.com" description={expiredResent ? "Invitation resent" : "Invitation expired"} action={<Button type="button" size="sm" variant="primary" onClick={() => setExpiredResent(true)}>Resend invite</Button>} />
+      <SettingsRow title="jules@example.com" description={expiredResent ? "Invitation resent" : "Invitation expired"} action={<Button type="button" size="sm" onClick={() => setExpiredResent(true)}>Resend invite</Button>} />
       <SettingsRow title="remy@example.com" description="Joined the workspace" action={<Badge tone="success">Accepted</Badge>} />
     </>
   );
@@ -79,8 +79,8 @@ function Work() {
           </Select.Content>
         </Select.Root>
       } />
-      <SettingsRow title="Create a task" description="Keyboard shortcut" action={<kbd className="rounded-sm bg-field-line px-2 py-1 text-caption text-field-ink">N</kbd>} />
-      <SettingsRow title="Create a task" description="Remapped shortcut" action={<kbd className="rounded-sm bg-field-line px-2 py-1 text-caption text-field-ink">Alt N</kbd>} />
+      <SettingsRow title="Create a task" description="Keyboard shortcut" action={<kbd className="rounded-sm bg-surface-muted px-2 py-1 text-caption text-ink">N</kbd>} />
+      <SettingsRow title="Create a task" description="Remapped shortcut" action={<kbd className="rounded-sm bg-surface-muted px-2 py-1 text-caption text-ink">Alt N</kbd>} />
     </>
   );
 }
@@ -95,18 +95,26 @@ function SettingsExamples() {
   );
 }
 
+function LongContent() {
+  return (
+    <SettingsRow
+      title="Review pull requests from forked repositories automatically"
+      description="Greptile reviews a pull request from a fork as soon as it's opened, using this workspace's rules and the repository's default branch."
+      action={<Button type="button">Manage repository access</Button>}
+    />
+  );
+}
+
 export const Default: Story = { render: () => <SettingsExamples /> };
-export const Studio: Story = {
+
+export const NarrowViewport: Story = {
   render: () => (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section data-field-preview="Light" className="rounded-lg p-4 scheme-light">
-        <h2 className="mb-2 text-caption text-field-muted">Light</h2>
-        <SettingsExamples />
-      </section>
-      <section data-field-preview="Dark" className="rounded-lg p-4 scheme-dark">
-        <h2 className="mb-2 text-caption text-field-muted">Dark</h2>
-        <SettingsExamples />
-      </section>
+    <div className="grid gap-4">
+      <SettingsExamples />
+      <div className="max-w-md">
+        <LongContent />
+      </div>
     </div>
   ),
+  viewport: "mobile",
 };
