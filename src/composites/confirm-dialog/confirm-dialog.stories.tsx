@@ -1,5 +1,4 @@
 import { useState } from "react";
-import * as Alert from "../../primitives/alert/alert";
 import * as Menu from "../../primitives/menu/menu";
 import type { Story } from "../../stories";
 import { ConfirmDialog } from "./confirm-dialog";
@@ -70,25 +69,30 @@ function MenuExample() {
 
 export const FromMenu: Story = { render: () => <MenuExample /> };
 
-const prompts = {
-  delete: ["Delete this task?", "Delete"],
-  leave: ["Leave without saving?", "Leave"],
-  stop: ["Stop the current work?", "Stop task"],
+/** Leaving with unsaved changes, one of the Studio confirmation prompts. */
+export const Leave: Story = {
+  render: () => (
+    <ConfirmDialog
+      defaultOpen
+      trigger="Leave"
+      title="Leave without saving?"
+      description="Your changes to this task will be lost."
+      confirmLabel="Leave without saving"
+      onConfirm={() => {}}
+    />
+  ),
 };
 
-function StudioConfirmation({ dark = false, action = "delete" }: { dark?: boolean; action?: keyof typeof prompts }) {
-  const [container, setContainer] = useState<HTMLElement | null>(null);
-  const [confirmed, setConfirmed] = useState(false);
-  const [title, confirmLabel] = prompts[action];
-  return (
-    <section ref={setContainer} data-field-preview={dark ? "Dark" : "Light"} className={dark ? "min-h-screen p-4 scheme-dark" : "min-h-screen p-4 scheme-light"}>
-      {container && <ConfirmDialog defaultOpen portalContainer={container} trigger={confirmLabel} title={title} description="This affects this task only. Review before continuing." confirmLabel={confirmLabel} onConfirm={() => setConfirmed(true)} />}
-      {confirmed && <Alert.Root tone="success" live>{confirmLabel} confirmed</Alert.Root>}
-    </section>
-  );
-}
-
-export const Studio: Story = { render: () => <StudioConfirmation /> };
-export const StudioDark: Story = { render: () => <StudioConfirmation dark /> };
-export const Leave: Story = { render: () => <StudioConfirmation action="leave" /> };
-export const Stop: Story = { render: () => <StudioConfirmation action="stop" /> };
+/** Stopping work that's running, one of the Studio confirmation prompts. */
+export const Stop: Story = {
+  render: () => (
+    <ConfirmDialog
+      defaultOpen
+      trigger="Stop task"
+      title="Stop the current work?"
+      description="The task stops where it is."
+      confirmLabel="Stop task"
+      onConfirm={() => {}}
+    />
+  ),
+};
