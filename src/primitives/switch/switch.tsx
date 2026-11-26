@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const trackClasses =
-  "flex h-5 w-8 shrink-0 items-center rounded-full border-2 border-transparent bg-line outline-none transition-colors ease-standard duration-standard focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 data-checked:bg-primary data-invalid:border-danger";
+  "flex h-5 w-8 shrink-0 items-center rounded-full border-2 border-transparent bg-line outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-primary data-invalid:border-danger";
 
 export type SwitchProps = Omit<Part<BaseSwitch.Root.Props>, "children"> & {
   /** The visible label. Clicking it flips the switch. */

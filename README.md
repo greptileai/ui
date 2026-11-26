@@ -37,6 +37,17 @@ The app needs React 19 and Tailwind CSS v4.
 
 4. Once per machine, for `ui:see`: `npx playwright install chromium`.
 
+### Dark mode
+
+Every color in the theme has a light and a dark value, and every component follows the page's color scheme. The page is light until the app chooses:
+
+```html
+<html class="scheme-dark">        <!-- dark -->
+<html class="scheme-light-dark">  <!-- follow the system setting -->
+```
+
+A theme toggle swaps that class. Put it on `<html>`, not on a section: menus, dialogs and other popups open at the end of the page, so they follow the page's scheme. Use the class, not an inline `style`: builds that rewrite `light-dark()` for older browsers only follow a color scheme set in CSS. Don't write `dark:` classes; the tokens already switch, and `dark:` follows the system setting rather than the class.
+
 ### Checks
 
 When the library has nothing that fits, the app builds its own version in `src/ui-local/` (or `ui-local/` in an app without `src/`) and lists it in `ui-gaps.md`. A file input, for example, goes there for now.
@@ -71,7 +82,7 @@ Run `bun install`, and `npx playwright install chromium` once per machine.
 
 - The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the components' doc comments.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`; add `--dark` for the dark color scheme.
-- `bun run check` runs everything, including every story in a headless browser.
+- `bun run check` runs everything, including every story in a headless browser, in light and dark.
 - On a pull request, the Screenshots workflow comments with before-and-after screenshots of every story of each component the pull request changes, in light and dark. `scripts/screenshots/` makes them; `bun scripts/screenshots/compare.ts <before> <after> <out>` runs it on two checkouts locally, and `bun scripts/screenshots/report.ts <out>` prints the comment.
 
 Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and `.agents/skills/`. Greptile's review rules are in `.greptile/`.

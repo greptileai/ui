@@ -52,7 +52,7 @@ export function Panel(props: PanelProps) {
   return (
     <BaseTabs.Panel
       {...strip(props)}
-      className="rounded-sm text-body text-ink outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2"
+      className="rounded-sm text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
     />
   );
 }

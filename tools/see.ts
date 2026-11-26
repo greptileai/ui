@@ -11,7 +11,7 @@
 // --click "<text>"  clicks the first element with that text (buttons first), in order, e.g. to open a menu,
 //                   dialog or panel before the screenshot. Repeatable.
 // --mobile          a phone-sized viewport (390px wide)
-// --dark            the dark color scheme: a story's page root gets `color-scheme: dark`, and an app sees
+// --dark            the dark color scheme: a story's page root gets the `scheme-dark` class, and an app sees
 //                   prefers-color-scheme: dark
 // --strict          exits 1 on serious accessibility problems or console errors
 import { existsSync, mkdirSync } from "node:fs";

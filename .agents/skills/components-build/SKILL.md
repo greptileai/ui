@@ -50,7 +50,7 @@ Our "primitive" is the spec's "component". Translate when you read the spec.
 
 **Accessibility.** Base UI implements the keyboard maps, focus trapping and focus return, roles and ARIA states the spec writes out by hand, following the WAI-ARIA Authoring Practices. Don't write the spec's `onKeyDown` menus, focus traps or roving tab index. The library still owns:
 
-- A visible focus state on everything focusable: `focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2`. Base UI moves focus but doesn't draw it.
+- A visible focus state on everything focusable: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus`. Base UI moves focus but doesn't draw it. An outline, not a ring: its offset gap is see-through, so it shows whatever is behind the control in either scheme, where a ring's offset is a fill color.
 - Contrast: 4.5:1 for text, and 3:1 for a control's boundary and other non-text marks people need to see (WCAG 1.4.3 and 1.4.11). Check a new color pairing before using it.
 - Labels: Checkbox and Switch require `label`; Field and Select have `Label` parts. An icon-only Button needs an `aria-label`, and a Tooltip with the same text.
 - Announcements: Alert's `live` sets `role="status"`, or `role="alert"` for the `danger` tone.
