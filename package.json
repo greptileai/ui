@@ -29,8 +29,7 @@
     "stories": "bun tools/stories.ts"
   },
   "dependencies": {
-    "@base-ui/react": "1.9.0",
-    "@phosphor-icons/react": "2.1.10"
+    "@base-ui/react": "1.9.0"
   },
   "peerDependencies": {
     "react": ">=19",

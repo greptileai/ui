@@ -9,6 +9,8 @@ import { strip, type Part } from "../../part";
 const controlClasses = {
   base: "w-full rounded-lg border border-line bg-surface px-3 text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger",
   textarea: "resize-y py-2 text-body",
+  plainTextarea:
+    "w-full resize-y rounded-sm text-body text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50",
 } as const;
 
 const sizeClasses = {
@@ -56,6 +58,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - a yes/no choice that's saved when the form is submitted, such as accepting terms: use Checkbox
  * - an on/off setting that takes effect as soon as it's flipped: use Switch
  * - an error about the whole form or page rather than one value, such as a failed save: use Alert
+ * - writing a chat or agent message to send: use Composer
  *
  * @kind input
  */
@@ -109,16 +112,21 @@ export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" 
    * @default 3
    */
   rows?: number;
-  appearance?: "field" | "plain";
+  /**
+   * `outlined` is a bordered box. `plain` has no border, background or padding, for a surface that draws the box
+   * itself, such as ComposerSurface around a message and its Send button.
+   * @default "outlined"
+   */
+  variant?: "outlined" | "plain";
 };
 
 /** A multi-line text control. */
-export function Textarea({ rows = 3, appearance = "field", ...props }: TextareaProps) {
+export function Textarea({ rows = 3, variant = "outlined", ...props }: TextareaProps) {
   return (
     <BaseField.Control
       {...strip(props)}
       render={<textarea rows={rows} />}
-      className={appearance === "plain" ? "w-full resize-y rounded-sm bg-transparent text-body text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus" : cx(controlClasses.base, controlClasses.textarea)}
+      className={variant === "plain" ? controlClasses.plainTextarea : cx(controlClasses.base, controlClasses.textarea)}
     />
   );
 }

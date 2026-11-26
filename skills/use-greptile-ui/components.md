@@ -10,7 +10,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
-| Composer | composite | A message input with shared send controls and space for context and attachments. | `src/composites/composer/` |
+| Composer | composite | A message input with a Send button, and room for attachments and the app's own controls, such as a mode picker. | `src/composites/composer/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |

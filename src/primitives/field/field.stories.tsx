@@ -1,4 +1,5 @@
 import type { Story } from "../../stories";
+import * as ComposerSurface from "../composer-surface/composer-surface";
 import { Switch } from "../switch/switch";
 import * as Field from "./field";
 
@@ -37,6 +38,16 @@ export const Textarea: Story = {
         <Field.Description>Markdown is supported.</Field.Description>
       </Field.Root>
     </div>
+  ),
+};
+
+export const PlainTextarea: Story = {
+  render: () => (
+    <ComposerSurface.Root>
+      <Field.Root name="message">
+        <Field.Textarea variant="plain" rows={2} aria-label="Message" placeholder="What would you like to build?" />
+      </Field.Root>
+    </ComposerSurface.Root>
   ),
 };
 

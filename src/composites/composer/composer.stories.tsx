@@ -1,61 +1,69 @@
-import { MicrophoneIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
 import * as Select from "../../primitives/select/select";
-import { Composer } from "./composer";
+import { Composer, type ComposerProps } from "./composer";
 
-type State = "idle" | "filled" | "attached" | "sending" | "error" | "disabled";
+const draft = "Give checkout a calmer, clearer flow.";
+const longDraft =
+  "Give checkout a calmer, clearer flow. Keep the order summary, the shipping estimate and the payment details in view the whole time, and move the coupon field below the total so it doesn't pull attention from paying.";
 
-function Example({ state = "idle", label = "Message" }: { state?: State; label?: string }) {
-  const [value, setValue] = useState(state === "idle" ? "" : "Give checkout a calmer, clearer flow.");
-  const [sent, setSent] = useState("");
-  const [attached, setAttached] = useState(state === "attached");
-  const [voice, setVoice] = useState(false);
-  const disabled = state === "disabled";
+function AttachIcon() {
   return (
-    <div className="grid gap-2">
-      <Composer
-        label={label}
-        value={value}
-        onValueChange={setValue}
-        onSend={text => { setSent(text); setValue(""); }}
-        sending={state === "sending"}
-        disabled={disabled}
-        error={state === "error" ? "Could not send. Your message is still here." : undefined}
-        attachments={attached ? <Badge>checkout.tsx</Badge> : undefined}
-        controls={
-          <>
-            <Button type="button" size="sm" variant="secondary" aria-label="Attach a file" disabled={disabled} onClick={() => setAttached(true)}><UploadSimpleIcon aria-hidden className="size-4" /></Button>
-            <div>
-              <Select.Root defaultValue="code" items={{ code: "Code", plan: "Plan" }} disabled={disabled}>
-                <Select.Trigger aria-label="Mode"><Select.Value /></Select.Trigger>
-                <Select.Content><Select.Item value="code">Code</Select.Item><Select.Item value="plan">Plan</Select.Item></Select.Content>
-              </Select.Root>
-            </div>
-            <Button type="button" size="sm" variant="secondary" aria-label="Start voice input" disabled={disabled} onClick={() => setVoice(true)}><MicrophoneIcon aria-hidden className="size-4" /></Button>
-          </>
-        }
-      />
-      {voice && <output data-agent-preview-detail="">Voice input requested.</output>}
-      {sent && <output data-agent-preview-detail="">Sent: {sent}</output>}
-    </div>
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
+      <path d="M8 10.5V2.5M4.5 6 8 2.5 11.5 6M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" />
+    </svg>
   );
 }
 
-function Themes({ state }: { state: State }) {
+function MicrophoneIcon() {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section data-agent-preview="Light" className="grid gap-3 p-4"><h2 data-agent-preview-detail="">Light</h2><Example state={state} label="Message, light" /></section>
-      <section data-agent-preview="Dark" className="grid gap-3 p-4"><h2 data-agent-preview-detail="">Dark</h2><Example state={state} label="Message, dark" /></section>
-    </div>
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
+      <path d="M8 1.5a2 2 0 0 0-2 2V8a2 2 0 0 0 4 0V3.5a2 2 0 0 0-2-2ZM3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" />
+    </svg>
   );
 }
 
-export const Default: Story = { render: () => <Example /> };
-export const Studio: Story = { render: () => <Themes state="idle" /> };
-export const Attached: Story = { render: () => <Themes state="attached" /> };
-export const Sending: Story = { render: () => <Themes state="sending" /> };
-export const Error: Story = { render: () => <Themes state="error" /> };
-export const Disabled: Story = { render: () => <Themes state="disabled" /> };
+/** A composer that owns its draft, with the controls an agent chat puts beside Send. */
+function Example({ initial = draft, attached = false, ...props }: Partial<ComposerProps> & { initial?: string; attached?: boolean }) {
+  const [value, setValue] = useState(initial);
+  const [files, setFiles] = useState(attached);
+  return (
+    <Composer
+      value={value}
+      onValueChange={setValue}
+      onSend={() => setValue("")}
+      attachments={files ? <Badge>checkout.tsx</Badge> : undefined}
+      controls={
+        <>
+          <Button type="button" size="sm" aria-label="Attach a file" onClick={() => setFiles(true)}>
+            <AttachIcon />
+          </Button>
+          <div>
+            <Select.Root defaultValue="code" items={{ code: "Code", plan: "Plan" }}>
+              <Select.Trigger aria-label="Mode">
+                <Select.Value />
+              </Select.Trigger>
+              <Select.Content>
+                <Select.Item value="code">Code</Select.Item>
+                <Select.Item value="plan">Plan</Select.Item>
+              </Select.Content>
+            </Select.Root>
+          </div>
+          <Button type="button" size="sm" aria-label="Start voice input">
+            <MicrophoneIcon />
+          </Button>
+        </>
+      }
+      {...props}
+    />
+  );
+}
+
+export const Default: Story = { render: () => <Example initial="" /> };
+export const Attached: Story = { render: () => <Example attached /> };
+export const Sending: Story = { render: () => <Example sending /> };
+export const Error: Story = { render: () => <Example error="Could not send. Your message is still here." /> };
+export const Disabled: Story = { render: () => <Example disabled /> };
+export const NarrowViewport: Story = { render: () => <Example initial={longDraft} attached />, viewport: "mobile" };
