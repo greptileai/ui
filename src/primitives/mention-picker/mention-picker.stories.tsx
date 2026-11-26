@@ -10,15 +10,27 @@ const items: MentionOption[] = [
   { value: "file:styles", label: "styles.css", kind: "file" },
 ];
 
-function Example({ defaultOpen = false }: { defaultOpen?: boolean }) {
+function Example({ items }: { items: MentionOption[] }) {
   const [mention, setMention] = useState("");
   return (
     <div className="grid gap-2">
-      <MentionPicker items={items} defaultOpen={defaultOpen} onSelect={item => setMention(item.label)} />
-      {mention && <output>Mentioned {mention}</output>}
+      <MentionPicker items={items} defaultOpen onSelect={(item) => setMention(item.label)} />
+      {mention && <output className="text-body text-ink">Mentioned {mention}</output>}
     </div>
   );
 }
 
-export const Default: Story = { render: () => <Example /> };
-export const Open: Story = { render: () => <Example defaultOpen /> };
+export const Open: Story = { render: () => <Example items={items} /> };
+
+export const LongContent: Story = {
+  render: () => (
+    <Example
+      items={[
+        { value: "file:promo", label: "src/app/checkout/components/OrderSummaryPromoCodeField.tsx", kind: "file" },
+        ...Array.from({ length: 40 }, (_, i) => ({ value: `file:${i}`, label: `checkout-step-${i + 1}.tsx`, kind: "file" as const })),
+      ]}
+    />
+  ),
+};
+
+export const NarrowViewport: Story = { render: () => <Example items={items} />, viewport: "mobile" };
