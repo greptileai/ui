@@ -1,5 +1,5 @@
-import { Pagination } from "@greptile/ui";
+import { Pagination, type PaginationProps } from "@greptile/ui";
 
-export function TaskPagination({ page, pageCount, onPageChange }: Parameters<typeof Pagination>[0]) {
-  return <Pagination page={page} pageCount={pageCount} onPageChange={onPageChange} label="Task pages" />;
+export function TaskPagination({ page, pageCount, onPageChange }: Pick<PaginationProps, "page" | "pageCount" | "onPageChange">) {
+  return <Pagination label="Task pages" page={page} pageCount={pageCount} onPageChange={onPageChange} />;
 }

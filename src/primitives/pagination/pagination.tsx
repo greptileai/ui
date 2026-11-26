@@ -1,22 +1,30 @@
 "use client";
 
-import { Button } from "@base-ui/react/button";
+import { Button } from "../button/button";
 
 export type PaginationProps = {
+  /** The page shown now, from 1 to `pageCount`. */
   page: number;
+  /** How many pages there are. Below 1, nothing renders. */
   pageCount: number;
+  /** Runs with the page to show next when Previous or Next is pressed. Load that page, then pass it back as `page`. */
   onPageChange: (page: number) => void;
+  /**
+   * Names the navigation landmark for screen readers, such as "Task pages". Give each pager on a page its own.
+   * @default "Pagination"
+   */
   label?: string;
 };
 
-const buttonClasses = "inline-flex min-h-control-compact items-center rounded-md px-2 hover:not-data-disabled:bg-pagination-action data-disabled:bg-pagination-action text-control-compact text-field-ink outline-none focus-visible:ring-1 focus-visible:ring-field-focus data-disabled:opacity-35";
-
 /**
- * Previous and next controls for a paginated set of results. Pages start at one.
+ * Previous and Next buttons around the current page's count, such as "4 of 8", for moving through a long list one page
+ * at a time. Pages start at one. The buttons call `onPageChange`; they aren't links, so the app loads the page.
  *
  * Use when:
- * - displaying one page from a known number of pages
- * - keeping the current page visible while the user moves forward or back
+ * - a list or table splits its results into a known number of pages
+ *
+ * Don't use when:
+ * - switching between views of the same content: use Tabs
  *
  * @kind layout
  */
@@ -25,9 +33,21 @@ export function Pagination({ page, pageCount, onPageChange, label = "Pagination"
 
   return (
     <nav aria-label={label} className="flex flex-wrap items-center gap-2">
-      <Button className={buttonClasses} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>Previous</Button>
-      <span className="text-caption text-field-muted" aria-live="polite">{page} of {pageCount}</span>
-      <Button className={buttonClasses} disabled={page >= pageCount} onClick={() => onPageChange(page + 1)}>Next</Button>
+      <Button variant="ghost" size="compact" disabled={page <= 1} focusableWhenDisabled onClick={() => onPageChange(page - 1)}>
+        Previous
+      </Button>
+      <span aria-live="polite" className="text-caption text-ink-muted">
+        {page} of {pageCount}
+      </span>
+      <Button
+        variant="ghost"
+        size="compact"
+        disabled={page >= pageCount}
+        focusableWhenDisabled
+        onClick={() => onPageChange(page + 1)}
+      >
+        Next
+      </Button>
     </nav>
   );
 }

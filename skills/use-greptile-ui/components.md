@@ -20,7 +20,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
-| Pagination | primitive | Previous and next controls for a paginated set of results. Pages start at one. | `src/primitives/pagination/` |
+| Pagination | primitive | Previous and Next buttons around the current page's count, such as "4 of 8", for moving through a long list one page at a time. Pages start at one. The buttons call `onPageChange`; they aren't links, so the app loads the page. | `src/primitives/pagination/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
