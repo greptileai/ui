@@ -1,51 +1,73 @@
 import { useState } from "react";
 import type { Story } from "../../stories";
-import { Progress } from "./progress";
+import { Button } from "../button/button";
+import { Progress, type ProgressProps } from "./progress";
 
-function Examples({ interactive = false }: { interactive?: boolean }) {
+function Advancing() {
   const [value, setValue] = useState(64);
   return (
-    <div className="grid gap-6">
-      <div className="grid justify-items-start gap-2">
-        <Progress label="Preparing workspace" value={value} />
-        {interactive && (
-          <button
-            type="button"
-            className="min-h-control-compact rounded-md border border-field-line bg-field-surface px-2 text-control-compact text-field-ink"
-            onClick={() => setValue(current => current === 100 ? 0 : Math.min(100, current + 18))}
-          >
-            {value === 100 ? "Reset progress" : "Advance progress"}
-          </button>
-        )}
-      </div>
-      <Progress label="Preparing workspace" value={null} />
-      <Progress label="Workspace ready" value={100} />
+    <div className="grid justify-items-start gap-2">
+      <Progress label="Preparing workspace" value={value} />
+      <Button size="compact" onClick={() => setValue((current) => (current === 100 ? 0 : Math.min(100, current + 18)))}>
+        {value === 100 ? "Reset progress" : "Advance progress"}
+      </Button>
     </div>
   );
 }
 
-export const Default: Story = { render: () => <Examples /> };
-export const Studio: Story = {
+export const Default: Story = {
   render: () => (
-    <div className="grid gap-4 lg:grid-cols-2">
-      <section data-field-preview="Light" className="rounded-lg p-4 scheme-light">
-        <h2 className="mb-4 text-caption text-field-muted">Light</h2>
-        <Examples interactive />
-      </section>
-      <section data-field-preview="Dark" className="rounded-lg p-4 scheme-dark">
-        <h2 className="mb-4 text-caption text-field-muted">Dark</h2>
-        <Examples interactive />
-      </section>
+    <div className="grid gap-6">
+      <Advancing />
+      <Progress label="Preparing workspace" value={null} />
+      <Progress label="Indexing repository" value={null} pendingLabel="Queued" />
+      <Progress label="Workspace ready" value={100} />
     </div>
   ),
 };
 
-export const Limits: Story = {
+function Usage({ spent, tone, status }: { spent: number; tone?: ProgressProps["tone"]; status: string }) {
+  return (
+    <Progress
+      label="Monthly usage"
+      value={spent}
+      tone={tone}
+      description={`$${spent} of $100 budget used`}
+      caption={
+        <>
+          <span>{status}</span>
+          <span>Resets Dec 1</span>
+        </>
+      }
+    />
+  );
+}
+
+export const Tones: Story = {
   render: () => (
-    <div className="grid gap-4">
-      <Progress label="Within budget" value={72} />
-      <Progress label="Approaching limit" value={90} tone="warning" />
-      <Progress label="Limit reached" value={100} tone="danger" />
+    <div className="grid gap-6">
+      <Usage spent={72} status="Within budget" />
+      <Usage spent={90} tone="warning" status="Approaching limit" />
+      <Usage spent={118} tone="danger" status="Limit reached" />
+    </div>
+  ),
+};
+
+export const LongMessage: Story = {
+  render: () => (
+    <div className="grid max-w-3xs gap-6">
+      <Progress
+        label="Reindexing every repository in the organization after the default branch changed"
+        value={38}
+        description="About 12 minutes left; reviews on these repositories wait until it finishes"
+        caption={
+          <>
+            <span>14 of 37 repositories</span>
+            <span>Started 9:41</span>
+          </>
+        }
+      />
+      <Progress label="Preparing workspace" value={null} pendingLabel="Waiting for a free runner in this region" />
     </div>
   ),
 };
