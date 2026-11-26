@@ -14,6 +14,7 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 
 - Raw values (colors, sizes, shadows, timing, fonts) exist only in `src/theme.css`, written by hand, each token with a short comment on what it's for. Components use the classes Tailwind makes from them. No arbitrary values.
 - `src/theme.css` sets every token explicitly, including names Tailwind's default theme also has (`p-4`, `rounded-md`, `max-w-sm`); nothing is left to Tailwind's defaults. Sizes that scale with the root font are rem: text, spacing, radius, widths, breakpoints. Hairlines and shadow offsets may be px.
+- Every color in `src/theme.css` is `light-dark(light, dark)`, in its `@theme inline` block, so components work in both color schemes without knowing about them: no `dark:` classes, and no colors picked per scheme. Shadows and highlights use `shadow` and `highlight`, which stay dark and light in both schemes. A focus ring's offset is `ring-offset-surface`. `bun run check` audits every story in both schemes; `bun run see --dark` shows one in dark.
 - `lint/strict.css` is Tailwind's preflight and utilities without its default theme, then `src/theme.css`. Lint uses it, so a class that isn't a token fails though Tailwind's defaults still work at runtime.
 - Components inherit the theme's font from the page. A transition states its timing: `transition ease-standard duration-standard`.
 - Behavior (focus, keyboard, ARIA, portals, positioning, dismissal) comes from `@base-ui/react`, through primitives. Don't write it by hand or add another headless library.

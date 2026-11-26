@@ -11,6 +11,7 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 - Text is sentence case. Buttons name what they do ("Delete project", not "OK" or "Confirm").
 - Use Greptile Sans Medium for H1–H3 (`font-heading font-medium`), DM Sans for interface and body text, and Space Mono for code. Use the compact 12/18 style (`text-caption`) for dense controls and code.
 - One primary button per surface.
+- Every component works in light and dark. The app picks the scheme for the page or a section with `scheme-*` classes; nothing is styled for one scheme only.
 
 ## Tokens
 

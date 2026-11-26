@@ -56,7 +56,7 @@ Don't:
    - Tailwind's defaults (`text-sm`, `bg-gray-50`, `shadow-md`) aren't tokens, though Base UI's demos and habit reach for them. [Tailwind habits](#tailwind-habits) lists the token each one becomes.
    - Start the file with `"use client"` if it uses Base UI, hooks or context, or creates an event handler. A purely presentational component stays without it, so server components can render it directly.
 8. Export it from `src/index.ts`, in its layer's group: `export { Badge, type BadgeProps } from ...` for one part, `export * as Dialog from ...` for several.
-9. **Look at it.** `bun run see --story <component>/<Story>` renders one story in a headless browser and saves a screenshot to `.see/`. Check the required stories, open each screenshot with your Read tool, and fix what looks wrong. It also lists accessibility problems.
+9. **Look at it.** `bun run see --story <component>/<Story>` renders one story in a headless browser and saves a screenshot to `.see/`. Check the required stories in both color schemes (add `--dark`), open each screenshot with your Read tool, and fix what looks wrong. It also lists accessibility problems.
 10. Run `bun run generate`, then `bun run check`; it renders every story and fails on render errors, console errors, or serious accessibility problems. Fix what it reports. Don't loosen a rule or add a token just to make a check pass; a missing token is a design decision to raise with the user.
 
 ## Tailwind habits
