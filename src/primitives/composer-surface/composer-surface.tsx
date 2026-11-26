@@ -10,7 +10,7 @@ export type RootProps = {
    */
   raised?: boolean;
   /**
-   * Dims the surface.
+   * Dims the surface and disables every control inside it, such as a text field and its send button.
    * @default false
    */
   disabled?: boolean;
@@ -29,15 +29,15 @@ export type RootProps = {
  */
 export function Root({ children, raised = false, disabled = false }: RootProps) {
   return (
-    <div
-      data-disabled={disabled ? "" : undefined}
+    <fieldset
+      disabled={disabled}
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface p-4 text-ink data-disabled:opacity-50",
+        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface p-4 text-ink disabled:opacity-50",
         raised ? "shadow-surface-raised" : "shadow-raised",
       )}
     >
       {children}
-    </div>
+    </fieldset>
   );
 }
 
@@ -69,14 +69,14 @@ export type TranscriptProps = {
   placeholder: string;
 };
 
-/** The words heard so far. */
+/** The words heard so far, in a region screen readers can find by the name Transcript. */
 export function Transcript({ text, placeholder }: TranscriptProps) {
   return (
-    <div className="min-h-16 min-w-0">
+    <section aria-label="Transcript" className="min-h-16 min-w-0">
       <p className={text ? "text-body wrap-break-word whitespace-pre-wrap" : "text-body text-ink-muted"}>
         {text || placeholder}
       </p>
-    </div>
+    </section>
   );
 }
 
