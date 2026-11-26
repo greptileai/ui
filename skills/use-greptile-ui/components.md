@@ -10,10 +10,10 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
-| ApprovalCard | composite | An inline approval request that the agent can surface in its own chat. | `src/composites/approval-card/` |
+| ApprovalCard | composite | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/composites/approval-card/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | QuestionCard | composite | An inline question that an agent can surface and resolve in its own chat. | `src/composites/question-card/` |
-| AgentCard | primitive | A compact conversation surface for an agent's request, action, or result. | `src/primitives/agent-card/` |
+| AgentCard | primitive | A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change: a title, a muted line of detail and status, and room for controls. | `src/primitives/agent-card/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
