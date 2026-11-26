@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
+import * as Field from "../field/field";
 import * as Table from "./table";
 
 const members = [
@@ -12,12 +13,23 @@ const members = [
 
 type SortColumn = "name" | "runs";
 
-function MembersTable({ rows = members, interactive = false }: { rows?: typeof members; interactive?: boolean }) {
+function MembersTable({
+  rows = members,
+  interactive = false,
+  compact = false,
+}: { rows?: typeof members; interactive?: boolean; compact?: boolean }) {
+  const [query, setQuery] = useState("");
+  const [savedMembers, setSavedMembers] = useState<string[]>([]);
   const [inviteRequested, setInviteRequested] = useState(false);
   const [ownersOnly, setOwnersOnly] = useState(false);
   const [activeOnly, setActiveOnly] = useState(false);
   const [sort, setSort] = useState<{ column: SortColumn; direction: "ascending" | "descending" }>();
-  const visible = rows.filter(member => (!ownersOnly || member.role === "Owner") && (!activeOnly || member.runs >= 12));
+  const searchTerm = query.trim().toLowerCase();
+  const visible = rows.filter(member =>
+    member.name.toLowerCase().includes(searchTerm) &&
+    (!ownersOnly || member.role === "Owner") &&
+    (!activeOnly || member.runs >= 12)
+  );
   const ordered = sort ? visible.sort((a, b) => {
     const order = sort.column === "name" ? a.name.localeCompare(b.name) : a.runs - b.runs;
     return sort.direction === "ascending" ? order : -order;
@@ -37,18 +49,15 @@ function MembersTable({ rows = members, interactive = false }: { rows?: typeof m
   return (
     <Table.Root
       label="Workspace members"
-      actions={interactive && (
+      search={interactive && (
+        <Field.Root>
+          <Field.Input type="search" aria-label="Search members" placeholder="Search members…" value={query} onValueChange={setQuery} />
+        </Field.Root>
+      )}
+      filters={interactive && (
         <>
-          <Button type="button" variant={ownersOnly ? "secondary" : "ghost"} size="icon" aria-label="Show owners only" aria-pressed={ownersOnly} onClick={() => setOwnersOnly(value => !value)}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" className="size-4">
-              <path d="M2.5 3.5h11L9.5 8v4l-3 1V8z" strokeLinejoin="round" />
-            </svg>
-          </Button>
-          <Button type="button" variant={activeOnly ? "secondary" : "ghost"} size="icon" aria-label="Show high activity only" aria-pressed={activeOnly} onClick={() => setActiveOnly(value => !value)}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" className="size-4">
-              <path d="M1.5 8h3l2-4.5 2 8.5 2-4h4" strokeLinejoin="round" />
-            </svg>
-          </Button>
+          <Button type="button" variant={ownersOnly ? "secondary" : "ghost"} size="sm" aria-pressed={ownersOnly} onClick={() => setOwnersOnly(value => !value)}>Owners</Button>
+          <Button type="button" variant={activeOnly ? "secondary" : "ghost"} size="sm" aria-pressed={activeOnly} onClick={() => setActiveOnly(value => !value)}>High activity</Button>
         </>
       )}
     >
@@ -56,29 +65,59 @@ function MembersTable({ rows = members, interactive = false }: { rows?: typeof m
         <Table.Row>
           <Table.ColumnHeader sort={columnSort("name")}>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Role</Table.ColumnHeader>
-          <Table.ColumnHeader>Last active</Table.ColumnHeader>
+          {!compact && <Table.ColumnHeader>Last active</Table.ColumnHeader>}
           <Table.ColumnHeader align="end" sort={columnSort("runs")}>Runs</Table.ColumnHeader>
+          {interactive && <Table.ColumnHeader align="end">Actions</Table.ColumnHeader>}
         </Table.Row>
       </Table.Head>
       <Table.Body>
-        {ordered.map(member => (
-          <Table.Row key={member.name}>
-            <Table.RowHeader>{member.name}</Table.RowHeader>
-            <Table.Cell>{member.role}</Table.Cell>
-            <Table.Cell>{member.lastActive}</Table.Cell>
-            <Table.Cell align="end">{member.runs}</Table.Cell>
-          </Table.Row>
-        ))}
+        {ordered.map(member => {
+          const saved = savedMembers.includes(member.name);
+          return (
+            <Table.Row key={member.name}>
+              <Table.RowHeader>{member.name}</Table.RowHeader>
+              <Table.Cell>{member.role}</Table.Cell>
+              {!compact && <Table.Cell>{member.lastActive}</Table.Cell>}
+              <Table.Cell align="end">{member.runs}</Table.Cell>
+              {interactive && (
+                <Table.Cell align="end">
+                  <Button
+                    type="button"
+                    variant={saved ? "secondary" : "ghost"}
+                    size="icon"
+                    aria-label={`Bookmark ${member.name}`}
+                    aria-pressed={saved}
+                    onClick={() => setSavedMembers(current => current.includes(member.name)
+                      ? current.filter(name => name !== member.name)
+                      : [...current, member.name])}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill={saved ? "currentColor" : "none"} stroke="currentColor" className="size-4">
+                      <path d="M4 2.5h8v11L8 11l-4 2.5z" strokeLinejoin="round" />
+                    </svg>
+                  </Button>
+                </Table.Cell>
+              )}
+            </Table.Row>
+          );
+        })}
         {ordered.length === 0 && (
           <Table.Empty
-            colSpan={4}
-            title="No members yet"
-            description={inviteRequested ? "Invitation requested." : "Invite a teammate to start working together."}
-            action={
+            colSpan={3 + Number(!compact) + Number(interactive)}
+            title={rows.length ? "No matching members" : "No members yet"}
+            description={rows.length ? "Try a different search or clear the filters." : inviteRequested ? "Invitation requested." : "Invite a teammate to start working together."}
+            action={rows.length ? (
+              <Button type="button" variant="greptile-green" size="sm" onClick={() => {
+                setQuery("");
+                setOwnersOnly(false);
+                setActiveOnly(false);
+              }}>
+                Clear filters
+              </Button>
+            ) : (
               <Button type="button" variant="greptile-green" size="sm" onClick={() => setInviteRequested(true)}>
                 Invite member
               </Button>
-            }
+            )}
           />
         )}
       </Table.Body>
@@ -109,3 +148,5 @@ export const NarrowViewport: Story = {
   viewport: "mobile",
   render: () => <MembersTable rows={[{ ...members[0], name: "Ravina Patel from the Studio design team" }, ...members.slice(1)]} />,
 };
+
+export const ControlsOnMobile: Story = { viewport: "mobile", render: () => <MembersTable interactive compact /> };

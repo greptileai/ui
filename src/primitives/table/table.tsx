@@ -10,6 +10,10 @@ const alignmentClasses = {
 export type RootProps = {
   /** The table's accessible caption. */
   label: string;
+  /** A labelled search field that filters the rows. */
+  search?: ReactNode;
+  /** Filter controls, such as chips, rendered alongside search. */
+  filters?: ReactNode;
   /** Icon-only Buttons with accessible names for table-level actions. */
   actions?: ReactNode;
   children: ReactNode;
@@ -21,19 +25,31 @@ export type RootProps = {
  * Use when:
  * - comparing records with the same fields across aligned columns
  * - letting users change the order with sortable column headers
+ * - placing search and filter chips above the table
  * - showing optional table actions above the column headers
+ * - putting a row's own actions in a trailing cell
  * - pairing row data with existing controls or status badges where needed
  * - showing what the user can do next when there are no records: use Table.Empty inside Table.Body
  *
  * @kind layout
  */
-export function Root({ label, actions, children }: RootProps) {
+export function Root({ label, search, filters, actions, children }: RootProps) {
   return (
     <div className="min-w-0 rounded-lg border border-surface-outline bg-surface-panel surface-raised">
-      {actions && (
-        <fieldset aria-label={`${label} actions`} className="min-w-0 border-b border-divider px-2 py-1">
-          <div className="flex flex-wrap justify-end gap-1">{actions}</div>
-        </fieldset>
+      {(search || filters || actions) && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-divider px-2 py-2 sm:px-4">
+          {search && <div className="min-w-0 basis-1/2 grow">{search}</div>}
+          {filters && (
+            <fieldset aria-label={`${label} filters`} className="min-w-0 max-w-full">
+              <div className="flex flex-wrap items-center gap-1">{filters}</div>
+            </fieldset>
+          )}
+          {actions && (
+            <fieldset aria-label={`${label} actions`} className="ms-auto min-w-0">
+              <div className="flex flex-wrap justify-end gap-1">{actions}</div>
+            </fieldset>
+          )}
+        </div>
       )}
       <div className="overflow-x-auto rounded-lg">
         <table className="w-full border-collapse text-body text-surface-content">
@@ -93,7 +109,7 @@ export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderPr
     >
       {sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
-          {children}
+          <span className="wrap-normal">{children}</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" className="size-3 shrink-0">
             {sort.direction !== "descending" && <path d="m4 7 4-4 4 4" />}
             {sort.direction !== "ascending" && <path d="m4 9 4 4 4-4" />}

@@ -3,18 +3,25 @@ import { Badge, Button, Table } from "@greptile/ui";
 
 export function Example({
   sortByRuns,
+  search,
+  filters,
   actions,
+  rowAction,
 }: {
   sortByRuns?: Table.ColumnHeaderProps["sort"];
+  search?: ReactNode;
+  filters?: ReactNode;
   actions?: ReactNode;
+  rowAction?: ReactNode;
 }) {
   return (
-    <Table.Root label="Workspace members" actions={actions}>
+    <Table.Root label="Workspace members" search={search} filters={filters} actions={actions}>
       <Table.Head>
         <Table.Row>
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader>Role</Table.ColumnHeader>
           <Table.ColumnHeader align="end" sort={sortByRuns}>Runs</Table.ColumnHeader>
+          {rowAction && <Table.ColumnHeader align="end">Actions</Table.ColumnHeader>}
         </Table.Row>
       </Table.Head>
       <Table.Body>
@@ -22,6 +29,7 @@ export function Example({
           <Table.RowHeader>Ravina Patel</Table.RowHeader>
           <Table.Cell><Badge>Owner</Badge></Table.Cell>
           <Table.Cell align="end">24</Table.Cell>
+          {rowAction && <Table.Cell align="end">{rowAction}</Table.Cell>}
         </Table.Row>
       </Table.Body>
     </Table.Root>
