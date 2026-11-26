@@ -24,7 +24,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
-| StatePanel | primitive | A raised panel explaining why content is unavailable and what the user can do next. | `src/primitives/state-panel/` |
+| StatePanel | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/state-panel/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
 | Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |

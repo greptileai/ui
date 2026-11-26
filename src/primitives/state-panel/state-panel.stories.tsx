@@ -1,37 +1,91 @@
-import { FolderSimpleIcon, InfoIcon } from "@phosphor-icons/react";
-import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { StatePanel } from "./state-panel";
 
-const emptyCases = [
+function FolderIcon() {
+  return (
+    <svg aria-hidden="true" className="size-4 fill-none stroke-current" viewBox="0 0 16 16" strokeWidth="1.5" strokeLinejoin="round">
+      <path d="M2 3.5h4l1.5 1.5H14v7.5H2Z" />
+    </svg>
+  );
+}
+
+function InfoIcon() {
+  return (
+    <svg aria-hidden="true" className="size-4 fill-none stroke-current" viewBox="0 0 16 16" strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="8" cy="8" r="6.25" />
+      <path d="M8 7.25v3.5M8 5.25v.01" />
+    </svg>
+  );
+}
+
+const empty = [
   ["Your next idea starts here", "Create a task"],
   ["Connect a repository", "Connect repository"],
   ["No matching tasks", "Clear filters"],
 ] as const;
-const errorCases = [
+
+const failed = [
   ["Connection interrupted", "Try again"],
-  ["You do not have access", "Request access"],
+  ["You don't have access", "Request access"],
   ["This task needs another try", "Try again"],
 ] as const;
 
-function Examples({ dark = false, error = false }: { dark?: boolean; error?: boolean }) {
-  const [action, setAction] = useState("");
-  return (
-    <section data-field-preview={dark ? "Dark" : "Light"} className={dark ? "grid gap-4 rounded-lg p-4 scheme-dark" : "grid gap-4 rounded-lg p-4 scheme-light"}>
-      <h2 className="text-caption text-field-muted">{dark ? "Dark" : "Light"}</h2>
-      {(error ? errorCases : emptyCases).map(([title, label]) => (
-        <StatePanel key={title} title={title} description={error ? "Your work is saved. You can pick up where you left off." : "Give Studio a task and build something useful."} icon={error ? <InfoIcon className="size-4" /> : <FolderSimpleIcon className="size-4" />} action={<Button variant="primary" size="sm" onClick={() => setAction(label)}>{label}</Button>} />
+export const Default: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      {empty.map(([title, label]) => (
+        <StatePanel
+          key={title}
+          title={title}
+          description="Give Studio a task and build something useful."
+          icon={<FolderIcon />}
+          action={
+            <Button variant="primary" size="sm">
+              {label}
+            </Button>
+          }
+        />
       ))}
-      {action && <output className="text-field-message text-field-muted">{action} requested</output>}
-    </section>
-  );
-}
-
-export const Default: Story = { render: () => <Examples /> };
-export const Studio: Story = {
-  render: () => <div className="grid gap-4 lg:grid-cols-2"><Examples /><Examples dark /></div>,
+    </div>
+  ),
 };
+
 export const Errors: Story = {
-  render: () => <div className="grid gap-4 lg:grid-cols-2"><Examples error /><Examples error dark /></div>,
+  render: () => (
+    <div className="grid gap-4">
+      {failed.map(([title, label]) => (
+        <StatePanel
+          key={title}
+          title={title}
+          description="Your work is saved. You can pick up where you left off."
+          icon={<InfoIcon />}
+          action={
+            <Button variant="primary" size="sm">
+              {label}
+            </Button>
+          }
+        />
+      ))}
+    </div>
+  ),
+};
+
+export const LongContent: Story = {
+  viewport: "mobile",
+  render: () => (
+    <div className="grid max-w-3xs gap-4">
+      <StatePanel
+        title="This repository's default branch couldn't be found"
+        description="It may have been renamed or deleted. Connect the repository again to pick a new default branch."
+        icon={<InfoIcon />}
+        action={
+          <Button variant="primary" size="sm">
+            Connect repository
+          </Button>
+        }
+      />
+      <StatePanel title="No tasks yet" />
+    </div>
+  ),
 };
