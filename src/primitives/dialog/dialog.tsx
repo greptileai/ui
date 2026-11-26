@@ -39,18 +39,17 @@ export type ContentProps = Part<BaseDialog.Popup.Props> & {
    * @default "md"
    */
   size?: keyof typeof widthClasses;
-  portalContainer?: BaseDialog.Portal.Props["container"];
 };
 
-export function Content({ size = "md", portalContainer, ...props }: ContentProps) {
+export function Content({ size = "md", ...props }: ContentProps) {
   return (
-    <BaseDialog.Portal container={portalContainer}>
-      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim motion-safe:transition-opacity motion-safe:ease-standard motion-safe:duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+    <BaseDialog.Portal>
+      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "feedback-copy-spacing flex max-h-full w-full flex-col gap-3 overflow-y-auto feedback-panel outline-none motion-safe:transition motion-safe:ease-standard motion-safe:duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "flex max-h-full w-full flex-col gap-3 overflow-y-auto rounded-lg border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
@@ -59,31 +58,16 @@ export function Content({ size = "md", portalContainer, ...props }: ContentProps
   );
 }
 
-export type HeaderProps = { children: ReactNode; icon?: ReactNode; media?: ReactNode };
-
-/** Groups the title and description, with optional media below and a decorative icon beside the copy. */
-export function Header({ children, icon, media }: HeaderProps) {
-  return (
-    <div className="grid min-w-0 gap-3">
-      <div className="flex min-w-0 items-start gap-2">
-        {icon && <span aria-hidden className="flex h-5 w-4 shrink-0 items-center justify-center">{icon}</span>}
-        <div className="grid min-w-0 flex-1 gap-1">{children}</div>
-      </div>
-      {media && <div className="grid justify-items-center overflow-hidden rounded-lg">{media}</div>}
-    </div>
-  );
-}
-
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} data-feedback-title="" className="text-title font-medium text-field-ink" />;
+  return <BaseDialog.Title {...strip(props)} className="text-title font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
 export function Description(props: DescriptionProps) {
-  return <BaseDialog.Description {...strip(props)} data-feedback-description="" className="text-description text-field-muted" />;
+  return <BaseDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };

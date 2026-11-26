@@ -293,20 +293,3 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
-
-@theme {
-  --text-description: var(--text-body); /* Supporting copy in panels and overlays */
-  --text-description--line-height: var(--text-body--line-height);
-  --radius-feedback-panel: 1.125rem; /* 18px: raised feedback cards and modal panels */
-}
-
-@utility feedback-panel {
-  @apply rounded-feedback-panel bg-field-surface px-4 py-3 text-field-ink shadow-surface-raised;
-}
-
-/* Keep directly adjacent dialog title and description at the compact header spacing. */
-@utility feedback-copy-spacing {
-  & > [data-feedback-title] + [data-feedback-description] {
-    @apply -mt-2;
-  }
-}
