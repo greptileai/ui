@@ -1,5 +1,5 @@
+import type { ReactNode } from "react";
 import { Field, Select } from "@greptile/ui";
-import { CodeIcon, FlaskIcon, RocketLaunchIcon } from "@phosphor-icons/react";
 
 const roles = [
   { value: "viewer", label: "Viewer" },
@@ -29,24 +29,30 @@ export function RoleField() {
   );
 }
 
-const environments = [
-  { value: "development", label: "Development", Icon: CodeIcon },
-  { value: "staging", label: "Staging", Icon: FlaskIcon },
-  { value: "production", label: "Production", Icon: RocketLaunchIcon },
-];
+type Environment = { value: string; label: string; icon: ReactNode };
 
-export function EnvironmentField({ value, onValueChange }: { value: string | null; onValueChange: (value: string | null) => void }) {
-  const SelectedIcon = environments.find(item => item.value === value)?.Icon;
+export function EnvironmentField({
+  environments,
+  value,
+  onValueChange,
+}: {
+  environments: Environment[];
+  value: string | null;
+  onValueChange: (value: string | null) => void;
+}) {
   return (
+    // The trigger shows the selected option's icon beside its label.
     <Field.Root name="environment">
       <Select.Root items={environments} value={value} onValueChange={onValueChange}>
         <Select.Label>Environment</Select.Label>
-        <Select.Trigger leadingIcon={SelectedIcon && <SelectedIcon className="size-4" />}>
+        <Select.Trigger leadingIcon={environments.find((environment) => environment.value === value)?.icon}>
           <Select.Value placeholder="Choose an environment" />
         </Select.Trigger>
         <Select.Content>
-          {environments.map(({ value, label, Icon }) => (
-            <Select.Item key={value} value={value} leadingIcon={<Icon className="size-4" />}>{label}</Select.Item>
+          {environments.map((environment) => (
+            <Select.Item key={environment.value} value={environment.value} leadingIcon={environment.icon}>
+              {environment.label}
+            </Select.Item>
           ))}
         </Select.Content>
       </Select.Root>
