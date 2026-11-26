@@ -54,15 +54,11 @@ export async function buildStoryPage(root: string): Promise<string> {
     join(page, "index.html"),
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="./stories.css"></head><body class="bg-surface text-ink p-8"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>`,
   );
-  const files = storyFiles(root);
-  const storyStyles = files
-    .map(([, file]) => file.replace(/\.tsx$/, ".css"))
-    .filter(existsSync)
-    .map(file => `@import "${relative(page, file)}";`);
   writeFileSync(
     join(page, "stories.css"),
-    [`@import "tailwindcss";`, `@import "../../src/theme.css";`, `@source inline("scheme-light scheme-dark");`, ...storyStyles, ""].join("\n"),
+    `@import "tailwindcss";\n@import "../../src/theme.css";\n@source inline("scheme-light scheme-dark");\n`,
   );
+  const files = storyFiles(root);
   writeFileSync(
     join(page, "main.tsx"),
     `import { StrictMode, useEffect, type ReactNode } from "react";

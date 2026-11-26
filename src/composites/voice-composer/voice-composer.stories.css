@@ -1,7 +1,0 @@
-[data-agent-preview] {
-  @apply rounded-lg bg-composer-canvas;
-}
-
-[data-agent-preview="Light"] { @apply scheme-light; }
-[data-agent-preview="Dark"] { @apply scheme-dark; }
-[data-agent-preview-detail] { @apply text-caption text-composer-muted; }

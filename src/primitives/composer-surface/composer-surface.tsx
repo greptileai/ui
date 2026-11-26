@@ -1,25 +1,39 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
 
+export type RootProps = {
+  /** The composer's rows: a status line, a transcript or text field, actions and a waveform. */
+  children: ReactNode;
+  /**
+   * A stronger lift, for a composer that sits over other content, such as a recording in progress.
+   * @default false
+   */
+  raised?: boolean;
+  /**
+   * Dims the surface.
+   * @default false
+   */
+  disabled?: boolean;
+};
+
 /**
- * The shared surface and transcript styling for composing a text or voice message.
+ * The surface, status line and transcript for composing a text or voice message.
  *
  * Use when:
  * - assembling a conversation input with a text field or a live transcript
  *
+ * Don't use when:
+ * - recording a voice message with the standard controls: use VoiceComposer
+ *
  * @kind layout
  */
-export function Root({ children, raised = false, disabled = false }: {
-  children: ReactNode;
-  raised?: boolean;
-  disabled?: boolean;
-}) {
+export function Root({ children, raised = false, disabled = false }: RootProps) {
   return (
     <div
       data-disabled={disabled ? "" : undefined}
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-3 rounded-composer border border-composer-line bg-composer-surface bg-emitted-light p-4 text-composer-ink data-disabled:opacity-50",
-        raised ? "shadow-emitted-lift inset-shadow-emitted-rim" : "shadow-raised",
+        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface p-4 text-ink data-disabled:opacity-50",
+        raised ? "shadow-surface-raised" : "shadow-raised",
       )}
     >
       {children}
@@ -27,18 +41,39 @@ export function Root({ children, raised = false, disabled = false }: {
   );
 }
 
-export function Status({ children }: { children: ReactNode }) {
+export type StatusProps = { children: ReactNode };
+
+/** What the composer is doing, such as Listening…. Screen readers announce it when it changes. */
+export function Status({ children }: StatusProps) {
   return <output className="text-body font-medium">{children}</output>;
 }
 
-export function Detail({ children, error = false }: { children: ReactNode; error?: boolean }) {
-  return <span className={error ? "text-caption text-composer-error" : "text-caption text-composer-muted"}>{children}</span>;
+export type DetailProps = {
+  children: ReactNode;
+  /**
+   * Shows the text as an error, such as a microphone that can't be reached.
+   * @default false
+   */
+  error?: boolean;
+};
+
+/** A short note, such as the elapsed time or what went wrong. */
+export function Detail({ children, error = false }: DetailProps) {
+  return <span className={error ? "text-caption text-danger" : "text-caption text-ink-muted"}>{children}</span>;
 }
 
-export function Transcript({ text, placeholder }: { text: string; placeholder: string }) {
+export type TranscriptProps = {
+  /** The words heard so far. */
+  text: string;
+  /** Shown while `text` is empty, such as "Speak naturally." */
+  placeholder: string;
+};
+
+/** The words heard so far. */
+export function Transcript({ text, placeholder }: TranscriptProps) {
   return (
     <div className="min-h-16 min-w-0">
-      <p className={text ? "text-body break-words whitespace-pre-wrap" : "text-body text-composer-muted"}>
+      <p className={text ? "text-body wrap-break-word whitespace-pre-wrap" : "text-body text-ink-muted"}>
         {text || placeholder}
       </p>
     </div>
@@ -47,32 +82,37 @@ export function Transcript({ text, placeholder }: { text: string; placeholder: s
 
 const quietLevels = Array.from({ length: 36 }, () => 0);
 
-export function Wave({ levels, state }: {
+export type WaveProps = {
+  /**
+   * Recent audio levels from the recorder, 0 to 1, oldest first. The last 48 show while `state` is `listening`.
+   * @default undefined
+   */
   levels?: readonly number[];
+  /**
+   * `listening` follows `levels` as they change, `transcribing` pulses a flat row while speech becomes text, and `still`
+   * holds a flat row, such as while paused.
+   */
   state: "listening" | "transcribing" | "still";
-}) {
+};
+
+/** A row of dot columns along the bottom of the surface, as tall as the voice is loud. Screen readers skip it. */
+export function Wave({ levels, state }: WaveProps) {
   const samples = state === "listening" && levels?.length ? levels.slice(-48) : quietLevels;
   return (
     <div
       aria-hidden
-      className="-mx-4 -mb-4 flex h-8 items-end justify-center overflow-hidden rounded-b-composer px-3 pb-1"
+      className={cx(
+        "-mx-4 -mb-4 flex h-8 items-end justify-center overflow-hidden px-3 pb-1",
+        state === "transcribing" && "motion-safe:animate-pulse",
+      )}
     >
-      {samples.map((sample, index) => {
-        const progress = index / Math.max(1, samples.length - 1);
-        return (
-          <span
-            key={index}
-            data-processing={state === "transcribing" ? "" : undefined}
-            className="voice-pixel-column max-w-2 min-w-0 flex-1"
-            style={{
-              "--wave-level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0,
-              "--wave-progress": progress,
-              "--wave-position": `${progress * 100}%`,
-              "--wave-span": `${samples.length * 100}%`,
-            } as CSSProperties}
-          />
-        );
-      })}
+      {samples.map((sample, index) => (
+        <span
+          key={index}
+          className="voice-pixel-column max-w-2 min-w-0 flex-1 bg-ink-muted transition-all ease-standard duration-standard"
+          style={{ "--wave-level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0 } as CSSProperties}
+        />
+      ))}
     </div>
   );
 }
