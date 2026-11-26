@@ -7,22 +7,32 @@ const statuses = {
 } as const;
 
 export type BudgetMeterProps = {
+  /** What's being spent, such as "Monthly usage". */
   label: string;
-  /** Budget used as a percentage, including amounts above 100. */
+  /** Budget used, as a percentage. Above 100 is allowed; the bar stays full. */
   value: number;
+  /** The amount in words, such as "$72 of $100 budget used". Screen readers read it as the bar's description. */
   description: string;
+  /** Where spend stands, decided by the app: `normal`, `near-limit` or `exceeded`. Sets the fill's color and the status under the bar. */
   status: keyof typeof statuses;
+  /**
+   * When the budget starts over, such as "Resets Dec 1", shown opposite the status.
+   * @default undefined
+   */
   resetLabel?: string;
 };
 
 /**
- * Shows monthly or periodic usage against a budget with the shared segmented Progress component.
+ * Spend against a budget for a period, such as a month, with its status (Within budget, Approaching limit, Limit reached) and when it resets.
  *
  * Use when:
- * - showing a quota or budget alongside app-defined warning and limit states
- * - pairing measured usage with a readable amount and an optional reset date
+ * - showing usage against a spending budget, such as on a billing or settings page
  *
- * @kind layout
+ * Don't use when:
+ * - a task's progress toward done: use Progress
+ * - a limit that isn't a budget, or a status in other words: use Progress
+ *
+ * @kind feedback
  */
 export function BudgetMeter({ label, value, description, status, resetLabel }: BudgetMeterProps) {
   const { tone, label: statusLabel } = statuses[status];
@@ -32,7 +42,12 @@ export function BudgetMeter({ label, value, description, status, resetLabel }: B
       value={value}
       description={description}
       tone={tone}
-      caption={<><span>{statusLabel}</span>{resetLabel && <span>{resetLabel}</span>}</>}
+      caption={
+        <>
+          <span>{statusLabel}</span>
+          {resetLabel && <span>{resetLabel}</span>}
+        </>
+      }
     />
   );
 }

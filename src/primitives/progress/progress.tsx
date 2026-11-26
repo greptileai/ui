@@ -53,6 +53,7 @@ export type ProgressProps = {
  *
  * Don't use when:
  * - waiting on a button's own action, such as Save: use Button
+ * - showing spend against a budget: use BudgetMeter
  *
  * @kind feedback
  */
