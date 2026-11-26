@@ -46,7 +46,7 @@ Every color in the theme has a light and a dark value, and every component follo
 <html class="scheme-light-dark">  <!-- follow the system setting -->
 ```
 
-A theme toggle swaps that class. The same class on any element switches just that part of the page, such as a dark sidebar. Use the class, not an inline `style`: builds that rewrite `light-dark()` for older browsers only follow a color scheme set in CSS. Don't write `dark:` classes; the tokens already switch, and `dark:` follows the system setting rather than the class.
+A theme toggle swaps that class. Put it on `<html>`, not on a section: menus, dialogs and other popups open at the end of the page, so they follow the page's scheme. Use the class, not an inline `style`: builds that rewrite `light-dark()` for older browsers only follow a color scheme set in CSS. Don't write `dark:` classes; the tokens already switch, and `dark:` follows the system setting rather than the class.
 
 ### Checks
 

@@ -37,11 +37,9 @@
 }
 
 /*
- * Color scheme. Every color below has a light and a dark value, written light-dark(light, dark), and follows the
- * color-scheme of the element it's used on. The page is light unless the app puts scheme-dark on <html> (or
- * scheme-light-dark, to follow the system setting). The same classes on any element switch just that part of the page.
- * A class rather than an inline style, because builds that rewrite light-dark() for older browsers only follow a
- * color-scheme set in CSS.
+ * Color scheme. Every color below has a light and a dark value, written light-dark(light, dark). The page is light
+ * unless the app puts scheme-dark on <html> (or scheme-light-dark, to follow the system setting). A class rather than an
+ * inline style, because builds that rewrite light-dark() for older browsers only follow a color-scheme set in CSS.
  */
 @layer base {
   :where(:root) {
@@ -49,11 +47,7 @@
   }
 }
 
-/*
- * Colors are inline: each utility carries its color's light-dark() pair itself, so a scheme-dark section inside a light
- * page turns dark even where a build rewrites light-dark().
- */
-@theme inline {
+@theme {
   /*
    * Color: bg-*, text-*, border-*, ring-*. Everyday surfaces and actions are neutral; color carries meaning, and the
    * accent is for the occasional expressive moment. Each is light-dark(light, dark). Light values are steps of a Greptile
@@ -85,9 +79,7 @@
   --color-accent-subtle: light-dark(#ffcffe, #353045); /* Background of an expressive accent (Axolotl lilac 200; dark: Studio's lilac action background) */
   --color-highlight: #fefefe; /* The lit top edge of raised controls and surfaces, light in both schemes (neutral 50) */
   --color-shadow: light-dark(#2a2a2a, #000000); /* Shadows and lower edges, dark in both schemes (neutral 900; dark: black, as in Figma) */
-}
 
-@theme {
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
    * --spacing multiplier still makes p-9 work at runtime, but lint rejects it.
