@@ -8,7 +8,7 @@ const variants = [
   ["danger", "Danger"],
   ["green", "Green"],
   ["lichen", "Lichen"],
-  ["pink", "Pink"],
+  ["axolotl", "Axolotl"],
   ["pollen", "Pollen"],
   ["pond", "Pond"],
   ["tree-frog", "Tree Frog"],
