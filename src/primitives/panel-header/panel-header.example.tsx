@@ -1,7 +1,14 @@
-import { PanelHeader } from "@greptile/ui";
-
-import { Button } from "@greptile/ui";
+import { Button, PanelHeader } from "@greptile/ui";
 
 export function ChangesHeader({ onViewAll }: { onViewAll: () => void }) {
-  return <PanelHeader title="Changes" actions={<Button onClick={onViewAll} size="sm" variant="ghost">View all</Button>} />;
+  return (
+    <PanelHeader
+      title="Changes"
+      actions={
+        <Button variant="ghost" size="compact" onClick={onViewAll}>
+          View all
+        </Button>
+      }
+    />
+  );
 }
