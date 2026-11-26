@@ -42,11 +42,14 @@ export type AgentCardProps = {
  *
  * Use when:
  * - showing an agent's request, action, or result inside a conversation, between Messages
- * - building a conversation card with its own controls, as ApprovalCard and QuestionCard do
+ * - building a conversation card with its own controls or a preview, as ApprovalCard and ArtifactCard do
  *
  * Don't use when:
  * - asking a person to approve or reject an agent's action: use ApprovalCard
  * - asking a person a question: use QuestionCard
+ * - reporting a tool the agent ran: use ToolCall
+ * - showing something the agent made, such as code, an image or a document: use ArtifactCard
+ * - recording work the agent handed to another agent: use AgentHandoff
  * - a message a person or the assistant sent: use Message
  * - a message about the page, outside a conversation: use Alert
  *
