@@ -1,5 +1,5 @@
 import type { Story } from "../../stories";
-import { Message } from "./message";
+import { Message, type MessageProps } from "./message";
 
 export const Default: Story = {
   render: () => (
@@ -14,6 +14,28 @@ export const Default: Story = {
       <Message author="assistant" name="Studio" state="error">
         I could not finish that request. Your work is saved.
       </Message>
+    </div>
+  ),
+};
+
+const tones: Record<NonNullable<MessageProps["tone"]>, string> = {
+  neutral: "Neutral",
+  green: "Green",
+  lichen: "Lichen",
+  axolotl: "Axolotl",
+  pollen: "Pollen",
+  pond: "Pond",
+  "tree-frog": "Tree Frog",
+};
+
+export const Tones: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      {Object.entries(tones).map(([tone, label]) => (
+        <Message key={tone} author="user" tone={tone as keyof typeof tones} time={<time>Just now</time>}>
+          {label}: give checkout a calmer, clearer flow.
+        </Message>
+      ))}
     </div>
   ),
 };

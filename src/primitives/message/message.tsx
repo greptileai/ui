@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
+const toneClasses = {
+  neutral: "bg-surface-muted text-ink",
+  green: "tint-green surface-tinted",
+  lichen: "tint-lichen surface-tinted",
+  axolotl: "tint-axolotl surface-tinted",
+  pollen: "tint-pollen surface-tinted",
+  pond: "tint-pond surface-tinted",
+  "tree-frog": "tint-tree-frog surface-tinted",
+} as const;
+
 export type MessageProps = {
   /** Who sent it: `user` for the person using the app, `assistant` for the agent answering them. */
   author: "user" | "assistant";
@@ -25,6 +35,13 @@ export type MessageProps = {
    * @default undefined
    */
   status?: string;
+  /**
+   * The color of the person's own bubble: `neutral`, or the Greptile brand color they picked for their messages. Only
+   * `user` messages have a bubble, so an assistant's message ignores it. A failed message stays neutral, so its red text
+   * reads.
+   * @default "neutral"
+   */
+  tone?: keyof typeof toneClasses;
   /** The message's text, which wraps however long it is. */
   children: ReactNode;
 };
@@ -34,20 +51,28 @@ export type MessageProps = {
  *
  * Use when:
  * - displaying a message that a person or assistant sent
+ * - coloring a person's own messages with the brand color they picked
  * - rendering app-owned streamed content with a separate status line
  *
  * @kind layout
  */
-export function Message({ author, name, time, state = "complete", status, children }: MessageProps) {
+export function Message({ author, name, time, state = "complete", status, tone = "neutral", children }: MessageProps) {
+  const bubbleTone = state === "error" ? "neutral" : tone;
+  // A tinted bubble's label color (from surface-tinted) is the one that reads on it, so its name, time and status keep it.
+  const tinted = author === "user" && bubbleTone !== "neutral";
   return (
     <article
       className={cx(
-        "grid max-w-md min-w-0 gap-2 text-ink",
-        author === "user" ? "ms-auto w-fit rounded-lg rounded-ee-sm bg-surface-muted px-4 py-3" : "w-full",
+        "grid max-w-md min-w-0 gap-2",
+        author === "user"
+          ? cx("ms-auto w-fit rounded-lg rounded-ee-sm px-4 py-3", toneClasses[bubbleTone])
+          : "w-full text-ink",
       )}
     >
       {(author === "assistant" || name || time) && (
-        <header className="flex flex-wrap items-baseline justify-between gap-2 text-caption text-ink-muted">
+        <header
+          className={cx("flex flex-wrap items-baseline justify-between gap-2 text-caption", !tinted && "text-ink-muted")}
+        >
           {name ?? (author === "assistant" ? "Assistant" : "You")}
           {time}
         </header>
@@ -55,7 +80,9 @@ export function Message({ author, name, time, state = "complete", status, childr
       <div className={state === "error" ? "text-body wrap-break-word text-danger" : "text-body wrap-break-word"}>
         {children}
       </div>
-      {(status || state === "streaming") && <output className="text-caption text-ink-muted">{status ?? "Working…"}</output>}
+      {(status || state === "streaming") && (
+        <output className={cx("text-caption", !tinted && "text-ink-muted")}>{status ?? "Working…"}</output>
+      )}
     </article>
   );
 }
