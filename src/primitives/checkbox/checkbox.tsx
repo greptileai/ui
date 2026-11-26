@@ -23,7 +23,8 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props, "onBlur">, "child
  *
  * Don't use when:
  * - an on/off setting that takes effect immediately, with no Save button: use Switch
- * - choosing exactly one option from a list: use Select
+ * - choosing exactly one of a few options, all shown at once: use Radio
+ * - choosing exactly one option from a longer list: use Select
  * - running an action right away, such as Export: use Button
  *
  * @kind input
