@@ -3,6 +3,7 @@ import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Field from "../field/field";
 import * as Menu from "../menu/menu";
+import { Toggle } from "../toggle/toggle";
 import { Tooltip } from "../tooltip/tooltip";
 import * as Table from "./table";
 
@@ -74,22 +75,12 @@ function MembersTable({
       filters={
         interactive && (
           <>
-            <Button
-              type="button"
-              variant={ownersOnly ? "secondary" : "ghost"}
-              aria-pressed={ownersOnly}
-              onClick={() => setOwnersOnly((value) => !value)}
-            >
+            <Toggle pressed={ownersOnly} onPressedChange={setOwnersOnly}>
               Owners
-            </Button>
-            <Button
-              type="button"
-              variant={activeOnly ? "secondary" : "ghost"}
-              aria-pressed={activeOnly}
-              onClick={() => setActiveOnly((value) => !value)}
-            >
+            </Toggle>
+            <Toggle pressed={activeOnly} onPressedChange={setActiveOnly}>
               High activity
-            </Button>
+            </Toggle>
           </>
         )
       }

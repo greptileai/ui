@@ -20,7 +20,7 @@ export type RootProps = {
    */
   search?: ReactNode;
   /**
-   * Filter controls, such as Buttons with `aria-pressed`, next to the search. Screen readers hear them as one group.
+   * Filter controls, such as a Toggle for each on/off filter, next to the search. Screen readers hear them as one group.
    * @default undefined
    */
   filters?: ReactNode;
