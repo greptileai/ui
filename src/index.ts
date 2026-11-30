@@ -3,6 +3,7 @@ export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dia
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
+export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Dialog from "./primitives/dialog/dialog";
