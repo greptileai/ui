@@ -27,7 +27,7 @@ export function Root(props: RootProps) {
   return <BaseDialog.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BaseDialog.Trigger.Props> & ButtonLook;
+export type TriggerProps = Part<BaseDialog.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
@@ -76,7 +76,7 @@ export function Footer({ children }: FooterProps) {
   return <div className="flex justify-end gap-2 pt-2">{children}</div>;
 }
 
-export type CloseProps = Part<BaseDialog.Close.Props> & ButtonLook;
+export type CloseProps = Part<BaseDialog.Close.Props, "onClick"> & ButtonLook;
 
 export function Close({ variant, size, ...props }: CloseProps) {
   return <BaseDialog.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;
