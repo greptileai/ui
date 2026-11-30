@@ -1,3 +1,6 @@
+"use client";
+
+import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
 
@@ -11,7 +14,9 @@ export type RootProps = {
    */
   raised?: boolean;
   /**
-   * Dims the surface and disables every control inside it, such as a text field and its send button.
+   * Dims the surface and disables every control inside it, such as a text field and its send button. It reaches each
+   * Field.Root inside the surface and every button; put a Switch, Checkbox or Select inside a Field.Root so it's
+   * disabled too.
    * @default false
    */
   disabled?: boolean;
@@ -30,7 +35,7 @@ export type RootProps = {
  */
 export function Root({ children, raised = false, disabled = false }: RootProps) {
   return (
-    <fieldset
+    <BaseFieldset.Root
       disabled={disabled}
       className={cx(
         "grid w-full max-w-md min-w-0 gap-3 rounded-xl border border-line bg-surface bg-glow p-4 text-ink disabled:opacity-50",
@@ -38,7 +43,7 @@ export function Root({ children, raised = false, disabled = false }: RootProps) 
       )}
     >
       {children}
-    </fieldset>
+    </BaseFieldset.Root>
   );
 }
 
