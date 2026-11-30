@@ -18,6 +18,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
+| Empty | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/empty/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
 | Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
