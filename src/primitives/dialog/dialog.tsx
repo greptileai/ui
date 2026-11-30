@@ -49,7 +49,7 @@ export function Content({ size = "md", ...props }: ContentProps) {
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "flex max-h-full w-full flex-col gap-4 overflow-y-auto rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "flex max-h-full w-full flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
@@ -58,14 +58,22 @@ export function Content({ size = "md", ...props }: ContentProps) {
   );
 }
 
+export type HeaderProps = { children: ReactNode };
+
+/** Holds the Title and the Description under it, 4px apart. Put it first in Content. */
+export function Header({ children }: HeaderProps) {
+  return <div className="flex flex-col gap-1">{children}</div>;
+}
+
 export type TitleProps = Part<BaseDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseDialog.Title {...strip(props)} className="text-title font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDialog.Description.Props>;
 
+/** A sentence or two under the Title. Put both in a Header. */
 export function Description(props: DescriptionProps) {
   return <BaseDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }

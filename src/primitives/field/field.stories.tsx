@@ -40,6 +40,19 @@ export const Textarea: Story = {
   ),
 };
 
+export const TextareaSizes: Story = {
+  render: () => (
+    <div className="flex w-sm flex-col gap-4">
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Field.Root key={size} name={size}>
+          <Field.Label>{size}</Field.Label>
+          <Field.Textarea size={size} rows={1} placeholder="Describe what you want to build…" />
+        </Field.Root>
+      ))}
+    </div>
+  ),
+};
+
 export const PlainTextarea: Story = {
   render: () => (
     <div className="w-3xs rounded-xl border border-line p-4">

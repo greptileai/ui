@@ -38,21 +38,29 @@ export function Content(props: ContentProps) {
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...strip(props)}
-          className="flex w-full max-w-sm flex-col gap-3 rounded-lg border border-line bg-surface p-6 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
   );
 }
 
+export type HeaderProps = { children: ReactNode };
+
+/** Holds the Title and the Description under it, 4px apart. Put it first in Content. */
+export function Header({ children }: HeaderProps) {
+  return <div className="flex flex-col gap-1">{children}</div>;
+}
+
 export type TitleProps = Part<BaseAlertDialog.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseAlertDialog.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseAlertDialog.Title {...strip(props)} className="text-title font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
 
+/** A sentence or two under the Title. Put both in a Header. */
 export function Description(props: DescriptionProps) {
   return <BaseAlertDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
@@ -60,7 +68,7 @@ export function Description(props: DescriptionProps) {
 export type FooterProps = { children: ReactNode };
 
 export function Footer({ children }: FooterProps) {
-  return <div className="flex justify-end gap-2 pt-3">{children}</div>;
+  return <div className="flex justify-end gap-2 pt-2">{children}</div>;
 }
 
 export type CloseProps = Part<BaseAlertDialog.Close.Props, "onClick"> & ButtonLook;

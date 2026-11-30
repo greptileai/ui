@@ -3,3 +3,4 @@
 export { Composer, type ComposerProps } from "./composer/composer";
 export * as ComposerSurface from "./composer-surface/composer-surface";
 export { VoiceComposer, type VoiceComposerProps } from "./voice-composer/voice-composer";
+export { StatusVisual, type StatusTone, type StatusVisualProps } from "./status-visual/status-visual";

@@ -68,3 +68,31 @@ function MenuExample() {
 }
 
 export const FromMenu: Story = { render: () => <MenuExample /> };
+
+/** Leaving with unsaved changes, one of the Studio confirmation prompts. */
+export const Leave: Story = {
+  render: () => (
+    <ConfirmDialog
+      defaultOpen
+      trigger="Leave"
+      title="Leave without saving?"
+      description="Your changes to this task will be lost."
+      confirmLabel="Leave without saving"
+      onConfirm={() => {}}
+    />
+  ),
+};
+
+/** Stopping work that's running, one of the Studio confirmation prompts. */
+export const Stop: Story = {
+  render: () => (
+    <ConfirmDialog
+      defaultOpen
+      trigger="Stop task"
+      title="Stop the current work?"
+      description="The task stops where it is."
+      confirmLabel="Stop task"
+      onConfirm={() => {}}
+    />
+  ),
+};

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { IconSlot } from "./icon-slot";
 
 const toneClasses = {
   neutral: "bg-surface-muted text-ink",
@@ -16,7 +17,13 @@ export type RootProps = {
    */
   tone?: keyof typeof toneClasses;
   /**
-   * Announces the message to screen readers when it appears, for messages that show up after an action ("Link copied",
+   * An icon before the message, in a 16px slot level with its first line and in the tone's color, such as an info or
+   * check mark. It marks the tone, which the message already states, so screen readers skip it.
+   * @default undefined
+   */
+  icon?: ReactNode;
+  /**
+   * Announces the message to screen readers when it appears, for messages that show up after an action ("Import finished",
    * "Couldn't save changes"). Leave it off for messages that are there when the page loads.
    * @default false
    */
@@ -31,9 +38,9 @@ export type RootProps = {
  * - the page or item is in a state people need to know about, such as paused or read-only
  * - an action on the page failed and people can retry or fix it
  * - the result of an action people should see, such as a finished import; remove the Alert when it no longer applies
- * - a short confirmation after an action, such as Link copied: use `live` so screen readers announce it, and remove it after a few seconds
  *
  * Don't use when:
+ * - a short confirmation that needn't stay on the page, such as Link copied: use Toast
  * - a one- or two-word status on a row or record, such as Draft or Overdue: use Badge
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - an error about one form field's value: use Field
@@ -41,13 +48,14 @@ export type RootProps = {
  *
  * @kind feedback
  */
-export function Root({ tone = "info", live = false, children }: RootProps) {
+export function Root({ tone = "info", icon, live = false, children }: RootProps) {
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
-      className={cx("flex flex-col gap-1 rounded-lg p-4 text-body", toneClasses[tone])}
+      className={cx("flex items-start gap-2 rounded-lg p-3 text-body", toneClasses[tone])}
     >
-      {children}
+      {icon == null || icon === false ? null : <IconSlot>{icon}</IconSlot>}
+      <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">{children}</div>
     </div>
   );
 }
@@ -55,13 +63,13 @@ export function Root({ tone = "info", live = false, children }: RootProps) {
 export type TitleProps = { children: ReactNode };
 
 export function Title({ children }: TitleProps) {
-  return <p className="font-semibold">{children}</p>;
+  return <p className="font-medium">{children}</p>;
 }
 
 export type DescriptionProps = { children: ReactNode };
 
 export function Description({ children }: DescriptionProps) {
-  return <p className="text-ink">{children}</p>;
+  return <p>{children}</p>;
 }
 
 export type ActionsProps = { children: ReactNode };
