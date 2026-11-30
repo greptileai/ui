@@ -51,8 +51,19 @@ export const anyDifferent = (results: Results) =>
 function compared(component: string, story: StoryResult, status: Status, url: string, schemes: readonly Scheme[]): string {
   const title = `**${text(story.name)}**`;
   if (status === "failed") {
-    const errors = [...new Set([...shotsOf(story.before), ...shotsOf(story.after)].flatMap((shot) => ("error" in shot ? [shot.error] : [])))];
-    const failed = `${title} · didn't render: ${errors.map(text).join("; ")}`;
+    // Each error says where it happened, such as "after this change, in dark", so a reviewer can tell whether the pull
+    // request caused it.
+    const errors = (["before", "after"] as const).flatMap((side) => {
+      const failed = schemes.flatMap((scheme) => {
+        const shot = story[side]?.[scheme];
+        return shot && "error" in shot ? [{ scheme, error: shot.error }] : [];
+      });
+      return [...new Set(failed.map((f) => f.error))].map((error) => {
+        const where = failed.filter((f) => f.error === error).map((f) => f.scheme);
+        return `${side} this change, in ${where.join(" and ")}: ${text(error)}`;
+      });
+    });
+    const failed = `${title} · didn't render ${errors.join("; ")}`;
     return story.preview ? `${failed}\n\n${image(component, story.name, story.preview, url)}` : failed;
   }
   const preview = story.preview;
