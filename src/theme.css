@@ -64,11 +64,10 @@
   --color-primary: #2a2a2a; /* The one primary action on a surface: charcoal in both schemes, as in Figma's Studio library (neutral 900) */
   --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
   --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
-  --color-danger: light-dark(#ba2b35, #ff6d6d); /* Destructive actions and errors (Bloom red 600; dark: Bloom, since Figma's #e03131 fails contrast in dark) */
-  --color-danger-hover: light-dark(#a0011f, #f34949); /* Hovered destructive action (Bloom red 700; dark: Greptilia red 400) */
+  --color-danger: light-dark(#770014, #ffcac7); /* Errors and destructive actions: error text, invalid borders, a destructive label (Studio danger-ink) */
   --color-on-danger: light-dark(#fefefe, #171717); /* Text on danger (neutral 50) */
-  --color-danger-subtle: light-dark(#ffe8e7, #4d0009); /* Background of an error message or a soft destructive action (Bloom red 100; dark: Studio's danger fill) */
-  --color-on-danger-subtle: light-dark(#770014, #ffcac7); /* Label on a danger-subtle fill, such as a soft destructive button (Studio danger-ink) */
+  --color-danger-subtle: light-dark(#ffe8e7, #4d0009); /* Background of an error message or a soft destructive action (Bloom red 100; dark: Studio danger-bg) */
+  --color-danger-subtle-pressed: light-dark(#ffcac7, #6b0d17); /* Hovered or pressed soft destructive action (Studio's light-pink danger-ink; dark: a step lighter than danger-subtle, not in Figma) */
   --color-scrim: light-dark(#2a2a2a66, #00000099); /* Backdrop behind dialogs and drawers (neutral 900 at 40%; dark: black at 60%, not in Figma) */
   --color-success: light-dark(#004a2e, #a7e7bb); /* Success text and icons (Greptile green 800) */
   --color-success-subtle: light-dark(#cafce0, #163b2a); /* Background of a success message (Greptile green 100) */

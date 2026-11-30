@@ -12,7 +12,7 @@ const variantClasses = {
     "shadow-surface-control bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
   danger:
-    "shadow-surface-control bg-danger-subtle text-on-danger-subtle hover:not-data-disabled:text-danger active:not-data-disabled:text-danger",
+    "shadow-surface-control bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
   green:
     "tint-green surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
   lichen:
