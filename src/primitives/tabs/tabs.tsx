@@ -55,7 +55,7 @@ export type TabProps = Part<BaseTabs.Tab.Props> &
     | { onClose?: undefined; closeLabel?: undefined }
   );
 
-/** One tab. Each sits on a light chip; the selected one is filled and lifted, with a darker label. */
+/** One tab. Each sits on a light chip; the selected one is filled and lifted. */
 export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
   const chipRef = useRef<HTMLDivElement>(null);
   const neighborRef = useRef<HTMLElement>(null);
@@ -64,13 +64,13 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "flex min-h-8 items-center pl-3 text-body whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
+        "flex min-h-8 items-center pl-3 text-body whitespace-nowrap text-ink outline-none select-none",
         onClose ? "pr-1" : "pr-3",
       )}
     />
   );
   const chipClasses =
-    "flex shrink-0 items-stretch rounded-lg bg-surface-muted/50 transition ease-standard duration-standard has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
+    "flex shrink-0 items-stretch rounded-lg bg-surface-muted/50 transition ease-standard duration-standard has-data-active:bg-surface-muted has-data-active:shadow-surface-raised has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 
