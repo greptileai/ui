@@ -8,8 +8,12 @@ const trackClasses =
   "flex h-5 w-8 shrink-0 items-center rounded-full border-2 border-transparent bg-line outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
 
 export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"> & {
-  /** The visible label. Clicking it flips the switch. */
-  label: ReactNode;
+  /**
+   * The visible label. Clicking it flips the switch. Leave it out only inside a horizontal Field, whose Label names the
+   * switch.
+   * @default undefined
+   */
+  label?: ReactNode;
 };
 
 /**
@@ -28,11 +32,15 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"
  * @kind input
  */
 export function Switch({ label, ...props }: SwitchProps) {
+  const control = (
+    <BaseSwitch.Root {...strip(props)} className={trackClasses}>
+      <BaseSwitch.Thumb className="size-4 rounded-full bg-surface shadow-raised transition ease-standard duration-standard data-checked:translate-x-3" />
+    </BaseSwitch.Root>
+  );
+  if (label === undefined) return control;
   return (
     <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
-      <BaseSwitch.Root {...strip(props)} className={trackClasses}>
-        <BaseSwitch.Thumb className="size-4 rounded-full bg-surface shadow-raised transition ease-standard duration-standard data-checked:translate-x-3" />
-      </BaseSwitch.Root>
+      {control}
       {label}
     </label>
   );
