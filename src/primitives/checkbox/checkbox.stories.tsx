@@ -39,3 +39,16 @@ export const LongLabel: Story = {
     </div>
   ),
 };
+
+export const Indeterminate: Story = {
+  render: () => (
+    <div className="flex flex-col gap-2">
+      <Checkbox label="All files" indeterminate />
+      <div className="flex flex-col gap-2 pl-6">
+        <Checkbox label="Source files" defaultChecked />
+        <Checkbox label="Test files" />
+      </div>
+      <Checkbox label="Disabled" indeterminate disabled />
+    </div>
+  ),
+};

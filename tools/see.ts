@@ -36,7 +36,7 @@ const scheme = flag("--dark") ? "dark" : undefined;
 
 if (story) {
   const [component, name] = story.split("/");
-  const layer = ["composites", "primitives"].find((dir) => existsSync(join(root, "src", dir, component ?? "", `${component}.stories.tsx`)));
+  const layer = ["composites", "primitives", "studio"].find((dir) => existsSync(join(root, "src", dir, component ?? "", `${component}.stories.tsx`)));
   if (!component || !name || !layer) {
     console.error(`No story "${story}". Use --story <component>/<Story>, e.g. --story dialog/Open.`);
     process.exit(1);

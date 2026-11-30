@@ -20,7 +20,7 @@ export type Scheme = (typeof schemes)[number];
 
 /** axe rules the story page causes rather than the component: portaled overlays sit outside its one landmark. */
 const storyPageRules = ["region", "page-has-heading-one", "landmark-one-main"];
-const storyDirs = ["composites", "primitives"];
+const storyDirs = ["composites", "primitives", "studio"];
 
 function storyFiles(root: string): [string, string][] {
   return storyDirs.flatMap((dir) => {
