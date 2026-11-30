@@ -57,6 +57,7 @@
   --color-surface: light-dark(#fefefe, #171717); /* Page and panel background (neutral 50) */
   --color-surface-muted: light-dark(#eeeeee, #343434); /* Hovered rows, sunken areas, secondary controls (neutral 100; dark: Studio's secondary fill) */
   --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
+  --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
   --color-ink: light-dark(#2a2a2a, #f7f7f7); /* Primary text and icons (neutral 900) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
@@ -87,6 +88,7 @@
   --color-brand-pollen: #ecffa3; /* Pollen */
   --color-brand-pond: #5882ff; /* Pond */
   --color-brand-tree-frog: #756cf5; /* Tree Frog */
+  --color-brand-bloom: #ff6d6d; /* Bloom */
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
@@ -161,7 +163,7 @@
   --font-weight-medium: 500; /* Labels and buttons */
   --font-weight-semibold: 600; /* Titles and headings */
 
-  /* Shadow: shadow-*. For things that float, and a soft lift under filled controls and raised cards. */
+  /* Shadow: shadow-*. For things that float, a soft lift under filled controls and raised cards, and a glowing panel. */
   --shadow-raised: 0px 1px 2px 0px #18181b14; /* Things that sit slightly above the page */
   --shadow-overlay: 0px 12px 32px -8px #18181b33; /* Dialogs, drawers, popovers */
   /* Compact filled controls: top highlight, lower inner edge, and short lift. */
@@ -185,6 +187,59 @@
     0px 1px 4px light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%)),
     0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
     0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
+  /*
+   * A panel lit from within, with bg-glow: a lit top edge (half as bright in dark, like shadow-surface-raised's), a lower
+   * inner edge, a short lift, and a wide green glow below (deep green in light, pale in dark: success's two values).
+   */
+  --shadow-glow:
+    inset 0px 1px 1px light-dark(rgb(from var(--color-highlight) r g b / 26%), rgb(from var(--color-highlight) r g b / 13%)),
+    inset 0px -1px 2px color-mix(in srgb, var(--color-shadow) 8%, transparent),
+    0px 2px 6px color-mix(in srgb, var(--color-shadow) 5%, transparent),
+    0px 14px 32px color-mix(in srgb, var(--color-success) 8%, transparent);
+
+  /*
+   * Background image: bg-*. Soft light in the brand colors, layered over a token fill (bg-surface bg-glow). Every
+   * color is a brand-* color at some opacity, written rgb(from …) because the CSS build mangles a color-mix() of a
+   * variable inside a gradient.
+   */
+  /* A continuous run through the brand colors, for something that shows live activity, such as a voice waveform. */
+  --background-image-spectrum: linear-gradient(
+    90deg,
+    var(--color-brand-lichen),
+    var(--color-brand-green) 26%,
+    var(--color-brand-pollen) 47%,
+    var(--color-brand-bloom) 64%,
+    var(--color-brand-axolotl) 82%,
+    var(--color-brand-pond)
+  );
+  /* Light glowing up from inside a panel, such as a message composer: green and Axolotl from below, Pollen above. With shadow-glow. */
+  --background-image-glow:
+    radial-gradient(
+      ellipse at 20% 105%,
+      light-dark(rgb(from var(--color-brand-green) r g b / 16%), rgb(from var(--color-brand-green) r g b / 25%)),
+      transparent 47%
+    ),
+    radial-gradient(
+      ellipse at 80% 115%,
+      light-dark(rgb(from var(--color-brand-axolotl) r g b / 25%), rgb(from var(--color-brand-axolotl) r g b / 22%)),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 62% 28%,
+      light-dark(rgb(from var(--color-brand-pollen) r g b / 16%), rgb(from var(--color-brand-pollen) r g b / 8%)),
+      transparent 47%
+    );
+  /*
+   * A broad wash across a workspace page, over bg-canvas (bg-canvas bg-canvas-wash). Light: Pollen, Axolotl and Lichen
+   * from the corners. Dark: Bloom, Pond and green, so the dark page keeps some color.
+   */
+  --background-image-canvas-wash:
+    radial-gradient(ellipse 58% 58% at 22% -16%, light-dark(rgb(from var(--color-brand-pollen) r g b / 30%), transparent), transparent),
+    radial-gradient(ellipse 58% 58% at 83% 9%, light-dark(rgb(from var(--color-brand-axolotl) r g b / 24%), transparent), transparent),
+    radial-gradient(ellipse 58% 58% at 7% 80%, light-dark(rgb(from var(--color-brand-lichen) r g b / 32%), transparent), transparent),
+    radial-gradient(ellipse 60% 63% at 0% -8%, light-dark(transparent, rgb(from var(--color-brand-bloom) r g b / 15%)), transparent),
+    radial-gradient(ellipse 64% 61% at 28% 88%, light-dark(transparent, rgb(from var(--color-brand-pond) r g b / 18%)), transparent),
+    radial-gradient(ellipse 59% 61% at 92% 18%, light-dark(transparent, rgb(from var(--color-brand-green) r g b / 14%)), transparent);
 
   /*
    * Motion: ease-*, duration-*, animate-*. One timing for every transition, the library's and the app's. The animations
