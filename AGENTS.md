@@ -6,9 +6,10 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 
 ## Layers
 
-- **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives, never a composite. Today: Alert, AlertDialog, Badge, Button, Checkbox, Dialog, Drawer, Field, Menu, Popover, Select, Switch, Tabs, Tooltip.
-- **Composites** (`src/composites/`) assemble primitives into a pattern that recurs across apps. Each imports at least one primitive and never `@base-ui/react`, adds no styling (only layout classes: flex, grid, gap, spacing, sizing, alignment) and no behavior beyond wiring and simple state. If a composite needs a look no primitive offers, add a variant to the primitive. Lint and `scripts/check/components.ts` enforce the layer rules. Today: ConfirmDialog.
+- **Primitives** (`src/primitives/`) style one Base UI part, or a plain element for presentational ones such as Badge and Alert. They may import `@base-ui/react` and other primitives, never a composite.
+- **Composites** (`src/composites/`) assemble primitives into a pattern that recurs across apps. Each imports at least one primitive and never `@base-ui/react`, adds no styling (only layout classes: flex, grid, gap, spacing, sizing, alignment) and no behavior beyond wiring and simple state. If a composite needs a look no primitive offers, add a variant to the primitive. Lint and `scripts/check/components.ts` enforce the layer rules.
 - **Studio** (`src/studio/`) holds Studio's agent patterns (composers, approvals, tool calls, run activity): the kind of set AI Elements is beside shadcn's components. Apps import them from `@greptile/ui/studio`, never from `@greptile/ui`, and other apps don't use them. They build on primitives and composites, never `@base-ui/react`, and may style with tokens. The library proper never imports from `src/studio/`. A Studio component that a second app needs moves into the library proper. Lint and `scripts/check/components.ts` enforce it.
+- Every component and what it's for is listed in `skills/use-greptile-ui/components.md`, generated from the doc comments. Don't list components by hand elsewhere: the list goes stale and every new component conflicts with it.
 - An arrangement one app or screen needs belongs in that app, not here. The `add-component` skill opens with the table for choosing.
 
 ## Rules
