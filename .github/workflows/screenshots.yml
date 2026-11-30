@@ -1,7 +1,7 @@
 name: Screenshots
 
-# Comments on a pull request with before-and-after screenshots of every story of each component it changes, in light
-# and dark, and updates that comment on each push. Before is the base branch; after is the pull request merged into
+# Comments on a pull request with before-and-after screenshots of the stories it changes the look of, in only the color
+# schemes that changed, and updates that comment on each push. With nothing that looks different, it posts nothing. Before is the base branch; after is the pull request merged into
 # it, the commit GitHub checks out for a pull request. scripts/screenshots/ decides what changed and renders it.
 #
 # Rendering installs packages and runs story code, so it gets a read-only token. Only the publish job, which installs

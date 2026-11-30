@@ -11,12 +11,12 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildStoryPage, listStories, openStory, schemes, serve, viewports, type Scheme } from "../../tools/harness";
-import { affected, type Component } from "./affected";
+import { affected, type Affected } from "./affected";
 
 export type Shot = { image: string; width: number } | { error: string };
 export type Shots = Partial<Record<Scheme, Shot>>;
 export type StoryResult = { name: string; before?: Shots; after?: Shots };
-export type ComponentResult = Component & { stories: StoryResult[] };
+export type ComponentResult = Affected & { stories: StoryResult[] };
 export type Results = {
   base: string;
   head: string;
