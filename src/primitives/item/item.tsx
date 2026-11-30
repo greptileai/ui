@@ -1,12 +1,29 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { Link } from "../../link";
 
-const rowClasses = "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1";
+const variantClasses = {
+  plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
+  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised",
+} as const;
+
+type Variant = keyof typeof variantClasses;
+
+const VariantContext = createContext<Variant>("plain");
+
 const linkClasses =
   "text-ink no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
 
 export type RootProps = {
+  /**
+   * `plain` for a row in a list or a section heading. `card` for a bordered box that stands on its own, such as a card
+   * in a conversation: it can open with a Header, and anything after Media, Content and Actions goes on its own line
+   * underneath.
+   * @default "plain"
+   */
+  variant?: Variant;
   /**
    * Where the row goes when it's clicked. The whole row becomes one link, rendered with the app's router (see
    * LinkProvider). Without it the row is plain, and anything clickable goes in Actions.
@@ -24,6 +41,8 @@ export type RootProps = {
  * - a row in a list people scan or open: a notification, a recent run, a search result
  * - a section's title with its actions beside it, such as Recent runs with View all
  * - leading a row with an Avatar, an icon or a status, and following it with buttons or a Menu
+ * - a card that stands on its own, such as an agent's request in a conversation or an uploaded file, with
+ * `variant="card"`
  *
  * Don't use when:
  * - a label and description for a control, such as a setting's switch: use Field
@@ -32,20 +51,51 @@ export type RootProps = {
  *
  * @kind layout
  */
-export function Root({ href, children }: RootProps) {
-  if (href === undefined) return <div className={rowClasses}>{children}</div>;
+export function Root({ variant = "plain", href, children }: RootProps) {
+  const Tag = variant === "card" ? "article" : "div";
   return (
-    <Link href={href} className={cx(rowClasses, linkClasses)}>
-      {children}
-    </Link>
+    <VariantContext.Provider value={variant}>
+      {href === undefined ? (
+        <Tag className={variantClasses[variant]}>{children}</Tag>
+      ) : (
+        <Link href={href} className={cx(variantClasses[variant], linkClasses)}>
+          {children}
+        </Link>
+      )}
+    </VariantContext.Provider>
   );
 }
 
+export type HeaderProps = { children: ReactNode };
+
+/**
+ * A picture across the top of a card, edge to edge and cropped to 16:9: an `<img>` with alt text, or an `<iframe>` with
+ * a title, such as a screenshot of a website. Put it first, and only in a `card`.
+ */
+export function Header({ children }: HeaderProps) {
+  return (
+    <div className="-mx-3 -mt-3 aspect-16/9 grow basis-full bg-surface-muted *:block *:size-full *:object-cover">{children}</div>
+  );
+}
+
+const mediaClasses = {
+  plain: "inline-flex shrink-0 items-center gap-1",
+  card: "flex size-6 shrink-0 items-center justify-center text-ink-muted",
+} as const;
+
 export type MediaProps = { children: ReactNode };
 
-/** What leads the row, before Content: an Avatar, an icon, or a status such as an unread dot. */
+/**
+ * What leads the row, before Content: an Avatar, an icon, or a status such as an unread dot. In a card it's a muted 24px
+ * slot for a 16px icon, and screen readers skip it, so the icon must only decorate.
+ */
 export function Media({ children }: MediaProps) {
-  return <span className="inline-flex shrink-0 items-center gap-1">{children}</span>;
+  const variant = useContext(VariantContext);
+  return (
+    <span aria-hidden={variant === "card" || undefined} className={mediaClasses[variant]}>
+      {children}
+    </span>
+  );
 }
 
 export type ContentProps = { children: ReactNode };
@@ -91,11 +141,17 @@ export function Title({ level, size = "md", tone = "ink", children }: TitleProps
   return <Tag className={cx("min-w-0 break-words", titleSizeClasses[size], titleToneClasses[tone])}>{children}</Tag>;
 }
 
+const descriptionClasses = {
+  plain: "min-w-0 break-words text-caption text-ink-muted",
+  card: "min-w-0 break-words text-caption whitespace-pre-line text-ink-muted",
+} as const;
+
 export type DescriptionProps = { children: ReactNode };
 
-/** A line or two of detail under the title, such as who did something and when. */
+/** A line or two of detail under the title, such as who did something and when. In a card, line breaks in it are kept. */
 export function Description({ children }: DescriptionProps) {
-  return <span className="min-w-0 break-words text-caption text-ink-muted">{children}</span>;
+  const variant = useContext(VariantContext);
+  return <span className={descriptionClasses[variant]}>{children}</span>;
 }
 
 export type ActionsProps = { children: ReactNode };
