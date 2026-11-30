@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
-import { layers, type Layer } from "../component-doc";
+import { layerDir, layers, type Layer } from "../component-doc";
 
 export type Component = { name: string; layer: Layer };
 /** `direct` when a file in the component's own folder changed, not only something it renders with. */
@@ -17,7 +17,7 @@ const transpiler = new Bun.Transpiler({ loader: "tsx" });
 /** Every component with a stories file, composites first, as the story page lists them. */
 export function components(root: string): Component[] {
   return layers.flatMap((layer) => {
-    const dir = join(root, "src", `${layer}s`);
+    const dir = join(root, "src", layerDir(layer));
     if (!existsSync(dir)) return [];
     return readdirSync(dir)
       .sort()

@@ -75,7 +75,7 @@ Lint's Tailwind entry point, `lint/strict.css`, has only the tokens, so it flags
 
 ## How it's organized
 
-Each component is a folder in `src/primitives/` (styled Base UI parts) or `src/composites/` (patterns built only from primitives) with the component, an example and stories. A doc comment on the component says when to use it. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin and the checks `ui:check` runs; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
+Each component is a folder in `src/primitives/` (styled Base UI parts), `src/composites/` (patterns built only from primitives) or `src/studio/` (Studio's agent patterns, imported from `@greptile/ui/studio`) with the component, an example and stories. A doc comment on the component says when to use it. Raw values live only in `src/theme.css`. `lint/` holds the app preset, its plugin and the checks `ui:check` runs; `tools/` the `greptile-ui` command; `app-kit/` what init installs.
 
 ## Working on the library
 

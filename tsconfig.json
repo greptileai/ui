@@ -11,7 +11,7 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "types": [],
-    "paths": { "@greptile/ui": ["./src/index.ts"] }
+    "paths": { "@greptile/ui": ["./src/index.ts"], "@greptile/ui/studio": ["./src/studio/index.ts"] }
   },
   "include": ["src"]
 }

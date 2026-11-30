@@ -1,13 +1,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { componentName, layers, readDoc } from "./component-doc";
+import { componentName, layerDir, layers, readDoc } from "./component-doc";
 
 const root = join(import.meta.dir, "..");
 const check = process.argv.includes("--check");
 
 const rows: string[] = [];
+const studioRows: string[] = [];
 for (const layer of layers) {
-  const dir = join(root, `src/${layer}s`);
+  const dir = join(root, "src", layerDir(layer));
   const found: { name: string; row: string }[] = [];
   for (const id of existsSync(dir) ? readdirSync(dir) : []) {
     const file = join(dir, id, `${id}.tsx`);
@@ -18,13 +19,13 @@ for (const layer of layers) {
       console.error(`src/${layer}s/${id}/${id}.tsx: ${doc.problem}. Run \`bun run check\` for the format.`);
       process.exit(1);
     }
-    found.push({ name, row: `| ${name} | ${layer} | ${doc.purpose} | \`src/${layer}s/${id}/\` |` });
+    found.push({ name, row: `| ${name} | ${layer} | ${doc.purpose} | \`src/${layerDir(layer)}/${id}/\` |` });
   }
-  rows.push(...found.sort((a, b) => a.name.localeCompare(b.name)).map(({ row }) => row));
+  (layer === "studio" ? studioRows : rows).push(...found.sort((a, b) => a.name.localeCompare(b.name)).map(({ row }) => row));
 }
 
 const content = [
-  "<!-- Generated from the component comments in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->",
+  "<!-- Generated from the component comments in src/composites/, src/primitives/ and src/studio/ by scripts/generate.ts. Do not edit. -->",
   "# @greptile/ui components",
   "",
   "Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. If nothing here fits, build the smallest stand-in in the app's `ui-local/` folder and record it in `ui-gaps.md` (see SKILL.md).",
@@ -38,6 +39,18 @@ const content = [
   "| --- | --- | --- | --- |",
   ...rows,
   "",
+  ...(studioRows.length
+    ? [
+        "## Studio only",
+        "",
+        "Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't use them in other apps; if another app needs one, it moves into the library proper first.",
+        "",
+        "| Component | Layer | What it's for | Folder |",
+        "| --- | --- | --- | --- |",
+        ...studioRows,
+        "",
+      ]
+    : []),
 ].join("\n");
 
 const path = "skills/use-greptile-ui/components.md";
