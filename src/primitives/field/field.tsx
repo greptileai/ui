@@ -2,7 +2,7 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
 import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
