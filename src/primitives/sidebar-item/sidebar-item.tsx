@@ -16,8 +16,7 @@ export type SidebarItemProps = {
    */
   icon?: ReactNode;
   /**
-   * Marks the link as the page people are on: the row is filled, the label turns from muted to full ink, and the link
-   * carries `aria-current="page"`.
+   * Marks the link as the page people are on: the row is filled and the link carries `aria-current="page"`.
    * @default false
    */
   current?: boolean;
@@ -65,7 +64,7 @@ export function SidebarItem({ href, label, icon, current = false, unreadCount = 
       <Link
         href={href}
         aria-current={current ? "page" : undefined}
-        className="flex min-h-8 min-w-0 flex-1 items-start gap-2 self-stretch rounded-lg px-3 py-2 text-body text-ink-muted no-underline outline-none transition-colors ease-standard duration-standard group-hover/sidebar-item:text-ink group-data-current/sidebar-item:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+        className="flex min-h-8 min-w-0 flex-1 items-start gap-2 self-stretch rounded-lg px-3 py-2 text-body text-ink no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       >
         {icon == null || icon === false ? null : (
           <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
