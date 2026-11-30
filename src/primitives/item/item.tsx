@@ -6,7 +6,7 @@ import { Link } from "../../link";
 
 const variantClasses = {
   plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
-  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised",
+  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised *:not-data-item-part:basis-full",
 } as const;
 
 type Variant = keyof typeof variantClasses;
@@ -74,7 +74,9 @@ export type HeaderProps = { children: ReactNode };
  */
 export function Header({ children }: HeaderProps) {
   return (
-    <div className="-mx-3 -mt-3 aspect-16/9 grow basis-full bg-surface-muted *:block *:size-full *:object-cover">{children}</div>
+    <div data-item-part className="-mx-3 -mt-3 aspect-16/9 grow basis-full bg-surface-muted *:block *:size-full *:object-cover">
+      {children}
+    </div>
   );
 }
 
@@ -92,7 +94,7 @@ export type MediaProps = { children: ReactNode };
 export function Media({ children }: MediaProps) {
   const variant = useContext(VariantContext);
   return (
-    <span aria-hidden={variant === "card" || undefined} className={mediaClasses[variant]}>
+    <span data-item-part aria-hidden={variant === "card" || undefined} className={mediaClasses[variant]}>
       {children}
     </span>
   );
@@ -102,7 +104,11 @@ export type ContentProps = { children: ReactNode };
 
 /** The title and description, stacked. It takes the room the actions leave. */
 export function Content({ children }: ContentProps) {
-  return <div className="flex min-w-0 grow basis-2/5 flex-col gap-1">{children}</div>;
+  return (
+    <div data-item-part className="flex min-w-0 grow basis-2/5 flex-col gap-1">
+      {children}
+    </div>
+  );
 }
 
 const headingTags = { 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
@@ -158,5 +164,9 @@ export type ActionsProps = { children: ReactNode };
 
 /** Buttons or a Menu at the end of the row. Don't use with `href`: a link can't hold other controls. */
 export function Actions({ children }: ActionsProps) {
-  return <div className="flex flex-wrap items-center gap-2">{children}</div>;
+  return (
+    <div data-item-part className="flex flex-wrap items-center gap-2">
+      {children}
+    </div>
+  );
 }

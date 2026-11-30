@@ -55,7 +55,7 @@ export const Card: Story = {
         <Item.Title>checkout-reference.png</Item.Title>
         <Item.Description>248 KB · Attached</Item.Description>
       </Item.Content>
-      <div className="flex basis-full justify-end">
+      <div className="flex justify-end">
         <Button size="sm">Remove</Button>
       </div>
     </Item.Root>
