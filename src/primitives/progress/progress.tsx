@@ -26,18 +26,19 @@ export type ProgressProps = {
    */
   pendingLabel?: string;
   /**
-   * A line of detail under the label, such as "$72 of $100 budget used". Screen readers read it as the bar's
+   * A line of detail under the label, such as "About 12 minutes left". Screen readers read it as the bar's
    * description.
    * @default undefined
    */
   description?: string;
   /**
-   * The fill's color: `success` while on track, `warning` near a limit, `danger` at or over it.
+   * The fill's color: `success` while the task runs normally, `warning` when it's slowed or retrying, `danger` when it
+   * stopped.
    * @default "success"
    */
   tone?: keyof typeof toneClasses;
   /**
-   * A row under the bar, such as a status and a reset date, spread to either end.
+   * A row under the bar, such as a count and a start time, spread to either end.
    * @default undefined
    */
   caption?: ReactNode;
@@ -49,10 +50,10 @@ export type ProgressProps = {
  * Use when:
  * - displaying a task's measured progress from 0 to 100 percent
  * - showing ongoing work with an unknown total by passing null
- * - indicating that a measured value is near or over its limit
  *
  * Don't use when:
  * - waiting on a button's own action, such as Save: use Button
+ * - showing how much of a limit is used, such as spend against a budget: use Meter
  *
  * @kind feedback
  */

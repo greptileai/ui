@@ -9,6 +9,7 @@ export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
 export * as Menu from "./primitives/menu/menu";
+export { Meter, type MeterProps } from "./primitives/meter/meter";
 export * as Popover from "./primitives/popover/popover";
 export { Progress, type ProgressProps } from "./primitives/progress/progress";
 export * as Select from "./primitives/select/select";

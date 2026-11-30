@@ -20,6 +20,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
+| Meter | primitive | A segmented bar showing how much of a limit is used, with its label and percentage. | `src/primitives/meter/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |

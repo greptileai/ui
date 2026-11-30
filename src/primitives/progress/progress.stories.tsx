@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
-import { Progress, type ProgressProps } from "./progress";
+import { Progress } from "./progress";
 
 function Advancing() {
   const [value, setValue] = useState(64);
@@ -26,29 +26,12 @@ export const Default: Story = {
   ),
 };
 
-function Usage({ spent, tone, status }: { spent: number; tone?: ProgressProps["tone"]; status: string }) {
-  return (
-    <Progress
-      label="Monthly usage"
-      value={spent}
-      tone={tone}
-      description={`$${spent} of $100 budget used`}
-      caption={
-        <>
-          <span>{status}</span>
-          <span>Resets Dec 1</span>
-        </>
-      }
-    />
-  );
-}
-
 export const Tones: Story = {
   render: () => (
     <div className="grid gap-6">
-      <Usage spent={72} status="Within budget" />
-      <Usage spent={90} tone="warning" status="Approaching limit" />
-      <Usage spent={118} tone="danger" status="Limit reached" />
+      <Progress label="Indexing repository" value={64} description="About 4 minutes left" />
+      <Progress label="Indexing repository" value={40} tone="warning" description="Retrying a step that timed out" />
+      <Progress label="Indexing repository" value={38} tone="danger" description="Stopped: the repository is no longer reachable" />
     </div>
   ),
 };
