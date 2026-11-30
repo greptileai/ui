@@ -14,6 +14,7 @@ export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Radio from "./primitives/radio/radio";
 export * as Select from "./primitives/select/select";
+export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
