@@ -1,10 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { componentName, layers, readDoc, requiredStories, type ComponentDoc } from "../component-doc";
+import { componentName, layerDir, layerEntry, layers, readDoc, requiredStories, type ComponentDoc, type Layer } from "../component-doc";
 
 const root = join(import.meta.dir, "../..");
 const problems: string[] = [];
-const docs: (ComponentDoc & { name: string })[] = [];
+const docs: (ComponentDoc & { name: string; layer: Layer })[] = [];
 const folders = new Map<string, string>();
 
 const needsClient = /from "@base-ui\/react|\buse[A-Z]\w*\(|\bcreateContext\(|\bon[A-Z]\w*=\{\s*\(/;
@@ -16,10 +16,11 @@ const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 const exportedPart = /^export function (\w+)/gm;
 
 for (const layer of layers) {
-  const dir = join(root, `src/${layer}s`);
+  const dir = join(root, "src", layerDir(layer));
   if (!existsSync(dir)) continue;
   for (const name of readdirSync(dir).sort()) {
-    const path = `src/${layer}s/${name}`;
+    if (name === "index.ts") continue;
+    const path = `src/${layerDir(layer)}/${name}`;
     if (folders.has(name)) problems.push(`${path}: ${folders.get(name)} has the same name; a name can live in only one layer`);
     folders.set(name, path);
 
@@ -51,8 +52,9 @@ for (const layer of layers) {
         );
       }
     }
-    if (existsSync(at(".example.tsx")) && !readFileSync(at(".example.tsx"), "utf8").includes('from "@greptile/ui"')) {
-      problems.push(`${name}.example.tsx: import components from "@greptile/ui", exactly as an app would`);
+    const entry = layerEntry(layer).module;
+    if (existsSync(at(".example.tsx")) && !readFileSync(at(".example.tsx"), "utf8").includes(`from "${entry}"`)) {
+      problems.push(`${name}.example.tsx: import components from "${entry}", exactly as an app would`);
     }
     if (!existsSync(at(".tsx"))) continue;
 
@@ -61,7 +63,7 @@ for (const layer of layers) {
       problems.push(`${name}.tsx: ${doc.problem}`);
       continue;
     }
-    docs.push({ ...doc, name: componentName(name) });
+    docs.push({ ...doc, name: componentName(name), layer });
     if (!existsSync(at(".stories.tsx"))) continue;
     const stories = await import(at(".stories.tsx"));
     for (const story of requiredStories[doc.kind]) {
@@ -76,12 +78,14 @@ if (/ui-local\/[\w-]/.test(readFileSync(join(root, "app-kit/ui-gaps.md"), "utf8"
 }
 
 const names = new Set([...folders.keys()].map(componentName));
-const index = readFileSync(join(root, "src/index.ts"), "utf8");
+const indexes = new Map(layers.map((layer) => [layer, layerEntry(layer).index]));
 for (const d of docs) {
+  const indexPath = indexes.get(d.layer)!;
+  const index = existsSync(join(root, indexPath)) ? readFileSync(join(root, indexPath), "utf8") : "";
   for (const a of d.avoidWhen) {
     if (!names.has(a.use)) problems.push(`${d.name}: its comment says to use ${a.use} instead, but there's no ${a.use} component`);
   }
-  if (!new RegExp(`\\b${d.name}\\b`).test(index)) problems.push(`${d.name} isn't exported from src/index.ts`);
+  if (!new RegExp(`\\b${d.name}\\b`).test(index)) problems.push(`${d.name} isn't exported from ${indexPath}`);
 }
 
 if (problems.length) {
