@@ -1,4 +1,4 @@
-<!-- Generated from the component comments in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->
+<!-- Generated from the component comments in src/composites/, src/primitives/ and src/studio/ by scripts/generate.ts. Do not edit. -->
 # @greptile/ui components
 
 Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. If nothing here fits, build the smallest stand-in in the app's `ui-local/` folder and record it in `ui-gaps.md` (see SKILL.md).
@@ -14,16 +14,25 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
+| Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |
 | Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
+| Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
+| InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
+| Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
 | Meter | primitive | A segmented bar showing how much of a limit is used, with its label and percentage. | `src/primitives/meter/` |
+| Pagination | primitive | Previous and Next buttons around the current page's count, such as "4 of 8", for moving through a long list one page at a time. Pages start at one. The buttons call `onPageChange`; they aren't links, so the app loads the page. | `src/primitives/pagination/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
+| Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
+| SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
+| Skeleton | primitive | A placeholder in the shape of content that's still loading, such as text, a list row or a card, so the layout holds until the data arrives. It's hidden from screen readers: set `aria-busy` on the region it fills until the content replaces it. | `src/primitives/skeleton/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
+| Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |
 | Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |

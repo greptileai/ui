@@ -35,7 +35,7 @@ const sizeClasses = {
   icon: "size-6 shrink-0",
 } as const;
 
-export type ButtonProps = Part<BaseButton.Props> & {
+export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `ghost` for toolbars and a row's menu
    * trigger, `danger` for a destructive action. The colored variants tint the button in a Greptile brand color, for the
@@ -72,6 +72,7 @@ export type ButtonProps = Part<BaseButton.Props> & {
  *
  * Don't use when:
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
+ * - switching something on and off with the same button, such as a filter or Pause: use Toggle
  *
  * @kind action
  */

@@ -1,18 +1,27 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import type { ReactNode } from "react";
+import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
-import { popupOffset } from "../../constants";
+import { panelPopupOffset } from "../../constants";
 
 const triggerClasses =
-  "flex h-8 w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-left text-body text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger data-popup-open:bg-surface-muted";
+  "flex w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-start text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger data-popup-open:bg-surface-muted";
+
+const sizeClasses = {
+  compact: "h-6 text-micro",
+  sm: "h-7 text-caption",
+  md: "h-8 text-body",
+  lg: "h-10 text-body",
+} as const;
 
 const popupClasses =
   "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
 
 const itemClasses =
-  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "flex cursor-default items-center gap-2 px-3 py-1 text-body text-ink-muted outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted data-highlighted:text-ink data-selected:text-ink";
 
 export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
 
@@ -26,6 +35,7 @@ export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
  * Don't use when:
  * - a list of actions to run, such as Duplicate, Move, Remove, rather than a value to keep: use Menu
  * - a value people type freely: use Field
+ * - choosing one of a few options that should all stay in view: use Radio
  * - a single yes/no choice: don't build a Yes/No select: use Checkbox
  * - an on/off setting that takes effect immediately: use Switch
  * - switching between views or panels of content on the same page: use Tabs
@@ -40,18 +50,32 @@ export type LabelProps = Part<BaseSelect.Label.Props>;
 
 /** The visible label. Inside a `Field.Root`, use this rather than `Field.Label`. */
 export function Label(props: LabelProps) {
-  return <BaseSelect.Label {...strip(props)} className="cursor-default text-body font-medium text-ink" />;
+  return <BaseSelect.Label {...strip(props)} className="cursor-default text-caption font-medium text-ink data-disabled:opacity-50" />;
 }
 
-export type TriggerProps = Part<BaseSelect.Trigger.Props>;
+export type TriggerProps = Part<BaseSelect.Trigger.Props, "onBlur"> & {
+  /**
+   * The control's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px, as on Field.Input. Next to a Button, use
+   * the Button's size.
+   * @default "md"
+   */
+  size?: keyof typeof sizeClasses;
+  /**
+   * An icon before the value, in a 16px slot, such as the selected option's icon. It's decorative, so screen readers
+   * skip it: the value's text still has to say what was chosen.
+   * @default undefined
+   */
+  leadingIcon?: ReactNode;
+};
 
 /** The control that opens the list. Put a `Value` inside it; the dropdown indicator is added for you. */
-export function Trigger({ children, ...props }: TriggerProps) {
+export function Trigger({ children, size = "md", leadingIcon, ...props }: TriggerProps) {
   return (
-    <BaseSelect.Trigger {...strip(props)} className={triggerClasses}>
+    <BaseSelect.Trigger {...strip(props)} className={cx(triggerClasses, sizeClasses[size])}>
+      {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       {children}
-      <BaseSelect.Icon className="flex shrink-0 text-ink-muted">
-        <CaretUpDownIcon aria-hidden weight="bold" className="size-4" />
+      <BaseSelect.Icon className="flex shrink-0 items-center">
+        <CaretDownIcon aria-hidden weight="bold" className="size-3" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -70,25 +94,37 @@ export type ContentProps = Part<BaseSelect.Popup.Props>;
 export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseSelect.Portal>
-      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={popupOffset} className="outline-none">
+      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={panelPopupOffset} className="outline-none">
         <BaseSelect.Popup {...strip(props)} className={popupClasses}>
-          <BaseSelect.List className="max-h-(--available-height) overflow-y-auto p-1 outline-none">{children}</BaseSelect.List>
+          <BaseSelect.List className="max-h-(--available-height) overflow-y-auto py-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
   );
 }
 
-export type ItemProps = Part<BaseSelect.Item.Props>;
+export type ItemProps = Part<BaseSelect.Item.Props> & {
+  /**
+   * An icon before the option's label, in a 16px slot. It's decorative, so screen readers skip it: the label still has
+   * to name the option.
+   * @default undefined
+   */
+  leadingIcon?: ReactNode;
+};
 
 /** One option. Its children are the label shown in the list. */
-export function Item({ children, ...props }: ItemProps) {
+export function Item({ children, leadingIcon, ...props }: ItemProps) {
   return (
     <BaseSelect.Item {...strip(props)} className={itemClasses}>
+      {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
-      <BaseSelect.ItemIndicator className="flex shrink-0">
-        <CheckIcon aria-hidden weight="bold" className="size-4" />
+      <BaseSelect.ItemIndicator className="flex shrink-0 items-center">
+        <CheckIcon aria-hidden weight="bold" className="size-3" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );
+}
+
+function LeadingIcon({ children }: { children: ReactNode }) {
+  return <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">{children}</span>;
 }

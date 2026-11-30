@@ -1,14 +1,14 @@
 "use client";
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import { CheckIcon } from "@phosphor-icons/react/ssr";
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const boxClasses =
-  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-surface outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:border-ink data-checked:bg-ink data-invalid:border-danger";
+  "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-surface outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:border-ink data-checked:bg-ink data-indeterminate:border-ink data-indeterminate:bg-ink data-invalid:border-danger";
 
-export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "indeterminate" | "parent"> & {
+export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props, "onBlur">, "children" | "parent"> & {
   /** The visible label. Clicking it toggles the checkbox. */
   label: ReactNode;
 };
@@ -19,21 +19,27 @@ export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "in
  * Use when:
  * - accepting terms or opting in to something as part of a form
  * - choosing any number of options from a short list: one Checkbox per option
+ * - a box that selects a whole list, when only some of it is selected: set indeterminate
  *
  * Don't use when:
  * - an on/off setting that takes effect immediately, with no Save button: use Switch
- * - choosing exactly one option from a list: use Select
+ * - choosing exactly one of a few options, all shown at once: use Radio
+ * - choosing exactly one option from a longer list: use Select
  * - running an action right away, such as Export: use Button
  *
  * @kind input
  */
-export function Checkbox({ label, ...props }: CheckboxProps) {
+export function Checkbox({ label, indeterminate, ...props }: CheckboxProps) {
   return (
     <label className="flex w-fit items-start gap-2 text-body text-ink has-data-disabled:opacity-50">
       <span className="flex h-5 shrink-0 items-center">
-        <BaseCheckbox.Root {...strip(props)} className={boxClasses}>
+        <BaseCheckbox.Root {...strip(props)} indeterminate={indeterminate} className={boxClasses}>
           <BaseCheckbox.Indicator className="flex">
-            <CheckIcon aria-hidden weight="bold" className="size-3" />
+            {indeterminate ? (
+              <MinusIcon aria-hidden weight="bold" className="size-3" />
+            ) : (
+              <CheckIcon aria-hidden weight="bold" className="size-3" />
+            )}
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
       </span>

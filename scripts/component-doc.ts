@@ -1,5 +1,12 @@
-export const layers = ["composite", "primitive"] as const;
+export const layers = ["composite", "primitive", "studio"] as const;
 export type Layer = (typeof layers)[number];
+
+/** The folder under src/ that holds a layer's components: composites/, primitives/, studio/. */
+export const layerDir = (layer: Layer) => (layer === "studio" ? "studio" : `${layer}s`);
+
+/** What an app imports a layer's components from, and the file that exports them. */
+export const layerEntry = (layer: Layer) =>
+  layer === "studio" ? { module: "@greptile/ui/studio", index: "src/studio/index.ts" } : { module: "@greptile/ui", index: "src/index.ts" };
 
 export type Kind = "action" | "overlay" | "input" | "feedback" | "layout";
 

@@ -23,7 +23,7 @@ export function Root(props: RootProps) {
   return <BaseAlertDialog.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BaseAlertDialog.Trigger.Props> & ButtonLook;
+export type TriggerProps = Part<BaseAlertDialog.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseAlertDialog.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
@@ -63,7 +63,7 @@ export function Footer({ children }: FooterProps) {
   return <div className="flex justify-end gap-2 pt-3">{children}</div>;
 }
 
-export type CloseProps = Part<BaseAlertDialog.Close.Props> & ButtonLook;
+export type CloseProps = Part<BaseAlertDialog.Close.Props, "onClick"> & ButtonLook;
 
 /** Closes the alert. Give the confirming one `variant="danger"` and an `onClick` that runs the action. */
 export function Close({ variant, size, ...props }: CloseProps) {

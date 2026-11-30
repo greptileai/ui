@@ -1,12 +1,32 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": ["./lint/shared.json"],
-  "ignorePatterns": ["node_modules", ".see", "app-kit", "lint/fixtures"],
+  "extends": [
+    "./lint/shared.json"
+  ],
+  "ignorePatterns": [
+    "node_modules",
+    ".see",
+    "app-kit",
+    "lint/fixtures"
+  ],
   "settings": {
     "better-tailwindcss": {
       "entryPoint": "lint/strict.css",
       "selectors": {
-        "extends": [{ "kind": "variable", "name": "^.*Classes$", "match": [{ "type": "strings" }, { "type": "objectValues" }] }]
+        "extends": [
+          {
+            "kind": "variable",
+            "name": "^.*Classes$",
+            "match": [
+              {
+                "type": "strings"
+              },
+              {
+                "type": "objectValues"
+              }
+            ]
+          }
+        ]
       }
     }
   },
@@ -29,10 +49,27 @@
     "no-restricted-imports": [
       "error",
       {
-        "paths": [{ "name": "react-dom", "importNames": ["createPortal"], "message": "Portals come from Base UI parts." }],
+        "paths": [
+          {
+            "name": "react-dom",
+            "importNames": [
+              "createPortal"
+            ],
+            "message": "Portals come from Base UI parts."
+          }
+        ],
         "patterns": [
           {
-            "group": ["radix-ui", "@radix-ui/*", "@headlessui/*", "react-aria", "react-aria-components", "@ark-ui/*", "@floating-ui/*", "@reach/*"],
+            "group": [
+              "radix-ui",
+              "@radix-ui/*",
+              "@headlessui/*",
+              "react-aria",
+              "react-aria-components",
+              "@ark-ui/*",
+              "@floating-ui/*",
+              "@reach/*"
+            ],
             "message": "Behavior comes from Base UI. Don't add another headless library."
           },
           {
@@ -45,15 +82,34 @@
   },
   "overrides": [
     {
-      "files": ["src/primitives/**"],
+      "files": [
+        "src/primitives/**"
+      ],
       "rules": {
         "no-restricted-imports": [
           "error",
           {
-            "paths": [{ "name": "react-dom", "importNames": ["createPortal"], "message": "Portals come from Base UI parts." }],
+            "paths": [
+              {
+                "name": "react-dom",
+                "importNames": [
+                  "createPortal"
+                ],
+                "message": "Portals come from Base UI parts."
+              }
+            ],
             "patterns": [
               {
-                "group": ["radix-ui", "@radix-ui/*", "@headlessui/*", "react-aria", "react-aria-components", "@ark-ui/*", "@floating-ui/*", "@reach/*"],
+                "group": [
+                  "radix-ui",
+                  "@radix-ui/*",
+                  "@headlessui/*",
+                  "react-aria",
+                  "react-aria-components",
+                  "@ark-ui/*",
+                  "@floating-ui/*",
+                  "@reach/*"
+                ],
                 "message": "Behavior comes from Base UI. Don't add another headless library."
               },
               {
@@ -63,6 +119,10 @@
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
                 "message": "Styling is Tailwind token classes in the component (see src/theme.css). Don't add CSS modules or preprocessor stylesheets."
+              },
+              {
+                "regex": "(?:^|/)studio(?:/|$)",
+                "message": "The library proper never imports the Studio area: Studio builds on it, not the other way round. Move what both need into a primitive or composite."
               }
             ]
           }
@@ -70,13 +130,25 @@
       }
     },
     {
-      "files": ["src/primitives/alert/**"],
+      "files": [
+        "src/primitives/alert/**"
+      ],
       "rules": {
-        "greptile-ui/no-widget-roles": ["error", { "allow": ["alert", "status"] }]
+        "greptile-ui/no-widget-roles": [
+          "error",
+          {
+            "allow": [
+              "alert",
+              "status"
+            ]
+          }
+        ]
       }
     },
     {
-      "files": ["src/composites/**"],
+      "files": [
+        "src/composites/**"
+      ],
       "rules": {
         "better-tailwindcss/no-restricted-classes": [
           "error",
@@ -104,15 +176,86 @@
         "no-restricted-imports": [
           "error",
           {
-            "paths": [{ "name": "react-dom", "importNames": ["createPortal"], "message": "Portals come from overlay primitives." }],
+            "paths": [
+              {
+                "name": "react-dom",
+                "importNames": [
+                  "createPortal"
+                ],
+                "message": "Portals come from overlay primitives."
+              }
+            ],
             "patterns": [
               {
-                "group": ["radix-ui", "@radix-ui/*", "@headlessui/*", "react-aria", "react-aria-components", "@ark-ui/*", "@floating-ui/*", "@reach/*"],
+                "group": [
+                  "radix-ui",
+                  "@radix-ui/*",
+                  "@headlessui/*",
+                  "react-aria",
+                  "react-aria-components",
+                  "@ark-ui/*",
+                  "@floating-ui/*",
+                  "@reach/*"
+                ],
                 "message": "Behavior comes from Base UI. Don't add another headless library."
               },
               {
-                "group": ["@base-ui/react", "@base-ui/react/*"],
+                "group": [
+                  "@base-ui/react",
+                  "@base-ui/react/*"
+                ],
                 "message": "Composites are built from primitives only. Use a primitive from src/primitives/, or add one there if it's missing."
+              },
+              {
+                "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
+                "message": "Styling is Tailwind token classes in the component (see src/theme.css). Don't add CSS modules or preprocessor stylesheets."
+              },
+              {
+                "regex": "(?:^|/)studio(?:/|$)",
+                "message": "The library proper never imports the Studio area: Studio builds on it, not the other way round. Move what both need into a primitive or composite."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/studio/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "react-dom",
+                "importNames": [
+                  "createPortal"
+                ],
+                "message": "Portals come from overlay primitives."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "radix-ui",
+                  "@radix-ui/*",
+                  "@headlessui/*",
+                  "react-aria",
+                  "react-aria-components",
+                  "@ark-ui/*",
+                  "@floating-ui/*",
+                  "@reach/*"
+                ],
+                "message": "Behavior comes from Base UI. Don't add another headless library."
+              },
+              {
+                "group": [
+                  "@base-ui/react",
+                  "@base-ui/react/*"
+                ],
+                "message": "Studio components build on the library's primitives and composites. Use one from src/primitives/ or src/composites/, or add it there if it's missing."
               },
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",

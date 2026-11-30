@@ -1,22 +1,16 @@
 "use client";
 
 import { Field as BaseField } from "@base-ui/react/field";
-import { Input as BaseInput } from "@base-ui/react/input";
-import { createContext, useContext } from "react";
-import { cx } from "../../cx";
+import { createContext, useContext, type ReactNode } from "react";
 import { strip, type Part } from "../../part";
-
-const controlClasses = {
-  base: "w-full rounded-lg border border-line bg-surface px-3 text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger",
-  textarea: "resize-y py-2 text-body",
-} as const;
-
-const sizeClasses = {
-  compact: "h-6 text-micro",
-  sm: "h-7 text-caption",
-  md: "h-8 text-body",
-  lg: "h-10 text-body",
-} as const;
+import {
+  BoxedInput,
+  BoxedTextarea,
+  type InputSize,
+  type TextareaControlProps,
+  type TextareaSize,
+  type TextInputProps,
+} from "./text-control";
 
 /**
  * Whether the app marked the field invalid with `Root`'s `invalid` prop.
@@ -24,7 +18,22 @@ const sizeClasses = {
  */
 const InvalidContext = createContext(false);
 
-export type RootProps = Part<BaseField.Root.Props>;
+const orientationClasses = {
+  vertical: "flex flex-col gap-2",
+  horizontal: "flex flex-wrap items-center gap-x-3 gap-y-2",
+} as const;
+
+/** Root's orientation, so Label can size itself: a horizontal field's label reads as the row's title. */
+const OrientationContext = createContext<keyof typeof orientationClasses>("vertical");
+
+export type RootProps = Part<BaseField.Root.Props> & {
+  /**
+   * `vertical` stacks the label, control, description and error. `horizontal` puts a Content (label, description and
+   * error) beside the control, as in a list of settings with switches.
+   * @default "vertical"
+   */
+  orientation?: keyof typeof orientationClasses;
+};
 
 /**
  * A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
@@ -32,7 +41,10 @@ export type RootProps = Part<BaseField.Root.Props>;
  * Use when:
  * - any value people type: a name, email address, URL, search term, or comment
  * - showing why a value was rejected, next to the control that holds it
- * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
+ * - giving a Select, Checkbox, Radio, or Switch a description or a validation error: put it inside Field.Root
+ * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
+ *   description and error in Field.Content, so the title labels the control
+ * - an icon, a button or text inside the text box: put an InputGroup inside Field.Root in place of the Input or Textarea
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
@@ -42,50 +54,66 @@ export type RootProps = Part<BaseField.Root.Props>;
  *
  * @kind input
  */
-export function Root({ invalid, ...props }: RootProps) {
+export function Root({ invalid, orientation = "vertical", ...props }: RootProps) {
   return (
     <InvalidContext.Provider value={invalid === true}>
-      <BaseField.Root {...strip(props)} invalid={invalid} className="flex flex-col gap-2" />
+      <OrientationContext.Provider value={orientation}>
+        <BaseField.Root {...strip(props)} invalid={invalid} className={orientationClasses[orientation]} />
+      </OrientationContext.Provider>
     </InvalidContext.Provider>
   );
 }
 
-export type LabelProps = Part<BaseField.Label.Props>;
+export type ContentProps = { children: ReactNode };
 
-export function Label(props: LabelProps) {
-  return <BaseField.Label {...strip(props)} className="text-caption font-medium text-ink data-disabled:opacity-50" />;
+/**
+ * In a horizontal field, the label, description and error, stacked beside the control. The error goes here, under the
+ * description, so it stays with the setting's title rather than wrapping around the control.
+ */
+export function Content({ children }: ContentProps) {
+  return <div className="flex min-w-0 grow basis-2/5 flex-col gap-1">{children}</div>;
 }
 
-export type InputProps = Omit<Part<BaseInput.Props>, "size"> & {
+export type LabelProps = Part<BaseField.Label.Props>;
+
+const labelClasses = {
+  vertical: "text-caption font-medium text-ink data-disabled:opacity-50",
+  horizontal: "break-words text-body text-ink data-disabled:opacity-50",
+} as const;
+
+export function Label(props: LabelProps) {
+  return <BaseField.Label {...strip(props)} className={labelClasses[useContext(OrientationContext)]} />;
+}
+
+export type InputProps = TextInputProps & {
   /**
    * The control's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a Button, use the Button's size.
    * @default "md"
    */
-  size?: keyof typeof sizeClasses;
+  size?: InputSize;
 };
 
 /** A single-line text control. */
 export function Input({ size = "md", ...props }: InputProps) {
-  return <BaseInput {...strip(props)} className={cx(controlClasses.base, sizeClasses[size])} />;
+  return <BoxedInput {...strip(props)} size={size} />;
 }
 
-export type TextareaProps = Part<BaseField.Control.Props> & {
+export type TextareaProps = Omit<TextareaControlProps, "rows"> & {
   /**
    * How many lines of text it shows before scrolling. People can drag it taller.
    * @default 3
    */
   rows?: number;
+  /**
+   * The text size and the smallest height: `sm` 28px, `md` 32px, `lg` 40px, so with `rows={1}` it lines up with the Input and Button of that size. There's no `compact`: 11px text and its padding need more than 24px.
+   * @default "md"
+   */
+  size?: TextareaSize;
 };
 
 /** A multi-line text control. */
-export function Textarea({ rows = 3, ...props }: TextareaProps) {
-  return (
-    <BaseField.Control
-      {...strip(props)}
-      render={<textarea rows={rows} />}
-      className={cx(controlClasses.base, controlClasses.textarea)}
-    />
-  );
+export function Textarea({ rows = 3, size = "md", ...props }: TextareaProps) {
+  return <BoxedTextarea {...strip(props)} rows={rows} size={size} />;
 }
 
 export type DescriptionProps = Part<BaseField.Description.Props>;
