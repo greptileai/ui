@@ -2,6 +2,7 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Toggle } from "@base-ui/react/toggle";
+import { CheckIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { strip, type Part } from "../../part";
 
 type Removal =
@@ -47,9 +48,7 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
         disabled={disabled}
         className="flex min-w-0 items-center gap-1 rounded-lg px-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       >
-        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="hidden size-3 shrink-0 in-data-pressed:block">
-          <path d="m3 8.5 3.5 3.5 6.5-8" />
-        </svg>
+        <CheckIcon aria-hidden weight="bold" className="hidden size-3 shrink-0 in-data-pressed:block" />
         {label}
       </Toggle>
       {onRemove && (
@@ -60,9 +59,7 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
           onClick={onRemove}
           className="flex w-7 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
         >
-          <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-3">
-            <path d="m4 4 8 8m0-8-8 8" />
-          </svg>
+          <XIcon aria-hidden weight="bold" className="size-3" />
         </BaseButton>
       )}
     </span>
