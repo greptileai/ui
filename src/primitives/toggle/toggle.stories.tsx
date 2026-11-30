@@ -1,20 +1,6 @@
+import { PushPinIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Toggle } from "./toggle";
-
-function Pin() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 fill-none stroke-current"
-      viewBox="0 0 16 16"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6 2.5h4M7 2.5v4L4.5 9h7L9 6.5v-4M8 9v4.5" />
-    </svg>
-  );
-}
 
 export const Variants: Story = {
   render: () => (
@@ -39,7 +25,7 @@ export const Sizes: Story = {
       </Toggle>
       <Toggle size="lg">Large</Toggle>
       <Toggle size="icon" aria-label="Pin">
-        <Pin />
+        <PushPinIcon aria-hidden weight="bold" className="size-4" />
       </Toggle>
     </div>
   ),
