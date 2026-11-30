@@ -1,0 +1,33 @@
+"use client";
+
+import { createContext, useContext, type ComponentPropsWithRef, type ComponentType, type ReactNode } from "react";
+
+/** What an app's link component receives: an anchor's props, with `href` required. Next.js's `Link` takes them as they are. */
+export type LinkComponentProps = ComponentPropsWithRef<"a"> & { href: string };
+
+/** An app's link component, such as Next.js's `Link`, or React Router's wrapped to take `href`. */
+export type LinkComponent = ComponentType<LinkComponentProps>;
+
+const LinkContext = createContext<LinkComponent | "a">("a");
+
+export type LinkProviderProps = {
+  /**
+   * The app's link component. Every library component that navigates renders its links with it, so the app's router
+   * handles the click instead of the browser reloading the page.
+   */
+  link: LinkComponent;
+  children: ReactNode;
+};
+
+/**
+ * Registers the app's link component once, near the root, so the library's links go through the app's router.
+ * Without it they're plain `<a>` elements and every click reloads the page.
+ */
+export function LinkProvider({ link, children }: LinkProviderProps) {
+  return <LinkContext.Provider value={link}>{children}</LinkContext.Provider>;
+}
+
+/** For the library's components: what to render a navigation link with, the app's link component or a plain `<a>`. */
+export function useLinkComponent(): LinkComponent | "a" {
+  return useContext(LinkContext);
+}

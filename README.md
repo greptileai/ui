@@ -71,6 +71,7 @@ Lint's Tailwind entry point, `lint/strict.css`, has only the tokens, so it flags
 - Add `transpilePackages: ["@greptile/ui"]` to `next.config.ts`; Turbopack won't compile the TypeScript source without it.
 - Use Tailwind through `@tailwindcss/postcss`, with the two imports in `app/globals.css`.
 - Server components can render any component, including parts such as `<Dialog.Root>`. Pass functions (`onClick`, `onConfirm`) only from client components.
+- Register `next/link` once with `<LinkProvider link={Link}>` in a client component near the root, so the library's links navigate without reloading the page.
 
 ## How it's organized
 
