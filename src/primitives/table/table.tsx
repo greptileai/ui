@@ -51,22 +51,14 @@ export function Root({ label, search, filters, actions, children }: RootProps) {
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-2 sm:px-4">
           {search && <div className="min-w-0 grow basis-1/2">{search}</div>}
           {filters && (
-            <div
-              role="group"
-              aria-label={`${label} filters`}
-              className="flex max-w-full min-w-0 flex-wrap items-center gap-1"
-            >
-              {filters}
-            </div>
+            <fieldset aria-label={`${label} filters`} className="max-w-full min-w-0">
+              <div className="flex flex-wrap items-center gap-1">{filters}</div>
+            </fieldset>
           )}
           {actions && (
-            <div
-              role="group"
-              aria-label={`${label} actions`}
-              className="ms-auto flex min-w-0 flex-wrap justify-end gap-1"
-            >
-              {actions}
-            </div>
+            <fieldset aria-label={`${label} actions`} className="ms-auto min-w-0">
+              <div className="flex flex-wrap justify-end gap-1">{actions}</div>
+            </fieldset>
           )}
         </div>
       )}
