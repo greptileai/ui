@@ -1,3 +1,4 @@
+import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/react/ssr";
 import type { ReactElement, ReactNode } from "react";
 import { cx } from "../../cx";
 import { Button } from "../button/button";
@@ -126,10 +127,13 @@ export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderPr
       {sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
           <span className="wrap-normal">{children}</span>
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" className="size-3 shrink-0">
-            {sort.direction !== "descending" && <path d="m4 7 4-4 4 4" />}
-            {sort.direction !== "ascending" && <path d="m4 9 4 4 4-4" />}
-          </svg>
+          {sort.direction === "ascending" ? (
+            <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          ) : sort.direction === "descending" ? (
+            <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          ) : (
+            <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          )}
         </Button>
       ) : (
         children

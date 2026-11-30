@@ -1,5 +1,6 @@
 "use client";
 
+import { DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { Badge, Button, Field, Menu, Table } from "@greptile/ui";
 
 type Member = { id: string; name: string; role: string; runs: number };
@@ -52,7 +53,7 @@ export function MembersTable({
             <Table.Cell align="end">
               <Menu.Root>
                 <Menu.Trigger variant="ghost" size="icon" aria-label={`Actions for ${member.name}`}>
-                  <MoreIcon />
+                  <DotsThreeIcon aria-hidden weight="bold" className="size-4" />
                 </Menu.Trigger>
                 <Menu.Content align="end">
                   <Menu.Item onClick={() => onChangeRole(member.id)}>Change role</Menu.Item>
@@ -81,15 +82,5 @@ export function MembersTable({
         )}
       </Table.Body>
     </Table.Root>
-  );
-}
-
-function MoreIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="size-4">
-      <circle cx="3.5" cy="8" r="1.25" />
-      <circle cx="8" cy="8" r="1.25" />
-      <circle cx="12.5" cy="8" r="1.25" />
-    </svg>
   );
 }

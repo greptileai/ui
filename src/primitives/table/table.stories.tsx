@@ -1,3 +1,4 @@
+import { DotsThreeIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
@@ -88,7 +89,7 @@ function MembersTable({
         interactive && (
           <Tooltip content="Export members">
             <Button type="button" variant="ghost" size="icon" aria-label="Export members">
-              <ExportIcon />
+              <DownloadSimpleIcon aria-hidden weight="bold" className="size-4" />
             </Button>
           </Tooltip>
         )
@@ -116,7 +117,7 @@ function MembersTable({
               <Table.Cell align="end">
                 <Menu.Root>
                   <Menu.Trigger variant="ghost" size="icon" aria-label={`Actions for ${member.name}`}>
-                    <MoreIcon />
+                    <DotsThreeIcon aria-hidden weight="bold" className="size-4" />
                   </Menu.Trigger>
                   <Menu.Content align="end">
                     <Menu.Item>Change role</Menu.Item>
@@ -161,24 +162,6 @@ function MembersTable({
         )}
       </Table.Body>
     </Table.Root>
-  );
-}
-
-function MoreIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="size-4">
-      <circle cx="3.5" cy="8" r="1.25" />
-      <circle cx="8" cy="8" r="1.25" />
-      <circle cx="12.5" cy="8" r="1.25" />
-    </svg>
-  );
-}
-
-function ExportIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10" />
-    </svg>
   );
 }
 
