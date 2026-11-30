@@ -5,7 +5,7 @@ import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
-import { popupOffset } from "../../constants";
+import { panelPopupOffset } from "../../constants";
 
 const triggerClasses =
   "flex w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-start text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger data-popup-open:bg-surface-muted";
@@ -93,7 +93,7 @@ export type ContentProps = Part<BaseSelect.Popup.Props>;
 export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseSelect.Portal>
-      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={popupOffset} className="outline-none">
+      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={panelPopupOffset} className="outline-none">
         <BaseSelect.Popup {...strip(props)} className={popupClasses}>
           <BaseSelect.List className="max-h-(--available-height) overflow-y-auto py-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>

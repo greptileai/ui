@@ -6,8 +6,8 @@
 /** How long the pointer rests on a trigger before a hover popup opens, such as a tooltip or a link preview, in ms. */
 export const hoverOpenDelay = 300;
 
-/** The gap between a trigger and a small popup (a menu, a select's list, a tooltip), in px: the theme's spacing-1. */
+/** The gap between a trigger and a small popup (a menu, a tooltip), in px: the theme's spacing-1. */
 export const popupOffset = 4;
 
-/** The gap between a trigger and a popover, which holds a panel of content, in px: the theme's spacing-2. */
+/** The gap between a trigger and a panel that opens under it (a popover, a select's list), in px: the theme's spacing-2. */
 export const panelPopupOffset = 8;
