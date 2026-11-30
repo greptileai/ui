@@ -91,7 +91,7 @@ export function Progress({ label, value, pendingLabel = "Starting…", descripti
                 data-empty={fill === 0 ? "" : undefined}
                 data-pending={percent === null && fill > 0 ? "" : undefined}
                 className={cx(
-                  "absolute inset-y-0 start-0 w-(--progress-fill) rounded-sm transition-all ease-standard duration-standard data-empty:opacity-0 motion-safe:data-pending:animate-pulse",
+                  "absolute inset-y-0 start-0 w-(--progress-fill) rounded-sm transition-all ease-standard duration-standard motion-reduce:transition-none data-empty:opacity-0 motion-safe:data-pending:animate-pulse",
                   percent === null && index === pendingAccent ? "bg-accent" : toneClasses[tone],
                 )}
                 style={{ "--progress-fill": `${fill}%` } as CSSProperties}

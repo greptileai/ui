@@ -83,7 +83,7 @@ export function Meter({ label, value, max = 100, description, tone = "success", 
               <span
                 data-empty={fill === 0 ? "" : undefined}
                 className={cx(
-                  "absolute inset-y-0 start-0 w-(--meter-fill) rounded-sm transition-all ease-standard duration-standard data-empty:opacity-0",
+                  "absolute inset-y-0 start-0 w-(--meter-fill) rounded-sm transition-all ease-standard duration-standard motion-reduce:transition-none data-empty:opacity-0",
                   toneClasses[tone],
                 )}
                 style={{ "--meter-fill": `${fill}%` } as CSSProperties}
