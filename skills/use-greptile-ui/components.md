@@ -24,6 +24,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Empty | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/empty/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
 | Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
+| FilterChip | primitive | A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off in place, and can remove it. Pressed, it shows a check and a filled background. | `src/primitives/filter-chip/` |
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
@@ -49,7 +50,10 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| AgentCard | studio | A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change: a title, a muted line of detail and status, and room for controls. | `src/studio/agent-card/` |
+| ApprovalCard | studio | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/studio/approval-card/` |
 | Composer | studio | A message input with a Send button, and room for attachments and the app's own controls, such as a mode picker. | `src/studio/composer/` |
 | ComposerSurface | studio | The surface, status line and transcript for composing a text or voice message. | `src/studio/composer-surface/` |
+| QuestionCard | studio | An agent's question to a person, inside the conversation: answered by pressing a choice or writing a reply, and then showing the answer the app recorded. | `src/studio/question-card/` |
 | StatusVisual | studio | A small picture of an agent's status, 64px wide, for a Toast's `data.visual`: pixels for an amount against a limit, steps for a run's stages, bars for recent values. Screen readers skip it, so the toast's title and description must say the same thing in words. | `src/studio/status-visual/` |
 | VoiceComposer | studio | A voice input with a live transcript, pixel waveform, and recording controls. | `src/studio/voice-composer/` |
