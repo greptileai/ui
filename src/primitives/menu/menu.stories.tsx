@@ -67,3 +67,20 @@ export const Groups: Story = {
     </Menu.Root>
   ),
 };
+
+export const Radio: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Sort</Menu.Trigger>
+      <Menu.Content>
+        <Menu.RadioGroup defaultValue="updated" aria-label="Sort by">
+          <Menu.RadioItem value="updated">Last updated</Menu.RadioItem>
+          <Menu.RadioItem value="created">Date created</Menu.RadioItem>
+          <Menu.RadioItem value="name">Name</Menu.RadioItem>
+        </Menu.RadioGroup>
+        <Menu.Separator />
+        <Menu.LinkItem href="#sorting">About sorting</Menu.LinkItem>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
