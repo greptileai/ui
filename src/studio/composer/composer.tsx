@@ -29,7 +29,8 @@ export type ComposerProps = {
    */
   controls?: ReactNode;
   /**
-   * What goes with the message, between the draft and the controls, such as a Badge for each attached file.
+   * What goes with the message, between the draft and the controls, such as an Attachment for each uploaded file or a
+   * ContextChip for each reference.
    * @default undefined
    */
   attachments?: ReactNode;
@@ -39,7 +40,8 @@ export type ComposerProps = {
    */
   sending?: boolean;
   /**
-   * Dims the composer and disables the text field, Send, and every control in `controls`.
+   * Dims the composer and disables the text field, Send, and every button in `controls`; put a Switch, Checkbox or
+   * Select in `controls` inside a Field.Root so it's disabled too.
    * @default false
    */
   disabled?: boolean;

@@ -33,6 +33,7 @@ export type TooltipProps = {
  * - anything besides plain text, such as a link, a button, or a heading: use Popover
  * - explaining a form field or showing its error: use Field
  * - a status that should always be visible, such as Draft or Paused: use Badge
+ * - previewing where a link in running text goes: use LinkPreview
  *
  * @kind overlay
  */

@@ -11,7 +11,24 @@ const needsClient = /from "@base-ui\/react|\buse[A-Z]\w*\(|\bcreateContext\(|\bo
 const declaresClient = /^"use client";/;
 const readsClassName = /\bclassName\b(?!\s*=)/;
 const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
-const unstrippedSpread = /\{\.\.\.(?!strip\()[^}]*\}/;
+const unstrippedSpread = /\{\.\.\.(?!strip\()([^}]*)\}/g;
+const renderCallback = /render=\{\s*\(\s*(\w+)/g;
+
+/** Where `{...arg}` spreads the first argument of the `render={(arg, …) => …}` callback around it, which Base UI merged. */
+function renderCallbackSpreads(code: string): Set<number> {
+  const at = new Set<number>();
+  for (const match of code.matchAll(renderCallback)) {
+    const open = match.index + "render=".length;
+    let end = open;
+    for (let depth = 0; end < code.length; end++) {
+      if (code[end] === "{") depth++;
+      else if (code[end] === "}" && --depth === 0) break;
+    }
+    const spread = `{...${match[1]}}`;
+    for (let index = code.indexOf(spread, open); index !== -1 && index < end; index = code.indexOf(spread, index + 1)) at.add(index);
+  }
+  return at;
+}
 const importsPrimitive = /from\s+"\.\.\/\.\.\/primitives\//;
 const exportedPart = /^export function (\w+)/gm;
 
@@ -29,18 +46,27 @@ for (const layer of layers) {
       if (!existsSync(at(suffix))) problems.push(`${path}: missing ${name}${suffix}`);
     }
 
-    if (existsSync(at(".tsx"))) {
-      const source = readFileSync(at(".tsx"), "utf8");
+    // Every module in the folder, not just <name>.tsx: a helper such as field/text-control.tsx renders parts too.
+    const modules = readdirSync(join(dir, name)).filter((file) => /\.tsx?$/.test(file) && !/\.(stories|example)\.tsx$/.test(file));
+    for (const file of modules) {
+      const source = readFileSync(join(dir, name, file), "utf8");
       if (needsClient.test(source) && !declaresClient.test(source)) {
-        problems.push(`${name}.tsx: uses Base UI, hooks, context or event handlers, so its first line must be "use client";`);
+        problems.push(`${file}: uses Base UI, hooks, context or event handlers, so its first line must be "use client";`);
       }
       const code = source.replace(/"className"/g, "").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
-      if (readsClassName.test(code)) problems.push(`${name}.tsx: reads a className prop; components set their own and accept none`);
-      if (classNameBeforeSpread.test(code)) problems.push(`${name}.tsx: spreads props after className, so a passed-in className would win`);
-      const bareSpread = layer === "primitive" ? unstrippedSpread.exec(code) : null;
+      // A component accepts props in its own module; a helper only gets them from library code, which may set classes.
+      if (file === `${name}.tsx` && readsClassName.test(code)) problems.push(`${file}: reads a className prop; components set their own and accept none`);
+      if (classNameBeforeSpread.test(code)) problems.push(`${file}: spreads props after className, so a passed-in className would win`);
+      // Inside a render callback, its first argument is what Base UI hands the element, already merged, so it's spread as it is.
+      const passed = renderCallbackSpreads(code);
+      const bareSpread = layer === "primitive" ? [...code.matchAll(unstrippedSpread)].find((spread) => !passed.has(spread.index)) : undefined;
       if (bareSpread) {
-        problems.push(`${name}.tsx: spreads ${bareSpread[0]} as it is; write {...strip(props)} so a className, style or render cast past the types never reaches Base UI`);
+        problems.push(`${file}: spreads ${bareSpread[0]} as it is; write {...strip(props)} so a className, style or render cast past the types never reaches Base UI`);
       }
+    }
+
+    if (existsSync(at(".tsx"))) {
+      const code = readFileSync(at(".tsx"), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
       for (const [, part] of code.matchAll(exportedPart)) {
         if (!new RegExp(`^export type ${part}Props\\b`, "m").test(code)) {
           problems.push(`${name}.tsx: exports ${part} without its props type; add \`export type ${part}Props = ...\` above it and use it in the signature`);

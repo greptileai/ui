@@ -2,8 +2,8 @@
 
 import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
-import { Button } from "../button/button";
-import * as Item from "../item/item";
+import { Button } from "../../primitives/button/button";
+import * as Item from "../../primitives/item/item";
 
 const statuses = {
   ready: "Attached",
@@ -40,6 +40,9 @@ export type AttachmentProps = {
  * Use when:
  * - showing a file in the conversation composer while it uploads or after it attaches
  * - letting the app retry a failed upload or remove a file
+ *
+ * Don't use when:
+ * - a file outside the conversation composer, such as in a project's files: use Item
  *
  * @kind layout
  */

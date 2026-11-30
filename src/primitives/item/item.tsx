@@ -41,13 +41,15 @@ export type RootProps = {
  * - a row in a list people scan or open: a notification, a recent run, a search result
  * - a section's title with its actions beside it, such as Recent runs with View all
  * - leading a row with an Avatar, an icon or a status, and following it with buttons or a Menu
- * - a card that stands on its own, such as an agent's request in a conversation or an uploaded file, with
- * `variant="card"`
+ * - a card that stands on its own, such as an agent's request in a conversation, with `variant="card"`
  *
  * Don't use when:
  * - a label and description for a control, such as a setting's switch: use Field
  * - a status word on its own, such as Draft or Overdue: use Badge
  * - a message that explains something, such as why a save failed: use Alert
+ * - a file in the conversation composer, with its upload state: use Attachment
+ * - a link in the app's sidebar navigation: use SidebarItem
+ * - comparing records that share the same fields, in aligned columns: use Table
  *
  * @kind layout
  */

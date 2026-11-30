@@ -8,6 +8,7 @@ import { useRef } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import * as Menu from "../menu/menu";
+import { Tooltip } from "../tooltip/tooltip";
 
 export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
 
@@ -76,7 +77,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 
   // The X is for pointers only: a tab list holds only tabs, so keyboard and screen reader users close the tab from its
-  // context menu instead. The menu leaves with the tab, so once the tab is gone it hands focus to the nearest enabled
+  // context menu instead, and the X's Tooltip names it for the pointer users who see it. The menu leaves with the tab, so once the tab is gone it hands focus to the nearest enabled
   // tab before it (or after it, for the first tab) through Base UI's finalFocus, rather than to the removed tab.
   function closeFromMenu() {
     const enabledTab = (chip: Element | null | undefined, step: "previousElementSibling" | "nextElementSibling") => {
@@ -94,18 +95,19 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
     <ContextMenu.Root disabled={disabled}>
       <div ref={chipRef} className={chipClasses}>
         <ContextMenu.Trigger render={tab} />
-        <BaseButton
-          type="button"
-          disabled={disabled}
-          aria-hidden
-          tabIndex={-1}
-          title={closeLabel}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={onClose}
-          className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
-        >
-          <XIcon aria-hidden weight="bold" className="size-3" />
-        </BaseButton>
+        <Tooltip content={closeLabel}>
+          <BaseButton
+            type="button"
+            disabled={disabled}
+            aria-hidden
+            tabIndex={-1}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={onClose}
+            className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
+          >
+            <XIcon aria-hidden weight="bold" className="size-3" />
+          </BaseButton>
+        </Tooltip>
       </div>
       <Menu.Content finalFocus={() => (chipRef.current?.isConnected ? true : neighborRef.current)}>
         <Menu.Item onClick={closeFromMenu}>{closeLabel}</Menu.Item>

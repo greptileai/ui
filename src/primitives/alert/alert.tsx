@@ -45,6 +45,8 @@ export type RootProps = {
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - an error about one form field's value: use Field
  * - a hint about one control, shown on hover or focus: use Tooltip
+ * - a view that's empty or couldn't load, such as a search with no results: use Empty
+ * - a message in a conversation with an assistant: use Message
  *
  * @kind feedback
  */

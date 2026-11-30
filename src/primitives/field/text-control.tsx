@@ -91,7 +91,8 @@ export type InputSize = keyof typeof inputSizeClasses;
 export type TextareaSize = keyof typeof textareaSizeClasses;
 
 export type TextInputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onKeyDown">, "size">;
-export type ComboboxInputProps = Omit<Part<BaseCombobox.Input.Props, "onChange" | "onBlur" | "onKeyDown">, "size">;
+/** A combobox reports typing through its Root's `onInputValueChange`, and Base UI owns its keys, so only `onBlur` passes. */
+export type ComboboxInputProps = Omit<Part<BaseCombobox.Input.Props, "onBlur">, "size">;
 export type TextareaControlProps = Omit<Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown">, "size"> & {
   rows: number;
 };

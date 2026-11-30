@@ -1,8 +1,8 @@
+export { Attachment, type AttachmentProps } from "./composites/attachment/attachment";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
 
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
-export { Attachment, type AttachmentProps } from "./primitives/attachment/attachment";
 export * as Avatar from "./primitives/avatar/avatar";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";

@@ -45,6 +45,8 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
  *   description and error in Field.Content, so the title labels the control
  * - an icon, a button or text inside the text box: put an InputGroup inside Field.Root in place of the Input or Textarea
+ * - picking one value from a list too long to scan, by typing to filter it: put a Combobox inside Field.Root in place of
+ *   the Input
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
