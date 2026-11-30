@@ -19,7 +19,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
-| Fieldset | primitive | A group of related controls under one Legend, stacked, that can be disabled together. `disabled` disables every button and native input inside it, and reaches each Field.Root, so a Switch, Checkbox or Select inside a Field.Root is disabled too. | `src/primitives/fieldset/` |
+| Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |

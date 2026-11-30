@@ -1,17 +1,17 @@
 import { Field, Fieldset } from "@greptile/ui";
 
-/** The billing fields, disabled together while the form saves. */
-export function BillingDetails({ saving }: { saving: boolean }) {
+/** Every field in the group is disabled while it saves. */
+export function BillingAddress({ saving }: { saving: boolean }) {
   return (
     <Fieldset.Root disabled={saving}>
-      <Fieldset.Legend>Billing details</Fieldset.Legend>
-      <Field.Root name="company">
-        <Field.Label>Company</Field.Label>
-        <Field.Input />
+      <Fieldset.Legend>Billing address</Fieldset.Legend>
+      <Field.Root name="street">
+        <Field.Label>Street</Field.Label>
+        <Field.Input autoComplete="street-address" />
       </Field.Root>
-      <Field.Root name="taxId">
-        <Field.Label>Tax ID</Field.Label>
-        <Field.Input />
+      <Field.Root name="city">
+        <Field.Label>City</Field.Label>
+        <Field.Input autoComplete="address-level2" />
       </Field.Root>
     </Fieldset.Root>
   );
