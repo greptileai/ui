@@ -6,8 +6,10 @@ function Example({ name }: { name: string }) {
     <AlertDialog.Root defaultOpen>
       <AlertDialog.Trigger variant="danger">Delete project</AlertDialog.Trigger>
       <AlertDialog.Content>
-        <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
-        <AlertDialog.Description>This deletes the project and its history. It can't be undone.</AlertDialog.Description>
+        <AlertDialog.Header>
+          <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
+          <AlertDialog.Description>This deletes the project and its history. It can't be undone.</AlertDialog.Description>
+        </AlertDialog.Header>
         <AlertDialog.Footer>
           <AlertDialog.Close>Cancel</AlertDialog.Close>
           <AlertDialog.Close variant="danger">Delete project</AlertDialog.Close>
