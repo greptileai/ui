@@ -2,12 +2,14 @@ export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dia
 
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
+export { Attachment, type AttachmentProps } from "./primitives/attachment/attachment";
 export * as Avatar from "./primitives/avatar/avatar";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Collapsible from "./primitives/collapsible/collapsible";
+export * as Combobox from "./primitives/combobox/combobox";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export { Empty, type EmptyProps } from "./primitives/empty/empty";

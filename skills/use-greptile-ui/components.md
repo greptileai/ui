@@ -13,12 +13,14 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
+| Attachment | primitive | An inline file attachment with an upload outcome and available actions. | `src/primitives/attachment/` |
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |
 | Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
+| Combobox | primitive | Picks one value from a list by typing to filter it: a text field with the matching options in a dropdown under it. | `src/primitives/combobox/` |
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Empty | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/empty/` |
@@ -50,7 +52,15 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| ActivityTimeline | studio | The steps of an agent's run, in order, inside a conversation: each step's mark, title, state and optional detail. Screen readers announce a step when its state changes. | `src/studio/activity-timeline/` |
+| AgentActivity | studio | A line in a conversation saying where an agent or one of its steps stands: a colored mark, the state in a word, and an optional title and line of detail. | `src/studio/agent-activity/` |
 | AgentCard | studio | A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change: a title, a muted line of detail and status, and room for controls. | `src/studio/agent-card/` |
+| AgentHandoff | studio | A record in the conversation of work an agent handed to another agent, or shares with agents working in parallel, and where that work stands. | `src/studio/agent-handoff/` |
 | ApprovalCard | studio | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/studio/approval-card/` |
+| ArtifactCard | studio | Something an agent made, such as code, an image, a preview or a document, shown in the conversation with a button that opens it. | `src/studio/artifact-card/` |
+| ContextChip | studio | Names a repository, file, branch, or issue attached to a conversation. | `src/studio/context-chip/` |
+| MentionPicker | studio | A keyboard-accessible picker for attaching a person, agent, or file mention. | `src/studio/mention-picker/` |
 | QuestionCard | studio | An agent's question to a person, inside the conversation: answered by pressing a choice or writing a reply, and then showing the answer the app recorded. | `src/studio/question-card/` |
+| RunMetrics | studio | A run's figures inside a conversation, such as elapsed time, files changed and estimated cost, under a status line that reads Live while the run goes on and Complete after it ends. | `src/studio/run-metrics/` |
 | StatusVisual | studio | A small picture of an agent's status, 64px wide, for a Toast's `data.visual`: pixels for an amount against a limit, steps for a run's stages, bars for recent values. Screen readers skip it, so the toast's title and description must say the same thing in words. | `src/studio/status-visual/` |
+| ToolCall | studio | A record of a tool an agent ran, inside the conversation: what it did, where it stands, and its details behind a button. | `src/studio/tool-call/` |
