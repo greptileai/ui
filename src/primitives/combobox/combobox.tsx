@@ -4,9 +4,7 @@ import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { strip, type Part } from "../../part";
 import { panelPopupOffset } from "../../constants";
-
-const inputClasses =
-  "h-8 w-full rounded-md border border-line bg-surface px-3 text-body text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger";
+import { BoxedComboboxInput, type ComboboxInputProps, type InputSize } from "../field/text-control";
 
 const popupClasses =
   "max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
@@ -34,11 +32,17 @@ export function Root<Value>(props: RootProps<Value>) {
   return <BaseCombobox.Root {...strip(props)} />;
 }
 
-export type InputProps = Part<BaseCombobox.Input.Props, "onChange" | "onBlur" | "onKeyDown">;
+export type InputProps = ComboboxInputProps & {
+  /**
+   * The field's height, the same as Field.Input's: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px.
+   * @default "md"
+   */
+  size?: InputSize;
+};
 
 /** The text field people type in to filter the list. Label it with `Field.Label` inside a `Field.Root`, or with `aria-label`. */
-export function Input(props: InputProps) {
-  return <BaseCombobox.Input {...strip(props)} className={inputClasses} />;
+export function Input({ size = "md", ...props }: InputProps) {
+  return <BoxedComboboxInput {...strip(props)} size={size} />;
 }
 
 export type ContentProps = Part<BaseCombobox.Popup.Props>;
