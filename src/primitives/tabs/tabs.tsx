@@ -3,6 +3,7 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { useRef } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import * as Menu from "../menu/menu";
@@ -55,6 +56,8 @@ export type TabProps = Part<BaseTabs.Tab.Props> &
 
 /** One tab. Each sits on a light chip; the selected one is filled and lifted, with a darker label. */
 export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
+  const chipRef = useRef<HTMLDivElement>(null);
+  const neighborRef = useRef<HTMLElement>(null);
   const tab = (
     <BaseTabs.Tab
       {...strip(props)}
@@ -71,10 +74,17 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 
   // The X is for pointers only: a tab list holds only tabs, so keyboard and screen reader users close the tab from its
-  // context menu instead.
+  // context menu instead. The menu leaves with the tab, so once the tab is gone it hands focus to the tab before it (or
+  // after it, for the first tab) through Base UI's finalFocus, rather than to the removed tab.
+  function closeFromMenu() {
+    const chip = chipRef.current;
+    neighborRef.current = (chip?.previousElementSibling ?? chip?.nextElementSibling)?.querySelector<HTMLElement>('[role="tab"]') ?? null;
+    onClose?.();
+  }
+
   return (
     <ContextMenu.Root disabled={disabled}>
-      <div className={chipClasses}>
+      <div ref={chipRef} className={chipClasses}>
         <ContextMenu.Trigger render={tab} />
         <BaseButton
           type="button"
@@ -91,8 +101,8 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
           </svg>
         </BaseButton>
       </div>
-      <Menu.Content>
-        <Menu.Item onClick={onClose}>{closeLabel}</Menu.Item>
+      <Menu.Content finalFocus={() => (chipRef.current?.isConnected ? true : neighborRef.current)}>
+        <Menu.Item onClick={closeFromMenu}>{closeLabel}</Menu.Item>
       </Menu.Content>
     </ContextMenu.Root>
   );
