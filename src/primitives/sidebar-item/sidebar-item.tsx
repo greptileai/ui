@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "../../link";
+import { Badge } from "../badge/badge";
 
 export type SidebarItemProps = {
   /**
@@ -79,10 +80,10 @@ export function SidebarItem({ href, label, icon, current = false, unreadCount = 
         </span>
         {unreadCount > 0 && (
           <span className="flex h-5 shrink-0 items-center">
-            <span className="rounded-sm bg-info-subtle px-1 text-micro text-info">
+            <Badge tone="info" size="sm">
               {unreadCount}
               <span className="sr-only"> unread</span>
-            </span>
+            </Badge>
           </span>
         )}
       </Link>
