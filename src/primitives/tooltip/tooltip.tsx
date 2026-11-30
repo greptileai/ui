@@ -42,7 +42,7 @@ export function Tooltip({ content, children, side = "top", defaultOpen }: Toolti
       <BaseTooltip.Trigger render={children} delay={hoverOpenDelay} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner side={side} sideOffset={popupOffset}>
-          <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-caption text-ink shadow-raised transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
+          <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-lg bg-ink px-2 py-1 text-micro text-surface shadow-overlay transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
             {content}
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>
