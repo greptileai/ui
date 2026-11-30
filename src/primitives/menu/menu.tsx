@@ -5,6 +5,9 @@ import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
+const itemClasses =
+  "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+
 const toneClasses = {
   default: "text-ink",
   danger: "text-danger",
@@ -18,6 +21,8 @@ export type RootProps = BaseMenu.Root.Props;
  * Use when:
  * - several actions on one item that don't each need a visible button, such as a row's overflow menu
  * - related commands grouped behind one button, such as Export as CSV and Export as PDF
+ * - picking one option that applies right away, such as Sort by or the current workspace: a RadioGroup of RadioItems
+ * - links to other pages that don't fit on the surface: LinkItem
  *
  * Don't use when:
  * - choosing a value that stays selected and shows in the field, such as a status or an owner: use Select
@@ -80,11 +85,41 @@ export function Item({ tone = "default", ...props }: ItemProps) {
   return (
     <BaseMenu.Item
       {...strip(props)}
-      className={cx(
-        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted",
-        toneClasses[tone],
-      )}
+      className={cx(itemClasses, toneClasses[tone])}
     />
+  );
+}
+
+export type LinkItemProps = Part<BaseMenu.LinkItem.Props>;
+
+/** One link to another page. It renders an `<a href>`; pass `closeOnClick` when the page stays open, such as a new tab. */
+export function LinkItem(props: LinkItemProps) {
+  return <BaseMenu.LinkItem {...strip(props)} className={cx(itemClasses, "wrap-break-word text-ink no-underline")} />;
+}
+
+export type RadioGroupProps = Part<BaseMenu.RadioGroup.Props>;
+
+/** Holds RadioItems, one of which is checked: `value` and `onValueChange`, or `defaultValue`. */
+export function RadioGroup(props: RadioGroupProps) {
+  return <BaseMenu.RadioGroup {...strip(props)} className="flex flex-col" />;
+}
+
+export type RadioItemProps = Part<BaseMenu.RadioItem.Props>;
+
+/**
+ * One option in a RadioGroup. The checked one shows a check at the end. It keeps the menu open unless `closeOnClick` is
+ * set, which suits a choice that applies right away, such as switching workspace.
+ */
+export function RadioItem({ children, ...props }: RadioItemProps) {
+  return (
+    <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
+      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <BaseMenu.RadioItemIndicator className="flex shrink-0">
+        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
+          <path d="m3 8.5 3.5 3.5 6.5-8" />
+        </svg>
+      </BaseMenu.RadioItemIndicator>
+    </BaseMenu.RadioItem>
   );
 }
 
