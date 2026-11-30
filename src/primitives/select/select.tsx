@@ -2,6 +2,7 @@
 
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { strip, type Part } from "../../part";
+import { popupOffset } from "../../constants";
 
 const triggerClasses =
   "flex h-8 w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-left text-body text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger data-popup-open:bg-surface-muted";
@@ -68,7 +69,7 @@ export type ContentProps = Part<BaseSelect.Popup.Props>;
 export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseSelect.Portal>
-      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={4} className="outline-none">
+      <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={popupOffset} className="outline-none">
         <BaseSelect.Popup {...strip(props)} className={popupClasses}>
           <BaseSelect.List className="max-h-(--available-height) overflow-y-auto p-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>

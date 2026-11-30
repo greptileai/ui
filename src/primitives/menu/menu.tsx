@@ -4,6 +4,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
+import { popupOffset } from "../../constants";
 
 const toneClasses = {
   default: "text-ink",
@@ -56,8 +57,7 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
 export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
-      {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
-      <BaseMenu.Positioner side={side} align={align} sideOffset={4}>
+      <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
         <BaseMenu.Popup
           {...strip(props)}
           className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"

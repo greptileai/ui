@@ -3,6 +3,7 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
+import { panelPopupOffset } from "../../constants";
 
 export type RootProps = BasePopover.Root.Props;
 
@@ -50,8 +51,7 @@ export type ContentProps = Part<BasePopover.Popup.Props> & {
 export function Content({ side = "bottom", align = "center", ...props }: ContentProps) {
   return (
     <BasePopover.Portal>
-      {/* Base UI takes sideOffset in pixels, so this repeats the space-2 token. */}
-      <BasePopover.Positioner side={side} align={align} sideOffset={8} className="max-w-(--available-width)">
+      <BasePopover.Positioner side={side} align={align} sideOffset={panelPopupOffset} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...strip(props)}
           className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-line bg-surface p-4 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
