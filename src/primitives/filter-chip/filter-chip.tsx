@@ -19,7 +19,7 @@ type Removal =
   | { onRemove?: undefined; removeLabel?: never };
 
 export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
-  /** The filter's name, such as "Assigned to me". Long names wrap. */
+  /** The filter's name, such as "Assigned to me". A long name stays on one line and ends in an ellipsis. */
   label: string;
 } & Removal;
 
@@ -42,7 +42,7 @@ export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
 export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }: FilterChipProps) {
   return (
     <span
-      className="inline-flex min-h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50"
+      className="inline-flex h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50"
     >
       <Toggle
         {...strip(props)}
@@ -50,7 +50,7 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
         className="flex min-w-0 items-center gap-1 rounded-lg px-2 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       >
         <CheckIcon aria-hidden weight="bold" className="hidden size-3 shrink-0 in-data-pressed:block" />
-        {label}
+        <span className="truncate">{label}</span>
       </Toggle>
       {onRemove && (
         <BaseButton
