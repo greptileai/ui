@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Menu from "./menu";
 
@@ -67,3 +68,23 @@ export const Groups: Story = {
     </Menu.Root>
   ),
 };
+
+function SortMenu() {
+  const [sort, setSort] = useState("updated");
+  return (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Sort</Menu.Trigger>
+      <Menu.Content>
+        <Menu.RadioGroup value={sort} onValueChange={setSort} aria-label="Sort by">
+          <Menu.RadioItem value="updated">Last updated</Menu.RadioItem>
+          <Menu.RadioItem value="created">Date created</Menu.RadioItem>
+          <Menu.RadioItem value="name">Name</Menu.RadioItem>
+        </Menu.RadioGroup>
+        <Menu.Separator />
+        <Menu.LinkItem href="#sorting">About sorting</Menu.LinkItem>
+      </Menu.Content>
+    </Menu.Root>
+  );
+}
+
+export const Radio: Story = { render: () => <SortMenu /> };

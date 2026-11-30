@@ -1,3 +1,4 @@
+import { CheckIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Alert from "./alert";
@@ -60,7 +61,7 @@ export const Tones: Story = {
 export const LongMessage: Story = {
   render: () => (
     <div className="max-w-sm">
-      <Alert.Root tone="warning">
+      <Alert.Root tone="warning" icon={<InfoIcon aria-hidden className="size-4" />}>
         <Alert.Title>Some tasks in Quarterly planning for the platform infrastructure migration couldn't be imported</Alert.Title>
         <Alert.Description>
           {"Twelve rows had a due date before the project's start date, and three rows named an assignee who isn't a member of this workspace. ".repeat(3)}
@@ -70,6 +71,31 @@ export const LongMessage: Story = {
           <Button variant="ghost">Dismiss</Button>
         </Alert.Actions>
       </Alert.Root>
+    </div>
+  ),
+};
+
+const banners: Record<Tone, string> = {
+  neutral: "You're viewing a shared copy.",
+  info: "Your changes are saved.",
+  success: "Pull request created.",
+  warning: "Connection expires soon.",
+  danger: "Could not save. Try again.",
+};
+
+/** One-line banners with an icon, as in Studio. */
+export const Icons: Story = {
+  render: () => (
+    <div className="flex max-w-sm flex-col gap-2">
+      {(Object.keys(banners) as Tone[]).map((tone) => (
+        <Alert.Root
+          key={tone}
+          tone={tone}
+          icon={tone === "success" ? <CheckIcon aria-hidden className="size-4" /> : <InfoIcon aria-hidden className="size-4" />}
+        >
+          <Alert.Description>{banners[tone]}</Alert.Description>
+        </Alert.Root>
+      ))}
     </div>
   ),
 };
