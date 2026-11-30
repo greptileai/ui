@@ -1,12 +1,13 @@
 "use client";
 
 /*
- * The text controls Field and InputGroup render, kept in one place so that an InputGroup holding only an Input or a
- * Textarea looks exactly like Field.Input or Field.Textarea. Field draws the box on the control itself; InputGroup draws
+ * The text controls Field, InputGroup and Combobox render, kept in one place so that an InputGroup holding only an Input
+ * or a Textarea, and Combobox's Input, look exactly like Field.Input or Field.Textarea. Field draws the box on the control itself; InputGroup draws
  * the same box on its Root, around the control and its addons, and reads the control's state to show focus, invalid
  * and disabled.
  */
 
+import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
 import { createContext, useContext, type ReactNode } from "react";
@@ -37,7 +38,7 @@ const groupStateClasses = "has-data-invalid:border-danger has-data-control-disab
 const ringClasses =
   "pointer-events-none absolute -inset-px rounded-lg transition-colors ease-standard duration-standard peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-solid peer-focus-visible:outline-focus peer-data-invalid:peer-focus-visible:outline-danger";
 
-/** Field.Input's heights. InputGroup.Input has them too, so the browser centers its text the same way. */
+/** Field.Input's heights, which Combobox.Input shares. InputGroup.Input has them too, so the browser centers its text the same way. */
 const inputSizeClasses = {
   compact: "h-6 text-micro",
   sm: "h-7 text-caption",
@@ -90,6 +91,7 @@ export type InputSize = keyof typeof inputSizeClasses;
 export type TextareaSize = keyof typeof textareaSizeClasses;
 
 export type TextInputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onKeyDown">, "size">;
+export type ComboboxInputProps = Omit<Part<BaseCombobox.Input.Props, "onChange" | "onBlur" | "onKeyDown">, "size">;
 export type TextareaControlProps = Omit<Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown">, "size"> & {
   rows: number;
 };
@@ -99,6 +101,16 @@ const GroupSizeContext = createContext<InputSize>("md");
 /** Field.Input: a single-line control that draws its own box. */
 export function BoxedInput({ size, ...props }: TextInputProps & { size: InputSize }) {
   return <BaseInput {...strip(props)} className={cx("w-full", boxClasses, textClasses, controlStateClasses, inputSizeClasses[size])} />;
+}
+
+/** Combobox.Input: the same box as Field.Input, on the input that filters a Combobox's list. */
+export function BoxedComboboxInput({ size, ...props }: ComboboxInputProps & { size: InputSize }) {
+  return (
+    <BaseCombobox.Input
+      {...strip(props)}
+      className={cx("w-full", boxClasses, textClasses, controlStateClasses, inputSizeClasses[size])}
+    />
+  );
 }
 
 /** Field.Textarea: a multi-line control that draws its own box. */
