@@ -5,8 +5,9 @@
 Products built with Greptile UI are work tools people keep open for hours. The interface is quiet and dense: content first, chrome second.
 
 - Everyday surfaces and actions are neutral. Use semantic colors for status, with Warm Yellow for warnings. Use the Axolotl accent sparingly for expressive moments.
-- Borders and spacing separate things. Shadows are for things that float above the page (`shadow-overlay`: dialogs, drawers, popovers), plus a soft lift under filled controls (`shadow-surface-control`) and raised cards (`shadow-surface-raised`).
-- Fills are flat token colors. No gloss, glass or blur effects, decorative icons, or emoji in interface text. The one gradient is the soft fade of tinted controls (`surface-tinted`).
+- Borders and spacing separate things. Shadows show what sits above the page.
+- Every visual effect (a fill, gradient, glow, shadow or tint) comes from a theme token, never a raw value. Before adding one, look at what existing components use for the same job and reuse it. A new effect is a token in `src/theme.css` with a comment saying what it's for, added because a design calls for it, not to decorate.
+- No decorative icons, and no emoji in interface text.
 - Text is sentence case. Buttons name what they do ("Delete project", not "OK" or "Confirm").
 - Use Greptile Sans Medium for H1–H3 (`font-heading font-medium`), DM Sans for interface and body text, and Space Mono for code. Use the compact 12/18 style (`text-caption`) for dense controls and code.
 - One primary button per surface.

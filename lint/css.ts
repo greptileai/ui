@@ -65,7 +65,7 @@ function themeNames(): Set<string> {
 }
 
 const tokenNamespace =
-  /^--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|ease|transition-duration|default)(?:-|$)/;
+  /^--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|background-image|ease|transition-duration|default)(?:-|$)/;
 
 export function checkCss(dir: string): { findings: CssFinding[]; imports: string[] } {
   const ours = themeNames();
