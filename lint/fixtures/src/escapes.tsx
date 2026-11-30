@@ -83,7 +83,7 @@ export const Blue = () => <p className="text-blue-700" />; // expect: no-unknown
 export const Green = () => <p className="text-green-700" />; // expect: no-unknown-classes, no-restricted-classes(text-success)
 export const Yellow = () => <p className="bg-yellow-50" />; // expect: no-unknown-classes, no-restricted-classes(bg-warning-subtle)
 export const Shadow = () => <div className="shadow-md" />; // expect: no-unknown-classes, no-restricted-classes(shadow-overlay)
-export const Radius = () => <div className="rounded-xl" />; // expect: no-unknown-classes, no-restricted-classes(rounded-lg)
+export const Radius = () => <div className="rounded-2xl" />; // expect: no-unknown-classes, no-restricted-classes(rounded-xl)
 export const Width = () => <div className="max-w-2xl" />; // expect: no-unknown-classes, no-restricted-classes(max-w-xl)
 export const HalfStep = () => <div className="px-2.5" />; // expect: no-unknown-classes, no-restricted-classes(px-3)
 

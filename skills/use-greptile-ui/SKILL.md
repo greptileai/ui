@@ -54,7 +54,7 @@ The theme replaces Tailwind's defaults. Translate what you'd usually write:
 | `shadow-xs`, `shadow-sm` | `shadow-raised` |
 | `shadow-md` and up | `shadow-overlay`, only for things that float |
 | `rounded`, `rounded-xs` | `rounded-sm` |
-| `rounded-xl` and up | `rounded-lg` |
+| `rounded-2xl` and up | `rounded-xl` |
 | `max-w-xs` | `max-w-3xs` or `max-w-sm` |
 | `max-w-lg` | `max-w-md` or `max-w-xl` |
 | `max-w-2xl` and wider | `max-w-xl`, or `max-w-page` for a page column |

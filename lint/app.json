@@ -93,8 +93,8 @@
             "message": "Tailwind's shadows aren't tokens. Use shadow-raised for shadow-xs or shadow-sm (things slightly above the page), and shadow-overlay for shadow-md and up (dialogs, drawers and popovers, which already have it). Most surfaces need a border-line border instead."
           },
           {
-            "pattern": "^(?:.*:)?rounded(?:-(?:[trblse]|tl|tr|br|bl|ss|se|ee|es))?(?:-(?:xs|xl|2xl|3xl|4xl))?$",
-            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons and inputs), rounded-lg (8px, dialogs and cards) for rounded-xl and up, and rounded-full."
+            "pattern": "^(?:.*:)?rounded(?:-(?:[trblse]|tl|tr|br|bl|ss|se|ee|es))?(?:-(?:xs|2xl|3xl|4xl))?$",
+            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons, selects and menus), rounded-lg (8px, text fields, alerts and popovers), rounded-xl (18px, cards and panels such as dialogs) for rounded-2xl and up, and rounded-full."
           },
           {
             "pattern": "^(?:.*:)?(?:max-w|min-w|w)-(?:2xs|xs|lg|[2-7]xl|prose|screen-(?:sm|md|lg|xl|2xl))$",
