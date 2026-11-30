@@ -53,6 +53,16 @@ export const TextareaSizes: Story = {
   ),
 };
 
+export const PlainTextarea: Story = {
+  render: () => (
+    <div className="w-3xs rounded-xl border border-line p-4">
+      <Field.Root name="message">
+        <Field.Textarea variant="plain" rows={2} aria-label="Message" placeholder="What would you like to build?" />
+      </Field.Root>
+    </div>
+  ),
+};
+
 export const Disabled: Story = {
   render: () => (
     <div className="flex w-3xs flex-col gap-4">

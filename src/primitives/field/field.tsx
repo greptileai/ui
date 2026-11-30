@@ -109,10 +109,22 @@ export type TextareaProps = Omit<TextareaControlProps, "rows"> & {
    * @default "md"
    */
   size?: TextareaSize;
+  /**
+   * `outlined` is a bordered box. `plain` has no border, background or padding, for a surface that draws the box
+   * itself, such as a message composer's panel around the message and its Send button.
+   * @default "outlined"
+   */
+  variant?: "outlined" | "plain";
 };
 
+const plainTextareaClasses =
+  "w-full resize-y rounded-sm text-body text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50";
+
 /** A multi-line text control. */
-export function Textarea({ rows = 3, size = "md", ...props }: TextareaProps) {
+export function Textarea({ rows = 3, size = "md", variant = "outlined", ...props }: TextareaProps) {
+  if (variant === "plain") {
+    return <BaseField.Control {...strip(props)} render={<textarea rows={rows} />} className={plainTextareaClasses} />;
+  }
   return <BoxedTextarea {...strip(props)} rows={rows} size={size} />;
 }
 

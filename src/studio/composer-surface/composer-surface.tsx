@@ -30,6 +30,7 @@ export type RootProps = {
  *
  * Don't use when:
  * - recording a voice message with the standard controls: use VoiceComposer
+ * - typing a chat or agent message with the standard Send button: use Composer
  *
  * @kind layout
  */
