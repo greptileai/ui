@@ -6,6 +6,7 @@ export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
+export * as Collapsible from "./primitives/collapsible/collapsible";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
