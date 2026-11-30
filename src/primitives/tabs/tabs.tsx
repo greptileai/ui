@@ -1,7 +1,13 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
+import { ContextMenu } from "@base-ui/react/context-menu";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { XIcon } from "@phosphor-icons/react/ssr";
+import { useRef } from "react";
+import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
+import * as Menu from "../menu/menu";
 
 export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
 
@@ -11,6 +17,7 @@ export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
  * Use when:
  * - splitting an item's details into sections people move between, such as Overview, Activity, and Settings
  * - a page with a few groups of content that don't need to be seen at the same time
+ * - files or documents someone opens and closes, such as an editor's open files: give each Tab `onClose` and `closeLabel`
  *
  * Don't use when:
  * - changing how the same content is shown, such as List or Board: use SegmentedControl
@@ -26,24 +33,84 @@ export function Root(props: RootProps) {
 
 export type ListProps = Part<BaseTabs.List.Props>;
 
-/** The row of tabs. It scrolls sideways when the tabs don't fit, and draws the active tab's underline. */
-export function List({ children, ...props }: ListProps) {
-  return (
-    <BaseTabs.List {...strip(props)} className="relative flex gap-4 overflow-x-auto border-b border-line">
-      {children}
-      <BaseTabs.Indicator className="absolute bottom-0 left-0 w-(--active-tab-width) translate-x-(--active-tab-left) border-b-2 border-ink transition-all ease-standard duration-standard" />
-    </BaseTabs.List>
-  );
+/** The row of tabs. It scrolls sideways when the tabs don't fit. */
+export function List(props: ListProps) {
+  return <BaseTabs.List {...strip(props)} className="flex items-center gap-2 overflow-x-auto p-1" />;
 }
 
-export type TabProps = Part<BaseTabs.Tab.Props>;
+export type TabProps = Part<BaseTabs.Tab.Props> &
+  (
+    | {
+        /**
+         * Makes the tab closable: it shows an X, and its context menu (right click, or the menu key) offers `closeLabel`.
+         * Remove the tab and its panel here, and select another tab if this one was selected.
+         * @default undefined
+         */
+        onClose: () => void;
+        /**
+         * Names the close action for the X's tooltip and the context menu, such as "Close task.test.ts".
+         * @default undefined
+         */
+        closeLabel: string;
+      }
+    | { onClose?: undefined; closeLabel?: undefined }
+  );
 
-export function Tab(props: TabProps) {
-  return (
+/** One tab. Each sits on a light chip; the selected one is filled and lifted. */
+export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
+  const chipRef = useRef<HTMLDivElement>(null);
+  const neighborRef = useRef<HTMLElement>(null);
+  const tab = (
     <BaseTabs.Tab
       {...strip(props)}
-      className="flex h-10 shrink-0 items-center rounded-sm px-1 text-body font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset data-active:text-ink data-disabled:opacity-50"
+      disabled={disabled}
+      className={cx(
+        "flex min-h-8 items-center pl-3 text-body whitespace-nowrap text-ink outline-none select-none",
+        onClose ? "pr-1" : "pr-3",
+      )}
     />
+  );
+  const chipClasses =
+    "flex shrink-0 items-stretch rounded-lg bg-surface-muted/50 transition ease-standard duration-standard has-data-active:bg-surface-muted has-data-active:shadow-surface-raised has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
+
+  if (!onClose) return <div className={chipClasses}>{tab}</div>;
+
+  // The X is for pointers only: a tab list holds only tabs, so keyboard and screen reader users close the tab from its
+  // context menu instead. The menu leaves with the tab, so once the tab is gone it hands focus to the nearest enabled
+  // tab before it (or after it, for the first tab) through Base UI's finalFocus, rather than to the removed tab.
+  function closeFromMenu() {
+    const enabledTab = (chip: Element | null | undefined, step: "previousElementSibling" | "nextElementSibling") => {
+      for (let sibling = chip?.[step]; sibling; sibling = sibling[step]) {
+        const tab = sibling.querySelector<HTMLElement>('[role="tab"]:not([data-disabled])');
+        if (tab) return tab;
+      }
+      return null;
+    };
+    neighborRef.current = enabledTab(chipRef.current, "previousElementSibling") ?? enabledTab(chipRef.current, "nextElementSibling");
+    onClose?.();
+  }
+
+  return (
+    <ContextMenu.Root disabled={disabled}>
+      <div ref={chipRef} className={chipClasses}>
+        <ContextMenu.Trigger render={tab} />
+        <BaseButton
+          type="button"
+          disabled={disabled}
+          aria-hidden
+          tabIndex={-1}
+          title={closeLabel}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={onClose}
+          className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
+        >
+          <XIcon aria-hidden weight="bold" className="size-3" />
+        </BaseButton>
+      </div>
+      <Menu.Content finalFocus={() => (chipRef.current?.isConnected ? true : neighborRef.current)}>
+        <Menu.Item onClick={closeFromMenu}>{closeLabel}</Menu.Item>
+      </Menu.Content>
+    </ContextMenu.Root>
   );
 }
 
