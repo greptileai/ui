@@ -16,7 +16,7 @@
     },
     {
       "id": "doc-comment-in-step",
-      "rule": "When a component's props or behavior change, its doc comment (purpose, \"Use when\", \"Don't use when\"), <name>.example.tsx and <name>.stories.tsx must change with it. Flag a new option with no story, an example that no longer matches the props, and a doc comment whose \"Don't use when\" no longer points to the right neighbor. When a new component takes over a case another component's comment mentions, that comment must be updated too. Comments should say what to use instead, never phrase a missing component as a ban.",
+      "rule": "When a component gains, removes or renames a prop or prop value, or changes what it's for, its doc comment (purpose, \"Use when\", \"Don't use when\"), <name>.example.tsx and <name>.stories.tsx must still be accurate. Flag a new option with no story, an example that no longer matches the props, and a doc comment whose \"Don't use when\" no longer points to the right neighbor. When a new component takes over a case another component's comment mentions, that comment must be updated too. Comments should say what to use instead, never phrase a missing component as a ban. A change to styling alone (colors, hover, spacing) needs no change to those files unless it makes something in them false.",
       "scope": ["src/primitives/**", "src/composites/**"],
       "severity": "medium"
     },
