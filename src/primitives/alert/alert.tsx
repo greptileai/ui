@@ -17,7 +17,7 @@ export type RootProps = {
   tone?: keyof typeof toneClasses;
   /**
    * An icon before the message, in a 16px slot level with its first line and in the tone's color, such as an info or
-   * check mark. It's decorative, so screen readers skip it.
+   * check mark. It marks the tone, which the message already states, so screen readers skip it.
    * @default undefined
    */
   icon?: ReactNode;
