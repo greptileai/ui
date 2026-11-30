@@ -1,11 +1,8 @@
 "use client";
 
-import { Button as BaseButton } from "@base-ui/react/button";
-import { useRef, type ReactNode } from "react";
-import { flushSync } from "react-dom";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
-
-const focusable = 'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
+import { Button } from "../button/button";
 
 const icons = {
   repository: <path d="M2.5 4.5A1.5 1.5 0 0 1 4 3h2.5L8 4.5h4A1.5 1.5 0 0 1 13.5 6v5.5A1.5 1.5 0 0 1 12 13H4a1.5 1.5 0 0 1-1.5-1.5z" />,
@@ -38,8 +35,8 @@ export type ContextChipProps = {
   label: string;
   /**
    * Shows a button that removes the reference, named "Remove" and the label. It appears when the pointer is over the
-   * chip or the button has keyboard focus, and always on touch screens. If focus was on it, focus moves to the nearest
-   * control after the chip, such as the next chip's remove button, or before it when there's none after.
+   * chip or the button has keyboard focus, and always on touch screens. Runs when it's pressed: remove the reference
+   * here. The button leaves with the chip, so move focus too, such as to the next chip or the composer.
    * @default undefined
    */
   onRemove?: () => void;
@@ -59,19 +56,8 @@ export type ContextChipProps = {
  * @kind layout
  */
 export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
-  const chipRef = useRef<HTMLSpanElement>(null);
-
-  function remove() {
-    const chip = chipRef.current;
-    if (!chip || !onRemove) return;
-    const next = chip.contains(document.activeElement) ? neighbor(chip) : undefined;
-    flushSync(onRemove);
-    if (!chip.isConnected) next?.focus();
-  }
-
   return (
     <span
-      ref={chipRef}
       className={cx(
         "group/chip inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface pl-2 text-caption text-ink shadow-surface-raised",
         onRemove ? endClasses.removable : endClasses.fixed,
@@ -82,27 +68,14 @@ export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
       </svg>
       <span className="min-w-0 wrap-anywhere">{label}</span>
       {onRemove && (
-        <BaseButton
-          type="button"
-          aria-label={`Remove ${label}`}
-          onClick={remove}
-          className="flex size-6 shrink-0 items-center justify-center rounded-md outline-none transition-opacity ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus pointer-fine:opacity-0 pointer-fine:group-hover/chip:opacity-100 pointer-fine:group-focus-within/chip:opacity-100"
-        >
-          <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-3">
-            <path d="m4 4 8 8m0-8-8 8" />
-          </svg>
-        </BaseButton>
+        <span className="flex shrink-0 transition-opacity ease-standard duration-standard pointer-fine:opacity-0 pointer-fine:group-hover/chip:opacity-100 pointer-fine:group-focus-within/chip:opacity-100">
+          <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${label}`} onClick={onRemove}>
+            <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-3">
+              <path d="m4 4 8 8m0-8-8 8" />
+            </svg>
+          </Button>
+        </span>
       )}
     </span>
   );
-}
-
-/** The nearest control after the chip among its siblings, or before it when there's none after. */
-function neighbor(chip: HTMLElement) {
-  for (const step of ["nextElementSibling", "previousElementSibling"] as const) {
-    for (let sibling = chip[step]; sibling; sibling = sibling[step]) {
-      const target = sibling.matches(focusable) ? sibling : sibling.querySelector(focusable);
-      if (target instanceof HTMLElement) return target;
-    }
-  }
 }
