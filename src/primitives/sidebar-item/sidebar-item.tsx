@@ -1,7 +1,5 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { useLinkComponent } from "../../link";
+import { Link } from "../../link";
 
 export type SidebarItemProps = {
   /**
@@ -59,7 +57,6 @@ export type SidebarItemProps = {
  * @kind layout
  */
 export function SidebarItem({ href, label, icon, current = false, unreadCount = 0, metadata, actions }: SidebarItemProps) {
-  const Link = useLinkComponent();
   return (
     <div
       data-current={current ? "" : undefined}
