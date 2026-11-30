@@ -8,6 +8,7 @@ export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
+export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
@@ -15,6 +16,7 @@ export * as Popover from "./primitives/popover/popover";
 export * as Select from "./primitives/select/select";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
+export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";
