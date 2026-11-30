@@ -243,9 +243,15 @@ function greptile() {
 /** Packages apps need for their own code, at the library's versions: Phosphor, so the app's icons match the components'. */
 const appDependencies = ["@phosphor-icons/react"];
 
-/** Adds the packages the app doesn't have yet, at the versions the library uses. `dev` for tooling the app doesn't ship. */
+/**
+ * Adds the packages the app doesn't have yet, at the versions the library uses. `dev` for tooling the app doesn't ship,
+ * which counts as present when it resolves from the app (a monorepo root may hold it). An app dependency counts only
+ * when the app's package.json declares it: @greptile/ui depends on Phosphor itself, so it's in node_modules either way.
+ */
 function install(names: string[], dev: boolean, field: string, already: string) {
-  const absent = missing(names, app);
+  const own = (parseJson(read("package.json") ?? "") ?? {}) as Record<string, Record<string, string> | undefined>;
+  const declared = { ...own.dependencies, ...own.devDependencies };
+  const absent = dev ? missing(names, app) : names.filter((name) => !(name in declared));
   if (!absent.length) return note("unchanged", field, already);
   const pkg = parseJson(readFileSync(join(library, "package.json"), "utf8"))!;
   const versions = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) } as Record<string, string>;
