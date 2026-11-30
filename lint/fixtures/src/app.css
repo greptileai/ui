@@ -10,6 +10,7 @@
   --text-display: 3rem; /* expect: app-token */
   --text-display--line-height: 1.1; /* expect: app-token */
   --spacing: 0.3rem; /* expect: app-token */
+  --background-image-hero: linear-gradient(90deg, #7c3aed, #db2777); /* expect: app-token */
 }
 
 /* A shadcn-style theme: the library's own names, so its components change. */
@@ -17,6 +18,7 @@
   --radius-md: calc(var(--radius) - 2px); /* expect: theme-clash */
   --color-primary: var(--primary); /* expect: theme-clash */
   --font-sans: var(--font-geist-sans); /* expect: theme-clash */
+  --background-image-glow: none; /* expect: theme-clash */
 }
 
 @theme {
