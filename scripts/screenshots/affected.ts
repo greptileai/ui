@@ -68,7 +68,7 @@ function hash(root: string, files: Iterable<string>): string {
   return hash.digest("hex");
 }
 
-const folderOf = (root: string, { name, layer }: Component) => join(root, "src", `${layer}s`, name);
+const folderOf = (root: string, { name, layer }: Component) => join(root, "src", layerDir(layer), name);
 
 /** A hash of everything the component's stories render with, by path and content. */
 function fingerprint(root: string, component: Component): string {

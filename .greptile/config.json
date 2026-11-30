@@ -4,7 +4,7 @@
   "rules": [
     {
       "id": "no-duplicate-components",
-      "rule": "When a PR adds a component folder under src/primitives/ or src/composites/, compare its purpose with the doc comment of every existing component in both layers (skills/use-greptile-ui/components.md lists them). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
+      "rule": "When a PR adds a component folder under src/primitives/, src/composites/ or src/studio/, compare its purpose with the doc comment of every existing component in all three layers (skills/use-greptile-ui/components.md lists them). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
       "scope": ["src/primitives/**", "src/composites/**", "src/studio/**", "src/index.ts"],
       "severity": "high"
     },

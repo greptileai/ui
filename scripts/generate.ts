@@ -16,7 +16,7 @@ for (const layer of layers) {
     const name = componentName(id);
     const doc = readDoc(readFileSync(file, "utf8"), name);
     if ("problem" in doc) {
-      console.error(`src/${layer}s/${id}/${id}.tsx: ${doc.problem}. Run \`bun run check\` for the format.`);
+      console.error(`src/${layerDir(layer)}/${id}/${id}.tsx: ${doc.problem}. Run \`bun run check\` for the format.`);
       process.exit(1);
     }
     found.push({ name, row: `| ${name} | ${layer} | ${doc.purpose} | \`src/${layerDir(layer)}/${id}/\` |` });
