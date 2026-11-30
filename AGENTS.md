@@ -18,6 +18,7 @@ Installing the library changes nothing on its own. The CSS apps import, `src/the
 - `lint/strict.css` is Tailwind's preflight and utilities without its default theme, then `src/theme.css`. Lint uses it, so a class that isn't a token fails though Tailwind's defaults still work at runtime.
 - Components inherit the theme's font from the page. A transition states its timing: `transition ease-standard duration-standard`.
 - Behavior (focus, keyboard, ARIA, portals, positioning, dismissal) comes from `@base-ui/react`, through primitives. Don't write it by hand or add another headless library.
+- A component that navigates renders its links with `useLinkComponent()` from `src/link.tsx`, never a bare `<a href>`, so the app's router handles the click. Apps register their link component once with `LinkProvider`.
 - A component is a folder, `src/primitives/<name>/` or `src/composites/<name>/`, with `<name>.tsx`, `<name>.example.tsx` and `<name>.stories.tsx`. The folder decides the layer.
 - The doc comment sits above the component's main export: the component itself, or `Root` for one with parts. It says what the component is for, then a "Use when:" list, an optional "Don't use when:" list whose items end in ": use <Component>", and `@kind`. `bun run check` enforces the format. Write it before the code.
 - The example is real code: a small component showing canonical usage that imports from `"@greptile/ui"` exactly as an app would (`tsconfig.json` maps it to `src/index.ts`). `tsc` checks it, and `bun run generate` copies it into the app skill.
