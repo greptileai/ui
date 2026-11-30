@@ -10,10 +10,10 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
-| Attachment | primitive | An inline file attachment with an upload outcome and available actions. | `src/primitives/attachment/` |
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |

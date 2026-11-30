@@ -2,8 +2,8 @@
 
 import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
-import { Button } from "../button/button";
-import * as Item from "../item/item";
+import { Button } from "../../primitives/button/button";
+import * as Item from "../../primitives/item/item";
 
 const statuses = {
   ready: "Attached",
