@@ -9,7 +9,7 @@ import { strip, type Part } from "../../part";
 
 const controlClasses = {
   base: "w-full rounded-lg border border-line bg-surface px-3 text-ink outline-none transition-colors ease-standard duration-standard placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger",
-  textarea: "resize-y py-2 text-body",
+  textarea: "resize-y",
 } as const;
 
 const sizeClasses = {
@@ -17,6 +17,13 @@ const sizeClasses = {
   sm: "h-7 text-caption",
   md: "h-8 text-body",
   lg: "h-10 text-body",
+} as const;
+
+/** Heights are minimums: `rows` sets the height, and the size keeps one row as tall as the Input of that size. */
+const textareaSizeClasses = {
+  sm: "min-h-7 py-1 text-caption",
+  md: "min-h-8 py-1 text-body",
+  lg: "min-h-10 py-2 text-body",
 } as const;
 
 /**
@@ -157,21 +164,26 @@ export function SearchInput({
   );
 }
 
-export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown"> & {
+export type TextareaProps = Omit<Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown">, "size"> & {
   /**
    * How many lines of text it shows before scrolling. People can drag it taller.
    * @default 3
    */
   rows?: number;
+  /**
+   * The text size and the smallest height: `sm` 28px, `md` 32px, `lg` 40px, so with `rows={1}` it lines up with the Input and Button of that size. There's no `compact`: 11px text and its padding need more than 24px.
+   * @default "md"
+   */
+  size?: keyof typeof textareaSizeClasses;
 };
 
 /** A multi-line text control. */
-export function Textarea({ rows = 3, ...props }: TextareaProps) {
+export function Textarea({ rows = 3, size = "md", ...props }: TextareaProps) {
   return (
     <BaseField.Control
       {...strip(props)}
       render={<textarea rows={rows} />}
-      className={cx(controlClasses.base, controlClasses.textarea)}
+      className={cx(controlClasses.base, controlClasses.textarea, textareaSizeClasses[size])}
     />
   );
 }
