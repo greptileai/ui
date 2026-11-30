@@ -66,7 +66,7 @@ export function Root({ tone = "info", icon, live = false, children }: RootProps)
 export type TitleProps = { children: ReactNode };
 
 export function Title({ children }: TitleProps) {
-  return <p className="font-semibold">{children}</p>;
+  return <p className="font-medium">{children}</p>;
 }
 
 export type DescriptionProps = { children: ReactNode };
