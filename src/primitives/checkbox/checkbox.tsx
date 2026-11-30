@@ -1,6 +1,7 @@
 "use client";
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
@@ -32,19 +33,11 @@ export function Checkbox({ label, ...props }: CheckboxProps) {
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...strip(props)} className={boxClasses}>
           <BaseCheckbox.Indicator className="flex">
-            <CheckIcon />
+            <CheckIcon aria-hidden weight="bold" className="size-3" />
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
       </span>
       {label}
     </label>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3">
-      <path d="m3 8.5 3.5 3.5 6.5-8" />
-    </svg>
   );
 }

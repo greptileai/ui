@@ -1,6 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
+import { CaretUpDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import { strip, type Part } from "../../part";
 import { popupOffset } from "../../constants";
 
@@ -50,7 +51,7 @@ export function Trigger({ children, ...props }: TriggerProps) {
     <BaseSelect.Trigger {...strip(props)} className={triggerClasses}>
       {children}
       <BaseSelect.Icon className="flex shrink-0 text-ink-muted">
-        <ChevronsIcon />
+        <CaretUpDownIcon aria-hidden weight="bold" className="size-4" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -86,24 +87,8 @@ export function Item({ children, ...props }: ItemProps) {
     <BaseSelect.Item {...strip(props)} className={itemClasses}>
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0">
-        <CheckIcon />
+        <CheckIcon aria-hidden weight="bold" className="size-4" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
-  );
-}
-
-function ChevronsIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="m3 8.5 3.5 3.5 6.5-8" />
-    </svg>
   );
 }
