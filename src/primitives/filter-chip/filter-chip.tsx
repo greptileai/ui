@@ -42,7 +42,7 @@ export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
 export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }: FilterChipProps) {
   return (
     <span
-      className="inline-flex h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50"
+      className="inline-flex h-7 max-w-full items-stretch rounded-lg border border-surface-border bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50"
     >
       <Toggle
         {...strip(props)}

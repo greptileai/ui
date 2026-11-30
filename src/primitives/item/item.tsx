@@ -6,7 +6,7 @@ import { Link } from "../../link";
 
 const variantClasses = {
   plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
-  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-card-border bg-surface p-3 text-ink shadow-surface-raised *:not-data-item-part:basis-full",
+  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-surface-border bg-surface p-3 text-ink shadow-surface-raised *:not-data-item-part:basis-full",
 } as const;
 
 type Variant = keyof typeof variantClasses;
