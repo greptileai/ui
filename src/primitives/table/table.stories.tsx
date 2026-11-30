@@ -76,10 +76,10 @@ function MembersTable({
       filters={
         interactive && (
           <>
-            <Toggle pressed={ownersOnly} onPressedChange={setOwnersOnly}>
+            <Toggle size="sm" pressed={ownersOnly} onPressedChange={setOwnersOnly}>
               Owners
             </Toggle>
-            <Toggle pressed={activeOnly} onPressedChange={setActiveOnly}>
+            <Toggle size="sm" pressed={activeOnly} onPressedChange={setActiveOnly}>
               High activity
             </Toggle>
           </>
