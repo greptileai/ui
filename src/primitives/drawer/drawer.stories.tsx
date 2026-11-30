@@ -6,8 +6,10 @@ function Example({ body, side = "right" }: { body: string; side?: "right" | "lef
     <Drawer.Root defaultOpen side={side}>
       <Drawer.Trigger>Show details</Drawer.Trigger>
       <Drawer.Content>
-        <Drawer.Title>Website redesign</Drawer.Title>
-        <Drawer.Description>Owned by Maya Chen</Drawer.Description>
+        <Drawer.Header>
+          <Drawer.Title>Website redesign</Drawer.Title>
+          <Drawer.Description>Owned by Maya Chen</Drawer.Description>
+        </Drawer.Header>
         <p className="text-body text-ink">{body}</p>
         <Drawer.Footer>
           <Drawer.Close>Close</Drawer.Close>
@@ -38,8 +40,10 @@ export const Small: Story = {
     <Drawer.Root defaultOpen>
       <Drawer.Trigger size="sm">Task details</Drawer.Trigger>
       <Drawer.Content size="sm">
-        <Drawer.Title>Task details</Drawer.Title>
-        <Drawer.Description>Keep related work together in one place.</Drawer.Description>
+        <Drawer.Header>
+          <Drawer.Title>Task details</Drawer.Title>
+          <Drawer.Description>Keep related work together in one place.</Drawer.Description>
+        </Drawer.Header>
         <dl className="grid gap-2 text-micro">
           <div className="flex justify-between gap-2">
             <dt className="text-ink-muted">Status</dt>

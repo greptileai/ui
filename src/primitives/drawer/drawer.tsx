@@ -90,6 +90,13 @@ export function Content({ size = "md", children, ...props }: ContentProps) {
   );
 }
 
+export type HeaderProps = { children: ReactNode };
+
+/** Holds the Title and the Description under it, 4px apart. Put it first in Content. */
+export function Header({ children }: HeaderProps) {
+  return <div className="flex flex-col gap-1">{children}</div>;
+}
+
 export type TitleProps = Part<BaseDrawer.Title.Props>;
 
 export function Title(props: TitleProps) {
@@ -98,9 +105,9 @@ export function Title(props: TitleProps) {
 
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
 
-/** A sentence or two under the Title. Put it right after the Title: it sits 4px below it, not the 12px between other parts. */
+/** A sentence or two under the Title. Put both in a Header. */
 export function Description(props: DescriptionProps) {
-  return <BaseDrawer.Description {...strip(props)} className="-mt-2 text-body text-ink-muted" />;
+  return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
