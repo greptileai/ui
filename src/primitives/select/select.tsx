@@ -35,6 +35,7 @@ export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
  * Don't use when:
  * - a list of actions to run, such as Duplicate, Move, Remove, rather than a value to keep: use Menu
  * - a value people type freely: use Field
+ * - choosing one of a few options that should all stay in view: use Radio
  * - a single yes/no choice: don't build a Yes/No select: use Checkbox
  * - an on/off setting that takes effect immediately: use Switch
  * - switching between views or panels of content on the same page: use Tabs
