@@ -187,13 +187,22 @@
     0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
     0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
 
-  /* Motion: ease-*, duration-*. One timing for every transition, the library's and the app's. */
+  /*
+   * Motion: ease-*, duration-*, animate-*. One timing for every transition, the library's and the app's. The animations
+   * loop, so they run only under motion-safe: (motion-safe:animate-spin).
+   */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
   --animate-spin: spin 1s linear infinite; /* Loading spinners */
   @keyframes spin {
     to {
       transform: rotate(1turn);
+    }
+  }
+  --animate-pulse: pulse 1s var(--ease-standard) infinite alternate; /* Ongoing work without a measured value, such as pending progress */
+  @keyframes pulse {
+    to {
+      opacity: 0.55;
     }
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
