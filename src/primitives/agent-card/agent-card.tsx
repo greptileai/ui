@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 
 export type AgentCardProps = {
   /** What the agent asks or reports, in a short line, such as "Publish these changes?" */
@@ -18,12 +18,6 @@ export type AgentCardProps = {
    * @default undefined
    */
   icon?: ReactNode;
-  /**
-   * The card's element. Code can focus the card, so it can hold focus when its controls go away, such as after an
-   * answer.
-   * @default undefined
-   */
-  ref?: Ref<HTMLElement>;
   /**
    * Controls under the title, such as buttons.
    * @default undefined
@@ -47,13 +41,9 @@ export type AgentCardProps = {
  *
  * @kind layout
  */
-export function AgentCard({ title, description, status, icon, ref, children }: AgentCardProps) {
+export function AgentCard({ title, description, status, icon, children }: AgentCardProps) {
   return (
-    <article
-      ref={ref}
-      tabIndex={-1}
-      className="grid w-full max-w-sm min-w-0 gap-3 rounded-lg border border-line bg-surface p-3 text-ink shadow-surface-raised outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
-    >
+    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-lg border border-line bg-surface p-3 text-ink shadow-surface-raised">
       <div className="flex items-center gap-2">
         {icon && <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-ink-muted">{icon}</span>}
         <div className="min-w-0 flex-1">

@@ -13,6 +13,7 @@ function Example({ title, description }: { title: string; description?: string }
       onReject={() => setState("rejected")}
     />
   ) : (
+    // The same element, so the pressed button stays mounted and keeps focus.
     <ApprovalCard state={state} title={title} description={description} />
   );
 }

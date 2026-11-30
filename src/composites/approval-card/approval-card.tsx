@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { AgentCard } from "../../primitives/agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 
@@ -16,7 +15,10 @@ export type ApprovalCardProps = {
   description?: string;
 } & (
   | {
-      /** `pending` shows Reject and Approve; `approved` and `rejected` show the decision the app recorded. */
+      /**
+       * `pending` shows Reject and Approve; `approved` and `rejected` show the decision the app recorded, with both
+       * buttons turned off. The buttons stay, so the one pressed keeps focus.
+       */
       state: "pending";
       /** Runs when the person presses Approve. */
       onApprove: () => void;
@@ -46,54 +48,21 @@ export type ApprovalCardProps = {
  * @kind layout
  */
 export function ApprovalCard(props: ApprovalCardProps) {
-  const { title, description, state } = props;
-  const card = useRef<HTMLElement>(null);
-  const decided = useRef(false);
-
-  // Once the app records the decision, the pressed button is gone; the card takes focus so it isn't dropped.
-  useEffect(() => {
-    if (state === "pending" || !decided.current) return;
-    decided.current = false;
-    if (document.activeElement === document.body) card.current?.focus();
-  }, [state]);
+  const { title, description } = props;
+  const pending = props.state === "pending";
+  // The buttons stay after a decision, turned off but focusable, so the pressed one keeps focus.
+  const off = pending ? props.busy : true;
 
   return (
-    <AgentCard
-      ref={card}
-      title={title}
-      description={description}
-      icon={<CheckIcon />}
-      status={state === "pending" ? undefined : statusLabels[state]}
-    >
-      {props.state === "pending" && (
-        <div className="flex flex-wrap justify-end gap-2">
-          <Button
-            type="button"
-            size="sm"
-            disabled={props.busy}
-            focusableWhenDisabled
-            onClick={() => {
-              decided.current = true;
-              props.onReject();
-            }}
-          >
-            Reject
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant="primary"
-            disabled={props.busy}
-            focusableWhenDisabled
-            onClick={() => {
-              decided.current = true;
-              props.onApprove();
-            }}
-          >
-            Approve
-          </Button>
-        </div>
-      )}
+    <AgentCard title={title} description={description} icon={<CheckIcon />} status={props.state === "pending" ? undefined : statusLabels[props.state]}>
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button type="button" size="sm" disabled={off} focusableWhenDisabled onClick={pending ? props.onReject : undefined}>
+          Reject
+        </Button>
+        <Button type="button" size="sm" variant="primary" disabled={off} focusableWhenDisabled onClick={pending ? props.onApprove : undefined}>
+          Approve
+        </Button>
+      </div>
     </AgentCard>
   );
 }
