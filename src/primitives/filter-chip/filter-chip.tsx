@@ -2,17 +2,13 @@
 
 import { Button as BaseButton } from "@base-ui/react/button";
 import { Toggle } from "@base-ui/react/toggle";
-import { useRef } from "react";
-import { flushSync } from "react-dom";
 import { strip, type Part } from "../../part";
-
-const focusable = 'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
 type Removal =
   | {
       /**
-       * Shows a remove button, and runs after the chip's exit transition: remove the filter here. If focus was in the
-       * chip, it moves to the control next to it, or the one before it when the chip was last.
+       * Shows a remove button, and runs when it's pressed: remove the filter here. The button leaves with the chip, so
+       * move focus too, such as to the next chip or the list it filters.
        * @default undefined
        */
       onRemove: () => void;
@@ -42,30 +38,9 @@ export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
  * @kind action
  */
 export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }: FilterChipProps) {
-  const chipRef = useRef<HTMLSpanElement>(null);
-
-  function remove() {
-    const chip = chipRef.current;
-    if (!chip || !onRemove || chip.hasAttribute("data-removing")) return;
-
-    chip.dataset.removing = "";
-    const finish = () => {
-      if (!chip.isConnected) return;
-      const next = chip.contains(document.activeElement) ? neighbor(chip) : undefined;
-      flushSync(onRemove);
-      if (chip.isConnected) delete chip.dataset.removing;
-      else if (next?.isConnected) next.focus();
-    };
-    // Reading the animations applies data-removing, so the exit transitions have started. Like Base UI's dialogs and
-    // menus, wait for every finite one to end, not for a named animation.
-    const exits = chip.getAnimations().filter((animation) => animation.effect?.getTiming().iterations !== Infinity);
-    void Promise.all(exits.map((animation) => animation.finished)).then(finish, finish);
-  }
-
   return (
     <span
-      ref={chipRef}
-      className="inline-flex min-h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50 data-removing:pointer-events-none data-removing:scale-95 data-removing:opacity-0"
+      className="inline-flex min-h-7 max-w-full items-stretch rounded-lg border border-line bg-surface text-micro text-ink shadow-surface-raised transition ease-standard duration-standard has-data-pressed:bg-surface-muted has-data-pressed:shadow-none has-data-disabled:opacity-50"
     >
       <Toggle
         {...strip(props)}
@@ -82,7 +57,7 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
           type="button"
           aria-label={removeLabel}
           disabled={disabled}
-          onClick={remove}
+          onClick={onRemove}
           className="flex w-7 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
         >
           <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" className="size-3">
@@ -92,12 +67,4 @@ export function FilterChip({ label, onRemove, removeLabel, disabled, ...props }:
       )}
     </span>
   );
-}
-
-/** The first control in the element after the chip, or before it when the chip is last. */
-function neighbor(chip: HTMLElement) {
-  for (const sibling of [chip.nextElementSibling, chip.previousElementSibling]) {
-    const target = sibling?.matches(focusable) ? sibling : sibling?.querySelector(focusable);
-    if (target instanceof HTMLElement) return target;
-  }
 }
