@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeIcon, FlaskIcon, RocketLaunchIcon } from "@phosphor-icons/react";
+import { CodeIcon, FlaskIcon, RocketLaunchIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Field from "../field/field";
