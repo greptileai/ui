@@ -26,7 +26,7 @@
           },
           {
             "pattern": "^(?:.*:)?(?:bg-(?:linear|radial|conic|gradient)|from|via|to|mask)(?:-[^:]*)?$",
-            "message": "Gradients and masks are decoration; DESIGN.md rules them out. Use a flat token color such as bg-surface-muted."
+            "message": "A gradient or mask built from utilities isn't a token. Effects come from the theme (node_modules/@greptile/ui/src/theme.css): a background-image token such as bg-glow, or a color such as bg-surface-muted. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
             "pattern": "^(?:.*:)?(?!(?:group|peer|@container)/)[^:]*[a-z]/[^:]*$",
@@ -54,7 +54,7 @@
           },
           {
             "pattern": "^(?:.*:)?-?(?:blur|backdrop|brightness|contrast|grayscale|hue-rotate|invert|saturate|sepia|drop-shadow|filter|mix-blend|bg-blend|text-shadow|inset-shadow)(?:-[^:]*)?$",
-            "message": "Blur, glass and filter effects are decoration; DESIGN.md rules them out. Use flat token colors, and the theme's shadow-* tokens for depth."
+            "message": "Blur, filter, blend and inset-shadow utilities aren't tokens. Effects come from the theme (node_modules/@greptile/ui/src/theme.css): token colors and background images (bg-*), and shadow-* tokens for depth. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
             "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
