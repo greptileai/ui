@@ -1,7 +1,9 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
+import { Link } from "../../link";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
@@ -90,11 +92,20 @@ export function Item({ tone = "default", ...props }: ItemProps) {
   );
 }
 
-export type LinkItemProps = Part<BaseMenu.LinkItem.Props>;
+export type LinkItemProps = Part<BaseMenu.LinkItem.Props> & {
+  /** Where the link goes. It renders with the app's link component, so the app's router handles the click. */
+  href: string;
+};
 
-/** One link to another page. It renders an `<a href>`; pass `closeOnClick` when the page stays open, such as a new tab. */
-export function LinkItem(props: LinkItemProps) {
-  return <BaseMenu.LinkItem {...strip(props)} className={cx(itemClasses, "wrap-break-word text-ink no-underline")} />;
+/** One link to another page. Pass `closeOnClick` when the page stays open, such as a new tab. */
+export function LinkItem({ href, ...props }: LinkItemProps) {
+  return (
+    <BaseMenu.LinkItem
+      {...strip(props)}
+      render={<Link href={href} />}
+      className={cx(itemClasses, "wrap-break-word text-ink no-underline")}
+    />
+  );
 }
 
 export type RadioGroupProps = Part<BaseMenu.RadioGroup.Props>;
@@ -115,9 +126,7 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
     <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
       <BaseMenu.RadioItemIndicator className="flex shrink-0">
-        <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-          <path d="m3 8.5 3.5 3.5 6.5-8" />
-        </svg>
+        <CheckIcon aria-hidden weight="bold" className="size-4" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
   );
