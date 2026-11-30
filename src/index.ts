@@ -16,6 +16,7 @@ export * as Fieldset from "./primitives/fieldset/fieldset";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
+export { Message, type MessageProps } from "./primitives/message/message";
 export { Meter, type MeterProps } from "./primitives/meter/meter";
 export * as Popover from "./primitives/popover/popover";
 export { Progress, type ProgressProps } from "./primitives/progress/progress";
