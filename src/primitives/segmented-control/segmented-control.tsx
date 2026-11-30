@@ -36,7 +36,7 @@ export function Item(props: ItemProps) {
   return (
     <BaseRadio.Root
       {...strip(props)}
-      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink-muted outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none hover:not-data-disabled:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:text-ink data-checked:bg-surface data-checked:shadow-surface-control data-disabled:opacity-50"
+      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-surface data-checked:shadow-surface-control data-disabled:opacity-50"
     />
   );
 }
