@@ -58,7 +58,6 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - a yes/no choice that's saved when the form is submitted, such as accepting terms: use Checkbox
  * - an on/off setting that takes effect as soon as it's flipped: use Switch
  * - an error about the whole form or page rather than one value, such as a failed save: use Alert
- * - writing a chat or agent message to send: use Composer
  *
  * @kind input
  */
@@ -114,7 +113,7 @@ export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" 
   rows?: number;
   /**
    * `outlined` is a bordered box. `plain` has no border, background or padding, for a surface that draws the box
-   * itself, such as ComposerSurface around a message and its Send button.
+   * itself, such as a message composer's panel around the message and its Send button.
    * @default "outlined"
    */
   variant?: "outlined" | "plain";

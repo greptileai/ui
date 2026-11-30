@@ -10,7 +10,6 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
-| Composer | composite | A message input with a Send button, and room for attachments and the app's own controls, such as a mode picker. | `src/composites/composer/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
@@ -36,5 +35,6 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| Composer | studio | A message input with a Send button, and room for attachments and the app's own controls, such as a mode picker. | `src/studio/composer/` |
 | ComposerSurface | studio | The surface, status line and transcript for composing a text or voice message. | `src/studio/composer-surface/` |
 | VoiceComposer | studio | A voice input with a live transcript, pixel waveform, and recording controls. | `src/studio/voice-composer/` |

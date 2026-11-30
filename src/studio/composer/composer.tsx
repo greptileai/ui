@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Button } from "../../primitives/button/button";
-import * as ComposerSurface from "../../primitives/composer-surface/composer-surface";
+import * as ComposerSurface from "../composer-surface/composer-surface";
 import * as Field from "../../primitives/field/field";
 
 export type ComposerProps = {
