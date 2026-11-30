@@ -110,7 +110,10 @@ export function LinkItem({ href, ...props }: LinkItemProps) {
 
 export type RadioGroupProps = Part<BaseMenu.RadioGroup.Props>;
 
-/** Holds RadioItems, one of which is checked: `value` and `onValueChange`, or `defaultValue`. */
+/**
+ * Holds RadioItems, one of which is checked. Control it with `value` and `onValueChange`: the menu's content unmounts
+ * when it closes, so a `defaultValue` would reset each time the menu opens.
+ */
 export function RadioGroup(props: RadioGroupProps) {
   return <BaseMenu.RadioGroup {...strip(props)} className="flex flex-col" />;
 }
