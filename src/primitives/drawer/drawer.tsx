@@ -98,8 +98,9 @@ export function Title(props: TitleProps) {
 
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
 
+/** A sentence or two under the Title. Put it right after the Title: it sits 4px below it, not the 12px between other parts. */
 export function Description(props: DescriptionProps) {
-  return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
+  return <BaseDrawer.Description {...strip(props)} className="-mt-2 text-body text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
