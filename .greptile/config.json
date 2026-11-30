@@ -4,20 +4,20 @@
   "rules": [
     {
       "id": "no-duplicate-components",
-      "rule": "When a PR adds a component folder under src/primitives/ or src/composites/, compare its purpose with the doc comment of every existing component in both layers (skills/use-greptile-ui/components.md lists them). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
-      "scope": ["src/primitives/**", "src/composites/**", "src/index.ts"],
+      "rule": "When a PR adds a component folder under src/primitives/, src/composites/ or src/studio/, compare its purpose with the doc comment of every existing component in all three layers (skills/use-greptile-ui/components.md lists them). If an existing component already covers the job (for example, a Sheet when Drawer exists, or a Modal when Dialog exists), ask for that component to be extended instead of adding a new one.",
+      "scope": ["src/primitives/**", "src/composites/**", "src/studio/**", "src/index.ts"],
       "severity": "high"
     },
     {
       "id": "api-growth",
       "rule": "When a PR adds a prop, variant, size, tone, or side to a component, flag it unless the PR description explains why the existing options don't cover the case. Flag boolean props that overlap an existing variant, props that combine badly, and options only one app needs.",
-      "scope": ["src/primitives/**", "src/composites/**"],
+      "scope": ["src/primitives/**", "src/composites/**", "src/studio/**"],
       "severity": "medium"
     },
     {
       "id": "doc-comment-in-step",
       "rule": "When a component gains, removes or renames a prop or prop value, or changes what it's for, its doc comment (purpose, \"Use when\", \"Don't use when\"), <name>.example.tsx and <name>.stories.tsx must still be accurate. Flag a new option with no story, an example that no longer matches the props, and a doc comment whose \"Don't use when\" no longer points to the right neighbor. When a new component takes over a case another component's comment mentions, that comment must be updated too. Comments should say what to use instead, never phrase a missing component as a ban. A change to styling alone (colors, hover, spacing) needs no change to those files unless it makes something in them false.",
-      "scope": ["src/primitives/**", "src/composites/**"],
+      "scope": ["src/primitives/**", "src/composites/**", "src/studio/**"],
       "severity": "medium"
     },
     {

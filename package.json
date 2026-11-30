@@ -8,6 +8,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./studio": "./src/studio/index.ts",
     "./theme.css": "./src/theme.css",
     "./lint/app.json": "./lint/app.json"
   },
