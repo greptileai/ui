@@ -2,6 +2,7 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
+import { CircleIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
@@ -40,19 +41,11 @@ export function Item({ label, ...props }: ItemProps) {
       <span className="flex h-5 shrink-0 items-center">
         <BaseRadio.Root {...strip(props)} className={controlClasses}>
           <BaseRadio.Indicator className="flex">
-            <Dot />
+            <CircleIcon aria-hidden weight="fill" className="size-2" />
           </BaseRadio.Indicator>
         </BaseRadio.Root>
       </span>
       {label}
     </label>
-  );
-}
-
-function Dot() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="size-2">
-      <circle cx="8" cy="8" r="8" />
-    </svg>
   );
 }
