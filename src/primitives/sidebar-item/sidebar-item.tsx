@@ -1,13 +1,19 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useLinkComponent } from "../../link";
 
 export type SidebarItemProps = {
-  /** Where the link goes. It renders a plain `<a href>`, so following it loads the page rather than a client-side route. */
+  /**
+   * Where the link goes. It renders with the app's link component, registered with `LinkProvider`, so the app's router
+   * handles the click.
+   */
   href: string;
   /** The destination's name. Long names wrap. */
   label: string;
   /**
-   * An icon before the label, in a 16px slot, such as an `<svg>` drawn in `currentColor`. It's decorative, so screen
-   * readers skip it.
+   * An icon before the label, in a 16px slot, such as a Phosphor icon at `size-4` and `weight="bold"`. It's decorative,
+   * so screen readers skip it.
    * @default undefined
    */
   icon?: ReactNode;
@@ -53,12 +59,13 @@ export type SidebarItemProps = {
  * @kind layout
  */
 export function SidebarItem({ href, label, icon, current = false, unreadCount = 0, metadata, actions }: SidebarItemProps) {
+  const Link = useLinkComponent();
   return (
     <div
       data-current={current ? "" : undefined}
       className="group/sidebar-item flex min-w-0 items-start rounded-lg transition-colors ease-standard duration-standard hover:bg-surface-muted focus-within:bg-surface-muted data-current:bg-surface-muted"
     >
-      <a
+      <Link
         href={href}
         aria-current={current ? "page" : undefined}
         className="flex min-h-8 min-w-0 flex-1 items-start gap-2 self-stretch rounded-lg px-3 py-2 text-body text-ink-muted no-underline outline-none transition-colors ease-standard duration-standard group-hover/sidebar-item:text-ink group-data-current/sidebar-item:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
@@ -82,7 +89,7 @@ export function SidebarItem({ href, label, icon, current = false, unreadCount = 
             </span>
           </span>
         )}
-      </a>
+      </Link>
       {actions == null || actions === false ? null : (
         <div className="shrink-0 pe-3 pt-2 opacity-0 transition-opacity ease-standard duration-standard group-hover/sidebar-item:opacity-100 group-focus-within/sidebar-item:opacity-100 pointer-coarse:opacity-100">
           <div className="flex h-5 items-center gap-1">{actions}</div>
