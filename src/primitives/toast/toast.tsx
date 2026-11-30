@@ -36,7 +36,9 @@ export type Data =
   | {
       /**
        * The message's color, which carries its meaning: `info` for work in progress, `success` for a finished action,
-       * `danger` for a failure.
+       * `danger` for a failure. Every tone is announced politely, `danger` included: leave `priority` at its default,
+       * because Base UI hides a high-priority toast from screen readers while its buttons stay focusable. A failure that
+       * must interrupt belongs in an Alert on the page instead.
        * @default "info"
        */
       tone?: keyof typeof toneClasses;
