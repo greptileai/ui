@@ -12,6 +12,7 @@ export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
+export { Pagination, type PaginationProps } from "./primitives/pagination/pagination";
 export * as Popover from "./primitives/popover/popover";
 export * as Radio from "./primitives/radio/radio";
 export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
