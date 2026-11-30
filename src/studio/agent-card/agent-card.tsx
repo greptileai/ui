@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import * as Item from "../../primitives/item/item";
 
 export type AgentCardProps = {
   /** What the agent asks or reports, in a short line, such as "Publish these changes?" */
@@ -43,21 +44,19 @@ export type AgentCardProps = {
  */
 export function AgentCard({ title, description, status, icon, children }: AgentCardProps) {
   return (
-    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised">
-      <div className="flex items-center gap-2">
-        {icon && <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-ink-muted">{icon}</span>}
-        <div className="min-w-0 flex-1">
-          <p className="text-body wrap-anywhere">{title}</p>
-          {(description || status) && (
-            <p className="mt-1 text-caption whitespace-pre-line text-ink-muted wrap-anywhere">
-              {description}
-              {description && status && " · "}
-              {status}
-            </p>
-          )}
-        </div>
-      </div>
-      {children}
-    </article>
+    <Item.Root variant="card">
+      {icon && <Item.Media>{icon}</Item.Media>}
+      <Item.Content>
+        <Item.Title>{title}</Item.Title>
+        {(description || status) && (
+          <Item.Description>
+            {description}
+            {description && status && " · "}
+            {status}
+          </Item.Description>
+        )}
+      </Item.Content>
+      {children && <div className="grid min-w-0 gap-3">{children}</div>}
+    </Item.Root>
   );
 }
