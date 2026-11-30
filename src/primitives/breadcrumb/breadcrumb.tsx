@@ -77,14 +77,9 @@ export function Breadcrumb({ ancestors, current, collapse = false, label = "Brea
               </BaseMenu.Trigger>
               <Menu.Content>
                 {ancestors.slice(1).map((crumb) => (
-                  <BaseMenu.LinkItem
-                    key={crumb.href}
-                    href={crumb.href}
-                    closeOnClick
-                    className="flex min-h-8 items-center rounded-sm px-2 py-1 text-body wrap-break-word text-ink no-underline outline-none data-highlighted:bg-surface-muted"
-                  >
+                  <Menu.LinkItem key={crumb.href} href={crumb.href} closeOnClick>
                     {crumb.label}
-                  </BaseMenu.LinkItem>
+                  </Menu.LinkItem>
                 ))}
               </Menu.Content>
             </Menu.Root>
