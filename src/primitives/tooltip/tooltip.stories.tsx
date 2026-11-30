@@ -26,3 +26,6 @@ export const NarrowViewport: Story = {
   render: () => <Example content="Copies a link to this project" />,
   viewport: "mobile",
 };
+
+/** A keyboard shortcut hint, written into the label as Studio shows it. */
+export const Shortcut: Story = { render: () => <Example content="Share · S" /> };

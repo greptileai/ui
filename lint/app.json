@@ -94,7 +94,7 @@
           },
           {
             "pattern": "^(?:.*:)?rounded(?:-(?:[trblse]|tl|tr|br|bl|ss|se|ee|es))?(?:-(?:xs|2xl|3xl|4xl))?$",
-            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons, selects and menus), rounded-lg (8px, text fields, alerts and popovers), rounded-xl (18px, cards and panels such as dialogs) for rounded-2xl and up, and rounded-full."
+            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons and selects), rounded-lg (8px, text fields, alerts and popovers), rounded-xl (18px, cards and panels such as dialogs and menus) for rounded-2xl and up, and rounded-full."
           },
           {
             "pattern": "^(?:.*:)?(?:max-w|min-w|w)-(?:2xs|xs|lg|[2-7]xl|prose|screen-(?:sm|md|lg|xl|2xl))$",
