@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Scheme } from "../../tools/harness";
 import { componentName } from "../component-doc";
-import type { ComponentResult, Results, Shot, Shots, StoryResult } from "./compare";
+import type { ComponentResult, Preview, Results, Shot, Shots, StoryResult } from "./compare";
 
 /** Starts the comment, so each run finds and updates the one it posted before. */
 export const marker = "<!-- ui-screenshots -->";
@@ -36,26 +36,35 @@ export function statusOf({ before, after }: StoryResult, schemes: readonly Schem
   return schemes.some((scheme) => imageOf(before[scheme]) !== imageOf(after[scheme])) ? "different" : "same";
 }
 
-/** Whether a change shows up in any story, so a pull request with nothing to see gets no comment. */
+/**
+ * Whether there's anything to show: a story that changed or didn't render, or a side that didn't build. A pull request
+ * with nothing to see gets no comment.
+ */
 export const anyDifferent = (results: Results) =>
+  Boolean(results.errors.before || results.errors.after) ||
   results.components.some((c) => c.stories.some((story) => statusOf(story, results.schemes) !== "same"));
 
 /**
  * A story that looks different, is new or gone: one image, a row per color scheme it changed in and before and after
- * across. A story that didn't render gets its errors instead.
+ * across. A story that didn't render gets its errors, and the image of any scheme that did render and changed.
  */
 function compared(component: string, story: StoryResult, status: Status, url: string, schemes: readonly Scheme[]): string {
   const title = `**${text(story.name)}**`;
   if (status === "failed") {
     const errors = [...new Set([...shotsOf(story.before), ...shotsOf(story.after)].flatMap((shot) => ("error" in shot ? [shot.error] : [])))];
-    return `${title} · didn't render: ${errors.map(text).join("; ")}`;
+    const failed = `${title} · didn't render: ${errors.map(text).join("; ")}`;
+    return story.preview ? `${failed}\n\n${image(component, story.name, story.preview, url)}` : failed;
   }
   const preview = story.preview;
   const only = preview && preview.schemes.length < schemes.length ? ` in ${preview.schemes.join(" and ")} only` : "";
   const note = { different: `looks different${only}`, new: "new", removed: "removed", same: "" }[status];
   if (!preview) return `${title} · ${note}`;
-  const alt = `${component} ${story.name}, before and after`;
-  return `${title} · ${note}\n\n<img src="${url}/${preview.image}" width="${Math.min(preview.width, rowWidth)}" alt="${text(alt)}">`;
+  return `${title} · ${note}\n\n${image(component, story.name, preview, url)}`;
+}
+
+function image(component: string, story: string, preview: Preview, url: string): string {
+  const alt = `${component} ${story}, before and after`;
+  return `<img src="${url}/${preview.image}" width="${Math.min(preview.width, rowWidth)}" alt="${text(alt)}">`;
 }
 
 function summaryOf(stories: { status: Status }[]): string {
@@ -99,7 +108,8 @@ function fit(sections: string[], room: number): string[] {
 export function report(results: Results, url: string, runUrl?: string): string {
   const { schemes } = results;
   const changed = results.components.filter((c) => c.stories.some((story) => statusOf(story, schemes) !== "same"));
-  const same = results.components.filter((c) => !changed.includes(c));
+  // A component with no stories here didn't render on either side, so it isn't the same either.
+  const same = results.components.filter((c) => c.stories.length && !changed.includes(c));
   // A results.json without `direct` predates it: treat every component as direct.
   let direct = changed.filter((c) => c.direct !== false);
   let shared = changed.filter((c) => c.direct === false);
@@ -111,7 +121,9 @@ export function report(results: Results, url: string, runUrl?: string): string {
     "## Screenshots",
     changed.length
       ? `The stories this pull request changes the look of, one image each: before and after across, a row per color scheme that changed, and what changed boxed. **Before** is ${text(results.base)}; **after** is ${text(results.head)}.`
-      : "No story looks different.",
+      : results.errors.before || results.errors.after
+        ? "No story rendered."
+        : "No story looks different.",
     ...(["before", "after"] as const).flatMap((side) =>
       results.errors[side] ? [`> [!WARNING]\n> Couldn't render the stories ${side} this change: ${text(results.errors[side])}`] : [],
     ),

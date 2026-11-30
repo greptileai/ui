@@ -104,16 +104,16 @@ async function shoot(page: Page, base: string, task: Task, images: string): Prom
 
 /**
  * The preview of a story that looks different, is new or is gone: a row for each scheme it changed in, before and
- * after across. None for a story that looks the same or didn't render.
+ * after across. A scheme that didn't render on either side gets no row, so the others still show. None for a story
+ * that looks the same or rendered in no scheme.
  */
 async function previewOf(page: Page, story: StoryResult, images: string): Promise<Preview | undefined> {
-  const shots = [...Object.values(story.before ?? {}), ...Object.values(story.after ?? {})];
-  if (shots.some((shot) => "error" in shot)) return undefined;
+  const failed = (s: Scheme) => [story.before?.[s], story.after?.[s]].some((shot) => shot && "error" in shot);
   const image = (shots: Shots | undefined, scheme: Scheme) => {
     const shot = shots?.[scheme];
     return shot && "image" in shot ? shot.image : undefined;
   };
-  const changed = schemes.filter((s) => image(story.before, s) !== image(story.after, s));
+  const changed = schemes.filter((s) => !failed(s) && image(story.before, s) !== image(story.after, s));
   if (!changed.length) return undefined;
   const read = (name?: string) => (name ? readFileSync(join(images, name)) : undefined);
   const rows = changed.map((s) => ({ label: s[0].toUpperCase() + s.slice(1), before: read(image(story.before, s)), after: read(image(story.after, s)) }));
