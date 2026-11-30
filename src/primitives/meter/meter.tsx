@@ -49,6 +49,7 @@ export type MeterProps = {
  *
  * Don't use when:
  * - showing how far a task has got: use Progress
+ * - spend against a budget, with its status and reset date: use BudgetMeter
  *
  * @kind feedback
  */

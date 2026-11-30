@@ -1,4 +1,4 @@
-import { Progress } from "../../primitives/progress/progress";
+import { Meter } from "../../primitives/meter/meter";
 
 const statuses = {
   normal: { tone: "success", label: "Within budget" },
@@ -11,7 +11,7 @@ export type BudgetMeterProps = {
   label: string;
   /** Budget used, as a percentage. Above 100 is allowed; the bar stays full. */
   value: number;
-  /** The amount in words, such as "$72 of $100 budget used". Screen readers read it as the bar's description. */
+  /** The amount in words, such as "$72 of $100 budget used". Screen readers read it as the meter's description. */
   description: string;
   /** Where spend stands, decided by the app: `normal`, `near-limit` or `exceeded`. Sets the fill's color and the status under the bar. */
   status: keyof typeof statuses;
@@ -30,14 +30,14 @@ export type BudgetMeterProps = {
  *
  * Don't use when:
  * - a task's progress toward done: use Progress
- * - a limit that isn't a budget, or a status in other words: use Progress
+ * - a limit that isn't a budget, or a status in other words: use Meter
  *
  * @kind feedback
  */
 export function BudgetMeter({ label, value, description, status, resetLabel }: BudgetMeterProps) {
   const { tone, label: statusLabel } = statuses[status];
   return (
-    <Progress
+    <Meter
       label={label}
       value={value}
       description={description}
