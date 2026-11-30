@@ -1,6 +1,7 @@
 "use client";
 
 import { Toast as BaseToast } from "@base-ui/react/toast";
+import { CheckIcon, InfoIcon, XIcon } from "@phosphor-icons/react/ssr";
 import type { CSSProperties } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
@@ -109,7 +110,7 @@ function Toasts() {
             <Visual visual={visual} />
           ) : (
             <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
-              {tone === "success" ? <CheckIcon /> : <InfoIcon />}
+              {tone === "success" ? <CheckIcon aria-hidden className="size-4" /> : <InfoIcon aria-hidden className="size-4" />}
             </span>
           )}
           <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
@@ -124,7 +125,7 @@ function Toasts() {
           {/* A 20px row, the height of the first line, centers the 24px button on it. */}
           <span className="flex h-5 shrink-0 items-center">
             <BaseToast.Close aria-label="Dismiss notification" render={<Button variant="ghost" size="icon" />}>
-              <CloseIcon />
+              <XIcon aria-hidden className="size-4" />
             </BaseToast.Close>
           </span>
         </BaseToast.Content>
@@ -164,37 +165,5 @@ function Visual({ visual }: { visual: StatusVisual }) {
         />
       ))}
     </span>
-  );
-}
-
-function InfoIcon() {
-  return (
-    <svg aria-hidden="true" className="size-4 fill-none stroke-current" viewBox="0 0 16 16" strokeWidth="1.5" strokeLinecap="round">
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M8 7.25v3.5M8 5.25v.01" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 fill-none stroke-current"
-      viewBox="0 0 16 16"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m3 8.5 3 3 7-7" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" className="size-4 fill-none stroke-current" viewBox="0 0 16 16" strokeWidth="1.5" strokeLinecap="round">
-      <path d="m4.5 4.5 7 7m0-7-7 7" />
-    </svg>
   );
 }
