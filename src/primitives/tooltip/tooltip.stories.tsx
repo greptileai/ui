@@ -28,4 +28,4 @@ export const NarrowViewport: Story = {
 };
 
 /** A keyboard shortcut hint, written into the label as Studio shows it. */
-export const Shortcut: Story = { render: () => <Example content="New task · N" /> };
+export const Shortcut: Story = { render: () => <Example content="Share · S" /> };
