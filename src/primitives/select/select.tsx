@@ -8,7 +8,7 @@ import { strip, type Part } from "../../part";
 import { popupOffset } from "../../constants";
 
 const triggerClasses =
-  "flex w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-start text-ink outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger";
+  "flex w-full cursor-default items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 text-start text-ink outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:opacity-50 data-invalid:border-danger data-invalid:focus-visible:outline-danger data-popup-open:bg-surface-muted";
 
 const sizeClasses = {
   compact: "h-6 text-micro",
