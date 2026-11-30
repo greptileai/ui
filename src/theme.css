@@ -296,11 +296,27 @@
 
 /*
  * One column of a level meter drawn in dots, such as a voice waveform (ComposerSurface.Wave): round dots 4px apart,
- * stacked as high as --level (0 to 1) of 28px, and at least one. The dots are a mask, so the column's background colors
- * them.
+ * stacked as high as --level (0 to 1) of 28px, and at least one. The column is a window over a full stack of dots
+ * (dot-stack) that slides down to hide the dots above the level, while the stack slides back up by as much and stays
+ * put. Both move with translate only, so a change of level, and its transition, runs on the compositor: the dots are
+ * painted once and nothing repaints or lays out as the voice moves.
  */
 @utility dot-column {
-  height: max(var(--spacing-1), calc(var(--spacing-7) * var(--level)));
+  --dot-offset: min(calc((1 - var(--level)) * var(--spacing-7)), calc(var(--spacing-7) - var(--spacing-1)));
+  height: var(--spacing-7);
+  overflow: hidden;
+  translate: 0 var(--dot-offset);
+}
+
+/* The dots inside a dot-column: a full column of them, colored by its background, held still while the column moves. */
+@utility dot-stack {
+  height: var(--spacing-7);
+  translate: 0 calc(-1 * var(--dot-offset));
+}
+
+/* The painted dots inside a dot-stack: round dots 4px apart from the bottom up. The dots are a mask, so the background colors them. */
+@utility dot-fill {
+  height: 100%;
   mask-image: radial-gradient(
     circle at center,
     currentColor calc(var(--spacing-1) * 0.3),

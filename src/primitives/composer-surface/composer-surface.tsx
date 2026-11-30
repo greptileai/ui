@@ -101,7 +101,8 @@ export type WaveProps = {
  * the brand spectrum. Screen readers skip it.
  */
 export function Wave({ levels, state }: WaveProps) {
-  const samples = state === "listening" && levels?.length ? levels.slice(-48) : quietLevels;
+  const listening = state === "listening";
+  const samples = listening && levels?.length ? levels.slice(-48) : quietLevels;
   return (
     <div
       aria-hidden
@@ -110,16 +111,32 @@ export function Wave({ levels, state }: WaveProps) {
         state === "transcribing" && "motion-safe:animate-pulse",
       )}
     >
+      {/*
+        Each column slides as a window over its dots, which slide back by as much (dot-column, dot-stack): only translate
+        changes, so levels animate on the compositor. While listening, both keep their own layers, so a new level never
+        repaints anything.
+      */}
       {samples.map((sample, index) => (
         <span
           key={index}
-          className="dot-column spectrum-slice max-w-2 min-w-0 flex-1 transition-all ease-standard duration-standard"
-          style={{
-            "--level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0,
-            "--slice": index / Math.max(1, samples.length - 1),
-            "--slices": samples.length,
-          } as CSSProperties}
-        />
+          className={cx(
+            "dot-column max-w-2 min-w-0 flex-1 motion-safe:transition-transform ease-standard duration-standard",
+            listening && "will-change-transform",
+          )}
+          style={{ "--level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0 } as CSSProperties}
+        >
+          <span
+            className={cx(
+              "dot-stack block motion-safe:transition-transform ease-standard duration-standard",
+              listening && "will-change-transform",
+            )}
+          >
+            <span
+              className="dot-fill spectrum-slice block"
+              style={{ "--slice": index / Math.max(1, samples.length - 1), "--slices": samples.length } as CSSProperties}
+            />
+          </span>
+        </span>
       ))}
     </div>
   );
