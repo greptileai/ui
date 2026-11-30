@@ -24,14 +24,15 @@ export type FilterChipProps = Omit<Part<Toggle.Props>, "children"> & {
 } & Removal;
 
 /**
- * A filter people turn on or off in place, such as "Assigned to me" above a list, with an optional button that
- * removes it. Pressed, it shows a check and a filled background.
+ * A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off
+ * in place, and can remove it. Pressed, it shows a check and a filled background.
  *
  * Use when:
- * - turning a visible filter on or off, with the list updating right away
+ * - a row of filters above a list or board, which people turn on or off and remove, with the list updating right away
  * - letting people remove a filter they added, without opening a menu
  *
  * Don't use when:
+ * - an on/off option among Buttons, such as Owners only in a table's bar or Pause in a toolbar: use Toggle
  * - displaying a static category or status: use Badge
  * - picking one value from a list of options: use Select
  * - running an action once, such as Clear filters: use Button

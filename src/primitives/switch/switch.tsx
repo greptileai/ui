@@ -26,7 +26,7 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"
  * Don't use when:
  * - a yes/no choice that's applied only when a form is submitted: use Checkbox
  * - choosing between more than two options: use Select
- * - filtering the list on the page, such as showing only items assigned to me: use FilterChip
+ * - filtering the list on the page, such as showing only items assigned to me: use Toggle
  * - switching between views or panels of content: use Tabs
  * - an action that runs once, such as Publish or Export: use Button
  *

@@ -30,7 +30,8 @@ export type BadgeProps = {
  * - a message that needs a sentence to explain, such as why a page is read-only or a save failed: use Alert
  * - something people click to run an action: use Button
  * - a state people can change, such as on or off: use Switch
- * - a filter people turn on or off, such as Assigned to me: use FilterChip
+ * - a filter people turn on or off, such as Owners only: use Toggle
+ * - a filter in a row of filter chips, which people can remove: use FilterChip
  * - extra detail about a control, shown on hover or focus: use Tooltip
  *
  * @kind feedback

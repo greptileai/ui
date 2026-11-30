@@ -42,11 +42,12 @@ export type ToggleProps = Omit<Part<BaseToggle.Props>, "value" | "nativeButton">
  * announce whether it's pressed.
  *
  * Use when:
- * - an on/off filter over a list or table, such as Owners only
+ * - an on/off option among other controls, such as Owners only in a table's bar of search and filters
  * - pausing, muting or pinning something, where pressing the same button again undoes it
  * - a formatting option in a toolbar, such as Bold, labelled with aria-label when it shows only an icon
  *
  * Don't use when:
+ * - a filter in a row of filter chips above a list, which people turn on or off and remove: use FilterChip
  * - running an action once, such as Save or Export: use Button
  * - an on/off setting in a settings list that takes effect as soon as it's flipped: use Switch
  * - a yes/no choice that's saved when the form is submitted: use Checkbox
