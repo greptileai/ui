@@ -14,6 +14,19 @@ export const Default: Story = {
   ),
 };
 
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex w-3xs flex-col gap-4">
+      {(["compact", "sm", "md", "lg"] as const).map((size) => (
+        <Field.Root key={size} name={size}>
+          <Field.Label>{size}</Field.Label>
+          <Field.Input size={size} placeholder="Website redesign" />
+        </Field.Root>
+      ))}
+    </div>
+  ),
+};
+
 export const Textarea: Story = {
   render: () => (
     <div className="w-3xs">
