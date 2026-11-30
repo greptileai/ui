@@ -1,16 +1,9 @@
 "use client";
 
 import { Meter as BaseMeter } from "@base-ui/react/meter";
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { cx } from "../../cx";
-
-const segmentCount = 14;
-
-const toneClasses = {
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
-} as const;
+import { SegmentedBar, segmentFills, type toneClasses } from "./segmented-bar";
 
 export type MeterProps = {
   /** What's measured, such as "Monthly usage". */
@@ -64,35 +57,15 @@ export function Meter({ label, value, max = 100, description, tone = "success", 
       aria-describedby={description ? descriptionId : undefined}
       className={cx("grid w-full max-w-sm", caption ? "gap-2" : "gap-4")}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="grid min-w-0 gap-1">
-          <BaseMeter.Label className="text-body break-words text-ink">{label}</BaseMeter.Label>
-          {description && (
-            <p id={descriptionId} className="text-caption break-words text-ink-muted">
-              {description}
-            </p>
-          )}
-        </div>
-        <BaseMeter.Value className="text-micro text-ink-muted" />
-      </div>
-      <BaseMeter.Track aria-hidden className="flex h-4 gap-1">
-        {Array.from({ length: segmentCount }, (_, index) => {
-          const fill = Math.min(100, Math.max(0, percent * segmentCount - index * 100));
-          return (
-            <span key={index} className="relative flex-1 rounded-sm bg-surface-muted">
-              <span
-                data-empty={fill === 0 ? "" : undefined}
-                className={cx(
-                  "absolute inset-y-0 start-0 w-(--meter-fill) rounded-sm transition-all ease-standard duration-standard motion-reduce:transition-none data-empty:opacity-0",
-                  toneClasses[tone],
-                )}
-                style={{ "--meter-fill": `${fill}%` } as CSSProperties}
-              />
-            </span>
-          );
-        })}
-      </BaseMeter.Track>
-      {caption && <div className="flex flex-wrap justify-between gap-2 text-caption text-ink-muted">{caption}</div>}
+      <SegmentedBar
+        parts={BaseMeter}
+        label={label}
+        description={description}
+        descriptionId={descriptionId}
+        fills={segmentFills(percent)}
+        tone={tone}
+        caption={caption}
+      />
     </BaseMeter.Root>
   );
 }

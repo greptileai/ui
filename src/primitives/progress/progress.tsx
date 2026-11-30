@@ -1,19 +1,13 @@
 "use client";
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { cx } from "../../cx";
+import { segmentCount, SegmentedBar, segmentFills, type toneClasses } from "../meter/segmented-bar";
 
-const segmentCount = 14;
 /** While the total is unknown, a few segments mid-track light up around one accent segment, as in Figma. */
-const pendingFills = [0, 0, 0, 0, 40, 100, 40];
+const pendingFills = Array.from({ length: segmentCount }, (_, index) => [0, 0, 0, 0, 40, 100, 40][index] ?? 0);
 const pendingAccent = 5;
-
-const toneClasses = {
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
-} as const;
 
 export type ProgressProps = {
   /** What's in progress, such as "Preparing workspace". */
@@ -67,40 +61,18 @@ export function Progress({ label, value, pendingLabel = "Starting…", descripti
       aria-describedby={description ? descriptionId : undefined}
       className={cx("grid w-full max-w-sm", caption ? "gap-2" : "gap-4")}
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="grid min-w-0 gap-1">
-          <BaseProgress.Label className="text-body break-words text-ink">{label}</BaseProgress.Label>
-          {description && (
-            <p id={descriptionId} className="text-caption break-words text-ink-muted">
-              {description}
-            </p>
-          )}
-        </div>
-        <BaseProgress.Value className="text-micro text-ink-muted">
-          {(formatted) => (percent === null ? pendingLabel : formatted)}
-        </BaseProgress.Value>
-      </div>
-      <BaseProgress.Track aria-hidden className="flex h-4 gap-1">
-        {Array.from({ length: segmentCount }, (_, index) => {
-          const fill =
-            percent === null ? (pendingFills[index] ?? 0) : Math.min(100, Math.max(0, percent * segmentCount - index * 100));
-
-          return (
-            <span key={index} className="relative flex-1 rounded-sm bg-surface-muted">
-              <span
-                data-empty={fill === 0 ? "" : undefined}
-                data-pending={percent === null && fill > 0 ? "" : undefined}
-                className={cx(
-                  "absolute inset-y-0 start-0 w-(--progress-fill) rounded-sm transition-all ease-standard duration-standard motion-reduce:transition-none data-empty:opacity-0 motion-safe:data-pending:animate-pulse",
-                  percent === null && index === pendingAccent ? "bg-accent" : toneClasses[tone],
-                )}
-                style={{ "--progress-fill": `${fill}%` } as CSSProperties}
-              />
-            </span>
-          );
-        })}
-      </BaseProgress.Track>
-      {caption && <div className="flex flex-wrap justify-between gap-2 text-caption text-ink-muted">{caption}</div>}
+      <SegmentedBar
+        parts={BaseProgress}
+        label={label}
+        valueText={(formatted) => (percent === null ? pendingLabel : formatted)}
+        description={description}
+        descriptionId={descriptionId}
+        fills={percent === null ? pendingFills : segmentFills(percent)}
+        tone={tone}
+        pending={percent === null}
+        accent={percent === null ? pendingAccent : undefined}
+        caption={caption}
+      />
     </BaseProgress.Root>
   );
 }
