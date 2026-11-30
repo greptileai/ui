@@ -72,6 +72,7 @@ export type ButtonProps = Part<BaseButton.Props> & {
  *
  * Don't use when:
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
+ * - switching something on and off with the same button, such as a filter or Pause: use Toggle
  *
  * @kind action
  */
