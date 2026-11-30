@@ -54,7 +54,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * Use when:
  * - any value people type: a name, email address, URL, search term, or comment
  * - showing why a value was rejected, next to the control that holds it
- * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
+ * - giving a Select, Checkbox, Radio, or Switch a description or a validation error: put it inside Field.Root
  * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
  *   description and error in Field.Content, so the title labels the control
  *
