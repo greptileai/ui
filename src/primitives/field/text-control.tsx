@@ -73,7 +73,7 @@ const groupTextareaSizeClasses = {
 
 /**
  * A text control in an InputGroup: no box of its own, and a smaller gap on a side with an addon. Addons mark themselves
- * with `data-addon-start`, `data-addon-end` or `data-addon-block`; a block addon stacks the group, and a Textarea stops
+ * with `data-addon-start`, `data-addon-end` or `data-addon-block`; a block addon takes a row of its own, and a Textarea stops
  * resizing, which would leave its handle above the addon.
  *
  * The Input is as tall as Field.Input, with a clear border top and bottom laid over the Root's, so its text sits on
@@ -118,7 +118,7 @@ export function GroupRoot({ size, children }: { size: InputSize; children: React
     <GroupSizeContext.Provider value={size}>
       <div
         className={cx(
-          "group/input-group relative flex w-full min-w-0 items-stretch has-data-addon-block:flex-col",
+          "group/input-group relative flex w-full min-w-0 flex-wrap items-stretch",
           boxClasses,
           groupStateClasses,
           groupSizeClasses[size],

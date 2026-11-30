@@ -42,7 +42,7 @@ function PasswordField() {
     <Field.Root name="apiToken">
       <Field.Label>API token</Field.Label>
       <InputGroup.Root>
-        <InputGroup.Input type={visible ? "text" : "password"} defaultValue="grp_live_8f2c41d9a7" />
+        <InputGroup.Input type={visible ? "text" : "password"} defaultValue="example-token" />
         <InputGroup.Addon align="inline-end">
           <Button
             variant="ghost"
@@ -76,6 +76,9 @@ function MessageComposer({ disabled = false }: { disabled?: boolean }) {
   return (
     <Field.Root name="message" disabled={disabled}>
       <InputGroup.Root>
+        <InputGroup.Addon align="block-start">
+          <span className="text-caption">Replying in Design review</span>
+        </InputGroup.Addon>
         <InputGroup.Textarea
           rows={2}
           aria-label="Message"

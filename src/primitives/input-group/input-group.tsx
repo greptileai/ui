@@ -84,7 +84,8 @@ export type AddonProps = {
 
 /**
  * Something inside the box beside the text: an icon, fixed text, or Buttons. Place it where it appears, in reading
- * order. Its `data-addon-*` attribute tells Root to stack for a block Addon, and the control to close up beside it.
+ * order. A block Addon fills a row of its own, so inline Addons stay on the text's row; its `data-addon-*` attribute tells
+ * the control to close up beside it.
  */
 export function Addon({ align = "inline-start", children }: AddonProps) {
   const block = align === "block-start" || align === "block-end";
@@ -93,7 +94,7 @@ export function Addon({ align = "inline-start", children }: AddonProps) {
       data-addon-start={align === "inline-start" ? "" : undefined}
       data-addon-end={align === "inline-end" ? "" : undefined}
       data-addon-block={block ? "" : undefined}
-      className={cx("flex shrink-0 items-center gap-2 text-ink-muted", alignClasses[align])}
+      className={cx("flex shrink-0 items-center gap-2 text-ink-muted", block && "w-full", alignClasses[align])}
     >
       {children}
     </div>
