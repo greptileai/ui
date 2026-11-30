@@ -60,8 +60,7 @@
   --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
   --color-ink: light-dark(#2a2a2a, #f7f7f7); /* Primary text and icons (neutral 900) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
-  --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
-  --color-surface-border: light-dark(#eeeeee, #2d2d2d); /* Soft borders around cards and chips (neutral 100; dark: Studio panel edge) */
+  --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
   --color-primary: var(--color-ink); /* The one primary action on a surface: the ink color, so it's the strongest thing on the page in both schemes (Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */

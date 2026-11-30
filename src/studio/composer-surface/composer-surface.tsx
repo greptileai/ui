@@ -38,7 +38,7 @@ export function Root({ children, raised = false, disabled = false }: RootProps) 
   return (
     <div
       className={cx(
-        "w-full max-w-md min-w-0 rounded-xl border border-surface-border bg-surface bg-glow p-4 text-ink",
+        "w-full max-w-md min-w-0 rounded-xl border border-line bg-surface bg-glow p-4 text-ink",
         raised ? "shadow-glow" : "shadow-raised",
         disabled && "opacity-50",
       )}

@@ -48,7 +48,7 @@ export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
   return (
     <span
       className={cx(
-        "group/chip inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-surface-border bg-surface pl-2 text-caption text-ink shadow-surface-raised",
+        "group/chip inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface pl-2 text-caption text-ink shadow-surface-raised",
         onRemove ? endClasses.removable : endClasses.fixed,
       )}
     >

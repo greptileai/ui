@@ -67,7 +67,7 @@ export function LinkPreview({ href, children, title, description, source, media,
       </BasePreviewCard.Trigger>
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner align="start" sideOffset={panelPopupOffset}>
-          <BasePreviewCard.Popup className="flex w-sm max-w-(--available-width) origin-(--transform-origin) flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-surface-border bg-surface p-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+          <BasePreviewCard.Popup className="flex w-sm max-w-(--available-width) origin-(--transform-origin) flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
             {media && <Item.Header>{media}</Item.Header>}
             <Item.Content>
               <Item.Title>{title}</Item.Title>

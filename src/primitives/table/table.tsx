@@ -46,7 +46,7 @@ export type RootProps = {
  */
 export function Root({ label, search, filters, actions, children }: RootProps) {
   return (
-    <div className="min-w-0 rounded-lg border border-surface-border bg-surface text-ink shadow-surface-raised">
+    <div className="min-w-0 rounded-lg border border-line bg-surface text-ink shadow-surface-raised">
       {(search || filters || actions) && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-2 sm:px-4">
           {search && <div className="min-w-0 grow basis-1/2">{search}</div>}
