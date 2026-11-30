@@ -1,4 +1,5 @@
 import type { Story } from "../../stories";
+import { Switch } from "../switch/switch";
 import * as Field from "./field";
 
 export const Default: Story = {
@@ -85,6 +86,27 @@ export const LongLabel: Story = {
         <Field.Error>
           This address bounced the last three invoices. Check it with your finance team, or enter another one.
         </Field.Error>
+      </Field.Root>
+    </div>
+  ),
+};
+
+export const Horizontal: Story = {
+  render: () => (
+    <div className="flex w-sm flex-col gap-2">
+      <Field.Root orientation="horizontal" name="runEmails">
+        <Field.Content>
+          <Field.Label>Run notifications</Field.Label>
+          <Field.Description>Email me when a run finishes.</Field.Description>
+        </Field.Content>
+        <Switch defaultChecked />
+      </Field.Root>
+      <Field.Root orientation="horizontal" name="weeklySummary">
+        <Field.Content>
+          <Field.Label>Weekly summary</Field.Label>
+          <Field.Description>A Monday email with every project I follow, including comments and status changes.</Field.Description>
+        </Field.Content>
+        <Switch />
       </Field.Root>
     </div>
   ),

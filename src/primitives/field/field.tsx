@@ -2,7 +2,7 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
@@ -24,7 +24,22 @@ const sizeClasses = {
  */
 const InvalidContext = createContext(false);
 
-export type RootProps = Part<BaseField.Root.Props>;
+const orientationClasses = {
+  vertical: "flex flex-col gap-2",
+  horizontal: "flex flex-wrap items-center gap-x-3 gap-y-2",
+} as const;
+
+/** Root's orientation, so Label can size itself: a horizontal field's label reads as the row's title. */
+const OrientationContext = createContext<keyof typeof orientationClasses>("vertical");
+
+export type RootProps = Part<BaseField.Root.Props> & {
+  /**
+   * `vertical` stacks the label, control, description and error. `horizontal` puts a Content (label and description)
+   * beside the control, as in a list of settings with switches.
+   * @default "vertical"
+   */
+  orientation?: keyof typeof orientationClasses;
+};
 
 /**
  * A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>.
@@ -33,6 +48,8 @@ export type RootProps = Part<BaseField.Root.Props>;
  * - any value people type: a name, email address, URL, search term, or comment
  * - showing why a value was rejected, next to the control that holds it
  * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
+ * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label and
+ *   description in Field.Content, so the title labels the control
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
@@ -42,18 +59,32 @@ export type RootProps = Part<BaseField.Root.Props>;
  *
  * @kind input
  */
-export function Root({ invalid, ...props }: RootProps) {
+export function Root({ invalid, orientation = "vertical", ...props }: RootProps) {
   return (
     <InvalidContext.Provider value={invalid === true}>
-      <BaseField.Root {...strip(props)} invalid={invalid} className="flex flex-col gap-2" />
+      <OrientationContext.Provider value={orientation}>
+        <BaseField.Root {...strip(props)} invalid={invalid} className={orientationClasses[orientation]} />
+      </OrientationContext.Provider>
     </InvalidContext.Provider>
   );
 }
 
+export type ContentProps = { children: ReactNode };
+
+/** In a horizontal field, the label and description, stacked beside the control. */
+export function Content({ children }: ContentProps) {
+  return <div className="flex min-w-0 grow basis-2/5 flex-col gap-1">{children}</div>;
+}
+
 export type LabelProps = Part<BaseField.Label.Props>;
 
+const labelClasses = {
+  vertical: "text-caption font-medium text-ink data-disabled:opacity-50",
+  horizontal: "break-words text-body text-ink data-disabled:opacity-50",
+} as const;
+
 export function Label(props: LabelProps) {
-  return <BaseField.Label {...strip(props)} className="text-caption font-medium text-ink data-disabled:opacity-50" />;
+  return <BaseField.Label {...strip(props)} className={labelClasses[useContext(OrientationContext)]} />;
 }
 
 export type InputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onKeyDown">, "size"> & {
