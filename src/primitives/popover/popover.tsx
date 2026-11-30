@@ -28,7 +28,7 @@ export function Root(props: RootProps) {
   return <BasePopover.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BasePopover.Trigger.Props> & ButtonLook;
+export type TriggerProps = Part<BasePopover.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BasePopover.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
@@ -73,7 +73,7 @@ export function Description(props: DescriptionProps) {
   return <BasePopover.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
 
-export type CloseProps = Part<BasePopover.Close.Props> & ButtonLook;
+export type CloseProps = Part<BasePopover.Close.Props, "onClick"> & ButtonLook;
 
 export function Close({ variant, size, ...props }: CloseProps) {
   return <BasePopover.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;

@@ -34,7 +34,7 @@ export function Root(props: RootProps) {
   return <BaseMenu.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BaseMenu.Trigger.Props> & ButtonLook;
+export type TriggerProps = Part<BaseMenu.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseMenu.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
@@ -67,7 +67,7 @@ export function Content({ side = "bottom", align = "start", ...props }: ContentP
   );
 }
 
-export type ItemProps = Part<BaseMenu.Item.Props> & {
+export type ItemProps = Part<BaseMenu.Item.Props, "onClick"> & {
   /**
    * `danger` colors an item that destroys something, such as Delete.
    * @default "default"
