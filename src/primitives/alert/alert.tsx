@@ -6,7 +6,7 @@ const toneClasses = {
   info: "bg-info-subtle text-info",
   success: "bg-success-subtle text-success",
   warning: "bg-warning-subtle text-warning",
-  danger: "bg-danger-subtle text-on-danger-subtle",
+  danger: "bg-danger-subtle text-danger",
 } as const;
 
 export type RootProps = {
