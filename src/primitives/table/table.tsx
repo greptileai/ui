@@ -2,6 +2,7 @@ import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/rea
 import type { ReactElement, ReactNode } from "react";
 import { cx } from "../../cx";
 import { Button } from "../button/button";
+import { Empty as EmptyState } from "../empty/empty";
 
 const alignmentClasses = {
   start: "text-start",
@@ -50,14 +51,22 @@ export function Root({ label, search, filters, actions, children }: RootProps) {
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-2 sm:px-4">
           {search && <div className="min-w-0 grow basis-1/2">{search}</div>}
           {filters && (
-            <fieldset aria-label={`${label} filters`} className="max-w-full min-w-0">
-              <div className="flex flex-wrap items-center gap-1">{filters}</div>
-            </fieldset>
+            <div
+              role="group"
+              aria-label={`${label} filters`}
+              className="flex max-w-full min-w-0 flex-wrap items-center gap-1"
+            >
+              {filters}
+            </div>
           )}
           {actions && (
-            <fieldset aria-label={`${label} actions`} className="ms-auto min-w-0">
-              <div className="flex flex-wrap justify-end gap-1">{actions}</div>
-            </fieldset>
+            <div
+              role="group"
+              aria-label={`${label} actions`}
+              className="ms-auto flex min-w-0 flex-wrap justify-end gap-1"
+            >
+              {actions}
+            </div>
           )}
         </div>
       )}
@@ -187,18 +196,15 @@ export type EmptyProps = {
   action: ReactElement;
 };
 
-/** Takes the place of the rows when there are none: a title, a description and the next step. Render it inside Body. */
+/**
+ * Takes the place of the rows when there are none: an Empty with a title, a description and the next step, across every
+ * column. Render it inside Body.
+ */
 export function Empty({ colSpan, title, description, action }: EmptyProps) {
   return (
     <tr>
       <td colSpan={colSpan} className="p-4">
-        <div className="flex items-center gap-3">
-          <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
-            <p className="font-medium">{title}</p>
-            <p className="text-ink-muted">{description}</p>
-          </div>
-          {action}
-        </div>
+        <EmptyState variant="plain" title={title} description={description} action={action} />
       </td>
     </tr>
   );

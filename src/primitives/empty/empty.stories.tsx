@@ -73,3 +73,17 @@ export const LongContent: Story = {
     </div>
   ),
 };
+
+/** Without the panel, inside a container that draws its own, as Table.Empty does. */
+export const Plain: Story = {
+  render: () => (
+    <div className="rounded-lg border border-line bg-surface p-4">
+      <Empty
+        variant="plain"
+        title="No matching tasks"
+        description="Try a different search or clear the filters."
+        action={<Button size="sm">Clear filters</Button>}
+      />
+    </div>
+  ),
+};
