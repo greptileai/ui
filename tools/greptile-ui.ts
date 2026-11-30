@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // The `greptile-ui` command, run from an app's directory (in a monorepo, the app's package).
 //
-//   greptile-ui init [--greptile] [--dry-run]   set the app up: agent docs, lint, gap register, scripts, skill
+//   greptile-ui init [--greptile] [--dry-run]   set the app up: agent docs, lint, gap register, scripts, skill, icons
 //   greptile-ui check                           lint canary, the app's CSS, oxlint, gap register (the app's `ui:check`)
 //   greptile-ui see [options]                   screenshot and check the app (see tools/see.ts)
 //
@@ -240,17 +240,22 @@ function greptile() {
   write(".greptile/config.json", `${JSON.stringify(config, null, indentOf(current))}\n`, "updated", "(merged the @greptile/ui review rules)");
 }
 
-function installTooling() {
-  const absent = missing([...tooling.check, ...tooling.see], app);
-  if (!absent.length) return note("unchanged", "devDependencies", "(the tooling is installed)");
-  const versions = (parseJson(readFileSync(join(library, "package.json"), "utf8"))!.devDependencies ?? {}) as Record<string, string>;
+/** Packages apps need for their own code, at the library's versions: Phosphor, so the app's icons match the components'. */
+const appDependencies = ["@phosphor-icons/react"];
+
+/** Adds the packages the app doesn't have yet, at the versions the library uses. `dev` for tooling the app doesn't ship. */
+function install(names: string[], dev: boolean, field: string, already: string) {
+  const absent = missing(names, app);
+  if (!absent.length) return note("unchanged", field, already);
+  const pkg = parseJson(readFileSync(join(library, "package.json"), "utf8"))!;
+  const versions = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) } as Record<string, string>;
   const specs = absent.map((name) => (versions[name] ? `${name}@${versions[name]}` : name));
   let bun = false;
   for (let dir = app; ; dir = dirname(dir)) {
     if (existsSync(join(dir, "bun.lock")) || existsSync(join(dir, "bun.lockb"))) bun = true;
     if (bun || existsSync(join(dir, "package-lock.json")) || dirname(dir) === dir) break;
   }
-  const install = bun ? ["bun", "add", "--dev", ...specs] : ["npm", "install", "--save-dev", ...specs];
+  const install = bun ? ["bun", "add", ...(dev ? ["--dev"] : []), ...specs] : ["npm", "install", dev ? "--save-dev" : "--save", ...specs];
   if (dryRun) return note("would run", install.join(" "));
   const result = spawnSync(install[0], install.slice(1), { cwd: app, encoding: "utf8" });
   if (result.status !== 0) {
@@ -258,7 +263,7 @@ function installTooling() {
     report.push(`    ${(result.stderr || result.stdout || "").trim().split("\n").slice(-3).join("\n    ")}`);
     return;
   }
-  note("installed", specs.join(" "), `(${install.slice(0, 2).join(" ")})`);
+  note("installed", specs.join(" "), `(${install.slice(0, dev ? 3 : 2).join(" ")})`);
 }
 
 agentsMd();
@@ -269,7 +274,8 @@ scripts();
 skillLink(".claude/skills");
 skillLink(".agents/skills");
 if (rest.includes("--greptile")) greptile();
-installTooling();
+install([...tooling.check, ...tooling.see], true, "devDependencies", "(the tooling is installed)");
+install(appDependencies, false, "dependencies", "(Phosphor is installed)");
 
 console.log(`@greptile/ui init${dryRun ? " (dry run: nothing written)" : ""}, library at ${lib}`);
 console.log(report.join("\n"));
