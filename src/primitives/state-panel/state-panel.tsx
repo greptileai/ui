@@ -4,7 +4,8 @@ export type StatePanelProps = {
   /** What's going on, in a few words, such as No matching tasks or Connection interrupted. */
   title: string;
   /**
-   * A sentence on why the content isn't here or what happens next, such as Your work is saved.
+   * A sentence on why the content isn't here or what happens next, such as Your work is saved. It sits 4px under the
+   * title.
    * @default undefined
    */
   description?: string;
@@ -45,7 +46,7 @@ export function StatePanel({ title, description, icon, action }: StatePanelProps
             {icon}
           </span>
         )}
-        <div className="flex min-w-0 flex-col gap-3 wrap-break-word">
+        <div className="flex min-w-0 flex-col gap-1 wrap-break-word">
           <p className="text-title font-medium">{title}</p>
           {description && <p className="text-body text-ink-muted">{description}</p>}
         </div>
