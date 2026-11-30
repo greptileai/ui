@@ -1,10 +1,15 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
+import { Link } from "../../link";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
+
+const itemClasses =
+  "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
 const toneClasses = {
   default: "text-ink",
@@ -19,6 +24,8 @@ export type RootProps = BaseMenu.Root.Props;
  * Use when:
  * - several actions on one item that don't each need a visible button, such as a row's overflow menu
  * - related commands grouped behind one button, such as Export as CSV and Export as PDF
+ * - picking one option that applies right away, such as Sort by or the current workspace: a RadioGroup of RadioItems
+ * - links to other pages that don't fit on the surface: LinkItem
  *
  * Don't use when:
  * - choosing a value that stays selected and shows in the field, such as a status or an owner: use Select
@@ -60,7 +67,7 @@ export function Content({ side = "bottom", align = "start", ...props }: ContentP
       <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
         <BaseMenu.Popup
           {...strip(props)}
-          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -80,11 +87,51 @@ export function Item({ tone = "default", ...props }: ItemProps) {
   return (
     <BaseMenu.Item
       {...strip(props)}
-      className={cx(
-        "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted",
-        toneClasses[tone],
-      )}
+      className={cx(itemClasses, toneClasses[tone])}
     />
+  );
+}
+
+export type LinkItemProps = Part<BaseMenu.LinkItem.Props> & {
+  /** Where the link goes. It renders with the app's link component, so the app's router handles the click. */
+  href: string;
+};
+
+/** One link to another page. Pass `closeOnClick` when the page stays open, such as a new tab. */
+export function LinkItem({ href, ...props }: LinkItemProps) {
+  return (
+    <BaseMenu.LinkItem
+      {...strip(props)}
+      render={<Link href={href} />}
+      className={cx(itemClasses, "wrap-break-word text-ink no-underline")}
+    />
+  );
+}
+
+export type RadioGroupProps = Part<BaseMenu.RadioGroup.Props>;
+
+/**
+ * Holds RadioItems, one of which is checked. Control it with `value` and `onValueChange`: the menu's content unmounts
+ * when it closes, so a `defaultValue` would reset each time the menu opens.
+ */
+export function RadioGroup(props: RadioGroupProps) {
+  return <BaseMenu.RadioGroup {...strip(props)} className="flex flex-col" />;
+}
+
+export type RadioItemProps = Part<BaseMenu.RadioItem.Props>;
+
+/**
+ * One option in a RadioGroup. The checked one shows a check at the end. It keeps the menu open unless `closeOnClick` is
+ * set, which suits a choice that applies right away, such as switching workspace.
+ */
+export function RadioItem({ children, ...props }: RadioItemProps) {
+  return (
+    <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
+      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <BaseMenu.RadioItemIndicator className="flex shrink-0">
+        <CheckIcon aria-hidden weight="bold" className="size-4" />
+      </BaseMenu.RadioItemIndicator>
+    </BaseMenu.RadioItem>
   );
 }
 

@@ -5,8 +5,10 @@ export function NewProject({ onCreate }: { onCreate: () => void }) {
     <Dialog.Root>
       <Dialog.Trigger variant="primary">New project</Dialog.Trigger>
       <Dialog.Content>
-        <Dialog.Title>New project</Dialog.Title>
-        <Dialog.Description>Projects group related work.</Dialog.Description>
+        <Dialog.Header>
+          <Dialog.Title>New project</Dialog.Title>
+          <Dialog.Description>Projects group related work.</Dialog.Description>
+        </Dialog.Header>
         <Field.Root name="name">
           <Field.Label>Name</Field.Label>
           <Field.Input placeholder="Website redesign" />

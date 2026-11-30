@@ -7,8 +7,10 @@ export function ProjectDetails({ project, onClose }: { project: Project | null; 
   return (
     <Drawer.Root open={project !== null} onOpenChange={(open) => !open && onClose()}>
       <Drawer.Content>
-        <Drawer.Title>{project?.name}</Drawer.Title>
-        <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
+        <Drawer.Header>
+          <Drawer.Title>{project?.name}</Drawer.Title>
+          <Drawer.Description>Owned by {project?.owner}</Drawer.Description>
+        </Drawer.Header>
         <p className="text-body text-ink">{project?.summary}</p>
         <Drawer.Footer>
           <Drawer.Close>Close</Drawer.Close>
