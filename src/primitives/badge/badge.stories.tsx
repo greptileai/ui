@@ -20,3 +20,14 @@ export const LongMessage: Story = {
     </div>
   ),
 };
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex items-center gap-2">
+      <Badge tone="info">Draft</Badge>
+      <Badge tone="info" size="sm">
+        3
+      </Badge>
+    </div>
+  ),
+};

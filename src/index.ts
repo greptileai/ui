@@ -28,6 +28,7 @@ export { Pagination, type PaginationProps } from "./primitives/pagination/pagina
 export * as Radio from "./primitives/radio/radio";
 export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
+export { SidebarItem, type SidebarItemProps } from "./primitives/sidebar-item/sidebar-item";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Table from "./primitives/table/table";

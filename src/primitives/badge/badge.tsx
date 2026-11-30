@@ -9,12 +9,23 @@ const toneClasses = {
   danger: "bg-danger-subtle text-danger",
 } as const;
 
+const sizeClasses = {
+  md: "min-h-5 px-2 text-caption font-medium",
+  sm: "px-1 text-micro",
+} as const;
+
 export type BadgeProps = {
   /**
    * The badge's color, which carries its meaning, such as `danger` for Overdue.
    * @default "neutral"
    */
   tone?: keyof typeof toneClasses;
+  /**
+   * `md` for a status or category. `sm` for a count beside a label, such as a sidebar item's unread count: 11px
+   * regular text, as tall as its line.
+   * @default "md"
+   */
+  size?: keyof typeof sizeClasses;
   /** A word or two. Longer text wraps inside the badge rather than being cut off. */
   children: ReactNode;
 };
@@ -36,9 +47,9 @@ export type BadgeProps = {
  *
  * @kind feedback
  */
-export function Badge({ tone = "neutral", children }: BadgeProps) {
+export function Badge({ tone = "neutral", size = "md", children }: BadgeProps) {
   return (
-    <span className={cx("inline-flex min-h-5 max-w-full items-center rounded-sm px-2 text-caption font-medium", toneClasses[tone])}>
+    <span className={cx("inline-flex max-w-full items-center rounded-sm", sizeClasses[size], toneClasses[tone])}>
       {children}
     </span>
   );
