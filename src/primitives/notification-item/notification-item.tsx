@@ -33,7 +33,7 @@ export function NotificationItem({ href, title, detail, unread = false }: Notifi
       href={href}
       className="flex min-w-0 flex-col items-start gap-1 rounded-sm px-2 py-1 no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
     >
-      <span className={cx("inline-flex items-center gap-1 text-micro", unread ? "text-info" : "text-success")}>
+      <span className={cx("inline-flex items-center gap-1 text-micro", unread ? "text-info" : "text-ink-muted")}>
         <span aria-hidden className="size-1 shrink-0 rounded-full bg-current" />
         {unread ? "Unread" : "Read"}
       </span>
