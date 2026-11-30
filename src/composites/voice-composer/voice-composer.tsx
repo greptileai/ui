@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "../../primitives/button/button";
+import { Toggle } from "../../primitives/toggle/toggle";
 import * as ComposerSurface from "../../primitives/composer-surface/composer-surface";
 
 const statusLabels = {
@@ -32,12 +35,12 @@ export type VoiceComposerProps = {
    */
   error?: string;
   /**
-   * Shows Pause while listening.
+   * Shows a Pause toggle while listening, and calls this when it's pressed.
    * @default undefined
    */
   onPause?: () => void;
   /**
-   * Shows Resume while paused.
+   * Keeps the Pause toggle, pressed, while paused, and calls this when it's pressed again.
    * @default undefined
    */
   onResume?: () => void;
@@ -85,9 +88,12 @@ export function VoiceComposer({
         {state === "error" && error && <ComposerSurface.Detail error>{error}</ComposerSurface.Detail>}
         <div className="ms-auto flex flex-wrap gap-2">
           {onCancel && <Button type="button" size="sm" variant="secondary" onClick={onCancel}>Cancel</Button>}
-          {listening && onPause && <Button type="button" size="sm" variant="secondary" onClick={onPause}>Pause</Button>}
+          {((listening && onPause) || (paused && onResume)) && (
+            <Toggle size="sm" variant="secondary" pressed={paused} onPressedChange={(pause) => (pause ? onPause : onResume)?.()}>
+              Pause
+            </Toggle>
+          )}
           {listening && onDone && <Button type="button" size="sm" variant="primary" onClick={onDone}>Done</Button>}
-          {paused && onResume && <Button type="button" size="sm" variant="primary" onClick={onResume}>Resume</Button>}
           {state === "error" && onRetry && <Button type="button" size="sm" variant="primary" onClick={onRetry}>Try again</Button>}
         </div>
       </div>
