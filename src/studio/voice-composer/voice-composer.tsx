@@ -68,6 +68,9 @@ export type VoiceComposerProps = {
  * - showing app-owned recording state and transcript text as a person speaks
  * - letting a person pause, resume, or finish an in-progress recording
  *
+ * Don't use when:
+ * - typing a message: use Composer
+ *
  * @kind layout
  */
 export function VoiceComposer({

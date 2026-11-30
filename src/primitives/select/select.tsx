@@ -39,6 +39,7 @@ export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
  * - a single yes/no choice: don't build a Yes/No select: use Checkbox
  * - an on/off setting that takes effect immediately: use Switch
  * - switching between views or panels of content on the same page: use Tabs
+ * - choosing from a list too long to scan, such as a repository or a person: use Combobox
  *
  * @kind input
  */

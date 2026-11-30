@@ -73,6 +73,7 @@ export type AgentActivityProps = {
  * - listing the steps of a run in order: use ActivityTimeline
  * - reporting a tool the agent ran, with its details: use ToolCall
  * - a one- or two-word status on a row or record, outside a conversation: use Badge
+ * - a run's figures, such as elapsed time or files changed: use RunMetrics
  *
  * @kind layout
  */

@@ -73,6 +73,7 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
  * Don't use when:
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - switching something on and off with the same button, such as a filter or Pause: use Toggle
+ * - a filter in a row of filters above a list: use FilterChip
  *
  * @kind action
  */

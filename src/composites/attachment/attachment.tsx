@@ -41,6 +41,9 @@ export type AttachmentProps = {
  * - showing a file in the conversation composer while it uploads or after it attaches
  * - letting the app retry a failed upload or remove a file
  *
+ * Don't use when:
+ * - a file outside the conversation composer, such as in a project's files: use Item
+ *
  * @kind layout
  */
 export function Attachment({ name, state, description, onRemove, onRetry }: AttachmentProps) {

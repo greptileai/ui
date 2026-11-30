@@ -42,6 +42,9 @@ export type RootProps = {
  * - comparing records that share the same fields, such as members, runs or invoices
  * - people scan, sort, search or filter a set of records, or act on one record at a time
  *
+ * Don't use when:
+ * - a list people scan or open one row at a time, such as notifications: use Item
+ *
  * @kind layout
  */
 export function Root({ label, search, filters, actions, children }: RootProps) {

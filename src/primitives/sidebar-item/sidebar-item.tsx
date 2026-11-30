@@ -53,6 +53,7 @@ export type SidebarItemProps = {
  * - switching between views of the same page or item: use Tabs
  * - running an action, such as New project: use Button
  * - a list of actions that opens from a button: use Menu
+ * - a row in a list on the page that people scan or open, such as a notification: use Item
  *
  * @kind layout
  */

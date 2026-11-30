@@ -21,6 +21,7 @@ export type RootProps = BasePopover.Root.Props;
  * - a form with more than two fields, or a task that should block the page until it's done: use Dialog
  * - asking the user to confirm a destructive action: use ConfirmDialog
  * - an item's full details, or content long enough to scroll: use Drawer
+ * - previewing where a link in running text goes: use LinkPreview
  *
  * @kind overlay
  */
