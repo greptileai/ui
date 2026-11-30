@@ -33,7 +33,7 @@ export function Root({ children, raised = false, disabled = false }: RootProps) 
     <fieldset
       disabled={disabled}
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface bg-glow p-4 text-ink disabled:opacity-50",
+        "grid w-full max-w-md min-w-0 gap-3 rounded-xl border border-line bg-surface bg-glow p-4 text-ink disabled:opacity-50",
         raised ? "shadow-glow" : "shadow-raised",
       )}
     >
