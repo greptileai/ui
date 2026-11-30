@@ -26,8 +26,10 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
+| Meter | primitive | A segmented bar showing how much of a limit is used, with its label and percentage. | `src/primitives/meter/` |
 | Pagination | primitive | Previous and Next buttons around the current page's count, such as "4 of 8", for moving through a long list one page at a time. Pages start at one. The buttons call `onPageChange`; they aren't links, so the app loads the page. | `src/primitives/pagination/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
+| Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
