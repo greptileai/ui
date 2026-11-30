@@ -1,14 +1,15 @@
 "use client";
 
+import { BrowserIcon, CodeIcon, FileTextIcon, ImageIcon } from "@phosphor-icons/react/ssr";
 import type { ReactElement, ReactNode } from "react";
-import { AgentCard } from "../../primitives/agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
+import { AgentCard } from "../agent-card/agent-card";
 
 const kinds = {
   code: { label: "Open code", Icon: CodeIcon },
   image: { label: "Open image", Icon: ImageIcon },
   preview: { label: "Open preview", Icon: BrowserIcon },
-  document: { label: "Open document", Icon: DocumentIcon },
+  document: { label: "Open document", Icon: FileTextIcon },
 } as const;
 
 export type ArtifactCardProps = {
@@ -66,47 +67,11 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen }: 
     <AgentCard
       title={title}
       description={description}
-      icon={media ? icon : (icon ?? <Icon />)}
+      icon={media ? icon : (icon ?? <Icon aria-hidden className="size-4" />)}
       media={media}
       action={media ? open : undefined}
     >
       {!media && open && <div className="flex justify-end">{open}</div>}
     </AgentCard>
-  );
-}
-
-function CodeIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="m5 4.5-3.5 3.5 3.5 3.5M11 4.5l3.5 3.5-3.5 3.5M9.5 2.5l-3 11" />
-    </svg>
-  );
-}
-
-function ImageIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <rect x="2" y="3" width="12" height="10" rx="1" />
-      <path d="m2 11 3.5-3.5 3 3 2-2L14 12" />
-      <circle cx="10.5" cy="6" r="0.75" />
-    </svg>
-  );
-}
-
-function BrowserIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <rect x="2" y="3" width="12" height="10" rx="1" />
-      <path d="M2 6h12" />
-    </svg>
-  );
-}
-
-function DocumentIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="M9.5 2h-5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5Z" />
-      <path d="M9.5 2v3h3M6 8.5h4M6 11h4" />
-    </svg>
   );
 }

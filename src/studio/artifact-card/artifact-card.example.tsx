@@ -1,4 +1,4 @@
-import { ArtifactCard } from "@greptile/ui";
+import { ArtifactCard } from "@greptile/ui/studio";
 
 export function Example({ screenshot, open }: { screenshot: string; open: () => void }) {
   return (

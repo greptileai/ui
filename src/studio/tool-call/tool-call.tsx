@@ -1,9 +1,9 @@
 "use client";
 
-import { Collapsible } from "@base-ui/react/collapsible";
+import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
+import * as Collapsible from "../../primitives/collapsible/collapsible";
 import { AgentCard } from "../agent-card/agent-card";
-import { Button } from "../button/button";
 
 const statusLabels = { running: "Running", complete: "Complete", failed: "Failed" } as const;
 
@@ -43,24 +43,15 @@ export type ToolCallProps = {
  */
 export function ToolCall({ title, state, description, details }: ToolCallProps) {
   return (
-    <AgentCard title={title} description={description} status={statusLabels[state]} icon={<ToolIcon />}>
+    <AgentCard title={title} description={description} status={statusLabels[state]} icon={<FileTextIcon aria-hidden className="size-4" />}>
       {details ? (
-        <Collapsible.Root className="grid justify-items-start gap-2">
-          <Collapsible.Trigger render={<Button size="sm" />}>Tool details</Collapsible.Trigger>
-          <Collapsible.Panel className="w-full min-w-0 overflow-auto rounded-md border border-line p-2 text-body wrap-anywhere">
-            {details}
+        <Collapsible.Root>
+          <Collapsible.Trigger size="sm">Tool details</Collapsible.Trigger>
+          <Collapsible.Panel>
+            <div className="overflow-auto rounded-md border border-line p-2 wrap-anywhere">{details}</div>
           </Collapsible.Panel>
         </Collapsible.Root>
       ) : null}
     </AgentCard>
-  );
-}
-
-function ToolIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="M9.5 2h-5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V5Z" />
-      <path d="M9.5 2v3h3M6 8.5h4M6 11h4" />
-    </svg>
   );
 }

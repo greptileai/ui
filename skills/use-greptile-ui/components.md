@@ -51,6 +51,9 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
 | AgentCard | studio | A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change: a title, a muted line of detail and status, and room for controls. | `src/studio/agent-card/` |
+| AgentHandoff | studio | A record in the conversation of work an agent handed to another agent, or shares with agents working in parallel, and where that work stands. | `src/studio/agent-handoff/` |
 | ApprovalCard | studio | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/studio/approval-card/` |
+| ArtifactCard | studio | Something an agent made, such as code, an image, a preview or a document, shown in the conversation with a button that opens it. | `src/studio/artifact-card/` |
 | QuestionCard | studio | An agent's question to a person, inside the conversation: answered by pressing a choice or writing a reply, and then showing the answer the app recorded. | `src/studio/question-card/` |
 | StatusVisual | studio | A small picture of an agent's status, 64px wide, for a Toast's `data.visual`: pixels for an amount against a limit, steps for a run's stages, bars for recent values. Screen readers skip it, so the toast's title and description must say the same thing in words. | `src/studio/status-visual/` |
+| ToolCall | studio | A record of a tool an agent ran, inside the conversation: what it did, where it stands, and its details behind a button. | `src/studio/tool-call/` |

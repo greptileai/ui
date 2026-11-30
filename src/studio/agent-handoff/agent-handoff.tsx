@@ -1,5 +1,6 @@
+import { ArrowsLeftRightIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
-import { AgentCard } from "../../primitives/agent-card/agent-card";
+import { AgentCard } from "../agent-card/agent-card";
 
 const statusLabels = { delegated: "Delegated", parallel: "In parallel", complete: "Complete" } as const;
 
@@ -35,13 +36,5 @@ export type AgentHandoffProps = {
  * @kind layout
  */
 export function AgentHandoff({ state, title, description, icon }: AgentHandoffProps) {
-  return <AgentCard title={title} description={description} status={statusLabels[state]} icon={icon ?? <HandoffIcon />} />;
-}
-
-function HandoffIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="M2.5 5.5h11m-3-3 3 3-3 3M13.5 10.5h-11m3-3-3 3 3 3" />
-    </svg>
-  );
+  return <AgentCard title={title} description={description} status={statusLabels[state]} icon={icon ?? <ArrowsLeftRightIcon aria-hidden className="size-4" />} />;
 }

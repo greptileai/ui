@@ -1,5 +1,5 @@
 import type { Story } from "../../stories";
-import { Button } from "../button/button";
+import { Button } from "../../primitives/button/button";
 import { AgentCard } from "./agent-card";
 
 export const Default: Story = {
