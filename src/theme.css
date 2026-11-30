@@ -293,3 +293,48 @@
     oklch(from var(--tint) calc(l - 0.12) clamp(c, c * 2, 0.18) h / 30%)
   );
 }
+
+/*
+ * One column of a level meter drawn in dots, such as a voice waveform (ComposerSurface.Wave): round dots 4px apart,
+ * stacked as high as --level (0 to 1) of 28px, and at least one. The column is a window over a full stack of dots
+ * (dot-stack) that slides down to hide the dots above the level, while the stack slides back up by as much and stays
+ * put. Both move with translate only, so a change of level, and its transition, runs on the compositor: the dots are
+ * painted once and nothing repaints or lays out as the voice moves.
+ */
+@utility dot-column {
+  --dot-offset: min(calc((1 - var(--level)) * var(--spacing-7)), calc(var(--spacing-7) - var(--spacing-1)));
+  height: var(--spacing-7);
+  overflow: hidden;
+  translate: 0 var(--dot-offset);
+}
+
+/* The dots inside a dot-column: a full column of them, colored by its background, held still while the column moves. */
+@utility dot-stack {
+  height: var(--spacing-7);
+  translate: 0 calc(-1 * var(--dot-offset));
+}
+
+/* The painted dots inside a dot-stack: round dots 4px apart from the bottom up. The dots are a mask, so the background colors them. */
+@utility dot-fill {
+  height: 100%;
+  mask-image: radial-gradient(
+    circle at center,
+    currentColor calc(var(--spacing-1) * 0.3),
+    transparent calc(var(--spacing-1) * 0.3)
+  );
+  mask-size: 100% var(--spacing-1);
+  mask-position: center bottom;
+}
+
+/*
+ * One of a row of columns, colored with its own slice of bg-spectrum so the row reads as one run from left to right, as
+ * a voice waveform's dot columns are. --slice is the column's place in the row, 0 for the first and 1 for the last, and
+ * --slices how many columns there are. A layer of ink at 26% deepens the pale brand colors in the light scheme so they
+ * show on a light panel, and softens them in the dark one.
+ */
+@utility spectrum-slice {
+  --spectrum-shade: color-mix(in srgb, var(--color-ink) 26%, transparent);
+  background-image: linear-gradient(var(--spectrum-shade), var(--spectrum-shade)), var(--background-image-spectrum);
+  background-size: auto, calc(var(--slices) * 100%) 100%;
+  background-position: center, calc(var(--slice) * 100%) center;
+}
