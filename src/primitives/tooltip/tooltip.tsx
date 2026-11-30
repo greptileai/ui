@@ -2,6 +2,7 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { ReactElement } from "react";
+import { hoverOpenDelay, popupOffset } from "../../constants";
 
 export type TooltipProps = {
   /** The label. Plain text only; tooltips don't open on touch screens, so don't put anything essential here. */
@@ -38,10 +39,9 @@ export type TooltipProps = {
 export function Tooltip({ content, children, side = "top", defaultOpen }: TooltipProps) {
   return (
     <BaseTooltip.Root defaultOpen={defaultOpen}>
-      <BaseTooltip.Trigger render={children} />
+      <BaseTooltip.Trigger render={children} delay={hoverOpenDelay} />
       <BaseTooltip.Portal>
-        {/* Base UI takes sideOffset in pixels, so this repeats the space-1 token. */}
-        <BaseTooltip.Positioner side={side} sideOffset={4}>
+        <BaseTooltip.Positioner side={side} sideOffset={popupOffset}>
           <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-md border border-line bg-surface px-2 py-1 text-caption text-ink shadow-raised transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">
             {content}
           </BaseTooltip.Popup>
