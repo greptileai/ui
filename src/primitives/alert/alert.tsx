@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { IconSlot } from "./icon-slot";
 
 const toneClasses = {
   neutral: "bg-surface-muted text-ink",
@@ -53,11 +54,7 @@ export function Root({ tone = "info", icon, live = false, children }: RootProps)
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
       className={cx("flex items-start gap-2 rounded-lg p-3 text-body", toneClasses[tone])}
     >
-      {icon == null || icon === false ? null : (
-        <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
-          {icon}
-        </span>
-      )}
+      {icon == null || icon === false ? null : <IconSlot>{icon}</IconSlot>}
       <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">{children}</div>
     </div>
   );
