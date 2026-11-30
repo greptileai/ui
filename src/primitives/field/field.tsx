@@ -34,8 +34,8 @@ const OrientationContext = createContext<keyof typeof orientationClasses>("verti
 
 export type RootProps = Part<BaseField.Root.Props> & {
   /**
-   * `vertical` stacks the label, control, description and error. `horizontal` puts a Content (label and description)
-   * beside the control, as in a list of settings with switches.
+   * `vertical` stacks the label, control, description and error. `horizontal` puts a Content (label, description and
+   * error) beside the control, as in a list of settings with switches.
    * @default "vertical"
    */
   orientation?: keyof typeof orientationClasses;
@@ -48,8 +48,8 @@ export type RootProps = Part<BaseField.Root.Props> & {
  * - any value people type: a name, email address, URL, search term, or comment
  * - showing why a value was rejected, next to the control that holds it
  * - giving a Select, Checkbox, or Switch a description or a validation error: put it inside Field.Root
- * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label and
- *   description in Field.Content, so the title labels the control
+ * - a setting with a title and description beside its Switch or Select: `orientation="horizontal"`, with the label,
+ *   description and error in Field.Content, so the title labels the control
  *
  * Don't use when:
  * - picking one value from a fixed list of options: use Select
@@ -71,7 +71,10 @@ export function Root({ invalid, orientation = "vertical", ...props }: RootProps)
 
 export type ContentProps = { children: ReactNode };
 
-/** In a horizontal field, the label and description, stacked beside the control. */
+/**
+ * In a horizontal field, the label, description and error, stacked beside the control. The error goes here, under the
+ * description, so it stays with the setting's title rather than wrapping around the control.
+ */
 export function Content({ children }: ContentProps) {
   return <div className="flex min-w-0 grow basis-2/5 flex-col gap-1">{children}</div>;
 }

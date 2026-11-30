@@ -98,6 +98,7 @@ export const Horizontal: Story = {
         <Field.Content>
           <Field.Label>Run notifications</Field.Label>
           <Field.Description>Email me when a run finishes.</Field.Description>
+          <Field.Error />
         </Field.Content>
         <Switch defaultChecked />
       </Field.Root>

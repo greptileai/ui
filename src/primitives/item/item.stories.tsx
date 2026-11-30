@@ -17,10 +17,10 @@ export const Default: Story = {
         </Item.Actions>
       </Item.Root>
       <Item.Root href="#unread">
+        <Item.Media>
+          <Badge tone="info">Unread</Badge>
+        </Item.Media>
         <Item.Content>
-          <Item.Media>
-            <Badge tone="info">Unread</Badge>
-          </Item.Media>
           <Item.Title>Checkout refresh is ready</Item.Title>
           <Item.Description>Studio Agent · 2 minutes ago</Item.Description>
         </Item.Content>

@@ -43,7 +43,7 @@ export function Root({ href, children }: RootProps) {
 
 export type MediaProps = { children: ReactNode };
 
-/** What leads the row or its title: an Avatar, an icon, or a status such as an unread dot. */
+/** What leads the row, before Content: an Avatar, an icon, or a status such as an unread dot. */
 export function Media({ children }: MediaProps) {
   return <span className="inline-flex shrink-0 items-center gap-1">{children}</span>;
 }
