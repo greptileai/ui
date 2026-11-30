@@ -1,8 +1,13 @@
 "use client";
 
-import { Toast as BaseToast } from "@base-ui/react/toast";
+import {
+  Toast as BaseToast,
+  type ToastManagerAddOptions,
+  type ToastManagerUpdateOptions,
+  type ToastObject,
+} from "@base-ui/react/toast";
 import { CheckIcon, InfoIcon, XIcon } from "@phosphor-icons/react/ssr";
-import type { ReactNode } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { IconSlot } from "../alert/icon-slot";
@@ -39,10 +44,45 @@ export type Data =
     };
 
 /**
+ * Base UI's options that would restyle or reposition a toast, or hide it from screen readers. They're `never` rather
+ * than left out, so they fail when spread in from an object built elsewhere too.
+ */
+type Refused = { priority?: never; positionerProps?: never; type?: never };
+
+/** The toast's one button: its label and what pressing it does. Button draws it, so every other attribute is refused. */
+export type Action = { children: string; onClick: () => void } & {
+  [K in Exclude<keyof ComponentPropsWithoutRef<"button">, "children" | "onClick">]?: never;
+};
+
+export type AddOptions = Omit<ToastManagerAddOptions<Data>, "actionProps" | keyof Refused> & Refused & { actionProps?: Action };
+export type UpdateOptions = Omit<ToastManagerUpdateOptions<Data>, "actionProps" | keyof Refused> & Refused & {
+  actionProps?: Action;
+};
+
+export type ToastManager = {
+  toasts: ToastObject<Data>[];
+  /** Shows a toast and returns its id. */
+  add: (options: AddOptions) => string;
+  /** Changes a toast, such as turning a progress toast into its result. */
+  update: (id: string, options: UpdateOptions) => void;
+  /** Closes one toast, or every toast without an id. */
+  close: (id?: string) => void;
+  /** Shows `loading` while the promise runs, then `success` or `error`. */
+  promise: <Value>(
+    promise: Promise<Value>,
+    options: {
+      loading: string | UpdateOptions;
+      success: string | UpdateOptions | ((result: Value) => string | UpdateOptions);
+      error: string | UpdateOptions | ((error: unknown) => string | UpdateOptions);
+    },
+  ) => Promise<Value>;
+};
+
+/**
  * Adds, updates and closes toasts from anywhere inside `Toast.Root`: `add({ title, data: { tone: "success" } })` returns
  * an id, and `update(id, …)` turns a progress toast into its result.
  */
-export const useToast = () => BaseToast.useToastManager<Data>();
+export const useToast = (): ToastManager => BaseToast.useToastManager<Data>();
 
 export type RootProps = Part<BaseToast.Provider.Props>;
 
@@ -75,7 +115,7 @@ export function Root({ children, ...props }: RootProps) {
 }
 
 function Toasts() {
-  const { toasts } = useToast();
+  const { toasts } = BaseToast.useToastManager<Data>();
   return toasts.map((toast) => {
     const visual = toast.data?.visual;
     const tone = toast.data?.tone ?? "info";

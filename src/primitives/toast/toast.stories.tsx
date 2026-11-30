@@ -33,7 +33,7 @@ const long: Message[] = [
     id: "long",
     title: "Some files could not be uploaded to the shared project",
     description: "Check your connection. Files that finished uploading are already available in the project.",
-    actionProps: { children: "Retry upload" },
+    actionProps: { children: "Retry upload", onClick: () => undefined },
     data: { tone: "danger" },
   },
 ];
