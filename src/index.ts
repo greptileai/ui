@@ -25,6 +25,7 @@ export * as Select from "./primitives/select/select";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Tabs from "./primitives/tabs/tabs";
+export * as Toast from "./primitives/toast/toast";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
 
