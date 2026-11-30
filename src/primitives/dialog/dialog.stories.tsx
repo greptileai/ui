@@ -9,8 +9,10 @@ function Example({ body }: { body: string }) {
     <Dialog.Root defaultOpen>
       <Dialog.Trigger>Edit project</Dialog.Trigger>
       <Dialog.Content>
-        <Dialog.Title>Edit project</Dialog.Title>
-        <Dialog.Description>{body}</Dialog.Description>
+        <Dialog.Header>
+          <Dialog.Title>Edit project</Dialog.Title>
+          <Dialog.Description>{body}</Dialog.Description>
+        </Dialog.Header>
         <Dialog.Footer>
           <Dialog.Close>Cancel</Dialog.Close>
           <Button variant="primary">Save</Button>
@@ -38,8 +40,10 @@ function FormExample() {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger size="sm">Create project</Dialog.Trigger>
       <Dialog.Content size="sm">
-        <Dialog.Title>Create a project</Dialog.Title>
-        <Dialog.Description>Keep related work together in one place.</Dialog.Description>
+        <Dialog.Header>
+          <Dialog.Title>Create a project</Dialog.Title>
+          <Dialog.Description>Keep related work together in one place.</Dialog.Description>
+        </Dialog.Header>
         <form
           className="flex flex-col gap-3"
           onSubmit={(event) => {
