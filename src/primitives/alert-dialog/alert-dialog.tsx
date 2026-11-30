@@ -38,7 +38,7 @@ export function Content(props: ContentProps) {
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...strip(props)}
-          className="flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto rounded-lg border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
@@ -53,8 +53,9 @@ export function Title(props: TitleProps) {
 
 export type DescriptionProps = Part<BaseAlertDialog.Description.Props>;
 
+/** A sentence or two under the Title. Put it right after the Title: it sits 4px below it, not the 12px between other parts. */
 export function Description(props: DescriptionProps) {
-  return <BaseAlertDialog.Description {...strip(props)} className="text-body text-ink-muted" />;
+  return <BaseAlertDialog.Description {...strip(props)} className="-mt-2 text-body text-ink-muted" />;
 }
 
 export type FooterProps = { children: ReactNode };
