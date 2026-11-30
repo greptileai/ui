@@ -1,20 +1,31 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Story } from "../../stories";
 import { FilterChip } from "./filter-chip";
 
+/** Removing a chip moves focus to the next one, or the one before, as FilterChip's `onRemove` asks. */
 function VariantsRow() {
+  const id = useId();
   const [removable, setRemovable] = useState(["Needs review", "Has comments"]);
+  const chipId = (label: string) => `${id}${label.replaceAll(" ", "-")}`;
+  function remove(label: string) {
+    const index = removable.indexOf(label);
+    const rest = removable.filter((other) => other !== label);
+    const next = rest[index] ?? rest[index - 1] ?? "Open tasks";
+    setRemovable(rest);
+    requestAnimationFrame(() => document.getElementById(chipId(next))?.focus());
+  }
   return (
     <div className="flex flex-wrap items-start gap-3">
       <FilterChip label="Assigned to me" />
-      <FilterChip label="Open tasks" defaultPressed />
+      <FilterChip id={chipId("Open tasks")} label="Open tasks" defaultPressed />
       {removable.map((label) => (
         <FilterChip
           key={label}
+          id={chipId(label)}
           label={label}
           defaultPressed={label === "Has comments"}
           removeLabel={`Remove ${label} filter`}
-          onRemove={() => setRemovable((labels) => labels.filter((other) => other !== label))}
+          onRemove={() => remove(label)}
         />
       ))}
     </div>
