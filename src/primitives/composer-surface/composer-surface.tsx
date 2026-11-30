@@ -1,8 +1,8 @@
 "use client";
 
-import { Fieldset as BaseFieldset } from "@base-ui/react/fieldset";
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
+import * as Fieldset from "../fieldset/fieldset";
 
 export type RootProps = {
   /** The composer's rows: a status line, a transcript or text field, actions and a waveform. */
@@ -35,15 +35,17 @@ export type RootProps = {
  */
 export function Root({ children, raised = false, disabled = false }: RootProps) {
   return (
-    <BaseFieldset.Root
-      disabled={disabled}
+    <div
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-3 rounded-xl border border-line bg-surface bg-glow p-4 text-ink disabled:opacity-50",
+        "w-full max-w-md min-w-0 rounded-xl border border-line bg-surface bg-glow p-4 text-ink",
         raised ? "shadow-glow" : "shadow-raised",
+        disabled && "opacity-50",
       )}
     >
-      {children}
-    </BaseFieldset.Root>
+      <Fieldset.Root disabled={disabled}>
+        <div className="grid min-w-0 gap-3">{children}</div>
+      </Fieldset.Root>
+    </div>
   );
 }
 
