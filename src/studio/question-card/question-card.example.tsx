@@ -1,4 +1,4 @@
-import { QuestionCard } from "@greptile/ui";
+import { QuestionCard } from "@greptile/ui/studio";
 
 export function Example({ answer }: { answer: (value: string) => void }) {
   return (

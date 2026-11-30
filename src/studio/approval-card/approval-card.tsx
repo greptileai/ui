@@ -1,6 +1,7 @@
 "use client";
 
-import { AgentCard } from "../../primitives/agent-card/agent-card";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
+import { AgentCard } from "../agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 
 const statusLabels = { approved: "Approved", rejected: "Rejected" } as const;
@@ -54,7 +55,7 @@ export function ApprovalCard(props: ApprovalCardProps) {
   const off = pending ? props.busy : true;
 
   return (
-    <AgentCard title={title} description={description} icon={<CheckIcon />} status={props.state === "pending" ? undefined : statusLabels[props.state]}>
+    <AgentCard title={title} description={description} icon={<CheckIcon aria-hidden className="size-4" />} status={props.state === "pending" ? undefined : statusLabels[props.state]}>
       <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" size="sm" disabled={off} focusableWhenDisabled onClick={pending ? props.onReject : undefined}>
           Reject
@@ -64,13 +65,5 @@ export function ApprovalCard(props: ApprovalCardProps) {
         </Button>
       </div>
     </AgentCard>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="m3 8.5 3.5 3.5 6.5-8" />
-    </svg>
   );
 }

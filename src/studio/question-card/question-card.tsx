@@ -1,6 +1,7 @@
 "use client";
 
-import { AgentCard } from "../../primitives/agent-card/agent-card";
+import { InfoIcon } from "@phosphor-icons/react/ssr";
+import { AgentCard } from "../agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 import * as Collapsible from "../../primitives/collapsible/collapsible";
 import * as Field from "../../primitives/field/field";
@@ -68,7 +69,7 @@ export function QuestionCard(props: QuestionCardProps) {
     <AgentCard
       title={title}
       description={answered ? answer : description}
-      icon={<InfoIcon />}
+      icon={<InfoIcon aria-hidden className="size-4" />}
       status={answered ? "Answered" : undefined}
     >
       <Controls key={props.kind} {...props} />
@@ -124,15 +125,5 @@ function Controls(props: QuestionCardProps) {
         answerForm
       )}
     </fieldset>
-  );
-}
-
-function InfoIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className="size-4">
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M8 7.25v4" />
-      <circle cx="8" cy="5" r="0.75" fill="currentColor" stroke="none" />
-    </svg>
   );
 }

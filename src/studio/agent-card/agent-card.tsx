@@ -43,7 +43,7 @@ export type AgentCardProps = {
  */
 export function AgentCard({ title, description, status, icon, children }: AgentCardProps) {
   return (
-    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-lg border border-line bg-surface p-3 text-ink shadow-surface-raised">
+    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised">
       <div className="flex items-center gap-2">
         {icon && <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-ink-muted">{icon}</span>}
         <div className="min-w-0 flex-1">
