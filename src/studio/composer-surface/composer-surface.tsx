@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../../cx";
-import * as Fieldset from "../fieldset/fieldset";
+import * as Fieldset from "../../primitives/fieldset/fieldset";
 
 export type RootProps = {
   /** The composer's rows: a status line, a transcript or text field, actions and a waveform. */

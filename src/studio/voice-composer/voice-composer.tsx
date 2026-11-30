@@ -2,7 +2,7 @@
 
 import { Button } from "../../primitives/button/button";
 import { Toggle } from "../../primitives/toggle/toggle";
-import * as ComposerSurface from "../../primitives/composer-surface/composer-surface";
+import * as ComposerSurface from "../composer-surface/composer-surface";
 
 const statusLabels = {
   listening: "Listening…",

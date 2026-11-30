@@ -11,16 +11,15 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
-| VoiceComposer | composite | A voice input with a live transcript, pixel waveform, and recording controls. | `src/composites/voice-composer/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
-| ComposerSurface | primitive | The surface, status line and transcript for composing a text or voice message. | `src/primitives/composer-surface/` |
 | Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
+| Fieldset | primitive | A group of related controls under one Legend, stacked, that can be disabled together. `disabled` disables every button and native input inside it, and reaches each Field.Root, so a Switch, Checkbox or Select inside a Field.Root is disabled too. | `src/primitives/fieldset/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
@@ -29,3 +28,12 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
 | Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |
 | Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |
+
+## Studio only
+
+Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't use them in other apps; if another app needs one, it moves into the library proper first.
+
+| Component | Layer | What it's for | Folder |
+| --- | --- | --- | --- |
+| ComposerSurface | studio | The surface, status line and transcript for composing a text or voice message. | `src/studio/composer-surface/` |
+| VoiceComposer | studio | A voice input with a live transcript, pixel waveform, and recording controls. | `src/studio/voice-composer/` |

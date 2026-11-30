@@ -1,12 +1,10 @@
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
-export { VoiceComposer, type VoiceComposerProps } from "./composites/voice-composer/voice-composer";
 
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
-export * as ComposerSurface from "./primitives/composer-surface/composer-surface";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
