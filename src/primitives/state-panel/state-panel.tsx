@@ -42,12 +42,12 @@ export function StatePanel({ title, description, icon, action }: StatePanelProps
     <div className="flex w-full max-w-sm flex-wrap items-center gap-3 rounded-xl bg-surface px-4 py-3 text-ink shadow-surface-raised">
       <div className="flex min-w-0 grow basis-1/2 items-start gap-2">
         {icon && (
-          <span aria-hidden="true" className="flex h-6 w-4 shrink-0 items-center justify-center">
+          <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
             {icon}
           </span>
         )}
         <div className="flex min-w-0 flex-col gap-1 wrap-break-word">
-          <p className="text-title font-medium">{title}</p>
+          <p className="text-body font-medium">{title}</p>
           {description && <p className="text-body text-ink-muted">{description}</p>}
         </div>
       </div>
