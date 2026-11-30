@@ -70,7 +70,7 @@ export type HeaderProps = { children: ReactNode };
 
 /**
  * A picture across the top of a card, edge to edge and cropped to 16:9: an `<img>` with alt text, or an `<iframe>` with
- * a title, such as a screenshot of a website. Put it first, and only in a `card`.
+ * a title, such as a screenshot of a website. Put it first, in a `card` or a box with the card's padding.
  */
 export function Header({ children }: HeaderProps) {
   return (
