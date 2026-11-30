@@ -71,7 +71,7 @@ export function Message({ author, name, time, state = "complete", status, tone =
       className={cx(
         "grid max-w-md min-w-0 gap-2",
         author === "user"
-          ? cx("ms-auto w-fit rounded-lg rounded-ee-sm px-4 py-3", toneClasses[bubbleTone])
+          ? cx("ms-auto w-fit rounded-xl rounded-ee-sm px-4 py-3", toneClasses[bubbleTone])
           : "w-full text-ink",
       )}
     >
