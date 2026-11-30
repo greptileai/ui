@@ -295,11 +295,12 @@
 }
 
 /*
- * One column of a voice waveform (ComposerSurface.Wave): round dots 4px apart, stacked as high as --wave-level (0 to 1)
- * of 28px, and at least one. The dots are a mask, so the column's background color colors them.
+ * One column of a level meter drawn in dots, such as a voice waveform (ComposerSurface.Wave): round dots 4px apart,
+ * stacked as high as --level (0 to 1) of 28px, and at least one. The dots are a mask, so the column's background colors
+ * them.
  */
-@utility voice-pixel-column {
-  height: max(var(--spacing-1), calc(var(--spacing-7) * var(--wave-level)));
+@utility dot-column {
+  height: max(var(--spacing-1), calc(var(--spacing-7) * var(--level)));
   mask-image: radial-gradient(
     circle at center,
     currentColor calc(var(--spacing-1) * 0.3),
@@ -307,4 +308,17 @@
   );
   mask-size: 100% var(--spacing-1);
   mask-position: center bottom;
+}
+
+/*
+ * One of a row of columns, colored with its own slice of bg-spectrum so the row reads as one run from left to right, as
+ * a voice waveform's dot columns are. --slice is the column's place in the row, 0 for the first and 1 for the last, and
+ * --slices how many columns there are. A layer of ink at 26% deepens the pale brand colors in the light scheme so they
+ * show on a light panel, and softens them in the dark one.
+ */
+@utility spectrum-slice {
+  --spectrum-shade: color-mix(in srgb, var(--color-ink) 26%, transparent);
+  background-image: linear-gradient(var(--spectrum-shade), var(--spectrum-shade)), var(--background-image-spectrum);
+  background-size: auto, calc(var(--slices) * 100%) 100%;
+  background-position: center, calc(var(--slice) * 100%) center;
 }

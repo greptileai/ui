@@ -5,7 +5,8 @@ export type RootProps = {
   /** The composer's rows: a status line, a transcript or text field, actions and a waveform. */
   children: ReactNode;
   /**
-   * A stronger lift, for a composer that sits over other content, such as a recording in progress.
+   * Lights the surface's edges and lifts it with a soft green glow, for a composer that sits over other content, such as
+   * a recording in progress.
    * @default false
    */
   raised?: boolean;
@@ -32,8 +33,8 @@ export function Root({ children, raised = false, disabled = false }: RootProps) 
     <fieldset
       disabled={disabled}
       className={cx(
-        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface p-4 text-ink disabled:opacity-50",
-        raised ? "shadow-surface-raised" : "shadow-raised",
+        "grid w-full max-w-md min-w-0 gap-3 rounded-lg border border-line bg-surface bg-glow p-4 text-ink disabled:opacity-50",
+        raised ? "shadow-glow" : "shadow-raised",
       )}
     >
       {children}
@@ -95,7 +96,10 @@ export type WaveProps = {
   state: "listening" | "transcribing" | "still";
 };
 
-/** A row of dot columns along the bottom of the surface, as tall as the voice is loud. Screen readers skip it. */
+/**
+ * A row of dot columns along the bottom of the surface, as tall as the voice is loud and colored left to right through
+ * the brand spectrum. Screen readers skip it.
+ */
 export function Wave({ levels, state }: WaveProps) {
   const samples = state === "listening" && levels?.length ? levels.slice(-48) : quietLevels;
   return (
@@ -109,8 +113,12 @@ export function Wave({ levels, state }: WaveProps) {
       {samples.map((sample, index) => (
         <span
           key={index}
-          className="voice-pixel-column max-w-2 min-w-0 flex-1 bg-ink-muted transition-all ease-standard duration-standard"
-          style={{ "--wave-level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0 } as CSSProperties}
+          className="dot-column spectrum-slice max-w-2 min-w-0 flex-1 transition-all ease-standard duration-standard"
+          style={{
+            "--level": Number.isFinite(sample) ? Math.max(0, Math.min(1, sample)) : 0,
+            "--slice": index / Math.max(1, samples.length - 1),
+            "--slices": samples.length,
+          } as CSSProperties}
         />
       ))}
     </div>
