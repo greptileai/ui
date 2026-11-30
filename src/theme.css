@@ -62,9 +62,9 @@
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#d6d6d6, #393939); /* Borders and dividers (neutral 200; dark: stronger than Figma's #2d2d2d, to match the light line) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
-  --color-primary: #2a2a2a; /* The one primary action on a surface: charcoal in both schemes, as in Figma's Studio library (neutral 900) */
-  --color-primary-hover: #3d3d3d; /* Hovered primary action (neutral 800) */
-  --color-on-primary: #fefefe; /* Text on primary (neutral 50) */
+  --color-primary: light-dark(#2a2a2a, #f7f7f7); /* The one primary action on a surface (neutral 900; dark: neutral 50, so it stands out from secondary actions, where Figma keeps charcoal) */
+  --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
+  --color-on-primary: light-dark(#fefefe, #171717); /* Text on primary (neutral 50; dark: the dark page color) */
   --color-danger: light-dark(#770014, #ffcac7); /* Errors and destructive actions: error text, invalid borders, a destructive label (Studio danger-ink) */
   --color-on-danger: light-dark(#fefefe, #171717); /* Text on danger (neutral 50) */
   --color-danger-subtle: light-dark(#ffe8e7, #4d0009); /* Background of an error message or a soft destructive action (Bloom red 100; dark: Studio danger-bg) */
