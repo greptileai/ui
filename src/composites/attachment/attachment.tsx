@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import { AgentCard } from "../../primitives/agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 
@@ -27,7 +27,7 @@ export type AttachmentProps = {
   onRemove?: () => void;
   /**
    * Shows a Retry upload button while the state is `failed`. The app starts the upload again and sets the state to
-   * `uploading`; the card keeps focus, so it isn't lost.
+   * `uploading`; the button stays, busy and still focused, until the upload is attached or fails again.
    * @default undefined
    */
   onRetry?: () => void;
@@ -47,19 +47,12 @@ export type AttachmentProps = {
  * @kind layout
  */
 export function Attachment({ name, state, description, onRemove, onRetry }: AttachmentProps) {
-  const card = useRef<HTMLElement>(null);
-  const retrying = useRef(false);
-
-  // Once the app restarts the upload, Retry upload is gone; the card takes focus so it isn't dropped.
-  useEffect(() => {
-    if (state === "failed" || !retrying.current) return;
-    retrying.current = false;
-    if (document.activeElement === document.body) card.current?.focus();
-  }, [state]);
-
-  const canRetry = state === "failed" && onRetry;
+  // After Retry upload is pressed, it stays through the new upload, busy but focusable, so focus isn't dropped.
+  const [retried, setRetried] = useState(false);
+  const retrying = retried && state === "uploading";
+  const canRetry = onRetry && (state === "failed" || retrying);
   return (
-    <AgentCard ref={card} title={name} description={description} icon={<FileIcon />} status={statuses[state]}>
+    <AgentCard title={name} description={description} icon={<FileIcon />} status={statuses[state]}>
       {(canRetry || onRemove) && (
         <div className="flex flex-wrap justify-end gap-2">
           {onRemove && (
@@ -72,8 +65,9 @@ export function Attachment({ name, state, description, onRemove, onRetry }: Atta
               type="button"
               size="sm"
               variant="primary"
+              loading={retrying}
               onClick={() => {
-                retrying.current = true;
+                setRetried(true);
                 onRetry();
               }}
             >
