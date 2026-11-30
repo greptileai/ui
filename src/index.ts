@@ -7,7 +7,9 @@ export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/b
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
+export { Empty, type EmptyProps } from "./primitives/empty/empty";
 export * as Field from "./primitives/field/field";
+export * as Fieldset from "./primitives/fieldset/fieldset";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
