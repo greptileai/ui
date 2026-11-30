@@ -1,6 +1,6 @@
 ---
 name: add-component
-description: Use when adding a primitive or composite to @greptile/ui, or adding a variant, size, side, or prop to an existing component.
+description: Use when adding a primitive, composite or Studio component to @greptile/ui, or adding a variant, size, side, or prop to an existing component.
 ---
 
 # Adding a component or variant
@@ -12,6 +12,7 @@ Decide what the request is before writing anything:
 | A new look for an existing component | Add a variant to that primitive |
 | A new Base UI part or presentational element | Add a primitive |
 | The same arrangement of primitives in several apps | Add a composite; confirm with the user that it recurs, or point to `ui-gaps.md` entries from two or more apps |
+| A pattern for Studio's agent screens (a composer, an approval card, a tool call, run activity) | Add it to the Studio area, `src/studio/<name>/`, exported from `@greptile/ui/studio` |
 | An arrangement only one app or screen needs | Write it in that app, not the library |
 | Behavior Base UI doesn't provide | Ask; don't hand-write it |
 
@@ -24,7 +25,7 @@ Don't:
 
 ## Steps
 
-1. **Pick the layer.** A new Base UI part, or a new presentational element such as Badge, is a primitive: `src/primitives/<name>/`. A recurring arrangement of existing primitives, such as ConfirmDialog built from AlertDialog, is a composite: `src/composites/<name>/`. If a composite needs a look no primitive offers, add a variant to that primitive first.
+1. **Pick the layer.** A new Base UI part, or a new presentational element such as Badge, is a primitive: `src/primitives/<name>/`. A recurring arrangement of existing primitives, such as ConfirmDialog built from AlertDialog, is a composite: `src/composites/<name>/`. If a composite needs a look no primitive offers, add a variant to that primitive first. A pattern for Studio's agent screens goes in `src/studio/<name>/`: it builds on primitives and composites (never `@base-ui/react`), may style with tokens, is exported from `src/studio/index.ts`, and its example imports from `"@greptile/ui/studio"`.
 2. **Check for overlap.** If the request names a new component that an existing one already covers (for example, a "Modal" when Dialog exists), don't create it: say which component covers it, and extend that one only if something is genuinely missing. Read the doc comment of every component in both layers, in `src/primitives/*/*.tsx` and `src/composites/*/*.tsx`. If you can't tell whether two would overlap, stop and ask.
 3. **Find the parts.** For a primitive, list `node_modules/@base-ui/react/docs/react/components/` and read the doc for the part you're wrapping: Usage guidelines and Anatomy first. Then follow the `base-ui` skill. For a composite, read the doc comments and code of the primitives it assembles; it never touches Base UI.
 4. **Write the doc comment** first. Start `<name>.tsx` with it, above the main export: the component itself, or `Root` for one with parts. `bun run check` fails on any other shape:
@@ -50,7 +51,7 @@ Don't:
 5. **Write the example**, `<name>.example.tsx`: a small exported component showing the canonical usage, importing from `"@greptile/ui"` exactly as an app would. Take callbacks as props rather than inventing helpers. Start it with `"use client"` only if it uses hooks. Agents in apps copy this, so make it the usage you want everywhere.
 6. **Write the stories**, `<name>.stories.tsx`: every story `requiredStories` in `scripts/component-doc.ts` lists for its kind. `Tones` and `Variants` show every tone or variant in one story. Add another story only for a prop value that changes the component's own classes or markup, such as Drawer's `side="left"`. Base UI places `side` and `align` on popups, so those get no stories.
 7. **Write the component**, `<name>.tsx`. No `className` or `style` props in either layer.
-   - A primitive exports its styled Base UI parts by name (`export function Root`, `export function Trigger`), like `dialog.tsx`, or one function for a single-part component, like `badge.tsx`. Each part exports its props type, named after it (`export type TriggerProps`, `BadgeProps`), and each prop it adds has a JSDoc comment with its `@default`. Accept only what the part needs: a Base UI part takes its Base UI props through `Part<...>`, minus any its styles don't support (Tabs drops `orientation`, Select drops `multiple`), and a plain element takes its own props and `children`, not the element's attributes. Token classes only; class maps are named `*Classes` so lint checks them. Spread props through `strip` from `src/part.ts` and set `className` after them: `<BaseDialog.Popup {...strip(props)} className="..." />`. A primitive never imports a composite.
+   - A primitive exports its styled Base UI parts by name (`export function Root`, `export function Trigger`), like `dialog.tsx`, or one function for a single-part component, like `badge.tsx`. Each part exports its props type, named after it (`export type TriggerProps`, `BadgeProps`), and each prop it adds has a JSDoc comment with its `@default`. Accept only what the part needs: a Base UI part takes its Base UI props through `Part<...>`, minus any its styles don't support (Tabs drops `orientation`, Select drops `multiple`), and a plain element takes its own props and `children`, not the element's attributes. `Part` refuses every DOM event handler unless the part names it: a button-like part takes `Part<BaseX.Props, "onClick">`, a text control `"onChange" | "onBlur" | "onKeyDown"`, and a title, description, popup or panel takes none. Base UI's own handlers, such as `onOpenChange`, always pass. Token classes only; class maps are named `*Classes` so lint checks them. Spread props through `strip` from `src/part.ts` and set `className` after them: `<BaseDialog.Popup {...strip(props)} className="..." />`. A primitive never imports a composite.
    - A composite is a function that renders primitives, like `confirm-dialog.tsx`. It imports a primitive's parts as a namespace (`import * as AlertDialog from ...`) and never imports `@base-ui/react` (not even types: take them from the primitive, such as `AlertDialog.RootProps`). Its only classes are layout: flex, grid, gap, spacing, sizing, alignment.
    - Timing is explicit: a transition carries `ease-standard duration-standard`.
    - Icons are Phosphor, never a hand-drawn `<svg>`: `import { CheckIcon } from "@phosphor-icons/react/ssr"`, sized with a token class, `aria-hidden`, at the weight that matches the text beside it (`bold` in Checkbox and Select). The `/ssr` entry works whether or not the file has `"use client"`.
