@@ -1,12 +1,8 @@
 "use client";
 
-import { Button } from "@base-ui/react/button";
-import { Collapsible } from "@base-ui/react/collapsible";
-import { useRef, useState, type ReactNode } from "react";
-import { cx } from "../../cx";
-
-const rowClasses =
-  "flex min-h-8 items-center gap-2 rounded-sm px-2 py-1 text-start text-body outline-none hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
+import type { ReactNode } from "react";
+import * as Menu from "../menu/menu";
 
 type Workspace = {
   /** Identifies the workspace in `value` and `onValueChange`. */
@@ -36,14 +32,6 @@ function CaretIcon() {
   );
 }
 
-function CheckIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-3 shrink-0">
-      <path d="m3 8.5 3.5 3.5 6.5-8" />
-    </svg>
-  );
-}
-
 function PlusIcon() {
   return (
     <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className="size-4">
@@ -57,7 +45,7 @@ export type WorkspaceSwitcherProps = {
   options: readonly Workspace[];
   /** The `id` of the current workspace, shown in the trigger and checked in the list. */
   value: string;
-  /** Runs with the `id` of the workspace the user picks. The list closes first. */
+  /** Runs with the `id` of the workspace the user picks. The list closes and focus returns to the trigger. */
   onValueChange: (value: string) => void;
   /**
    * Adds a "Create workspace" row at the end of the list that runs this. Leave it out to hide the row.
@@ -72,7 +60,7 @@ export type WorkspaceSwitcherProps = {
 };
 
 /**
- * A workspace selector that expands in place and displays the current workspace.
+ * A workspace selector that shows the current workspace and opens a list of the others.
  *
  * Use when:
  * - switching the workspace that scopes the current app
@@ -85,19 +73,11 @@ export type WorkspaceSwitcherProps = {
  * @kind layout
  */
 export function WorkspaceSwitcher({ options, value, onValueChange, onCreate, defaultOpen = false }: WorkspaceSwitcherProps) {
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(defaultOpen);
   const current = options.find(workspace => workspace.id === value);
 
-  // The row that was clicked disappears with the list, so focus returns to the trigger instead of the page.
-  function close() {
-    triggerRef.current?.focus();
-    setOpen(false);
-  }
-
   return (
-    <Collapsible.Root open={open} onOpenChange={setOpen} className="w-full max-w-sm rounded-md border border-line bg-surface text-ink shadow-surface-raised">
-      <Collapsible.Trigger ref={triggerRef} className="flex w-full items-center justify-between gap-2 rounded-md px-4 py-3 text-start text-body outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus">
+    <Menu.Root defaultOpen={defaultOpen}>
+      <BaseMenu.Trigger className="flex w-full max-w-sm items-center justify-between gap-2 rounded-md border border-line bg-surface px-4 py-3 text-start text-body text-ink shadow-surface-raised outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus">
         <span className="flex min-w-0 items-center gap-2">
           {current && <WorkspaceMark name={current.name} avatar={current.avatar} />}
           <span className="grid min-w-0">
@@ -106,31 +86,28 @@ export function WorkspaceSwitcher({ options, value, onValueChange, onCreate, def
           </span>
         </span>
         <CaretIcon />
-      </Collapsible.Trigger>
-      <Collapsible.Panel className="grid gap-1 px-2 pb-2">
-        {options.map(workspace => (
-          <Button
-            key={workspace.id}
-            type="button"
-            aria-current={workspace.id === value ? "true" : undefined}
-            data-selected={workspace.id === value ? "" : undefined}
-            onClick={() => { close(); onValueChange(workspace.id); }}
-            className={cx(rowClasses, "data-selected:bg-surface-muted")}
-          >
-            <WorkspaceMark name={workspace.name} avatar={workspace.avatar} />
-            <span className="min-w-0 wrap-break-word">{workspace.name}</span>
-            {workspace.id === value && <CheckIcon />}
-          </Button>
-        ))}
+      </BaseMenu.Trigger>
+      <Menu.Content>
+        <Menu.RadioGroup value={value} onValueChange={next => onValueChange(String(next))}>
+          {options.map(workspace => (
+            <Menu.RadioItem key={workspace.id} value={workspace.id} label={workspace.name} closeOnClick>
+              <WorkspaceMark name={workspace.name} avatar={workspace.avatar} />
+              <span className="min-w-0 wrap-break-word">{workspace.name}</span>
+            </Menu.RadioItem>
+          ))}
+        </Menu.RadioGroup>
         {onCreate && (
-          <Button type="button" onClick={() => { close(); onCreate(); }} className={rowClasses}>
-            <span aria-hidden className="inline-flex size-6 shrink-0 items-center justify-center">
-              <PlusIcon />
-            </span>
-            Create workspace
-          </Button>
+          <>
+            <Menu.Separator />
+            <Menu.Item onClick={onCreate}>
+              <span aria-hidden className="inline-flex size-6 shrink-0 items-center justify-center">
+                <PlusIcon />
+              </span>
+              Create workspace
+            </Menu.Item>
+          </>
         )}
-      </Collapsible.Panel>
-    </Collapsible.Root>
+      </Menu.Content>
+    </Menu.Root>
   );
 }
