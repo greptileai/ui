@@ -1,15 +1,49 @@
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 
+// What parts accept, typechecked as a file that exists only in memory, so lint never sees its deliberate mistakes. Each
+// line marked `// refused: <prop>` must fail on that prop, and every other line must pass.
+const cases = `import { Button, Checkbox, Dialog, Field, Menu, Select, Tabs } from "@greptile/ui";
+
+const noop = () => {};
+
+export const classes = <Button className="bg-danger">Delete</Button>; // refused: className
+export const style = <Button style={{ color: "red" }}>Delete</Button>; // refused: style
+export const render = <Button render={<a href="/docs" />}>Docs</Button>; // refused: render
+export const clickableTitle = <Dialog.Title onClick={noop}>Rename</Dialog.Title>; // refused: onClick
+export const itemKeyDown = <Menu.Item onKeyDown={noop}>Rename</Menu.Item>; // refused: onKeyDown
+export const panelTabIndex = <Tabs.Panel value="overview" tabIndex={-1} />; // refused: tabIndex
+export const nativeTooltip = <Button title="Delete project">Delete</Button>; // refused: title
+export const role = <Button role="link">Docs</Button>; // refused: role
+export const autoFocus = <Field.Input autoFocus />; // refused: autoFocus
+export const html = <Dialog.Description dangerouslySetInnerHTML={{ __html: "<b>Hi</b>" }} />; // refused: dangerouslySetInnerHTML
+export const hidden = <Select.Trigger hidden />; // refused: hidden
+export const Spread = (props: { onClick: () => void; children: string }) => <Dialog.Title {...props} />; // refused: onClick
+
+export const click = <Button onClick={noop}>Save</Button>;
+export const close = <Dialog.Close onClick={noop}>Done</Dialog.Close>;
+export const item = <Menu.Item onClick={noop}>Rename</Menu.Item>;
+export const input = <Field.Input name="email" onChange={noop} onBlur={noop} onKeyDown={noop} />;
+export const checkbox = <Checkbox label="Email me" onCheckedChange={noop} onBlur={noop} />;
+export const names = <Button id="pin" aria-label="Pin project" data-testid="pin">P</Button>;
+export const root = <Dialog.Root open onOpenChange={noop} />;
+export const tabs = <Tabs.Root defaultValue="overview" onValueChange={noop} />;
+export const Forwarded = (props: Dialog.TitleProps) => <Dialog.Title {...props} />;
+`;
+
 const root = join(import.meta.dir, "../..");
-const fixture = join(import.meta.dir, "fixtures/part-props.tsx");
+const fixture = join(import.meta.dir, "part-props.tsx");
 
 const config = ts.getParsedCommandLineOfConfigFile(join(root, "tsconfig.json"), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
 if (!config) throw new Error("couldn't read tsconfig.json");
-const diagnostics = ts.getPreEmitDiagnostics(ts.createProgram([fixture], config.options));
+const host = ts.createCompilerHost(config.options);
+const { fileExists, readFile, getSourceFile } = host;
+host.fileExists = (name) => name === fixture || fileExists(name);
+host.readFile = (name) => (name === fixture ? cases : readFile(name));
+host.getSourceFile = (name, ...rest) => (name === fixture ? ts.createSourceFile(name, cases, ts.ScriptTarget.Latest, true) : getSourceFile(name, ...rest));
+const diagnostics = ts.getPreEmitDiagnostics(ts.createProgram([fixture], config.options, host));
 
-const lines = readFileSync(fixture, "utf8").split("\n");
+const lines = cases.split("\n");
 const refusedProp = (line: number) => /\/\/ refused: (\w+)$/.exec(lines[line - 1] ?? "")?.[1];
 
 const problems: string[] = [];
@@ -25,15 +59,15 @@ for (const d of diagnostics) {
   // An error counts only when it's about the line's prop: on the attribute itself, or on a spread that carries it.
   const aboutProp = prop !== undefined && (d.file.text.slice(d.start, d.start + (d.length ?? 0)) === prop || message.includes(`property '${prop}'`));
   if (aboutProp) refusedLines.add(line);
-  else problems.push(`- line ${line}: ${prop ? `fails for a reason other than ${prop}` : "the types refuse this, but apps need it"}: ${message}`);
+  else problems.push(`- ${lines[line - 1]?.trim()}\n  ${prop ? `fails for a reason other than ${prop}` : "the types refuse this, but apps need it"}: ${message}`);
 }
 lines.forEach((text, index) => {
   const prop = refusedProp(index + 1);
-  if (prop && !refusedLines.has(index + 1)) problems.push(`- line ${index + 1}: the types let ${prop} through: ${text.trim()}`);
+  if (prop && !refusedLines.has(index + 1)) problems.push(`- ${text.trim()}\n  the types let ${prop} through`);
 });
 
 if (problems.length) {
-  console.error(`${problems.join("\n")}\n\nscripts/check/fixtures/part-props.tsx tests what parts accept. See Part in src/part.ts.`);
+  console.error(`${problems.join("\n")}\n\nThese cases in scripts/check/props.ts test what parts accept. See Part in src/part.ts.`);
   process.exit(1);
 }
 console.log("props: parts refuse styling, behavior attributes and unnamed event handlers");

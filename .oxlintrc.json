@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "extends": ["./lint/shared.json"],
-  "ignorePatterns": ["node_modules", ".see", "app-kit", "lint/fixtures", "scripts/check/fixtures"],
+  "ignorePatterns": ["node_modules", ".see", "app-kit", "lint/fixtures"],
   "settings": {
     "better-tailwindcss": {
       "entryPoint": "lint/strict.css",
