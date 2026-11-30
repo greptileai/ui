@@ -49,7 +49,8 @@ export async function preview(page: Page, rows: PreviewRow[]) {
         for (let y = 0; y < height; y++)
           for (let x = 0; x < width; x++) {
             const i = (y * width + x) * 4;
-            if ([0, 1, 2, 3].some((c) => Math.abs(pa[i + c] - pb[i + c]) > 4)) {
+            // Any difference counts: a story is changed when its image differs at all, and rendering is deterministic.
+            if ([0, 1, 2, 3].some((c) => pa[i + c] !== pb[i + c])) {
               changed++;
               marked[Math.floor(y / cell) * cols + Math.floor(x / cell)] = 1;
             }
