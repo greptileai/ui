@@ -1,0 +1,203 @@
+import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/react/ssr";
+import type { ReactElement, ReactNode } from "react";
+import { cx } from "../../cx";
+import { Button } from "../button/button";
+import { Empty as EmptyState } from "../empty/empty";
+
+const alignmentClasses = {
+  start: "text-start",
+  end: "text-end tabular-nums",
+} as const;
+
+/** A body cell's padding, and the row highlight it shows while its row is hovered or holds focus. */
+const bodyCellClasses =
+  "px-2 py-2 wrap-break-word transition-colors ease-standard duration-standard group-focus-within/row:bg-surface-muted group-hover/row:bg-surface-muted sm:px-4";
+
+export type RootProps = {
+  /** Names the table for screen readers, as its caption. */
+  label: string;
+  /**
+   * A search Field over the rows, with an `aria-label`. It takes the free width of the bar above the table.
+   * @default undefined
+   */
+  search?: ReactNode;
+  /**
+   * Filter controls, such as a Toggle for each on/off filter, next to the search. Screen readers hear them as one group.
+   * @default undefined
+   */
+  filters?: ReactNode;
+  /**
+   * Actions on the whole table, such as icon-only Buttons with an `aria-label`, at the end of the bar.
+   * @default undefined
+   */
+  actions?: ReactNode;
+  children: ReactNode;
+};
+
+/**
+ * A data table: records in rows and their fields in aligned columns, on a card, with optional sortable columns, a bar
+ * for search, filters and table actions, and an empty state that says what to do next.
+ *
+ * Use when:
+ * - comparing records that share the same fields, such as members, runs or invoices
+ * - people scan, sort, search or filter a set of records, or act on one record at a time
+ *
+ * @kind layout
+ */
+export function Root({ label, search, filters, actions, children }: RootProps) {
+  return (
+    <div className="min-w-0 rounded-lg border border-line bg-surface text-ink shadow-surface-raised">
+      {(search || filters || actions) && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-2 sm:px-4">
+          {search && <div className="min-w-0 grow basis-1/2">{search}</div>}
+          {filters && (
+            <fieldset aria-label={`${label} filters`} className="max-w-full min-w-0">
+              <div className="flex flex-wrap items-center gap-1">{filters}</div>
+            </fieldset>
+          )}
+          {actions && (
+            <fieldset aria-label={`${label} actions`} className="ms-auto min-w-0">
+              <div className="flex flex-wrap justify-end gap-1">{actions}</div>
+            </fieldset>
+          )}
+        </div>
+      )}
+      <div className="overflow-x-auto rounded-lg">
+        <table className="w-full border-collapse text-body">
+          <caption className="sr-only">{label}</caption>
+          {children}
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export type HeadProps = { children: ReactNode };
+
+/** Holds the row of column headers, with a line under it. */
+export function Head({ children }: HeadProps) {
+  return <thead className="border-b border-line">{children}</thead>;
+}
+
+export type BodyProps = { children: ReactNode };
+
+/** Holds the data rows. */
+export function Body({ children }: BodyProps) {
+  return <tbody>{children}</tbody>;
+}
+
+export type RowProps = { children: ReactNode };
+
+/** One row of headers or cells. In Body, the row is highlighted while it's hovered or holds focus. */
+export function Row({ children }: RowProps) {
+  return <tr className="group/row h-10">{children}</tr>;
+}
+
+export type ColumnHeaderProps = {
+  children: ReactNode;
+  /**
+   * Lines the header up with its cells: `end` for amounts and counts.
+   * @default "start"
+   */
+  align?: keyof typeof alignmentClasses;
+  /**
+   * Makes the column sortable: the header becomes a button that calls `onToggle`, and screen readers hear the
+   * `direction`. The app sorts the rows and keeps the direction.
+   * @default undefined
+   */
+  sort?: {
+    /** The current order, on the column the rows are sorted by. Leave it out on the others. */
+    direction?: "ascending" | "descending";
+    /** Called when the header is pressed, to sort by this column or reverse the order. */
+    onToggle: () => void;
+  };
+};
+
+/** A column's header. */
+export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderProps) {
+  return (
+    <th
+      scope="col"
+      aria-sort={sort?.direction}
+      className={cx(
+        "text-caption font-medium text-ink-muted",
+        sort ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
+        alignmentClasses[align],
+      )}
+    >
+      {sort ? (
+        <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
+          <span className="wrap-normal">{children}</span>
+          {sort.direction === "ascending" ? (
+            <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          ) : sort.direction === "descending" ? (
+            <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          ) : (
+            <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
+          )}
+        </Button>
+      ) : (
+        children
+      )}
+    </th>
+  );
+}
+
+export type RowHeaderProps = { children: ReactNode };
+
+/** The first cell of a data row, naming its record, such as a member or a project. */
+export function RowHeader({ children }: RowHeaderProps) {
+  return (
+    <th scope="row" className={cx("text-start font-medium", bodyCellClasses)}>
+      {children}
+    </th>
+  );
+}
+
+export type CellProps = {
+  children: ReactNode;
+  /**
+   * Lines the value up with its header: `end` for amounts and counts.
+   * @default "start"
+   */
+  align?: keyof typeof alignmentClasses;
+  /**
+   * How many columns the cell spans.
+   * @default 1
+   */
+  colSpan?: number;
+};
+
+/** A data cell. A row's own actions go in a trailing cell, behind a Menu whose trigger names the record. */
+export function Cell({ children, align = "start", colSpan = 1 }: CellProps) {
+  return (
+    <td colSpan={colSpan} className={cx(bodyCellClasses, alignmentClasses[align])}>
+      {children}
+    </td>
+  );
+}
+
+export type EmptyProps = {
+  /** The number of columns in the table, so the message spans them all. */
+  colSpan: number;
+  /** Says there's nothing here, such as "No members yet". */
+  title: string;
+  /** Says how to get started, or why nothing matches. */
+  description: string;
+  /** A Button for the next step, such as Invite member or Clear filters. */
+  action: ReactElement;
+};
+
+/**
+ * Takes the place of the rows when there are none: an Empty with a title, a description and the next step, across every
+ * column. Render it inside Body.
+ */
+export function Empty({ colSpan, title, description, action }: EmptyProps) {
+  return (
+    <tr>
+      <td colSpan={colSpan} className="p-4">
+        <EmptyState variant="plain" title={title} description={description} action={action} />
+      </td>
+    </tr>
+  );
+}

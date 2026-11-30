@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import { cx } from "../../cx";
+
+const variantClasses = {
+  card: "max-w-sm rounded-xl bg-surface px-4 py-3 shadow-surface-raised",
+  plain: "",
+} as const;
 
 export type EmptyProps = {
   /** What's going on, in a few words, such as No matching tasks or Connection interrupted. */
@@ -21,6 +27,12 @@ export type EmptyProps = {
    * @default undefined
    */
   action?: ReactNode;
+  /**
+   * `card` draws the raised panel. `plain` leaves it out, for a container that already draws one, such as Table.Empty
+   * inside the table's card.
+   * @default "card"
+   */
+  variant?: keyof typeof variantClasses;
 };
 
 /**
@@ -37,9 +49,9 @@ export type EmptyProps = {
  *
  * @kind layout
  */
-export function Empty({ title, description, icon, action }: EmptyProps) {
+export function Empty({ title, description, icon, action, variant = "card" }: EmptyProps) {
   return (
-    <div className="flex w-full max-w-sm flex-wrap items-center gap-3 rounded-xl bg-surface px-4 py-3 text-ink shadow-surface-raised">
+    <div className={cx("flex w-full flex-wrap items-center gap-3 text-ink", variantClasses[variant])}>
       <div className="flex min-w-0 grow basis-1/2 items-start gap-2">
         {icon && (
           <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
