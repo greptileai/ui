@@ -24,14 +24,14 @@ function Preferences() {
       <SettingsRow
         title="Task notifications"
         description="Get notified when your input is needed."
-        action={<Switch label={null} aria-label="Task notifications" defaultChecked />}
+        action={<Switch label={null} defaultChecked />}
       />
       <SettingsRow
         title="Notification delivery"
         description="Choose where notifications arrive."
         action={
           <Select.Root defaultValue="both" items={delivery}>
-            <Select.Trigger aria-label="Notification delivery"><Select.Value /></Select.Trigger>
+            <Select.Trigger><Select.Value /></Select.Trigger>
             <Select.Content>
               {Object.entries(delivery).map(([value, label]) => <Select.Item key={value} value={value}>{label}</Select.Item>)}
             </Select.Content>
@@ -41,7 +41,7 @@ function Preferences() {
       <SettingsRow
         title="Workspace name"
         description="Shown to members of this workspace."
-        action={<Field.Input aria-label="Workspace name" defaultValue="Greptile Studio" />}
+        action={<Field.Input defaultValue="Greptile Studio" />}
       />
     </>
   );
@@ -71,7 +71,7 @@ function Work() {
     <>
       <SettingsRow title="Model" description="Choose the model for new tasks." action={
         <Select.Root defaultValue="balanced" items={models}>
-          <Select.Trigger aria-label="Model"><Select.Value /></Select.Trigger>
+          <Select.Trigger><Select.Value /></Select.Trigger>
           <Select.Content>
             <Select.Item value="balanced">Balanced · Recommended</Select.Item>
             <Select.Item value="fast">Fast · Everyday edits</Select.Item>

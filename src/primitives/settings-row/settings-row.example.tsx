@@ -5,7 +5,7 @@ export function Example({ enabled, setEnabled }: { enabled: boolean; setEnabled:
     <SettingsRow
       title="Task notifications"
       description="Get notified when your input is needed."
-      action={<Switch label={null} aria-label="Task notifications" checked={enabled} onCheckedChange={setEnabled} />}
+      action={<Switch label={null} checked={enabled} onCheckedChange={setEnabled} />}
     />
   );
 }

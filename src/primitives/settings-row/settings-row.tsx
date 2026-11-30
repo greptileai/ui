@@ -1,10 +1,14 @@
+"use client";
+
+import { Field as BaseField } from "@base-ui/react/field";
 import type { ReactNode } from "react";
 
 export type SettingsRowProps = {
-  /** The setting's name, such as Task notifications. Give the control in `action` the same text as its `aria-label`. */
+  /** The setting's name, such as Task notifications. It labels the control in `action`, so that control needs no `aria-label`. */
   title: string;
   /**
-   * A short line under the title: what the setting does, or a detail such as a member's email address.
+   * A short line under the title: what the setting does, or a detail such as a member's email address. It describes the
+   * control in `action`.
    * @default undefined
    */
   description?: string;
@@ -30,12 +34,12 @@ export type SettingsRowProps = {
  */
 export function SettingsRow({ title, description, action }: SettingsRowProps) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
+    <BaseField.Root className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
       <div className="min-w-0 grow basis-2/5">
-        <p className="text-body break-words text-ink">{title}</p>
-        {description && <p className="mt-1 text-caption break-words text-ink-muted">{description}</p>}
+        <BaseField.Label className="block text-body break-words text-ink">{title}</BaseField.Label>
+        {description && <BaseField.Description className="mt-1 text-caption break-words text-ink-muted">{description}</BaseField.Description>}
       </div>
       {action && <div className="max-w-full">{action}</div>}
-    </div>
+    </BaseField.Root>
   );
 }
