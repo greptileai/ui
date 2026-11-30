@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ComponentPropsWithRef, type ComponentType, type ReactNode } from "react";
+import { createContext, createElement, useContext, type ComponentPropsWithRef, type ComponentType, type ReactNode } from "react";
 
 /** What an app's link component receives: an anchor's props, with `href` required. Next.js's `Link` takes them as they are. */
 export type LinkComponentProps = ComponentPropsWithRef<"a"> & { href: string };
@@ -27,7 +27,10 @@ export function LinkProvider({ link, children }: LinkProviderProps) {
   return <LinkContext.Provider value={link}>{children}</LinkContext.Provider>;
 }
 
-/** For the library's components: what to render a navigation link with, the app's link component or a plain `<a>`. */
-export function useLinkComponent(): LinkComponent | "a" {
-  return useContext(LinkContext);
+/**
+ * For the library's components: a navigation link, rendered with the app's link component or a plain `<a>`. Use it as
+ * `<Link href=…>`, or pass it to a Base UI part's `render`.
+ */
+export function Link(props: LinkComponentProps) {
+  return createElement(useContext(LinkContext), props);
 }
