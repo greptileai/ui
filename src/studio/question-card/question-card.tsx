@@ -104,7 +104,7 @@ function Controls(props: QuestionCardProps) {
   );
 
   return (
-    <div role="group" aria-label={props.title} className="grid min-w-0 gap-2">
+    <fieldset aria-label={props.title} className="grid min-w-0 gap-2">
       {props.kind === "choice" ? (
         <Collapsible.Root>
           <div className="flex flex-wrap gap-2">
@@ -124,6 +124,6 @@ function Controls(props: QuestionCardProps) {
       ) : (
         answerForm
       )}
-    </div>
+    </fieldset>
   );
 }
