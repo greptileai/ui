@@ -265,6 +265,143 @@
           }
         ]
       }
+    },
+    {
+      "files": [
+        "src/primitives/**",
+        "src/composites/**",
+        "src/studio/**"
+      ],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "window",
+            "property": "confirm",
+            "message": "Use ConfirmDialog from @greptile/ui."
+          },
+          {
+            "object": "window",
+            "property": "alert",
+            "message": "Use @greptile/ui components, not browser dialogs."
+          },
+          {
+            "object": "window",
+            "property": "prompt",
+            "message": "Use Dialog from @greptile/ui."
+          },
+          {
+            "property": "querySelector",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "querySelectorAll",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "getElementById",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "closest",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "previousElementSibling",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "nextElementSibling",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "focus",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "addEventListener",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/**/*.stories.tsx"
+      ],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "window",
+            "property": "confirm",
+            "message": "Use ConfirmDialog from @greptile/ui."
+          },
+          {
+            "object": "window",
+            "property": "alert",
+            "message": "Use @greptile/ui components, not browser dialogs."
+          },
+          {
+            "object": "window",
+            "property": "prompt",
+            "message": "Use Dialog from @greptile/ui."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/primitives/tabs/tabs.tsx"
+      ],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "window",
+            "property": "confirm",
+            "message": "Use ConfirmDialog from @greptile/ui."
+          },
+          {
+            "object": "window",
+            "property": "alert",
+            "message": "Use @greptile/ui components, not browser dialogs."
+          },
+          {
+            "object": "window",
+            "property": "prompt",
+            "message": "Use Dialog from @greptile/ui."
+          },
+          {
+            "property": "querySelectorAll",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "getElementById",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "closest",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "previousElementSibling",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "nextElementSibling",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "focus",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          },
+          {
+            "property": "addEventListener",
+            "message": "Behavior comes from Base UI, through primitives. Don't find elements, move focus or listen for events by hand; if Base UI can't do it, ask."
+          }
+        ]
+      }
     }
   ]
 }
