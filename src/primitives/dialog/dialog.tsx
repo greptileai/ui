@@ -49,7 +49,7 @@ export function Content({ size = "md", ...props }: ContentProps) {
         <BaseDialog.Popup
           {...strip(props)}
           className={cx(
-            "flex max-h-full w-full flex-col gap-3 overflow-y-auto rounded-lg border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            "flex max-h-full w-full flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
           )}
         />
