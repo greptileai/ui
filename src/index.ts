@@ -1,8 +1,8 @@
-export { Attachment, type AttachmentProps } from "./composites/attachment/attachment";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
 
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
+export { Attachment, type AttachmentProps } from "./primitives/attachment/attachment";
 export * as Avatar from "./primitives/avatar/avatar";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
@@ -10,7 +10,6 @@ export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/b
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Collapsible from "./primitives/collapsible/collapsible";
 export * as Combobox from "./primitives/combobox/combobox";
-export { ContextChip, type ContextChipProps } from "./primitives/context-chip/context-chip";
 export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export { Empty, type EmptyProps } from "./primitives/empty/empty";
@@ -19,7 +18,6 @@ export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
-export { MentionPicker, type MentionOption, type MentionPickerProps } from "./primitives/mention-picker/mention-picker";
 export * as Menu from "./primitives/menu/menu";
 export { Message, type MessageProps } from "./primitives/message/message";
 export { Meter, type MeterProps } from "./primitives/meter/meter";

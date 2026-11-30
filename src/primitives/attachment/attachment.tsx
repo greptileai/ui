@@ -1,8 +1,8 @@
 "use client";
 
+import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
-import { AgentCard } from "../../primitives/agent-card/agent-card";
-import { Button } from "../../primitives/button/button";
+import { Button } from "../button/button";
 
 const statuses = {
   ready: "Attached",
@@ -40,10 +40,6 @@ export type AttachmentProps = {
  * - showing a file in the conversation composer while it uploads or after it attaches
  * - letting the app retry a failed upload or remove a file
  *
- * Don't use when:
- * - a repository, file, branch, or issue the conversation refers to, without an upload: use ContextChip
- * - an agent's request or result: use AgentCard
- *
  * @kind layout
  */
 export function Attachment({ name, state, description, onRemove, onRetry }: AttachmentProps) {
@@ -52,7 +48,20 @@ export function Attachment({ name, state, description, onRemove, onRetry }: Atta
   const retrying = retried && state === "uploading";
   const canRetry = onRetry && (state === "failed" || retrying);
   return (
-    <AgentCard title={name} description={description} icon={<FileIcon />} status={statuses[state]}>
+    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised">
+      <div className="flex items-center gap-2">
+        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-ink-muted">
+          <FileTextIcon aria-hidden className="size-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-body wrap-anywhere">{name}</p>
+          <p className="mt-1 text-caption whitespace-pre-line text-ink-muted wrap-anywhere">
+            {description}
+            {description && " · "}
+            {statuses[state]}
+          </p>
+        </div>
+      </div>
       {(canRetry || onRemove) && (
         <div className="flex flex-wrap justify-end gap-2">
           {onRemove && (
@@ -76,14 +85,6 @@ export function Attachment({ name, state, description, onRemove, onRetry }: Atta
           )}
         </div>
       )}
-    </AgentCard>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="size-4">
-      <path d="M9 2.5H4.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V6M9 2.5 12.5 6M9 2.5V6h3.5M6 9h4M6 11h2.5" />
-    </svg>
+    </article>
   );
 }
