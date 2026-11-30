@@ -3,6 +3,7 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { XIcon } from "@phosphor-icons/react/ssr";
 import { useRef } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
@@ -102,9 +103,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
           onClick={onClose}
           className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
         >
-          <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className="size-3">
-            <path d="m4 4 8 8m0-8-8 8" />
-          </svg>
+          <XIcon aria-hidden weight="bold" className="size-3" />
         </BaseButton>
       </div>
       <Menu.Content finalFocus={() => (chipRef.current?.isConnected ? true : neighborRef.current)}>
