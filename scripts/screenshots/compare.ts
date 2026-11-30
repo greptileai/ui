@@ -2,21 +2,25 @@
 // bun scripts/screenshots/compare.ts <before> <after> <out> [--base <label>] [--head <label>]
 //
 // Screenshots every story of the components that differ between two checkouts of the library (see affected.ts), in
-// every color scheme, at the viewport each story asks for. It writes <out>/images/<hash>.png and <out>/results.json,
-// which report.ts turns into the before-and-after comment. Both checkouts render with this checkout's harness, in one
+// every color scheme, at the viewport each story asks for, and for each story that changed, one preview image of the
+// change (see preview.ts). It writes <out>/images/<hash>.png and <out>/results.json, which report.ts turns into the
+// comment. Both checkouts render with this checkout's harness, in one
 // browser, so only the components can differ. --base and --head name the checkouts in the comment, such as
 // "main at 1a2b3c4" and "this pull request at 5d6e7f8, merged into main".
 import { createHash } from "node:crypto";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildStoryPage, listStories, openStory, schemes, serve, viewports, type Scheme } from "../../tools/harness";
-import { affected, type Component } from "./affected";
+import { affected, type Affected } from "./affected";
+import { preview } from "./preview";
 
 export type Shot = { image: string; width: number } | { error: string };
 export type Shots = Partial<Record<Scheme, Shot>>;
-export type StoryResult = { name: string; before?: Shots; after?: Shots };
-export type ComponentResult = Component & { stories: StoryResult[] };
+/** One image of a changed story: a row per scheme it changed in, before and after across. */
+export type Preview = { image: string; width: number; schemes: Scheme[]; changed: number };
+export type StoryResult = { name: string; before?: Shots; after?: Shots; preview?: Preview };
+export type ComponentResult = Affected & { stories: StoryResult[] };
 export type Results = {
   base: string;
   head: string;
@@ -82,6 +86,12 @@ async function paintedArea(page: Page): Promise<{ width: number; height: number 
   });
 }
 
+function save(images: string, png: Buffer): string {
+  const image = `${createHash("sha256").update(png).digest("hex").slice(0, 20)}.png`;
+  writeFileSync(join(images, image), png);
+  return image;
+}
+
 async function shoot(page: Page, base: string, task: Task, images: string): Promise<Shot> {
   await page.setViewportSize(viewports[task.viewport]);
   const error = await openStory(page, base, task.id, task.scheme);
@@ -89,9 +99,26 @@ async function shoot(page: Page, base: string, task: Task, images: string): Prom
   await page.evaluate(() => document.fonts.ready);
   const { width, height } = await paintedArea(page);
   const png = await page.screenshot({ clip: { x: 0, y: 0, width, height }, fullPage: true, animations: "disabled" });
-  const image = `${createHash("sha256").update(png).digest("hex").slice(0, 20)}.png`;
-  writeFileSync(join(images, image), png);
-  return { image, width };
+  return { image: save(images, png), width };
+}
+
+/**
+ * The preview of a story that looks different, is new or is gone: a row for each scheme it changed in, before and
+ * after across. A scheme that didn't render on either side gets no row, so the others still show. None for a story
+ * that looks the same or rendered in no scheme.
+ */
+async function previewOf(page: Page, story: StoryResult, images: string): Promise<Preview | undefined> {
+  const failed = (s: Scheme) => [story.before?.[s], story.after?.[s]].some((shot) => shot && "error" in shot);
+  const image = (shots: Shots | undefined, scheme: Scheme) => {
+    const shot = shots?.[scheme];
+    return shot && "image" in shot ? shot.image : undefined;
+  };
+  const changed = schemes.filter((s) => !failed(s) && image(story.before, s) !== image(story.after, s));
+  if (!changed.length) return undefined;
+  const read = (name?: string) => (name ? readFileSync(join(images, name)) : undefined);
+  const rows = changed.map((s) => ({ label: s[0].toUpperCase() + s.slice(1), before: read(image(story.before, s)), after: read(image(story.after, s)) }));
+  const made = await preview(page, rows);
+  return { image: save(images, made.png), width: made.width, schemes: changed, changed: made.changed };
 }
 
 /** Screenshots each story of the given components in one checkout, keyed by component, then story, then scheme. */
@@ -154,23 +181,27 @@ if (import.meta.main) {
           return new Map();
         });
       }
+      // A side that couldn't build has no stories to list, so mark the other side's as failed there rather than new.
+      for (const [side, other] of [["before", "after"], ["after", "before"]] as const) {
+        const error = results.errors[side];
+        if (error) for (const id of sides[other].keys()) sides[side].set(id, Object.fromEntries(schemes.map((s) => [s, { error }])));
+      }
+      const page = await browser.newPage();
+      for (const component of changed) {
+        const names = [...sides.after.keys(), ...sides.before.keys()]
+          .filter((id) => id.startsWith(`${component.name}/`))
+          .map((id) => id.slice(component.name.length + 1));
+        const stories: StoryResult[] = [];
+        for (const name of new Set(names)) {
+          const id = `${component.name}/${name}`;
+          const story: StoryResult = { name, before: sides.before.get(id), after: sides.after.get(id) };
+          story.preview = await previewOf(page, story, images);
+          stories.push(story);
+        }
+        results.components.push({ ...component, stories });
+      }
     } finally {
       await browser.close();
-    }
-    // A side that couldn't build has no stories to list, so mark the other side's as failed there rather than new.
-    for (const [side, other] of [["before", "after"], ["after", "before"]] as const) {
-      const error = results.errors[side];
-      if (error) for (const id of sides[other].keys()) sides[side].set(id, Object.fromEntries(schemes.map((s) => [s, { error }])));
-    }
-    for (const component of changed) {
-      const names = [...sides.after.keys(), ...sides.before.keys()]
-        .filter((id) => id.startsWith(`${component.name}/`))
-        .map((id) => id.slice(component.name.length + 1));
-      const stories = [...new Set(names)].map((name) => {
-        const id = `${component.name}/${name}`;
-        return { name, before: sides.before.get(id), after: sides.after.get(id) };
-      });
-      results.components.push({ ...component, stories });
     }
   }
   writeFileSync(join(out, "results.json"), `${JSON.stringify(results, null, 2)}\n`);

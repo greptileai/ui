@@ -1,16 +1,16 @@
 #!/usr/bin/env bun
 // bun scripts/screenshots/publish.ts <out> <pull request number>
 //
-// In CI, after compare.ts: commits <out>/images on their own to refs/ui-screenshots/pr-<number>, a ref outside
-// refs/heads so clones and fetches never download it, then posts report.ts's comment on the pull request, or updates
-// the one it posted before. With no component to show, it only updates an earlier comment. Comments link images by
-// commit, so a comment keeps its images until a later run replaces it. Needs GH_TOKEN, GITHUB_REPOSITORY and a
+// In CI, after compare.ts: commits the images report.ts's comment shows, on their own, to
+// refs/ui-screenshots/pr-<number>, a ref outside refs/heads so clones and fetches never download it, then posts the
+// comment on the pull request, or updates the one it posted before. When no story looks different, it only updates an
+// earlier comment. Comments link images by commit, so a comment keeps its images until a later run replaces it. Needs GH_TOKEN, GITHUB_REPOSITORY and a
 // checkout that can push.
 import { $ } from "bun";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Results } from "./compare";
-import { marker, report } from "./report";
+import { anyDifferent, marker, report } from "./report";
 
 const [out, pr] = process.argv.slice(2);
 const repo = process.env.GITHUB_REPOSITORY;
@@ -24,13 +24,17 @@ const results: Results = JSON.parse(readFileSync(join(out, "results.json"), "utf
 
 const mine = `.[] | select(.user.login == "github-actions[bot]" and (.body | startswith(${JSON.stringify(marker)}))) | .id`;
 const [existing] = (await $`gh api --paginate repos/${repo}/issues/${pr}/comments --jq ${mine}`.text()).split("\n").filter(Boolean);
-if (!results.components.length && !existing) {
-  console.log("publish: no component changed and no earlier comment, so nothing to post");
+if (!anyDifferent(results) && !existing) {
+  console.log("publish: no story looks different and there's no earlier comment, so nothing to post");
   process.exit(0);
 }
 
+// The comment links images by a commit made below, so draft it with a placeholder to learn which images it shows.
+const draft = report(results, "IMAGES");
+const images = readdirSync(join(out, "images"))
+  .filter((image) => draft.includes(`IMAGES/${image}"`))
+  .sort();
 let imageUrl = "";
-const images = readdirSync(join(out, "images")).sort();
 if (images.length) {
   const bot = "github-actions[bot]";
   const email = "41898282+github-actions[bot]@users.noreply.github.com";
