@@ -61,5 +61,5 @@ export type GroupProps = {
 
 /** Several avatars stacked in a row, such as the people assigned to an item. */
 export function Group({ children }: GroupProps) {
-  return <div className="isolate inline-flex -space-x-2 *:relative *:ring-2 *:ring-surface rtl:space-x-reverse">{children}</div>;
+  return <div className="isolate inline-flex -space-x-1 *:relative *:ring-2 *:ring-surface rtl:space-x-reverse">{children}</div>;
 }
