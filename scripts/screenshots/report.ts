@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // bun scripts/screenshots/report.ts <out> [--image-url <url>]
 //
-// Prints the before-and-after comment for the results compare.ts wrote to <out>. Images link to <url>/<image>; the
+// Prints the comment for the results compare.ts wrote to <out>. Images link to <url>/<image>; the
 // default, <out>/images, previews it locally.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -13,15 +13,13 @@ import type { ComponentResult, Results, Shot, Shots, StoryResult } from "./compa
 export const marker = "<!-- ui-screenshots -->";
 /** GitHub's limit on a comment's length is 65,536 characters; this leaves room for the closing notes. */
 const limit = 64_000;
-/** About the width of a pull request comment in CSS pixels. Images in one table row share it. */
+/** About the width of a pull request comment in CSS pixels; a wider image is scaled down to it. */
 const rowWidth = 720;
 
 type Status = "different" | "new" | "removed" | "same" | "failed";
-type Row = { label: string; scheme: Scheme };
 
 const imageOf = (shot?: Shot) => (shot && "image" in shot ? shot.image : undefined);
 const shotsOf = (shots?: Shots) => Object.values(shots ?? {});
-const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 /**
  * Text from a checkout (story, component and branch names, errors) made safe anywhere in the comment: one line, and
@@ -43,41 +41,21 @@ export const anyDifferent = (results: Results) =>
   results.components.some((c) => c.stories.some((story) => statusOf(story, results.schemes) !== "same"));
 
 /**
- * The schemes worth a row: for a story that looks different, only those that changed. One row stands for several
- * when each side renders the same in all of them.
+ * A story that looks different, is new or gone: one image, a row per color scheme it changed in and before and after
+ * across. A story that didn't render gets its errors instead.
  */
-function rowsOf(story: StoryResult, status: Status, schemes: readonly Scheme[]): Row[] {
-  const { before, after } = story;
-  const shown = status === "different" ? schemes.filter((s) => imageOf(before?.[s]) !== imageOf(after?.[s])) : schemes;
-  const alike = [before, after].every((shots) => {
-    if (!shots || shotsOf(shots).every((shot) => "error" in shot)) return true;
-    const first = imageOf(shots[shown[0]]);
-    return first !== undefined && shown.every((scheme) => imageOf(shots[scheme]) === first);
-  });
-  if (alike && shown.length > 1) return [{ label: capitalize(shown.join(" and ")), scheme: shown[0] }];
-  return shown.map((scheme) => ({ label: capitalize(scheme), scheme }));
-}
-
-function cell(shot: Shot | undefined, alt: string, max: number, url: string): string {
-  if (!shot) return "—";
-  if ("error" in shot) return `Couldn't render: ${text(shot.error)}`;
-  return `<img src="${url}/${shot.image}" width="${Math.min(shot.width, max)}" alt="${text(alt)}">`;
-}
-
-function table(header: string[], rows: string[][]): string {
-  return [header, header.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
-}
-
-/** A story that looks different, is new or gone, or didn't render: its schemes down, before and after across. */
 function compared(component: string, story: StoryResult, status: Status, url: string, schemes: readonly Scheme[]): string {
-  const sides = (["before", "after"] as const).filter((side) => story[side]);
-  const max = Math.floor(rowWidth / sides.length);
-  const rows = rowsOf(story, status, schemes).map((row) => [
-    row.label,
-    ...sides.map((side) => cell(story[side]![row.scheme], `${component} ${story.name}, ${row.label}, ${side}`, max, url)),
-  ]);
-  const note = { different: "looks different", new: "new", removed: "removed", failed: "didn't render", same: "" }[status];
-  return `**${text(story.name)}** · ${note}\n\n${table(["", ...sides.map(capitalize)], rows)}`;
+  const title = `**${text(story.name)}**`;
+  if (status === "failed") {
+    const errors = [...new Set([...shotsOf(story.before), ...shotsOf(story.after)].flatMap((shot) => ("error" in shot ? [shot.error] : [])))];
+    return `${title} · didn't render: ${errors.map(text).join("; ")}`;
+  }
+  const preview = story.preview;
+  const only = preview && preview.schemes.length < schemes.length ? ` in ${preview.schemes.join(" and ")} only` : "";
+  const note = { different: `looks different${only}`, new: "new", removed: "removed", same: "" }[status];
+  if (!preview) return `${title} · ${note}`;
+  const alt = `${component} ${story.name}, before and after`;
+  return `${title} · ${note}\n\n<img src="${url}/${preview.image}" width="${Math.min(preview.width, rowWidth)}" alt="${text(alt)}">`;
 }
 
 function summaryOf(stories: { status: Status }[]): string {
@@ -115,8 +93,7 @@ function fit(sections: string[], room: number): string[] {
 }
 
 /**
- * The comment for a pull request: only the stories it changes the look of, and of those only the color schemes that
- * changed. Components whose own files changed come first; those that changed only through a shared file, such as the
+ * The comment for a pull request: one image for each story it changes the look of, and none for the rest. Components whose own files changed come first; those that changed only through a shared file, such as the
  * theme, fold into one collapsed section unless nothing changed directly.
  */
 export function report(results: Results, url: string, runUrl?: string): string {
@@ -133,7 +110,7 @@ export function report(results: Results, url: string, runUrl?: string): string {
     marker,
     "## Screenshots",
     changed.length
-      ? `The stories this pull request changes the look of. **Before** is ${text(results.base)}; **after** is ${text(results.head)}.`
+      ? `The stories this pull request changes the look of, one image each: before and after across, a row per color scheme that changed, and what changed boxed. **Before** is ${text(results.base)}; **after** is ${text(results.head)}.`
       : "No story looks different.",
     ...(["before", "after"] as const).flatMap((side) =>
       results.errors[side] ? [`> [!WARNING]\n> Couldn't render the stories ${side} this change: ${text(results.errors[side])}`] : [],

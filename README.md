@@ -83,6 +83,6 @@ Run `bun install`, and `npx playwright install chromium` once per machine.
 - The tokens are `src/theme.css`, written by hand. `bun run generate` writes `skills/use-greptile-ui/components.md` from the components' doc comments.
 - `bun run see --story <component>/<Story>` screenshots one story to `.see/`; add `--dark` for the dark color scheme.
 - `bun run check` runs everything, including every story in a headless browser, in light and dark.
-- On a pull request, the Screenshots workflow comments with before-and-after screenshots of the stories the pull request changes the look of, in only the color schemes that changed; components that change only through the theme fold into one collapsed section. `scripts/screenshots/` makes them; `bun scripts/screenshots/compare.ts <before> <after> <out>` runs it on two checkouts locally, and `bun scripts/screenshots/report.ts <out>` prints the comment.
+- On a pull request, the Screenshots workflow comments with one image for each story the pull request changes the look of: before and after across, a row per color scheme that changed, and what changed boxed. Components that change only through the theme fold into one collapsed section. `scripts/screenshots/` makes them; `bun scripts/screenshots/compare.ts <before> <after> <out>` runs it on two checkouts locally, and `bun scripts/screenshots/report.ts <out>` prints the comment.
 
 Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and `.agents/skills/`. Greptile's review rules are in `.greptile/`.
