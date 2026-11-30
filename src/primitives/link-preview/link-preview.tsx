@@ -5,6 +5,7 @@ import { ArrowSquareOutIcon } from "@phosphor-icons/react/ssr";
 import { useId, type ReactElement, type ReactNode } from "react";
 import { hoverOpenDelay, panelPopupOffset } from "../../constants";
 import { Link } from "../../link";
+import * as Item from "../item/item";
 
 export type LinkPreviewProps = {
   /** Where the link goes. It renders with the app's link component (see `LinkProvider`), so the app's router follows it. */
@@ -66,21 +67,21 @@ export function LinkPreview({ href, children, title, description, source, media,
       </BasePreviewCard.Trigger>
       <BasePreviewCard.Portal>
         <BasePreviewCard.Positioner align="start" sideOffset={panelPopupOffset}>
-          <BasePreviewCard.Popup className="grid w-sm max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
-            {media && <div className="aspect-16/9 bg-surface-muted *:block *:size-full *:object-cover">{media}</div>}
-            <div className="flex items-center gap-2 p-3">
-              <div className="min-w-0 flex-1">
-                <p className="text-body wrap-anywhere">{title}</p>
-                {(description || source) && (
-                  <p className="mt-1 text-caption text-ink-muted wrap-anywhere">
-                    {description}
-                    {description && source && " · "}
-                    {source}
-                  </p>
-                )}
-              </div>
+          <BasePreviewCard.Popup className="flex w-sm max-w-(--available-width) origin-(--transform-origin) flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
+            {media && <Item.Header>{media}</Item.Header>}
+            <Item.Content>
+              <Item.Title>{title}</Item.Title>
+              {(description || source) && (
+                <Item.Description>
+                  {description}
+                  {description && source && " · "}
+                  {source}
+                </Item.Description>
+              )}
+            </Item.Content>
+            <Item.Actions>
               <ArrowSquareOutIcon aria-hidden className="size-4 shrink-0" />
-            </div>
+            </Item.Actions>
           </BasePreviewCard.Popup>
         </BasePreviewCard.Positioner>
       </BasePreviewCard.Portal>
