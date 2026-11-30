@@ -24,7 +24,7 @@ It is never a way for apps to pass in classes, styles, elements or markup. Chang
 | Composability and reusability | Yes, through parts the library defines (`Root`, `Trigger`, `Content`). Apps arrange parts; they don't replace them. |
 | Accessible by default | Yes. Base UI provides the behavior; the library owns visible focus, contrast and labels. |
 | Customizability and theming: restyle anything through `className`, CSS variables or style props | **No.** Appearance changes only through props the library defines (`variant`, `size`, `tone`, `side`). The theme is `src/theme.css`, the same in every app, and `ui:check` fails an app that redefines a token. |
-| Lightweight and performant | Yes. The one dependency is Base UI. |
+| Lightweight and performant | Yes. The dependencies are Base UI and Phosphor's icons. |
 | Transparency and code ownership: copy components into your app and edit them | Only the transparency. The package ships readable source, but apps don't copy, fork or edit components. A change goes into the library, so every app gets it. |
 | Well-documented | Yes: doc comments, examples and stories. |
 

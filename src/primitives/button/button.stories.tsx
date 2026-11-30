@@ -1,3 +1,4 @@
+import { ArrowUpIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Button } from "./button";
 
@@ -14,20 +15,7 @@ const variants = [
   ["tree-frog", "Tree Frog"],
 ] as const;
 
-function ArrowUp() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 fill-none stroke-current"
-      viewBox="0 0 16 16"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
-    </svg>
-  );
-}
+const arrowUp = <ArrowUpIcon aria-hidden weight="bold" className="size-4" />;
 
 export const Variants: Story = {
   render: () => (
@@ -49,7 +37,7 @@ export const Sizes: Story = {
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
       <Button size="icon" aria-label="Upload">
-        <ArrowUp />
+        {arrowUp}
       </Button>
     </div>
   ),
@@ -62,11 +50,11 @@ export const Icons: Story = {
         <Button key={`${variant}-label`} size="compact" variant={variant}>
           {label}
         </Button>,
-        <Button key={`${variant}-icon`} size="compact" variant={variant} leadingIcon={<ArrowUp />}>
+        <Button key={`${variant}-icon`} size="compact" variant={variant} leadingIcon={arrowUp}>
           {label}
         </Button>,
         <Button key={`${variant}-only`} size="icon" variant={variant} aria-label={`Upload (${label})`}>
-          <ArrowUp />
+          {arrowUp}
         </Button>,
       ])}
     </div>
@@ -79,11 +67,11 @@ export const Loading: Story = {
       <Button variant="primary" loading>
         Saving
       </Button>
-      <Button leadingIcon={<ArrowUp />} loading>
+      <Button leadingIcon={arrowUp} loading>
         Uploading
       </Button>
       <Button size="icon" aria-label="Uploading" loading>
-        <ArrowUp />
+        {arrowUp}
       </Button>
     </div>
   ),
