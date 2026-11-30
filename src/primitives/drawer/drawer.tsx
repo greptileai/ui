@@ -54,7 +54,7 @@ export function Root({ side = "right", ...props }: RootProps) {
   );
 }
 
-export type TriggerProps = Part<BaseDrawer.Trigger.Props> & ButtonLook;
+export type TriggerProps = Part<BaseDrawer.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseDrawer.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
@@ -109,7 +109,7 @@ export function Footer({ children }: FooterProps) {
   return <div className="mt-auto flex justify-end gap-2 border-t border-line pt-4">{children}</div>;
 }
 
-export type CloseProps = Part<BaseDrawer.Close.Props> & ButtonLook;
+export type CloseProps = Part<BaseDrawer.Close.Props, "onClick"> & ButtonLook;
 
 export function Close({ variant, size, ...props }: CloseProps) {
   return <BaseDrawer.Close {...strip(props)} render={<Button variant={variant} size={size} />} />;

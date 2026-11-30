@@ -8,7 +8,7 @@ import { strip, type Part } from "../../part";
 const boxClasses =
   "flex size-4 items-center justify-center rounded-sm border border-ink-muted bg-surface text-surface outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:border-ink data-checked:bg-ink data-invalid:border-danger";
 
-export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props>, "children" | "indeterminate" | "parent"> & {
+export type CheckboxProps = Omit<Part<BaseCheckbox.Root.Props, "onBlur">, "children" | "indeterminate" | "parent"> & {
   /** The visible label. Clicking it toggles the checkbox. */
   label: ReactNode;
 };

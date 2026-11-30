@@ -7,7 +7,7 @@ const root = process.cwd();
 const only = process.argv.slice(2);
 const stories = (await listStories(root)).filter((s) => !only.length || only.includes(s.id.split("/")[0]));
 if (!stories.length) {
-  console.error(only.length ? `No stories for ${only.join(", ")}.` : "No stories found in src/composites or src/primitives.");
+  console.error(only.length ? `No stories for ${only.join(", ")}.` : "No stories found in src/composites, src/primitives or src/studio.");
   process.exit(1);
 }
 

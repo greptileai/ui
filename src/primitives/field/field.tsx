@@ -56,7 +56,7 @@ export function Label(props: LabelProps) {
   return <BaseField.Label {...strip(props)} className="text-caption font-medium text-ink data-disabled:opacity-50" />;
 }
 
-export type InputProps = Omit<Part<BaseInput.Props>, "size"> & {
+export type InputProps = Omit<Part<BaseInput.Props, "onChange" | "onBlur" | "onKeyDown">, "size"> & {
   /**
    * The control's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a Button, use the Button's size.
    * @default "md"
@@ -69,7 +69,7 @@ export function Input({ size = "md", ...props }: InputProps) {
   return <BaseInput {...strip(props)} className={cx(controlClasses.base, sizeClasses[size])} />;
 }
 
-export type TextareaProps = Part<BaseField.Control.Props> & {
+export type TextareaProps = Part<BaseField.Control.Props, "onChange" | "onBlur" | "onKeyDown"> & {
   /**
    * How many lines of text it shows before scrolling. People can drag it taller.
    * @default 3

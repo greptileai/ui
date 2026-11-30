@@ -1,4 +1,4 @@
-<!-- Generated from the component comments in src/composites/ and src/primitives/ by scripts/generate.ts. Do not edit. -->
+<!-- Generated from the component comments in src/composites/, src/primitives/ and src/studio/ by scripts/generate.ts. Do not edit. -->
 # @greptile/ui components
 
 Import every component from `@greptile/ui`. Prefer a composite when one fits: it's the standard pattern, already assembled from primitives. If nothing here fits, build the smallest stand-in in the app's `ui-local/` folder and record it in `ui-gaps.md` (see SKILL.md).

@@ -28,4 +28,4 @@ Common anatomies:
 - Drawer: like Dialog, with `Content` inside `Popup`; `swipeDirection` on `Root`; position comes from your styles
 - Popover, Menu, Tooltip, Select: `Root` → `Trigger`, `Portal` → `Positioner` → `Popup` (→ `Arrow`)
 
-Pass a part's props through `strip` from `src/part.ts` before spreading them onto a Base UI part. Base UI sets its own inline styles (positioning, CSS variables) separately, so stripping `style` from props doesn't affect them.
+Pass a part's props through `strip` from `src/part.ts` before spreading them onto a Base UI part. Base UI sets its own inline styles (positioning, CSS variables) separately, so stripping `style` from props doesn't affect them. `strip` leaves event handlers, `role` and `tabIndex` alone: when a Trigger renders Button through `render`, Base UI passes its own handlers to Button that way. The types keep apps from passing them (`Part<T, Handlers>`).
