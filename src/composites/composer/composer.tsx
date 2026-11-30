@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Button } from "../../primitives/button/button";
 import * as ComposerSurface from "../../primitives/composer-surface/composer-surface";
 import * as Field from "../../primitives/field/field";
@@ -44,8 +44,8 @@ export type ComposerProps = {
    */
   disabled?: boolean;
   /**
-   * Why the message wasn't sent, below the draft, such as "Could not send. Your message is still here." Screen readers
-   * announce it.
+   * Why the message wasn't sent, right below the draft, such as "Could not send. Your message is still here." It marks
+   * the text field invalid, and screen readers announce it and read it with the field.
    * @default undefined
    */
   error?: string;
@@ -68,7 +68,6 @@ export function Composer({
   value, onValueChange, onSend, label = "Message", placeholder = "What would you like to build?",
   controls, attachments, sending = false, disabled = false, error,
 }: ComposerProps) {
-  const errorId = useId();
   const blank = !value.trim();
 
   return (
@@ -82,15 +81,14 @@ export function Composer({
             variant="plain"
             rows={2}
             aria-label={label}
-            aria-describedby={error ? errorId : undefined}
             placeholder={placeholder}
             value={value}
             onValueChange={onValueChange}
             readOnly={sending}
           />
+          {error && <output><Field.Error>{error}</Field.Error></output>}
         </Field.Root>
         {attachments && <div className="flex flex-wrap gap-2">{attachments}</div>}
-        {error && <output id={errorId}><ComposerSurface.Detail error>{error}</ComposerSurface.Detail></output>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           {controls && <div className="flex flex-wrap items-center gap-2">{controls}</div>}
           <div className="ms-auto">
