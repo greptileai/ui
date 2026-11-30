@@ -1,4 +1,7 @@
+"use client";
+
 import { cx } from "../../cx";
+import { useLinkComponent } from "../../link";
 
 export type NotificationItemProps = {
   /** Where the notification leads, such as the task or file it's about. */
@@ -28,8 +31,9 @@ export type NotificationItemProps = {
  * @kind layout
  */
 export function NotificationItem({ href, title, detail, unread = false }: NotificationItemProps) {
+  const Link = useLinkComponent();
   return (
-    <a
+    <Link
       href={href}
       className="flex min-w-0 flex-col items-start gap-1 rounded-sm px-2 py-1 no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
     >
@@ -39,6 +43,6 @@ export function NotificationItem({ href, title, detail, unread = false }: Notifi
       </span>
       <span className={cx("break-words text-body", unread ? "text-ink" : "text-ink-muted")}>{title}</span>
       <span className="break-words text-micro text-ink-muted">{detail}</span>
-    </a>
+    </Link>
   );
 }
