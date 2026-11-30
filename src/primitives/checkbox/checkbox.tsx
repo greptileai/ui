@@ -1,6 +1,7 @@
 "use client";
 
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
@@ -33,19 +34,15 @@ export function Checkbox({ label, indeterminate, ...props }: CheckboxProps) {
       <span className="flex h-5 shrink-0 items-center">
         <BaseCheckbox.Root {...strip(props)} indeterminate={indeterminate} className={boxClasses}>
           <BaseCheckbox.Indicator className="flex">
-            <Mark indeterminate={indeterminate} />
+            {indeterminate ? (
+              <MinusIcon aria-hidden weight="bold" className="size-3" />
+            ) : (
+              <CheckIcon aria-hidden weight="bold" className="size-3" />
+            )}
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
       </span>
       {label}
     </label>
-  );
-}
-
-function Mark({ indeterminate }: { indeterminate?: boolean }) {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-3">
-      <path d={indeterminate ? "M4 8h8" : "m3 8.5 3.5 3.5 6.5-8"} />
-    </svg>
   );
 }
