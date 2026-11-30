@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { Link } from "../../link";
 import * as Menu from "../menu/menu";
 
 export type BreadcrumbProps = {
@@ -8,8 +9,7 @@ export type BreadcrumbProps = {
   ancestors: readonly {
     /**
      * Where the link goes: a URL the app builds, such as a route path, never text people typed, since a
-     * `javascript:` URL would run. It renders a plain `<a href>`, so following it loads the page rather than a
-     * client-side route.
+     * `javascript:` URL would run. It renders with the app's link component, so the app's router handles the click.
      */
     href: string;
     /** The page's name. Long names wrap. */
@@ -57,12 +57,12 @@ export function Breadcrumb({ ancestors, current, collapse = false, label = "Brea
       <ol className="flex flex-wrap items-center gap-2 text-micro text-ink-muted">
         {visible.map((crumb) => (
           <li key={crumb.href} className="flex min-w-0 items-center gap-2">
-            <a
+            <Link
               href={crumb.href}
               className="min-w-0 rounded-sm wrap-break-word no-underline outline-none transition-colors ease-standard duration-standard hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
             >
               {crumb.label}
-            </a>
+            </Link>
             {separator}
           </li>
         ))}
