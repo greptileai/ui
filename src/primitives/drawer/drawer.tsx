@@ -8,7 +8,7 @@ import { Button, type ButtonLook } from "../button/button";
 
 type Side = "right" | "left";
 
-const widthClasses = { md: "max-w-md", lg: "max-w-xl" } as const;
+const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const;
 
 const sideClasses = {
   right: {
@@ -62,7 +62,7 @@ export function Trigger({ variant, size, ...props }: TriggerProps) {
 
 export type ContentProps = Part<BaseDrawer.Popup.Props> & {
   /**
-   * The panel's maximum width: `md` 448px, `lg` 576px. It never gets wider than the screen.
+   * The panel's maximum width: `sm` 384px, `md` 448px, `lg` 576px. It never gets wider than the screen.
    * @default "md"
    */
   size?: keyof typeof widthClasses;
@@ -83,21 +83,29 @@ export function Content({ size = "md", children, ...props }: ContentProps) {
             sideClasses[side].popup,
           )}
         >
-          <BaseDrawer.Content className="flex min-h-full flex-col gap-4 p-6">{children}</BaseDrawer.Content>
+          <BaseDrawer.Content className="flex min-h-full flex-col gap-3 p-4">{children}</BaseDrawer.Content>
         </BaseDrawer.Popup>
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>
   );
 }
 
+export type HeaderProps = { children: ReactNode };
+
+/** Holds the Title and the Description under it, 4px apart. Put it first in Content. */
+export function Header({ children }: HeaderProps) {
+  return <div className="flex flex-col gap-1">{children}</div>;
+}
+
 export type TitleProps = Part<BaseDrawer.Title.Props>;
 
 export function Title(props: TitleProps) {
-  return <BaseDrawer.Title {...strip(props)} className="text-title font-semibold text-ink" />;
+  return <BaseDrawer.Title {...strip(props)} className="text-title font-medium text-ink" />;
 }
 
 export type DescriptionProps = Part<BaseDrawer.Description.Props>;
 
+/** A sentence or two under the Title. Put both in a Header. */
 export function Description(props: DescriptionProps) {
   return <BaseDrawer.Description {...strip(props)} className="text-body text-ink-muted" />;
 }
