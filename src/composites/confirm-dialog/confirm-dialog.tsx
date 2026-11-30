@@ -54,8 +54,10 @@ export function ConfirmDialog({
     <AlertDialog.Root {...root}>
       {trigger && <AlertDialog.Trigger variant={tone === "danger" ? "danger" : undefined}>{trigger}</AlertDialog.Trigger>}
       <AlertDialog.Content>
-        <AlertDialog.Title>{title}</AlertDialog.Title>
-        {description && <AlertDialog.Description>{description}</AlertDialog.Description>}
+        <AlertDialog.Header>
+          <AlertDialog.Title>{title}</AlertDialog.Title>
+          {description && <AlertDialog.Description>{description}</AlertDialog.Description>}
+        </AlertDialog.Header>
         <AlertDialog.Footer>
           <AlertDialog.Close size="sm">{cancelLabel}</AlertDialog.Close>
           <AlertDialog.Close size="sm" variant={confirmVariants[tone]} onClick={() => onConfirm()}>

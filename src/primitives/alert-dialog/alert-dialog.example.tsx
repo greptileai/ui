@@ -10,8 +10,10 @@ export function DeleteWorkspace({ name, onDelete }: { name: string; onDelete: ()
     <AlertDialog.Root>
       <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
       <AlertDialog.Content>
-        <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
-        <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
+        <AlertDialog.Header>
+          <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
+          <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
+        </AlertDialog.Header>
         <Field.Root>
           <Field.Label>Type the workspace's name to confirm</Field.Label>
           <Field.Input value={typed} onValueChange={setTyped} />
