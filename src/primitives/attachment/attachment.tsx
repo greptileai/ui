@@ -3,6 +3,7 @@
 import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import { Button } from "../button/button";
+import * as Item from "../item/item";
 
 const statuses = {
   ready: "Attached",
@@ -48,20 +49,18 @@ export function Attachment({ name, state, description, onRemove, onRetry }: Atta
   const retrying = retried && state === "uploading";
   const canRetry = onRetry && (state === "failed" || retrying);
   return (
-    <article className="grid w-full max-w-sm min-w-0 gap-3 rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised">
-      <div className="flex items-center gap-2">
-        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center text-ink-muted">
-          <FileTextIcon aria-hidden className="size-4" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-body wrap-anywhere">{name}</p>
-          <p className="mt-1 text-caption whitespace-pre-line text-ink-muted wrap-anywhere">
-            {description}
-            {description && " · "}
-            {statuses[state]}
-          </p>
-        </div>
-      </div>
+    <Item.Root variant="card">
+      <Item.Media>
+        <FileTextIcon className="size-4" />
+      </Item.Media>
+      <Item.Content>
+        <Item.Title>{name}</Item.Title>
+        <Item.Description>
+          {description}
+          {description && " · "}
+          {statuses[state]}
+        </Item.Description>
+      </Item.Content>
       {(canRetry || onRemove) && (
         <div className="flex flex-wrap justify-end gap-2">
           {onRemove && (
@@ -85,6 +84,6 @@ export function Attachment({ name, state, description, onRemove, onRetry }: Atta
           )}
         </div>
       )}
-    </article>
+    </Item.Root>
   );
 }
