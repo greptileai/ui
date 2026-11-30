@@ -59,7 +59,6 @@ export type MessageProps = {
  *
  * Don't use when:
  * - a message about the page or the result of an action, outside a conversation: use Alert
- * - writing or recording the next message: use ComposerSurface
  *
  * @kind layout
  */
