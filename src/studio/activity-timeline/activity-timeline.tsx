@@ -1,4 +1,4 @@
-import { AgentActivity, type AgentActivityProps } from "../../primitives/agent-activity/agent-activity";
+import { AgentActivity, type AgentActivityProps } from "../agent-activity/agent-activity";
 
 export type ActivityTimelineProps = {
   /**

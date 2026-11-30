@@ -1,3 +1,4 @@
+import { CheckIcon, CircleIcon, PauseIcon, StopIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 
 const stateLabels = {
@@ -12,14 +13,14 @@ const stateLabels = {
 } as const;
 
 const stateIcons = {
-  idle: "circle",
-  thinking: "circle",
-  working: "circle",
-  waiting: "circle",
-  paused: "pause",
-  stopped: "stop",
-  complete: "check",
-  failed: "x",
+  idle: CircleIcon,
+  thinking: CircleIcon,
+  working: CircleIcon,
+  waiting: CircleIcon,
+  paused: PauseIcon,
+  stopped: StopIcon,
+  complete: CheckIcon,
+  failed: XIcon,
 } as const;
 
 /** The mark's color. Only the mark pulses while the agent works, so the text keeps its contrast. */
@@ -78,9 +79,10 @@ export type AgentActivityProps = {
 export function AgentActivity({ state, title, description, live = false, statusLabel }: AgentActivityProps) {
   // An <output> is a status region (role="status"), as in Message and ComposerSurface.
   const Detail = live ? "output" : "div";
+  const Icon = stateIcons[state];
   return (
     <div className="flex min-w-0 items-start gap-2 text-ink">
-      <StateIcon state={state} />
+      <Icon weight="fill" aria-hidden className={cx("mt-1 size-3 shrink-0", stateClasses[state])} />
       <Detail className="min-w-0">
         <span className="flex flex-wrap items-baseline gap-x-2">
           {title && <span className="text-body font-medium wrap-anywhere">{title}</span>}
@@ -89,27 +91,5 @@ export function AgentActivity({ state, title, description, live = false, statusL
         {description && <span className="block text-body text-ink-muted wrap-anywhere">{description}</span>}
       </Detail>
     </div>
-  );
-}
-
-function StateIcon({ state }: { state: AgentActivityProps["state"] }) {
-  const icon = stateIcons[state];
-  return (
-    <svg aria-hidden viewBox="0 0 256 256" fill="currentColor" fillRule="evenodd" className={cx("mt-1 size-3 shrink-0", stateClasses[state])}>
-      {icon === "circle" && <circle cx="128" cy="128" r="96" />}
-      {icon === "pause" && (
-        <>
-          <rect x="40" y="32" width="72" height="192" rx="16" />
-          <rect x="144" y="32" width="72" height="192" rx="16" />
-        </>
-      )}
-      {icon === "stop" && <rect x="40" y="40" width="176" height="176" rx="16" />}
-      {icon === "check" && (
-        <path d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16Zm-26.34 61.66-64 64a8 8 0 0 1-11.32 0l-32-32a8 8 0 0 1 11.32-11.32L112 140.69l58.34-58.35a8 8 0 0 1 11.32 11.32Z" />
-      )}
-      {icon === "x" && (
-        <path d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16Zm-26.34 138.34a8 8 0 0 1-11.32 11.32L128 139.31l-42.34 42.35a8 8 0 0 1-11.32-11.32L116.69 128 74.34 85.66a8 8 0 0 1 11.32-11.32L128 116.69l42.34-42.35a8 8 0 0 1 11.32 11.32L139.31 128Z" />
-      )}
-    </svg>
   );
 }

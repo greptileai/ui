@@ -1,7 +1,5 @@
-export { ActivityTimeline, type ActivityTimelineProps } from "./composites/activity-timeline/activity-timeline";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
 
-export { AgentActivity, type AgentActivityProps } from "./primitives/agent-activity/agent-activity";
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
 export * as Avatar from "./primitives/avatar/avatar";
@@ -25,7 +23,6 @@ export * as Popover from "./primitives/popover/popover";
 export { Progress, type ProgressProps } from "./primitives/progress/progress";
 export { Pagination, type PaginationProps } from "./primitives/pagination/pagination";
 export * as Radio from "./primitives/radio/radio";
-export { RunMetrics, type RunMetricsProps } from "./primitives/run-metrics/run-metrics";
 export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";

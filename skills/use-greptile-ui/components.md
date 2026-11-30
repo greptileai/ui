@@ -10,9 +10,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
-| ActivityTimeline | composite | The steps of an agent's run, in order, inside a conversation: each step's mark, title, state and optional detail. Screen readers announce a step when its state changes. | `src/composites/activity-timeline/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
-| AgentActivity | primitive | A line in a conversation saying where an agent or one of its steps stands: a colored mark, the state in a word, and an optional title and line of detail. | `src/primitives/agent-activity/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
@@ -36,7 +34,6 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
-| RunMetrics | primitive | A run's figures inside a conversation, such as elapsed time, files changed and estimated cost, under a status line that reads Live while the run goes on and Complete after it ends. | `src/primitives/run-metrics/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | Skeleton | primitive | A placeholder in the shape of content that's still loading, such as text, a list row or a card, so the layout holds until the data arrives. It's hidden from screen readers: set `aria-busy` on the region it fills until the content replaces it. | `src/primitives/skeleton/` |
@@ -53,10 +50,13 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
+| ActivityTimeline | studio | The steps of an agent's run, in order, inside a conversation: each step's mark, title, state and optional detail. Screen readers announce a step when its state changes. | `src/studio/activity-timeline/` |
+| AgentActivity | studio | A line in a conversation saying where an agent or one of its steps stands: a colored mark, the state in a word, and an optional title and line of detail. | `src/studio/agent-activity/` |
 | AgentCard | studio | A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change: a title, a muted line of detail and status, and room for controls. | `src/studio/agent-card/` |
 | AgentHandoff | studio | A record in the conversation of work an agent handed to another agent, or shares with agents working in parallel, and where that work stands. | `src/studio/agent-handoff/` |
 | ApprovalCard | studio | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/studio/approval-card/` |
 | ArtifactCard | studio | Something an agent made, such as code, an image, a preview or a document, shown in the conversation with a button that opens it. | `src/studio/artifact-card/` |
 | QuestionCard | studio | An agent's question to a person, inside the conversation: answered by pressing a choice or writing a reply, and then showing the answer the app recorded. | `src/studio/question-card/` |
+| RunMetrics | studio | A run's figures inside a conversation, such as elapsed time, files changed and estimated cost, under a status line that reads Live while the run goes on and Complete after it ends. | `src/studio/run-metrics/` |
 | StatusVisual | studio | A small picture of an agent's status, 64px wide, for a Toast's `data.visual`: pixels for an amount against a limit, steps for a run's stages, bars for recent values. Screen readers skip it, so the toast's title and description must say the same thing in words. | `src/studio/status-visual/` |
 | ToolCall | studio | A record of a tool an agent ran, inside the conversation: what it did, where it stands, and its details behind a button. | `src/studio/tool-call/` |
