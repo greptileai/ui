@@ -13,6 +13,7 @@ export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export * as Popover from "./primitives/popover/popover";
 export * as Radio from "./primitives/radio/radio";
+export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";

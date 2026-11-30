@@ -13,6 +13,7 @@ export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
  * - a page with a few groups of content that don't need to be seen at the same time
  *
  * Don't use when:
+ * - changing how the same content is shown, such as List or Board: use SegmentedControl
  * - choosing a value that's saved with a form: use Select
  * - turning one setting on or off: use Switch
  * - a list of actions to run on the page or item: use Menu
