@@ -10,6 +10,7 @@ export * as Dialog from "./primitives/dialog/dialog";
 export * as Drawer from "./primitives/drawer/drawer";
 export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
+export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export * as Menu from "./primitives/menu/menu";
 export { Pagination, type PaginationProps } from "./primitives/pagination/pagination";
