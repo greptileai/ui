@@ -31,7 +31,7 @@ export type Data =
   | {
       /**
        * A small picture of a status beside the text, on a plain card, such as Studio's StatusVisual for an agent's
-       * status. Mark it `aria-hidden`: the title and description must say the same thing in words.
+       * status. Screen readers skip it, so the title and description must say the same thing in words.
        * @default undefined
        */
       visual: ReactNode;
@@ -90,7 +90,10 @@ function Toasts() {
       >
         <BaseToast.Content className={cx("flex gap-2", visual ? "items-center" : "items-start")}>
           {visual ? (
-            visual
+            // `contents` keeps the picture a flex item of the row; the span only hides it from screen readers.
+            <span aria-hidden="true" className="contents">
+              {visual}
+            </span>
           ) : (
             <IconSlot>
               {tone === "success" ? <CheckIcon aria-hidden className="size-4" /> : <InfoIcon aria-hidden className="size-4" />}

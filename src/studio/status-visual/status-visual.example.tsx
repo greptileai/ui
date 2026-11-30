@@ -15,7 +15,9 @@ export function RunTests({ onRun }: { onRun: () => Promise<{ passed: number; fai
         visual: (
           <StatusVisual
             kind="pixels"
-            cells={Array.from({ length: 27 }, (_, index) => (index < (27 * passed) / (passed + failed) ? "success" : "danger"))}
+            cells={Array.from({ length: 27 }, (_, index) =>
+              failed && index >= Math.round((27 * passed) / (passed + failed)) ? "danger" : "success",
+            )}
           />
         ),
       },
