@@ -2,35 +2,18 @@
 
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { CheckIcon, InfoIcon, XIcon } from "@phosphor-icons/react/ssr";
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
+import { IconSlot } from "../alert/icon-slot";
 import { Button } from "../button/button";
 
+/** Three of Alert's tones. Lint reads a class map only in the file that declares it, so Toast keeps its own copy. */
 const toneClasses = {
   info: "bg-info-subtle text-info",
   success: "bg-success-subtle text-success",
   danger: "bg-danger-subtle text-danger",
 } as const;
-
-const cellClasses = {
-  neutral: "bg-line",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-danger",
-  accent: "bg-accent",
-} as const;
-
-type CellTone = keyof typeof cellClasses;
-
-/** A small picture of an agent's status, drawn beside the toast's text. Screen readers skip it. */
-export type StatusVisual =
-  /** Up to 27 cells in a 9 by 3 grid, filled in order, such as context used against its limit. */
-  | { kind: "pixels"; cells: readonly CellTone[] }
-  /** Up to 6 dots on a line, one per stage, such as a deploy's steps. */
-  | { kind: "steps"; steps: readonly CellTone[] }
-  /** Up to 9 bars, each a value from 0 to 1, such as recent build times. */
-  | { kind: "bars"; bars: readonly { value: number; tone?: CellTone }[] };
 
 /** What a toast takes in `data`: a tone, or a status visual on a plain card. Not both. */
 export type Data =
@@ -47,11 +30,11 @@ export type Data =
     }
   | {
       /**
-       * An agent's status as a small picture beside the text, on a plain card. The title and description must say the
-       * same thing in words.
+       * A small picture of a status beside the text, on a plain card, such as Studio's StatusVisual for an agent's
+       * status. Mark it `aria-hidden`: the title and description must say the same thing in words.
        * @default undefined
        */
-      visual: StatusVisual;
+      visual: ReactNode;
       tone?: never;
     };
 
@@ -69,7 +52,7 @@ export type RootProps = Part<BaseToast.Provider.Props>;
  * Use when:
  * - confirming an action whose result isn't otherwise visible, such as Link copied or Pull request created
  * - reporting background work, then updating the same toast when the work finishes or fails
- * - an agent's status with a small picture of it (`data.visual`), such as tests passed or a failed deploy
+ * - a status with a small picture of it (`data.visual`), such as Studio's agent statuses: tests passed or a failed deploy
  *
  * Don't use when:
  * - the message should stay on the page until the condition behind it changes, such as a read-only project: use Alert
@@ -107,15 +90,15 @@ function Toasts() {
       >
         <BaseToast.Content className={cx("flex gap-2", visual ? "items-center" : "items-start")}>
           {visual ? (
-            <Visual visual={visual} />
+            visual
           ) : (
-            <span aria-hidden="true" className="flex h-5 w-4 shrink-0 items-center justify-center">
+            <IconSlot>
               {tone === "success" ? <CheckIcon aria-hidden className="size-4" /> : <InfoIcon aria-hidden className="size-4" />}
-            </span>
+            </IconSlot>
           )}
           <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
             <BaseToast.Title className={visual ? "font-medium" : undefined} />
-            <BaseToast.Description className={cx("text-caption", visual && "text-ink-muted")} />
+            <BaseToast.Description className={cx("text-caption", !!visual && "text-ink-muted")} />
             {toast.actionProps && (
               <div className="flex pt-1">
                 <BaseToast.Action render={<Button size="sm" />} />
@@ -132,38 +115,4 @@ function Toasts() {
       </BaseToast.Root>
     );
   });
-}
-
-function Visual({ visual }: { visual: StatusVisual }) {
-  if (visual.kind === "pixels") {
-    return (
-      <span aria-hidden="true" className="grid w-16 shrink-0 grid-cols-9">
-        {visual.cells.slice(0, 27).map((tone, index) => (
-          // A 1px border in the card's color leaves a 2px gutter between cells, finer than the 4px spacing scale allows.
-          <span key={index} className={cx("aspect-square border border-surface", cellClasses[tone])} />
-        ))}
-      </span>
-    );
-  }
-  if (visual.kind === "steps") {
-    return (
-      <span aria-hidden="true" className="relative flex h-6 w-16 shrink-0 items-center justify-between gap-1">
-        <span className="absolute inset-x-0 h-px bg-line" />
-        {visual.steps.slice(0, 6).map((tone, index) => (
-          <span key={index} className={cx("relative size-2 shrink-0 rounded-full", cellClasses[tone])} />
-        ))}
-      </span>
-    );
-  }
-  return (
-    <span aria-hidden="true" className="flex h-6 w-16 shrink-0 items-end gap-1">
-      {visual.bars.slice(0, 9).map(({ value, tone = "neutral" }, index) => (
-        <span
-          key={index}
-          className={cx("h-(--toast-bar) flex-1", cellClasses[tone])}
-          style={{ "--toast-bar": `${Number.isFinite(value) ? Math.max(0, Math.min(1, value)) * 100 : 0}%` } as CSSProperties}
-        />
-      ))}
-    </span>
-  );
 }

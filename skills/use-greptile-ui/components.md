@@ -29,3 +29,11 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Toast | primitive | A short message that floats over the page and goes away by itself, reporting the progress or result of an action. Wrap the app in `Toast.Root` once, and add toasts with `Toast.useToast()`. | `src/primitives/toast/` |
 | Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |
 | Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |
+
+## Studio only
+
+Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't use them in other apps; if another app needs one, it moves into the library proper first.
+
+| Component | Layer | What it's for | Folder |
+| --- | --- | --- | --- |
+| StatusVisual | studio | A small picture of an agent's status, 64px wide, for a Toast's `data.visual`: pixels for an amount against a limit, steps for a run's stages, bars for recent values. Screen readers skip it, so the toast's title and description must say the same thing in words. | `src/studio/status-visual/` |

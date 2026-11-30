@@ -1,3 +1,4 @@
+import { GitMergeIcon } from "@phosphor-icons/react/ssr";
 import { useEffect } from "react";
 import type { Story } from "../../stories";
 import * as Toast from "./toast";
@@ -46,66 +47,20 @@ export const LongMessage: Story = {
   viewport: "mobile",
 };
 
-type CellTone = Extract<Toast.StatusVisual, { kind: "pixels" }>["cells"][number];
-const cells = (tone: CellTone, count: number) => Array<CellTone>(count).fill(tone);
-
-const statuses: Message[] = [
-  {
-    id: "tests",
-    title: "Tests passed",
-    description: "52 in 1m 12s",
-    data: { visual: { kind: "pixels", cells: cells("success", 27) } },
-  },
-  {
-    id: "merged",
-    title: "PR #482 merged",
-    description: "fix/checkout-flake → main",
-    data: { visual: { kind: "steps", steps: ["neutral", "accent", "accent", "accent"] } },
-  },
-  {
-    id: "deploy",
-    title: "Deploy failed",
-    description: "Migration timed out",
-    data: { visual: { kind: "steps", steps: ["success", "success", "danger", "neutral", "neutral"] } },
-  },
-  {
-    id: "build",
-    title: "Build 40% faster",
-    description: "52s, usually 1m 26s",
-    data: {
-      visual: {
-        kind: "bars",
-        bars: [
-          { value: 0.76 },
-          { value: 0.93 },
-          { value: 0.82 },
-          { value: 0.86 },
-          { value: 0.73 },
-          { value: 0.78 },
-          { value: 0.5, tone: "success" },
-        ],
-      },
-    },
-  },
-  {
-    id: "context",
-    title: "Context almost full",
-    description: "184k of 200k",
-    data: { visual: { kind: "pixels", cells: [...cells("warning", 25), ...cells("neutral", 2)] } },
-  },
-  {
-    id: "session",
-    title: "Session finished",
-    description: "Auth refactor · +142 −38",
-    data: { visual: { kind: "pixels", cells: [...cells("success", 17), ...cells("danger", 4), ...cells("neutral", 6)] } },
-  },
-];
-
-/** Agent statuses, each with a small picture of it on a plain card. */
-export const Visuals: Story = {
+/** A status with a small picture beside it, on a plain card. Studio's StatusVisual draws agent statuses. */
+export const Visual: Story = {
   render: () => (
-    <Toast.Root limit={statuses.length}>
-      <Show messages={statuses} />
+    <Toast.Root>
+      <Show
+        messages={[
+          {
+            id: "merged",
+            title: "PR #482 merged",
+            description: "fix/checkout-flake → main",
+            data: { visual: <GitMergeIcon aria-hidden className="size-6 shrink-0 text-ink-muted" /> },
+          },
+        ]}
+      />
     </Toast.Root>
   ),
 };
