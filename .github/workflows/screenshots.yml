@@ -5,8 +5,8 @@ name: Screenshots
 # it, the commit GitHub checks out for a pull request. scripts/screenshots/ decides what changed and renders it.
 #
 # Rendering installs packages and runs story code, so it gets a read-only token. Only the publish job, which installs
-# and renders nothing and runs the base's scripts rather than the pull request's, can push the images and post the
-# comment.
+# and renders nothing and runs the default branch's scripts rather than the pull request's, can push the images and
+# post the comment.
 on:
   pull_request:
 
@@ -59,11 +59,12 @@ jobs:
       contents: write # push the images to refs/ui-screenshots/pr-<number>
       pull-requests: write # post the comment
     steps:
-      # The base, not the pull request: this job holds a write token, so it runs only code that's already reviewed.
-      # The pull request's own changes to scripts/screenshots/ take effect here once they're merged.
+      # The default branch, not the pull request or its base: this job holds a write token, so it runs only reviewed
+      # code. A pull request's author picks its base and could point it at a branch they pushed. The pull request's own
+      # changes to scripts/screenshots/ take effect here once they're merged.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.repository.default_branch }}
       - uses: oven-sh/setup-bun@v2
       - uses: actions/download-artifact@v4
         with:
