@@ -9,14 +9,6 @@
       {
         "restrict": [
           {
-            "pattern": "\\[",
-            "message": "Arbitrary values aren't allowed. Use a token class (the tokens are node_modules/@greptile/ui/src/theme.css). If none fits, that's a gap to record, not a value to hard-code."
-          },
-          {
-            "pattern": "\\(",
-            "message": "Arbitrary values aren't allowed. Use a token class (the tokens are node_modules/@greptile/ui/src/theme.css). If none fits, that's a gap to record, not a value to hard-code."
-          },
-          {
             "pattern": "(?:^|:)!|!$",
             "message": "Important (!) overrides a component's own styles. Change a library component through its props, such as variant or size. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
@@ -25,84 +17,12 @@
             "message": "*: and **: restyle another element's children, such as a library component's insides. Put classes on the element they style, and change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
-            "pattern": "^(?:.*:)?(?:bg-(?:linear|radial|conic|gradient)|from|via|to|mask)(?:-[^:]*)?$",
-            "message": "A gradient or mask built from utilities isn't a token. Effects come from the theme (node_modules/@greptile/ui/src/theme.css): a background-image token such as bg-glow, or a color such as bg-surface-muted. If none fits, record the gap in ui-gaps.md instead of working around it."
+            "pattern": "(?:^|:)\\[.*[_>+~].*\\]:",
+            "message": "An arbitrary variant with a combinator ([&_svg]:, [&>*]:, [&+p]:) styles other elements, such as a library component's insides. Put classes on the element they style, and change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
-            "pattern": "^(?:.*:)?(?!(?:group|peer|@container)/)[^:]*[a-z]/[^:]*$",
-            "message": "A / modifier on a token (bg-primary/50, text-caption/6) makes a value that isn't a token. Use the token as it is; for a quieter color, use a -muted or -subtle token. If none fits, record the gap in ui-gaps.md instead of working around it."
-          },
-          {
-            "pattern": "^(?:.*:)?opacity-(?!(?:0|100)$)[^:]*$",
-            "message": "Opacity is decoration. Use opacity-0 or opacity-100 only to hide and show; a disabled or quiet look comes from a component prop or a -muted token."
-          },
-          {
-            "pattern": "^(?:.*:)?-?z-\\d{3,}$",
-            "message": "z-index goes up to two digits (z-10). Library overlays (Dialog, Drawer, Popover, Menu, Tooltip, Select) stack themselves; don't raise app content above them."
-          },
-          {
-            "pattern": "^(?:.*:)?-?(?:ring-offset|outline-offset|underline-offset|inset-ring|border|divide|outline|ring|stroke|decoration)(?:-[xytrblse])?-(?:[3-9]|\\d{2,})$",
-            "message": "Line widths and offsets go up to 2 (border, border-2, ring-2). Heavier lines are decoration; separate things with spacing or a border-line border."
-          },
-          {
-            "pattern": "^(?:.*:)?-?rotate-(?!(?:0|90|180|270|none)$)[^:]*$",
-            "message": "Rotation is only for pointing an icon: rotate-90, rotate-180 or rotate-270. Other angles are decoration."
-          },
-          {
-            "pattern": "^(?:.*:)?-?(?:skew|scale)-[^:]*$",
-            "message": "Skew and scale are decoration. Overlays animate themselves; size things with token sizes such as size-4 or h-8."
-          },
-          {
-            "pattern": "^(?:.*:)?-?(?:blur|backdrop|brightness|contrast|grayscale|hue-rotate|invert|saturate|sepia|drop-shadow|filter|mix-blend|bg-blend|text-shadow|inset-shadow)(?:-[^:]*)?$",
-            "message": "Blur, filter, blend and inset-shadow utilities aren't tokens. Effects come from the theme (node_modules/@greptile/ui/src/theme.css): token colors and background images (bg-*), and shadow-* tokens for depth. If none fits, record the gap in ui-gaps.md instead of working around it."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:duration|delay|ease)-[^:]*$",
-            "message": "Don't set durations, delays or easing: transition, transition-colors and transition-opacity use the theme's standard timing, the same as the library's components."
-          },
-          {
-            "pattern": "^(?:.*:)?text-(?:xs|sm|base|lg|xl|[2-9]xl)(?:/[^:]*)?$",
-            "message": "Tailwind's text sizes aren't tokens. Use text-caption (12px, compact controls, metadata and captions) for text-xs; text-body (14px, body text and controls) for text-sm or text-base; text-title (16px, body copy, dialog and section titles) for text-base or text-lg; text-h3 (20px, subsection headings) or text-heading (20px, large text) for text-xl; text-h2 (24px, section headings) for text-2xl; text-h1 (32px, page headings) for text-3xl and up."
-          },
-          {
-            "pattern": "^(?:.*:)?font-(?:thin|extralight|light|normal|bold|extrabold|black)$",
-            "message": "The weights are font-regular, font-medium and font-semibold. Use font-regular for font-normal or lighter, and font-semibold for font-bold or heavier."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:gray|slate|zinc|neutral|stone)-\\d+|white|black)(?:/[^:]*)?$",
-            "message": "Tailwind's grays, white and black aren't tokens. Text is text-ink, or text-ink-muted when secondary. Borders and dividers are border-line. Backgrounds are bg-surface (for bg-white), bg-surface-muted (hovered rows, sunken areas) or bg-surface-pressed. Text on a primary or danger background is text-on-primary or text-on-danger."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:red|rose)-\\d+)(?:/[^:]*)?$",
-            "message": "Red is danger: text-danger, bg-danger and border-danger for errors and destructive actions, and bg-danger-subtle behind an error message. A destructive button is Button variant=\"danger\"."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:blue|indigo|sky)-\\d+)(?:/[^:]*)?$",
-            "message": "Blue isn't a token. The primary action is ink, not blue: Button variant=\"primary\", or bg-primary with text-on-primary. Information is text-info, with bg-info-subtle behind the message."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:green|emerald)-\\d+)(?:/[^:]*)?$",
-            "message": "Green is success: text-success, with bg-success-subtle behind a success message."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:bg|text|border(?:-[xytrblse])?|divide|ring(?:-offset)?|outline|fill|stroke|caret|accent|decoration|shadow)-(?:(?:amber|yellow|orange)-\\d+)(?:/[^:]*)?$",
-            "message": "Amber, yellow and orange are warning: text-warning, with bg-warning-subtle behind a warning message."
-          },
-          {
-            "pattern": "^(?:.*:)?shadow(?:-(?:2xs|xs|sm|md|lg|xl|2xl|inner))?$",
-            "message": "Tailwind's shadows aren't tokens. Use shadow-raised for shadow-xs or shadow-sm (things slightly above the page), and shadow-overlay for shadow-md and up (dialogs, drawers and popovers, which already have it). Most surfaces need a border-line border instead."
-          },
-          {
-            "pattern": "^(?:.*:)?rounded(?:-(?:[trblse]|tl|tr|br|bl|ss|se|ee|es))?(?:-(?:xs|2xl|3xl|4xl))?$",
-            "message": "The radius tokens are rounded-sm (4px, badges and small controls) for rounded or rounded-xs, rounded-md (6px, buttons and selects), rounded-lg (8px, text fields, alerts and popovers), rounded-xl (18px, cards and panels such as dialogs and menus) for rounded-2xl and up, and rounded-full."
-          },
-          {
-            "pattern": "^(?:.*:)?(?:max-w|min-w|w)-(?:2xs|xs|lg|[2-7]xl|prose|screen-(?:sm|md|lg|xl|2xl))$",
-            "message": "The widths are 3xs (16rem, tooltips and menus), sm (24rem, confirmations), md (28rem, dialogs and drawers), xl (36rem, wide dialogs and drawers) and page (64rem, page content). Use the nearest: max-w-md for max-w-lg, max-w-xl for max-w-2xl, max-w-page for a page column."
-          },
-          {
-            "pattern": "^(?:.*:)?-?(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|h|w|size|min-[hw]|max-[hw]|translate-[xy]|scroll-[mp][xytrblse]?|basis)-(?:\\d*\\.\\d+|9|11|1[3-5]|1[7-9]|[2-9]\\d|\\d{3,})$",
-            "message": "That spacing step isn't a token. The steps are 0 to 8, 10, 12 and 16, 4px apart (p-2 is 8px, h-8 is 32px). Use the nearest one, such as px-2 or px-3 for px-2.5, and h-8 or h-10 for h-9."
+            "pattern": "(?:^|:)\\[--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|background-image|ease|transition-duration|default)(?:-[^:]*)?:",
+            "message": "Setting a theme variable from a class ([--color-primary:...]) restyles every library component inside the element. The theme is @greptile/ui/theme.css; change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
           }
         ]
       }
@@ -162,7 +82,7 @@
           },
           {
             "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-            "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+            "message": "Style with classes on the element. Don't add CSS modules or preprocessor stylesheets: lint can't see their selectors, which can restyle library components."
           },
           {
             "group": [
@@ -174,7 +94,7 @@
               "@pandacss/*",
               "goober"
             ],
-            "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add a CSS-in-JS library."
+            "message": "Style with classes on the element. Don't add a CSS-in-JS library: lint can't see its selectors, which can restyle library components."
           }
         ]
       }
@@ -223,7 +143,7 @@
               },
               {
                 "regex": "\\.module\\.(?:css|scss|sass|less)$|\\.(?:scss|sass|less)$",
-                "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add CSS modules or preprocessor stylesheets: their values skip the token rules."
+                "message": "Style with classes on the element. Don't add CSS modules or preprocessor stylesheets: lint can't see their selectors, which can restyle library components."
               },
               {
                 "group": [
@@ -235,7 +155,7 @@
                   "@pandacss/*",
                   "goober"
                 ],
-                "message": "Styling is token classes on the element (the tokens are node_modules/@greptile/ui/src/theme.css). Don't add a CSS-in-JS library."
+                "message": "Style with classes on the element. Don't add a CSS-in-JS library: lint can't see its selectors, which can restyle library components."
               }
             ]
           }

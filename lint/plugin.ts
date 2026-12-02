@@ -214,7 +214,7 @@ const noInlineStyle: Rule = {
             context.report({
               node: prop.node,
               message:
-                'Inline styles aren\'t allowed. Use token classes (see @greptile/ui\'s src/theme.css) or a component prop. A style object written in place may set only CSS custom properties, such as style={{ "--progress": "40%" }}.',
+                'Inline styles aren\'t allowed. Use classes, or a component\'s props. A style object written in place may set only CSS custom properties, such as style={{ "--progress": "40%" }}.',
             });
             continue;
           }
@@ -223,7 +223,7 @@ const noInlineStyle: Rule = {
             if (!key?.startsWith("--")) {
               context.report({
                 node: property,
-                message: `Inline style${key ? ` \`${key}\`` : ""} isn't allowed. Use a token class (see @greptile/ui's src/theme.css); a style object may set only CSS custom properties such as "--progress".`,
+                message: `Inline style${key ? ` \`${key}\`` : ""} isn't allowed. Use a class; a style object may set only CSS custom properties such as "--progress".`,
               });
             }
           }

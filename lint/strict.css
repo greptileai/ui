@@ -1,7 +1,7 @@
 /*
- * Lint's Tailwind entry point: the better-tailwindcss `entryPoint` in the app preset and the library's own lint.
+ * Lint's Tailwind entry point for the library's own code: the better-tailwindcss `entryPoint` in .oxlintrc.json.
  * Nothing imports it at runtime. It is Tailwind without its default theme, plus the library's theme, so the only theme
- * classes that exist are the tokens: lint flags bg-blue-500 and text-sm, which still work in the app's CSS.
+ * classes that exist are the tokens: lint flags bg-blue-500 and text-sm in a component. Apps lint against lint/app.css.
  */
 @layer theme, base, components, utilities;
 

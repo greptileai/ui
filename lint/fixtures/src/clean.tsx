@@ -72,3 +72,18 @@ export function Form({ save }: { save: () => void }) {
     </form>
   );
 }
+
+/** Tailwind's own classes are fine in the app's markup: its scales, colors, effects and arbitrary values. */
+export function Tailwind({ open }: { open: boolean }) {
+  return (
+    <article className="mx-auto max-w-3xl rounded-2xl bg-gray-50 px-2.5 py-9 text-sm font-bold text-gray-900 shadow-md">
+      <h2 className="text-2xl text-blue-700">Release notes</h2>
+      <div className="max-w-[46rem] bg-linear-to-r from-blue-50 to-transparent opacity-80 backdrop-blur-sm" />
+      <div className="z-100 border-4 bg-[#0f172a]/90 shadow-[0_1px_2px_rgb(0_0_0/0.1)] transition duration-300 ease-out hover:scale-105" />
+      <div className="grid grid-cols-[1fr_auto] [mask-type:alpha] [--progress:40%]" />
+      {/* Variants that style the element itself, not its children. */}
+      <div className="[&:hover]:bg-gray-100 data-[state=open]:bg-gray-100 has-[>svg]:px-2 [@supports(display:grid)]:grid" data-state={open ? "open" : "closed"} />
+      <svg aria-hidden viewBox="0 0 16 16" fill="#0f172a" stroke="red" className="size-4" />
+    </article>
+  );
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 // Fails when lint can't be trusted. Run from the project root, before oxlint.
-// - The token rules aren't running. The Tailwind plugin disables itself with only a warning when it can't resolve
+// - The class rules aren't running. The Tailwind plugin disables itself with only a warning when it can't resolve
 //   Tailwind or find its settings, and oxlint's JS plugin support is still alpha, so a passing lint alone proves nothing.
+// - An app lints against the library's token-only entry point, so lint rejects Tailwind's own classes.
 // - A source file has a disable comment. oxlint can't be told to ignore them, so a single one can silence any rule.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -80,18 +81,28 @@ function disableComments(dir: string): Finding[] {
   );
 }
 
+const fixtures = join(import.meta.dir, "fixtures");
+const inLibrary = existsSync(fixtures) && realpathSync(resolve(import.meta.dir, "..")) === realpathSync(process.cwd());
+
+// bg-blu-500 is a typo. The library's own lint rejects p-[3px], and the app preset rejects *:p-0. Apps may use text-sm.
 const probe = "__lint_canary__.tsx";
-writeFileSync(probe, 'export const Probe = () => <div className="bg-blue-500 p-[3px]" />;\n');
-let probeCodes: string[];
+writeFileSync(probe, 'export const Probe = () => <div className="bg-blu-500 p-[3px] *:p-0 text-sm" />;\n');
+let probeFindings: Finding[];
 try {
-  probeCodes = lint([probe]).map((finding) => finding.code);
+  probeFindings = lint([probe]);
 } finally {
   rmSync(probe, { force: true });
 }
+const probeCodes = probeFindings.map((finding) => finding.code);
 const missing = ["no-unknown-classes", "no-restricted-classes"].filter((rule) => !probeCodes.some((code) => code.includes(rule)));
 if (missing.length) {
   failures.push(
-    `${missing.join(", ")} didn't fire on a known violation, so the token rules aren't running.\n  Got: ${probeCodes.join(", ") || "no diagnostics"}`,
+    `${missing.join(", ")} didn't fire on a known violation, so the class rules aren't running.\n  Got: ${probeCodes.join(", ") || "no diagnostics"}`,
+  );
+}
+if (!inLibrary && probeFindings.some((finding) => finding.code.includes("no-unknown-classes") && /\btext-sm\b/.test(finding.text))) {
+  failures.push(
+    "Lint calls text-sm an unknown class, so its Tailwind entry point lacks Tailwind's default theme, like the library's own lint/strict.css. Apps lint against node_modules/@greptile/ui/lint/app.css: set it as settings.better-tailwindcss.entryPoint in .oxlintrc.json, or rerun `bunx greptile-ui init`.",
   );
 }
 
@@ -101,8 +112,6 @@ for (const found of disableComments(".")) {
   );
 }
 
-const fixtures = join(import.meta.dir, "fixtures");
-const inLibrary = existsSync(fixtures) && realpathSync(resolve(import.meta.dir, "..")) === realpathSync(process.cwd());
 const expectedLines = new Set<string>();
 if (inLibrary) {
   const findings = [
@@ -144,6 +153,6 @@ if (failures.length) {
 }
 console.log(
   inLibrary
-    ? `lint canary: token rules are active, no source file has a disable comment, and the app preset and the CSS check flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
-    : "lint canary: token rules are active and no source file has a disable comment",
+    ? `lint canary: class rules are active, no source file has a disable comment, and the app preset and the CSS check flagged all ${expectedLines.size} marked escapes in lint/fixtures/ and nothing else`
+    : "lint canary: class rules are active, Tailwind's own classes pass, and no source file has a disable comment",
 );
