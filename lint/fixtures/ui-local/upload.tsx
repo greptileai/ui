@@ -12,4 +12,4 @@ export function Upload() {
 }
 
 export const Amount = () => <input type="number" aria-label="Amount" />; // expect: no-bare-input
-export const Gradient = () => <div className="bg-linear-to-r from-primary" />; // expect: no-restricted-classes
+export const Children = () => <div className="*:p-0" />; // expect: no-restricted-classes

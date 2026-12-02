@@ -14,4 +14,4 @@ export default function Page() {
 
 // oxlint-disable-next-line greptile-ui/no-bare-input -- expect: disable-comment
 export const Upload = () => <input type="file" aria-label="Attachment" />;
-export const Blue = () => <p className="text-blue-500" />; // expect: no-unknown-classes
+export const Typo = () => <p className="text-blu-500" />; // expect: no-unknown-classes

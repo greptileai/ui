@@ -1,6 +1,6 @@
 {
   "context": { "repos": ["greptileai/ui"] },
-  "instructions": "This app builds its UI with @greptile/ui (repo greptileai/ui). Each component's doc comment says when to use it and when not to; skills/use-greptile-ui/components.md in greptileai/ui lists the components. The app's `ui:check` (lint and the gap register) already enforces token-only classes, no className or style on library components, no direct @base-ui/react imports outside the stand-in folder (src/ui-local/, or ui-local/ in an app without src/), a ui-gaps.md entry naming every file in it, and tokens only from @greptile/ui's theme (no token variables in the app's CSS, no tailwind.config or @config). Don't repeat those; review the judgment calls.",
+  "instructions": "This app builds its UI with @greptile/ui (repo greptileai/ui). Each component's doc comment says when to use it and when not to; skills/use-greptile-ui/components.md in greptileai/ui lists the components. The app's `ui:check` (lint and the gap register) already enforces no classes that restyle library components from outside (!, *: and **:, arbitrary variants with a combinator, theme variables set from classes), no className or style on library components, no direct @base-ui/react imports outside the stand-in folder (src/ui-local/, or ui-local/ in an app without src/), a ui-gaps.md entry naming every file in it, and tokens only from @greptile/ui's theme (no token variables in the app's CSS, no tailwind.config or @config). Don't repeat those; review the judgment calls.",
   "rules": [
     {
       "id": "ui-component-choice",

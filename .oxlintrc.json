@@ -31,6 +31,7 @@
     }
   },
   "rules": {
+    "greptile-ui/no-raw-colors": "error",
     "better-tailwindcss/no-restricted-classes": [
       "error",
       {

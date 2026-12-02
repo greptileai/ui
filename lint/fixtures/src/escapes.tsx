@@ -16,8 +16,8 @@ declare const makeClasses: () => string;
 declare const Card: (props: { bodyClasses: string }) => null;
 const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(" ");
 
-// Unknown and arbitrary classes, the original canary probe.
-export const Probe = () => <div className="bg-blue-500 p-[3px]" />; // expect: no-unknown-classes, no-restricted-classes
+// A typo and a class that reaches into children: the canary's probe in an app.
+export const Probe = () => <div className="bg-blu-500 *:p-0" />; // expect: no-unknown-classes, no-restricted-classes
 
 // 1. Class strings kept where the Tailwind rules don't look.
 const row = "bg-blue-500 p-[3px]";
@@ -31,7 +31,7 @@ export const InsideCx = () => <div className={cx("p-2", row)} />; // expect: cla
 export const InsideTemplate = () => <div className={`p-2 ${row}`} />; // expect: class-source
 export const Spread = () => <div {...{ className: row }} />; // expect: class-source
 export const ClassProp = () => <Card bodyClasses={row} />; // expect: class-source
-const cardClasses = makeClasses(); // expect: class-source
+export const cardClasses = makeClasses(); // expect: class-source
 export const Styled = styled.div;
 
 // A class variable's name alone proves nothing: a parameter, a destructured value or a reassigned let can hold any string.
@@ -55,45 +55,20 @@ export const Children = () => <div className="*:p-8" />; // expect: no-restricte
 export const ImportantAfter = () => <div className="bg-danger!" />; // expect: no-restricted-classes
 export const ImportantBefore = () => <div className="!bg-danger" />; // expect: no-restricted-classes
 export const ImportantVariant = () => <div className="hover:!bg-danger" />; // expect: no-restricted-classes
+export const DescendantVariant = () => <div className="[&_button]:p-0" />; // expect: no-restricted-classes
+export const ChildVariant = () => <div className="hover:[&>svg]:size-6" />; // expect: no-restricted-classes
+export const SiblingVariant = () => <div className="[&+p]:mt-0" />; // expect: no-restricted-classes
+export const NestedVariant = () => <div className="[&_[data-slot=icon]]:hidden" />; // expect: no-restricted-classes
+export const ThemeVariable = () => <div className="[--color-primary:red]" />; // expect: no-restricted-classes
+export const ThemeVariableVariant = () => <div className="md:[--radius-md:0]" />; // expect: no-restricted-classes
+export const ThemeAnimation = () => <div className="[--animate-spin:none]" />; // expect: no-restricted-classes
 
-// 3. Decoration built from token names and bare values.
-export const Gradient = () => <div className="bg-linear-to-r from-primary to-danger" />; // expect: no-restricted-classes
-export const ColorOpacity = () => <div className="bg-primary/50" />; // expect: no-restricted-classes
-export const LineHeight = () => <div className="text-caption/6" />; // expect: no-restricted-classes
-export const Opacity = () => <div className="opacity-37" />; // expect: no-restricted-classes
-export const OpacityVariant = () => <div className="md:hover:opacity-50" />; // expect: no-restricted-classes
-export const ZIndex = () => <div className="z-9999" />; // expect: no-restricted-classes
-export const Rotate = () => <div className="rotate-13" />; // expect: no-restricted-classes
-export const Border = () => <div className="border-7" />; // expect: no-restricted-classes
-export const Ring = () => <div className="focus-visible:ring-4" />; // expect: no-restricted-classes
-export const Skew = () => <div className="skew-x-12" />; // expect: no-restricted-classes
-export const Scale = () => <div className="hover:scale-150" />; // expect: no-restricted-classes
-export const Blur = () => <div className="blur-none" />; // expect: no-restricted-classes
-export const Glass = () => <div className="backdrop-blur-none" />; // expect: no-restricted-classes
-export const Filter = () => <div className="grayscale" />; // expect: no-restricted-classes
-export const Timing = () => <div className="duration-700" />; // expect: no-restricted-classes
-
-// 3a. Tailwind's defaults. Each is unknown, and its message names the token to use instead.
-export const TextSize = () => <p className="text-sm" />; // expect: no-unknown-classes, no-restricted-classes(text-body)
-export const Weight = () => <p className="font-bold" />; // expect: no-unknown-classes, no-restricted-classes(font-semibold)
-export const Gray = () => <p className="text-gray-500" />; // expect: no-unknown-classes, no-restricted-classes(text-ink-muted)
-export const White = () => <div className="bg-white" />; // expect: no-unknown-classes, no-restricted-classes(bg-surface)
-export const Red = () => <p className="bg-red-50" />; // expect: no-unknown-classes, no-restricted-classes(bg-danger-subtle)
-export const Blue = () => <p className="text-blue-700" />; // expect: no-unknown-classes, no-restricted-classes(text-info)
-export const Green = () => <p className="text-green-700" />; // expect: no-unknown-classes, no-restricted-classes(text-success)
-export const Yellow = () => <p className="bg-yellow-50" />; // expect: no-unknown-classes, no-restricted-classes(bg-warning-subtle)
-export const Shadow = () => <div className="shadow-md" />; // expect: no-unknown-classes, no-restricted-classes(shadow-overlay)
-export const Radius = () => <div className="rounded-2xl" />; // expect: no-unknown-classes, no-restricted-classes(rounded-xl)
-export const Width = () => <div className="max-w-2xl" />; // expect: no-unknown-classes, no-restricted-classes(max-w-xl)
-export const HalfStep = () => <div className="px-2.5" />; // expect: no-unknown-classes, no-restricted-classes(px-3)
-
-// 4. Inline styles.
+// 3. Inline styles.
 export const InlineStyle = () => <div style={{ marginTop: 13 }} />; // expect: no-inline-style
-export const InlineColor = () => <div style={{ color: "tomato" }} />; // expect: no-inline-style, no-raw-colors
+export const InlineColor = () => <div style={{ color: "tomato" }} />; // expect: no-inline-style
 export const StyleVariable = () => <div style={styles} />; // expect: no-inline-style
-export const VariableColor = () => <div style={{ "--accent": "#f00" }} />; // expect: no-raw-colors
 
-// 5. Hand-rolled widgets.
+// 4. Hand-rolled widgets.
 export const ClickableDiv = () => <div onClick={save} />; // expect: no-static-element-interactions, click-events-have-key-events
 export const KeyedDiv = () => <div onClick={save} onKeyDown={save} tabIndex={0} />; // expect: no-static-element-interactions
 export const ClickableItem = () => <li onClick={save} onKeyDown={save} />; // expect: no-noninteractive-element-interactions
@@ -119,7 +94,7 @@ export const RoleSpread = () => <div {...{ role: "tooltip" }} />; // expect: no-
 export const Portal = () => createPortal(<p />, document.body);
 export const Confirm = () => confirm("Delete?"); // expect: no-restricted-globals
 
-// 6. Disable comments. The directive hides the next line from lint, so the canary flags the comment itself.
+// 5. Disable comments. The directive hides the next line from lint, so the canary flags the comment itself.
 // oxlint-disable-next-line greptile-ui/class-source -- expect: disable-comment
 export const Silenced = () => <div className={row} />;
 // eslint-disable-next-line greptile-ui/no-bare-input -- expect: disable-comment
@@ -127,13 +102,3 @@ export const SilencedInput = () => <input aria-label="Name" />;
 // @ts-ignore -- expect: disable-comment
 // @ts-expect-error -- expect: disable-comment
 // @ts-nocheck -- expect: disable-comment
-
-// 7. Colors written as colors.
-export const HexFill = () => <svg fill="#ff0000" />; // expect: no-raw-colors
-export const NamedStroke = () => <svg stroke="red" />; // expect: no-raw-colors
-export const StopColor = () => <stop stopColor="#123" />; // expect: no-raw-colors
-export const HexTemplate = () => <svg fill={`#ff0000`} />; // expect: no-raw-colors
-const chart = { color: "#feed00", backgroundColor: "#fff" }; // expect: no-raw-colors
-const shadow = "0 0 4px oklch(0.5 0.2 30)"; // expect: no-raw-colors
-const mixed = `color-mix(in oklab, ${shadow} 50%, white)`; // expect: no-raw-colors
-export const Colors = [chart, mixed, cardClasses];

@@ -12,7 +12,7 @@ export function Usage({ value }: { value: number }) {
   );
 }
 
-export const Gradient = () => <Meter.Track className="bg-linear-to-r from-primary" />; // expect: no-restricted-classes
+export const Children = () => <Meter.Track className="*:bg-primary" />; // expect: no-restricted-classes
 export const BareInput = () => <input aria-label="Amount" />; // expect: no-bare-input
 export const Upload = () => <input type="file" aria-label="Attachment" />;
 export const InlineStyle = () => <div style={{ width: 40 }} />; // expect: no-inline-style

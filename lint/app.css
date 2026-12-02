@@ -1,0 +1,7 @@
+/*
+ * Lint's Tailwind entry point for apps: the better-tailwindcss `entryPoint` that `greptile-ui init` writes. Nothing
+ * imports it at runtime. It loads what an app's stylesheet loads, Tailwind and then the library's theme, so lint knows
+ * the classes the app has: text-sm, bg-gray-50 and max-w-3xl pass, and a typo such as bg-blu-500 fails.
+ */
+@import "tailwindcss";
+@import "../src/theme.css";

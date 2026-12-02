@@ -6,7 +6,7 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 
 - Everyday surfaces and actions are neutral. Use semantic colors for status, with Warm Yellow for warnings. Use the Axolotl accent sparingly for expressive moments.
 - Borders and spacing separate things. Shadows show what sits above the page.
-- Every visual effect (a fill, gradient, glow, shadow or tint) comes from a theme token, never a raw value. Before adding one, look at what existing components use for the same job and reuse it. A new effect is a token in `src/theme.css` with a comment saying what it's for, added because a design calls for it, not to decorate.
+- In the library's components, every visual effect (a fill, gradient, glow, shadow or tint) comes from a theme token, never a raw value. Before adding one, look at what existing components use for the same job and reuse it. A new effect is a token in `src/theme.css` with a comment saying what it's for, added because a design calls for it, not to decorate.
 - No decorative icons, and no emoji in interface text.
 - Icons come from [Phosphor](https://phosphoricons.com), at the weight that matches the text beside them. Nothing draws its own.
 - Text is sentence case. Buttons name what they do ("Delete project", not "OK" or "Confirm").
@@ -16,4 +16,4 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 
 ## Tokens
 
-The tokens are `src/theme.css` (`node_modules/@greptile/ui/src/theme.css` in an app), where each one is commented.
+The tokens are `src/theme.css` (`node_modules/@greptile/ui/src/theme.css` in an app), where each one is commented. Apps may use Tailwind's own classes in their markup; a page built from the tokens matches the components.

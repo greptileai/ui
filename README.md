@@ -5,7 +5,7 @@ React components and a theme for Greptile's apps. Every app gets the same compon
 - Primitives and composites, listed with what each is for in [`components.md`](skills/use-greptile-ui/components.md). [Base UI](https://base-ui.com) handles their focus, keyboard and screen reader behavior.
 - A theme, `src/theme.css`, that sets the colors, type, spacing, radius, shadows and motion.
 - A doc comment on each component that says when to use it and what to use instead. Coding agents find them through a skill.
-- Optional checks that keep an app on the theme, and a tool that takes screenshots. `greptile-ui init` sets them up.
+- Optional checks that stop an app from restyling the components, and a tool that takes screenshots. `greptile-ui init` sets them up.
 
 ## Use it in an app
 
@@ -24,7 +24,7 @@ The app needs React 19 and Tailwind CSS v4.
    @import "@greptile/ui/theme.css";
    ```
 
-   The tokens become the app's theme, including names Tailwind also has (`p-4`, `rounded-md`), the font and the default transition timing. Don't define those names in the app's own CSS: that restyles the components. Tailwind's other defaults still work, but lint rejects them.
+   The tokens become the app's theme, including names Tailwind also has (`p-4`, `rounded-md`), the font and the default transition timing. Don't define those names in the app's own CSS: that restyles the components. Tailwind's other classes still work, and the app's markup may use them.
 
 3. From the app's directory (in a monorepo, the app's package), run `bunx greptile-ui init`. It merges into what's there, is safe to re-run, and sets up:
    - a marked block in `AGENTS.md`, imported from `CLAUDE.md`
@@ -54,15 +54,16 @@ When the library has nothing that fits, the app builds its own version in `src/u
 
 `bun run ui:check` runs oxlint with the app preset and checks the app's CSS and `ui-gaps.md`. It fails on:
 
-- token rules that silently turned off, such as when the Tailwind lint plugin can't find its settings
-- a class that isn't a token (`src/theme.css`; for a Tailwind default such as `text-sm`, the message names the token), an arbitrary value, `!`, `*:`, decoration or a timing class
+- class rules that silently turned off, such as when the Tailwind lint plugin can't find its settings
+- a class that restyles a library component from outside: `!`, `*:` or `**:`, an arbitrary variant with a combinator (`[&_svg]:`), or an arbitrary property that sets a theme variable (`[--color-primary:red]`)
+- an unknown class, such as a typo
 - a `className` lint can't read, or a `style` that sets more than CSS variables
 - a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside `ui-local/`
 - a lint or type disable comment in any source file
 - a file in `ui-local/` that `ui-gaps.md` doesn't name
 - CSS that defines one of the theme's token names, or tokens of the app's own in an `@theme` block, a `tailwind.config.*` file or an `@config` directive
 
-Lint's Tailwind entry point, `lint/strict.css`, has only the tokens, so it flags `bg-blue-500` though the class still works at runtime. oxlint must run under Bun (`bun --bun oxlint`) to load the preset's TypeScript plugin.
+Lint's Tailwind entry point for apps is `lint/app.css`: Tailwind, then the theme, so lint knows the classes the app has. The library's own code lints against `lint/strict.css`, which has only the tokens. An app whose `.oxlintrc.json` still points at `lint/strict.css` fails the canary until `bunx greptile-ui init` updates it. oxlint must run under Bun (`bun --bun oxlint`) to load the preset's TypeScript plugin.
 
 `bun run ui:see` screenshots the running app and lists accessibility problems and console errors (`--url`, `--click "<text>"`, `--mobile`, `--strict`, `--dist <dir>`).
 

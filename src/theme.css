@@ -8,7 +8,8 @@
  * It is the app's theme. Every token is set here, including names Tailwind's default theme also has (p-4, rounded-md,
  * max-w-sm), so the components look the same in every app. An app that defines one of these names in its own CSS
  * restyles the components; `greptile-ui check` fails on it. Tailwind's other defaults (bg-blue-500, text-sm) still
- * exist at runtime, and the lint preset keeps app code off them (lint/strict.css).
+ * exist, and apps may use them in their own markup. The library's own lint keeps components on the tokens
+ * (lint/strict.css).
  *
  * Sizes that should scale with the root font size are rem: text, spacing, radius, widths and breakpoints. The px
  * values in the comments are at the default 16px root. Shadow offsets stay px.
@@ -92,7 +93,7 @@
 
   /*
    * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
-   * --spacing multiplier still makes p-9 work at runtime, but lint rejects it.
+   * --spacing multiplier still makes p-9 work, but the library's own lint rejects it in components.
    */
   --spacing-0: 0rem; /* Flush */
   --spacing-1: 0.25rem; /* 4px */
