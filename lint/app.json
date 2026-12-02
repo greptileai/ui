@@ -21,7 +21,7 @@
             "message": "An arbitrary variant with a combinator ([&_svg]:, [&>*]:, [&+p]:) styles other elements, such as a library component's insides. Put classes on the element they style, and change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
           },
           {
-            "pattern": "(?:^|:)\\[--(?:color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|background-image|ease|transition-duration|default)(?:-[^:]*)?:",
+            "pattern": "(?:^|:)\\[--(?:animate|color|spacing|radius|container|breakpoint|text|font|leading|tracking|shadow|inset-shadow|drop-shadow|blur|background-image|ease|transition-duration|default)(?:-[^:]*)?:",
             "message": "Setting a theme variable from a class ([--color-primary:...]) restyles every library component inside the element. The theme is @greptile/ui/theme.css; change library components through their props. If none fits, record the gap in ui-gaps.md instead of working around it."
           }
         ]

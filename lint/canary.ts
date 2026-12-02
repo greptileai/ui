@@ -84,9 +84,10 @@ function disableComments(dir: string): Finding[] {
 const fixtures = join(import.meta.dir, "fixtures");
 const inLibrary = existsSync(fixtures) && realpathSync(resolve(import.meta.dir, "..")) === realpathSync(process.cwd());
 
-// bg-blu-500 is a typo. The library's own lint rejects p-[3px], and the app preset rejects *:p-0. Apps may use text-sm.
+// bg-blu-500 is a typo. The library's own lint rejects p-[3px] and the raw fill, and the app preset rejects *:p-0.
+// Apps may use text-sm.
 const probe = "__lint_canary__.tsx";
-writeFileSync(probe, 'export const Probe = () => <div className="bg-blu-500 p-[3px] *:p-0 text-sm" />;\n');
+writeFileSync(probe, 'export const Probe = () => <div className="bg-blu-500 p-[3px] *:p-0 text-sm"><svg aria-hidden fill="#ff0000" /></div>;\n');
 let probeFindings: Finding[];
 try {
   probeFindings = lint([probe]);
@@ -94,10 +95,11 @@ try {
   rmSync(probe, { force: true });
 }
 const probeCodes = probeFindings.map((finding) => finding.code);
-const missing = ["no-unknown-classes", "no-restricted-classes"].filter((rule) => !probeCodes.some((code) => code.includes(rule)));
+const expected = ["no-unknown-classes", "no-restricted-classes", ...(inLibrary ? ["no-raw-colors"] : [])];
+const missing = expected.filter((rule) => !probeCodes.some((code) => code.includes(rule)));
 if (missing.length) {
   failures.push(
-    `${missing.join(", ")} didn't fire on a known violation, so the class rules aren't running.\n  Got: ${probeCodes.join(", ") || "no diagnostics"}`,
+    `${missing.join(", ")} didn't fire on a known violation, so lint's rules aren't running.\n  Got: ${probeCodes.join(", ") || "no diagnostics"}`,
   );
 }
 if (!inLibrary && probeFindings.some((finding) => finding.code.includes("no-unknown-classes") && /\btext-sm\b/.test(finding.text))) {

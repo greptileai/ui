@@ -61,6 +61,7 @@ export const SiblingVariant = () => <div className="[&+p]:mt-0" />; // expect: n
 export const NestedVariant = () => <div className="[&_[data-slot=icon]]:hidden" />; // expect: no-restricted-classes
 export const ThemeVariable = () => <div className="[--color-primary:red]" />; // expect: no-restricted-classes
 export const ThemeVariableVariant = () => <div className="md:[--radius-md:0]" />; // expect: no-restricted-classes
+export const ThemeAnimation = () => <div className="[--animate-spin:none]" />; // expect: no-restricted-classes
 
 // 3. Inline styles.
 export const InlineStyle = () => <div style={{ marginTop: 13 }} />; // expect: no-inline-style
