@@ -69,7 +69,7 @@ export type ListProps = Part<BaseCombobox.List.Props>;
 
 /** The options. Pass a function as children, called with each of `Root`'s `items` that matches, returning an `Item`. */
 export function List(props: ListProps) {
-  return <BaseCombobox.List {...strip(props)} className="flex flex-col outline-none" />;
+  return <BaseCombobox.List {...strip(props)} className="flex flex-col gap-0.5 outline-none" />;
 }
 
 export type ItemProps = Part<BaseCombobox.Item.Props>;

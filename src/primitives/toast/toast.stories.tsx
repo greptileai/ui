@@ -64,3 +64,22 @@ export const Visual: Story = {
     </Toast.Root>
   ),
 };
+
+const inlineAction: Message[] = [
+  {
+    id: "archived",
+    title: "Archived “Fix sidebar menu spacing”",
+    actionProps: { children: "Undo", onClick: () => undefined },
+    data: { visual: <GitMergeIcon aria-hidden className="size-4 shrink-0 text-ink-muted" /> },
+  },
+];
+
+/** A single-line toast with an action and no description places the button inline beside the title. */
+export const InlineAction: Story = {
+  render: () => (
+    <Toast.Root>
+      <Show messages={inlineAction} />
+    </Toast.Root>
+  ),
+  viewport: "mobile",
+};

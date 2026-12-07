@@ -21,7 +21,7 @@ const popupClasses =
   "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
 
 const itemClasses =
-  "flex cursor-default items-center gap-2 px-3 py-1 text-body text-ink-muted outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted data-highlighted:text-ink data-selected:text-ink";
+  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink-muted outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted data-highlighted:text-ink data-selected:text-ink";
 
 export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
 
@@ -97,7 +97,7 @@ export function Content({ children, ...props }: ContentProps) {
     <BaseSelect.Portal>
       <BaseSelect.Positioner alignItemWithTrigger={false} sideOffset={panelPopupOffset} className="outline-none">
         <BaseSelect.Popup {...strip(props)} className={popupClasses}>
-          <BaseSelect.List className="max-h-(--available-height) overflow-y-auto py-1 outline-none">{children}</BaseSelect.List>
+          <BaseSelect.List className="flex max-h-(--available-height) flex-col gap-0.5 overflow-y-auto p-1 outline-none">{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
