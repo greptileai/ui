@@ -34,9 +34,14 @@ export function Root(props: RootProps) {
 
 export type ListProps = Part<BaseTabs.List.Props>;
 
-/** The row of tabs. It scrolls sideways when the tabs don't fit. */
+/** The row of tabs in a compact rail. It scrolls sideways when the tabs don't fit. */
 export function List(props: ListProps) {
-  return <BaseTabs.List {...strip(props)} className="flex items-center gap-2 overflow-x-auto p-1" />;
+  return (
+    <BaseTabs.List
+      {...strip(props)}
+      className="inline-flex max-w-full items-center gap-1 self-start overflow-x-auto rounded-lg bg-surface-muted/50 p-1"
+    />
+  );
 }
 
 export type TabProps = Part<BaseTabs.Tab.Props> &
@@ -57,7 +62,7 @@ export type TabProps = Part<BaseTabs.Tab.Props> &
     | { onClose?: undefined; closeLabel?: undefined }
   );
 
-/** One tab. Each sits on a light chip; the selected one is filled and lifted. */
+/** One tab. Inactive tabs sit bare in the rail; the selected one uses the raised button surface. */
 export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
   const chipRef = useRef<HTMLDivElement>(null);
   const neighborRef = useRef<HTMLElement>(null);
@@ -66,13 +71,13 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "flex min-h-8 items-center pl-3 text-body whitespace-nowrap text-ink outline-none select-none",
+        "flex min-h-7 cursor-default items-center pl-3 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
         onClose ? "pr-1" : "pr-3",
       )}
     />
   );
   const chipClasses =
-    "flex shrink-0 items-stretch rounded-lg bg-surface-muted/50 transition ease-standard duration-standard has-data-active:bg-surface-muted has-data-active:shadow-surface-raised has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
+    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none hover:not-has-data-disabled:not-has-data-active:bg-surface-muted/50 has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 
@@ -103,7 +108,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
             tabIndex={-1}
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClose}
-            className="mr-1 flex w-6 shrink-0 cursor-default items-center justify-center text-ink-muted outline-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink"
+            className="mr-1 flex size-6 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
           >
             <XIcon aria-hidden weight="bold" className="size-3" />
           </BaseButton>
