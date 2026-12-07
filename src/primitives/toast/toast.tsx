@@ -119,16 +119,18 @@ function Toasts() {
   return toasts.map((toast) => {
     const visual = toast.data?.visual;
     const tone = toast.data?.tone ?? "info";
+    const inlineAction = Boolean(toast.actionProps) && !toast.description;
     return (
       <BaseToast.Root
         key={toast.id}
         toast={toast}
         className={cx(
-          "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-lg p-3 text-body shadow-overlay outline-none transition ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-ending-style:scale-95 data-ending-style:opacity-0 data-limited:hidden data-starting-style:scale-95 data-starting-style:opacity-0 data-swiping:transition-none",
+          "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-lg text-body shadow-overlay outline-none transition ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-ending-style:scale-95 data-ending-style:opacity-0 data-limited:hidden data-starting-style:scale-95 data-starting-style:opacity-0 data-swiping:transition-none",
+          inlineAction ? "px-3 py-2" : "p-3",
           visual ? "border border-line bg-surface text-ink" : toneClasses[tone],
         )}
       >
-        <BaseToast.Content className={cx("flex gap-2", visual ? "items-center" : "items-start")}>
+        <BaseToast.Content className={cx("flex gap-2", visual || inlineAction ? "items-center" : "items-start")}>
           {visual ? (
             // `contents` keeps the picture a flex item of the row; the span only hides it from screen readers.
             <span aria-hidden="true" className="contents">
@@ -142,12 +144,17 @@ function Toasts() {
           <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
             <BaseToast.Title className={visual ? "font-medium" : undefined} />
             <BaseToast.Description className={cx("text-caption", !!visual && "text-ink-muted")} />
-            {toast.actionProps && (
+            {toast.actionProps && !inlineAction && (
               <div className="flex pt-1">
                 <BaseToast.Action render={<Button size="sm" />} />
               </div>
             )}
           </div>
+          {toast.actionProps && inlineAction && (
+            <span className="flex shrink-0 items-center">
+              <BaseToast.Action render={<Button size="sm" />} />
+            </span>
+          )}
           {/* A 20px row, the height of the first line, centers the 24px button on it. */}
           <span className="flex h-5 shrink-0 items-center">
             <BaseToast.Close aria-label="Dismiss notification" render={<Button variant="ghost" size="icon" />}>

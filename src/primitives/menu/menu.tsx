@@ -9,7 +9,7 @@ import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "flex min-h-8 cursor-default items-center gap-2 rounded-menu-item px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
 const toneClasses = {
   default: "text-ink",
@@ -67,7 +67,7 @@ export function Content({ side = "bottom", align = "start", ...props }: ContentP
       <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
         <BaseMenu.Popup
           {...strip(props)}
-          className="max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          className="flex max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>
@@ -115,7 +115,7 @@ export type RadioGroupProps = Part<BaseMenu.RadioGroup.Props>;
  * when it closes, so a `defaultValue` would reset each time the menu opens.
  */
 export function RadioGroup(props: RadioGroupProps) {
-  return <BaseMenu.RadioGroup {...strip(props)} className="flex flex-col" />;
+  return <BaseMenu.RadioGroup {...strip(props)} className="flex flex-col gap-0.5" />;
 }
 
 export type RadioItemProps = Part<BaseMenu.RadioItem.Props>;
@@ -144,7 +144,7 @@ export function Separator(props: SeparatorProps) {
 export type GroupProps = Part<BaseMenu.Group.Props>;
 
 export function Group(props: GroupProps) {
-  return <BaseMenu.Group {...strip(props)} className="flex flex-col" />;
+  return <BaseMenu.Group {...strip(props)} className="flex flex-col gap-0.5" />;
 }
 
 export type GroupLabelProps = Part<BaseMenu.GroupLabel.Props>;
