@@ -108,7 +108,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
             tabIndex={-1}
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClose}
-            className="mr-1 flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
+            className="mr-1 flex size-6 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
           >
             <XIcon aria-hidden weight="bold" className="size-3" />
           </BaseButton>
