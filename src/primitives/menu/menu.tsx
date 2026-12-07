@@ -9,7 +9,7 @@ import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-8 cursor-default items-center gap-2 rounded-menu-item px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
 
 const toneClasses = {
   default: "text-ink",

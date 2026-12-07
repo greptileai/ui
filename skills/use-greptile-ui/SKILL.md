@@ -62,6 +62,6 @@ Tailwind's own classes work in the app's markup. To match the library's componen
 | `max-w-xs` | `max-w-3xs` or `max-w-sm` |
 | `max-w-lg` | `max-w-md` or `max-w-xl` |
 | `max-w-2xl` and wider | `max-w-xl`, or `max-w-page` for a page column |
-| `p-0.5`, `px-2.5`, `gap-1.5`, `h-9`, `h-14`, `w-20` | the nearest step: 0 to 8, 10, 12, 16 (4px apart) |
+| `px-2.5`, `gap-1.5`, `h-9`, `h-14`, `w-20` | the nearest step: 0, 0.5 (2px), 1 to 8, 10, 12, 16 |
 
-These keep Tailwind's names and values: spacing steps 0 to 8, 10, 12 and 16; `rounded-sm`, `-md`, `-lg` and `-full`; `max-w-3xs`, `-sm`, `-md` and `-xl`; `font-medium` and `font-semibold`; `sm:`, `md:` and `lg:`.
+These keep Tailwind's names and values: spacing steps 0, 0.5, 1 to 8, 10, 12 and 16; `rounded-sm`, `-md`, `-lg` and `-full`; `max-w-3xs`, `-sm`, `-md` and `-xl`; `font-medium` and `font-semibold`; `sm:`, `md:` and `lg:`.
