@@ -14,6 +14,7 @@ Decide what the request is before writing anything:
 | The same arrangement of primitives in several apps | Add a composite; confirm with the user that it recurs, or point to `ui-gaps.md` entries from two or more apps |
 | A pattern for Studio's agent screens (a composer, an approval card, a tool call, run activity) | Add it to the Studio area, `src/studio/<name>/`, exported from `@greptile/ui/studio` |
 | An arrangement only one app or screen needs | Write it in that app, not the library |
+| Something an app already built: a `ui-local/` stand-in, or app CSS that restyles a component | Follow the `upstream` skill first, then the row it leads to |
 | Behavior Base UI doesn't provide | Ask; don't hand-write it |
 
 Don't:
