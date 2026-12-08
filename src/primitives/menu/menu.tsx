@@ -10,7 +10,7 @@ import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted group-data-compact/menu:min-h-7 group-data-compact/menu:text-caption";
+  "flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:not-data-disabled:bg-surface-muted group-data-compact/menu:min-h-7 group-data-compact/menu:text-caption";
 
 const toneClasses = {
   default: "text-ink",
@@ -61,7 +61,7 @@ export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">
 /** Opens a nested menu on hover, click, or via the keyboard. */
 export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:bg-surface-muted")}>
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:not-data-disabled:bg-surface-muted")}>
       {children}
       <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 rtl:rotate-180" />
     </BaseMenu.SubmenuTrigger>
