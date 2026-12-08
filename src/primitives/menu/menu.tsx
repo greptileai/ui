@@ -1,16 +1,16 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import type { CSSProperties } from "react";
 import { cx } from "../../cx";
 import { Link } from "../../link";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
-import { BoxedInput } from "../field/text-control";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "flex min-h-8 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-body outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted group-data-compact/menu:min-h-7 group-data-compact/menu:text-caption";
 
 const toneClasses = {
   default: "text-ink",
@@ -63,7 +63,7 @@ export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
     <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:bg-surface-muted")}>
       {children}
-      <CaretRightIcon aria-hidden className="ms-auto size-4 shrink-0 rtl:rotate-180" />
+      <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 rtl:rotate-180" />
     </BaseMenu.SubmenuTrigger>
   );
 }
@@ -79,7 +79,15 @@ export type InputProps = Part<BaseMenu.Input.Props>;
 
 /** Filters the current menu's items. Give the search field an accessible name. */
 export function Input(props: InputProps) {
-  return <BaseMenu.Input {...strip(props)} render={<BoxedInput size="sm" />} />;
+  return (
+    <div className="-mx-2 flex items-center gap-2 border-b border-line px-3 pb-1 text-ink-muted group-data-compact/menu:-mx-1">
+      <MagnifyingGlassIcon aria-hidden className="size-4 shrink-0" />
+      <BaseMenu.Input
+        {...strip(props)}
+        className="min-h-6 min-w-0 flex-1 rounded-sm bg-transparent text-caption text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus"
+      />
+    </div>
+  );
 }
 
 export type EmptyProps = Part<BaseMenu.Empty.Props>;
@@ -107,16 +115,28 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
    * @default "start"
    */
   align?: BaseMenu.Positioner.Props["align"];
+  /** Use compact for matching widths and denser rows across linked menus. Defaults to regular. */
+  size?: "regular" | "compact";
 };
 
+const popupSizeClasses = {
+  regular: "max-w-3xs min-w-(--anchor-width) rounded-xl p-2",
+  compact: "w-(--menu-compact-width) max-w-(--available-width) rounded-lg p-1",
+} as const;
+
 /** The list of items. */
-export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
+export function Content({ side = "bottom", align = "start", size = "regular", ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
         <BaseMenu.Popup
           {...strip(props)}
-          className="flex max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-xl border border-line bg-surface p-2 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+          data-compact={size === "compact" ? "" : undefined}
+          style={{ "--menu-compact-width": "calc(var(--container-3xs) - var(--spacing-16) - var(--spacing-4))" } as CSSProperties}
+          className={cx(
+            "group/menu flex max-h-(--available-height) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            popupSizeClasses[size],
+          )}
         />
       </BaseMenu.Positioner>
     </BaseMenu.Portal>

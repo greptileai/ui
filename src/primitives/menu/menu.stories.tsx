@@ -69,16 +69,33 @@ export const Groups: Story = {
   ),
 };
 
-export const SearchableSubmenu: Story = {
+export const Submenu: Story = {
   render: () => (
     <Menu.Root defaultOpen>
       <Menu.Trigger>Actions</Menu.Trigger>
       <Menu.Content>
+        <Menu.SubmenuRoot defaultOpen>
+          <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
+          <Menu.Content side="inline-end">
+            <Menu.Item>Export as CSV</Menu.Item>
+            <Menu.Item>Export as PDF</Menu.Item>
+          </Menu.Content>
+        </Menu.SubmenuRoot>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
+export const SearchableSubmenu: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Content size="compact">
         <Menu.Item>Rename</Menu.Item>
         <Menu.FilterProvider autoHighlight>
           <Menu.SubmenuRoot defaultOpen>
             <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
-            <Menu.Content side="inline-end">
+            <Menu.Content side="inline-end" size="compact">
               <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
               <Menu.Empty>No folders found.</Menu.Empty>
               <Menu.List>
