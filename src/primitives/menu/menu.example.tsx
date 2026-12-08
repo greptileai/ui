@@ -3,9 +3,14 @@
 import { ConfirmDialog, Menu } from "@greptile/ui";
 import { useState } from "react";
 
-type Actions = { onDuplicate: () => void; onMove: () => void; onDelete: () => void };
+type Actions = {
+  onDuplicate: () => void;
+  folders: readonly { id: string; name: string }[];
+  onMove: (folderId: string) => void;
+  onDelete: () => void;
+};
 
-export function ProjectActions({ onDuplicate, onMove, onDelete }: Actions) {
+export function ProjectActions({ onDuplicate, folders, onMove, onDelete }: Actions) {
   const [deleting, setDeleting] = useState(false);
   return (
     <>
@@ -15,7 +20,22 @@ export function ProjectActions({ onDuplicate, onMove, onDelete }: Actions) {
         </Menu.Trigger>
         <Menu.Content align="end">
           <Menu.Item onClick={onDuplicate}>Duplicate</Menu.Item>
-          <Menu.Item onClick={onMove}>Move</Menu.Item>
+          <Menu.FilterProvider>
+            <Menu.SubmenuRoot>
+              <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
+              <Menu.Content side="inline-end">
+                <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
+                <Menu.Empty>No folders found.</Menu.Empty>
+                <Menu.List>
+                  {folders.map(({ id, name }) => (
+                    <Menu.Item key={id} onClick={() => onMove(id)}>
+                      {name}
+                    </Menu.Item>
+                  ))}
+                </Menu.List>
+              </Menu.Content>
+            </Menu.SubmenuRoot>
+          </Menu.FilterProvider>
           <Menu.Separator />
           <Menu.Item tone="danger" onClick={() => setDeleting(true)}>
             Delete

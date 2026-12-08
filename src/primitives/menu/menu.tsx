@@ -1,11 +1,12 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 import { Link } from "../../link";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
+import { BoxedInput } from "../field/text-control";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
@@ -24,6 +25,7 @@ export type RootProps = BaseMenu.Root.Props;
  * Use when:
  * - several actions on one item that don't each need a visible button, such as a row's overflow menu
  * - related commands grouped behind one button, such as Export as CSV and Export as PDF
+ * - related actions behind a menu item: SubmenuRoot and SubmenuTrigger, with FilterProvider for a searchable list
  * - picking one option that applies right away, such as Sort by or the current workspace: a RadioGroup of RadioItems
  * - links to other pages that don't fit on the surface: LinkItem
  *
@@ -45,6 +47,53 @@ export type TriggerProps = Part<BaseMenu.Trigger.Props, "onClick"> & ButtonLook;
 
 export function Trigger({ variant, size, ...props }: TriggerProps) {
   return <BaseMenu.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
+}
+
+export type SubmenuRootProps = BaseMenu.SubmenuRoot.Props;
+
+/** Holds one nested menu inside the parent menu's Content. */
+export function SubmenuRoot(props: SubmenuRootProps) {
+  return <BaseMenu.SubmenuRoot {...strip(props)} />;
+}
+
+export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">;
+
+/** Opens a nested menu on hover, click, or via the keyboard. */
+export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
+  return (
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:bg-surface-muted")}>
+      {children}
+      <CaretRightIcon aria-hidden className="ms-auto size-4 shrink-0 rtl:rotate-180" />
+    </BaseMenu.SubmenuTrigger>
+  );
+}
+
+export type FilterProviderProps = BaseMenu.FilterProvider.Props;
+
+/** Wrap the Root or SubmenuRoot for a searchable menu. Put Input, Empty, and List in its Content. */
+export function FilterProvider(props: FilterProviderProps) {
+  return <BaseMenu.FilterProvider {...strip(props)} />;
+}
+
+export type InputProps = Part<BaseMenu.Input.Props>;
+
+/** Filters the current menu's items. Give the search field an accessible name. */
+export function Input(props: InputProps) {
+  return <BaseMenu.Input {...strip(props)} render={<BoxedInput size="sm" />} />;
+}
+
+export type EmptyProps = Part<BaseMenu.Empty.Props>;
+
+/** A message displayed when the filter has no results. */
+export function Empty(props: EmptyProps) {
+  return <BaseMenu.Empty {...strip(props)} className="px-2 py-1 text-caption text-ink-muted" />;
+}
+
+export type ListProps = Part<BaseMenu.List.Props>;
+
+/** Groups the items below a menu's filter input. */
+export function List(props: ListProps) {
+  return <BaseMenu.List {...strip(props)} className="flex min-h-0 flex-col gap-0.5 overflow-y-auto" />;
 }
 
 export type ContentProps = Part<BaseMenu.Popup.Props> & {
