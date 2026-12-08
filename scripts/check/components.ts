@@ -14,7 +14,21 @@ const classNameBeforeSpread = /className=(?:"[^"]*"|\{[^}]*\})\s*\{\.\.\./;
 const unstrippedSpread = /\{\.\.\.(?!strip\()([^}]*)\}/g;
 const renderCallback = /render=\{\s*\(\s*(\w+)/g;
 // Inline style is for values computed at runtime; a var() or calc() in it is a theme value dodging the token rule.
-const themeStyle = /style=\{\{[^}]*\b(?:var|calc)\(/;
+const styleObject = /style=\{\{/g;
+const themeValue = /\b(?:var|calc)\(/;
+
+/** Whether an inline style object sets var() or calc(). Reads to the object's closing brace, past template expressions inside it. */
+function setsThemeStyle(code: string): boolean {
+  for (const match of code.matchAll(styleObject)) {
+    let end = match.index + "style=".length;
+    for (let depth = 0; end < code.length; end++) {
+      if (code[end] === "{") depth++;
+      else if (code[end] === "}" && --depth === 0) break;
+    }
+    if (themeValue.test(code.slice(match.index, end))) return true;
+  }
+  return false;
+}
 
 /** Where `{...arg}` spreads the first argument of the `render={(arg, …) => …}` callback around it, which Base UI merged. */
 function renderCallbackSpreads(code: string): Set<number> {
@@ -59,7 +73,7 @@ for (const layer of layers) {
       // A component accepts props in its own module; a helper only gets them from library code, which may set classes.
       if (file === `${name}.tsx` && readsClassName.test(code)) problems.push(`${file}: reads a className prop; components set their own and accept none`);
       if (classNameBeforeSpread.test(code)) problems.push(`${file}: spreads props after className, so a passed-in className would win`);
-      if (themeStyle.test(code)) {
+      if (setsThemeStyle(code)) {
         problems.push(`${file}: sets var() or calc() in an inline style; a design value is a token in src/theme.css used through its class, and inline style carries only values computed at runtime, such as a percentage`);
       }
       // Inside a render callback, its first argument is what Base UI hands the element, already merged, so it's spread as it is.
