@@ -90,12 +90,12 @@ export const SearchableSubmenu: Story = {
   render: () => (
     <Menu.Root defaultOpen>
       <Menu.Trigger>Actions</Menu.Trigger>
-      <Menu.Content size="compact">
+      <Menu.Content>
         <Menu.Item>Rename</Menu.Item>
         <Menu.FilterProvider autoHighlight>
           <Menu.SubmenuRoot defaultOpen>
             <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
-            <Menu.Content side="inline-end" size="compact">
+            <Menu.Content side="inline-end">
               <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
               <Menu.Empty>No folders found.</Menu.Empty>
               <Menu.List>
