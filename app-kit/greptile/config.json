@@ -15,6 +15,12 @@
       "severity": "medium"
     },
     {
+      "id": "ui-no-css-overrides",
+      "rule": "Flag app CSS that restyles a @greptile/ui component from outside: selectors on its data attributes, ARIA roles or structure, often keyed to a data-* attribute the app put on the component (such as `[data-session-menu] [role='menuitem'] { min-height: ... }`). A look the library lacks is a gap: it belongs in ui-gaps.md and then in a PR to greptileai/ui, not in the app's CSS.",
+      "scope": ["**/*.css"],
+      "severity": "medium"
+    },
+    {
       "id": "ui-stand-ins",
       "rule": "Files in the stand-in folder (src/ui-local/, or ui-local/ in an app without src/) are stand-ins for what @greptile/ui can't do. Each needs a ui-gaps.md entry saying what it does, where it's used, which library components were ruled out and why, and the component it should become. Flag a stand-in that duplicates a component @greptile/ui now provides, a ui-gaps.md entry that doesn't justify the stand-in, and a stand-in that only composes library components (such as a ProjectRow built from Badge and Menu): that's ordinary app code and belongs with the app's components, not in the stand-in folder.",
       "scope": ["src/ui-local/**", "ui-local/**", "ui-gaps.md"],
