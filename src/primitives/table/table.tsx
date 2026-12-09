@@ -12,7 +12,7 @@ const alignmentClasses = {
 
 /** A body cell's padding, and the row highlight it shows while its row is hovered or holds focus. */
 const bodyCellClasses =
-  "px-2 py-2 wrap-break-word transition-colors ease-standard duration-standard group-focus-within/row:bg-surface-muted group-hover/row:bg-surface-muted sm:px-4";
+  "px-2 py-2 wrap-break-word transition-colors ease-standard duration-standard group-focus-within/row:bg-surface-muted group-hover/row:bg-surface-muted/70 sm:px-4";
 
 export type RootProps = {
   /** Names the table for screen readers, as its caption. */
@@ -88,7 +88,7 @@ export type BodyProps = { children: ReactNode };
 
 /** Holds the data rows. */
 export function Body({ children }: BodyProps) {
-  return <tbody>{children}</tbody>;
+  return <tbody className="text-caption">{children}</tbody>;
 }
 
 export type RowProps = { children: ReactNode };
@@ -125,14 +125,14 @@ export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderPr
       scope="col"
       aria-sort={sort?.direction}
       className={cx(
-        "text-caption font-medium text-ink-muted",
+        "text-caption font-regular text-ink-muted",
         sort ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
         alignmentClasses[align],
       )}
     >
       {sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
-          <span className="wrap-normal">{children}</span>
+          <span className="wrap-normal font-regular">{children}</span>
           {sort.direction === "ascending" ? (
             <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0" />
           ) : sort.direction === "descending" ? (
@@ -153,7 +153,7 @@ export type RowHeaderProps = { children: ReactNode };
 /** The first cell of a data row, naming its record, such as a member or a project. */
 export function RowHeader({ children }: RowHeaderProps) {
   return (
-    <th scope="row" className={cx("text-start font-medium", bodyCellClasses)}>
+    <th scope="row" className={cx("text-start text-body font-regular", bodyCellClasses)}>
       {children}
     </th>
   );
