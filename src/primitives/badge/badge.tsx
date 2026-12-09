@@ -1,4 +1,4 @@
-import { Children, type ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { cx } from "../../cx";
 
 const toneClasses = {
@@ -14,29 +14,33 @@ const sizeClasses = {
   sm: "px-1 text-micro",
 } as const;
 
+function hasChildNodes(node: ReactNode): boolean {
+  return isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined;
+}
+
 function renderChildren(children: ReactNode): ReactNode {
   const parts: ReactNode[] = [];
-  let text = "";
+  let inline: ReactNode[] = [];
 
-  const flushText = () => {
-    if (!text) return;
+  const flushInline = () => {
+    if (inline.length === 0) return;
     parts.push(
       <span key={`t-${parts.length}`} className="min-w-0 truncate">
-        {text}
+        {inline}
       </span>,
     );
-    text = "";
+    inline = [];
   };
 
   for (const child of Children.toArray(children)) {
-    if (typeof child === "string" || typeof child === "number") {
-      text += String(child);
+    if (typeof child === "string" || typeof child === "number" || hasChildNodes(child)) {
+      inline.push(child);
     } else {
-      flushText();
+      flushInline();
       parts.push(child);
     }
   }
-  flushText();
+  flushInline();
 
   return parts;
 }
@@ -78,7 +82,7 @@ export function Badge({ tone = "neutral", size = "md", children }: BadgeProps) {
   return (
     <span
       className={cx(
-        "inline-flex max-w-full items-center gap-1 rounded-sm whitespace-nowrap",
+        "inline-flex max-w-full items-center gap-1 overflow-hidden rounded-sm whitespace-nowrap",
         sizeClasses[size],
         toneClasses[tone],
       )}

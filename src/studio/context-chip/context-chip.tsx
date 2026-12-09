@@ -3,6 +3,7 @@
 import { FileTextIcon, GitBranchIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 import { Button } from "../../primitives/button/button";
+import { Tooltip } from "../../primitives/tooltip/tooltip";
 
 const icons = {
   repository: FileTextIcon,
@@ -53,7 +54,9 @@ export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
       )}
     >
       <Icon aria-hidden className="size-3 shrink-0" />
-      <span className="min-w-0 truncate">{label}</span>
+      <Tooltip content={label}>
+        <span className="min-w-0 truncate">{label}</span>
+      </Tooltip>
       {onRemove && (
         <span className="flex shrink-0 transition-opacity ease-standard duration-standard pointer-fine:opacity-0 pointer-fine:group-hover/chip:opacity-100 pointer-fine:group-focus-within/chip:opacity-100">
           <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${label}`} onClick={onRemove}>
