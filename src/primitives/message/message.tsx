@@ -43,7 +43,7 @@ export type MessageProps = {
    * The vertical padding for message bubbles.
    * @default "default"
    */
-  size?: keyof typeof bubbleSizes;
+  size?: keyof typeof bubbleSizeClasses;
   /**
    * The color of the person's own bubble: `neutral`, or the Greptile brand color they picked for their messages.
    * Assistant replies ignore this selection. A failed user message uses the neutral bubble.
