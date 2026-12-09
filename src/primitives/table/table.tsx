@@ -2,6 +2,7 @@ import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/rea
 import type { ReactElement, ReactNode } from "react";
 import { cx } from "../../cx";
 import { Button } from "../button/button";
+import { Card } from "../card/card";
 import { Empty as EmptyState } from "../empty/empty";
 
 const alignmentClasses = {
@@ -44,12 +45,13 @@ export type RootProps = {
  *
  * Don't use when:
  * - a list people scan or open one row at a time, such as notifications: use Item
+ * - grouping content that does not need columns: use Card
  *
  * @kind layout
  */
 export function Root({ label, search, filters, actions, children }: RootProps) {
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-surface text-ink shadow-surface-raised">
+    <Card>
       {(search || filters || actions) && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-2 py-2 sm:px-4">
           {search && <div className="min-w-0 grow basis-1/2">{search}</div>}
@@ -71,7 +73,7 @@ export function Root({ label, search, filters, actions, children }: RootProps) {
           {children}
         </table>
       </div>
-    </div>
+    </Card>
   );
 }
 

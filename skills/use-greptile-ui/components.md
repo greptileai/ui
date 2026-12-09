@@ -18,6 +18,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |
 | Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
+| Card | primitive | Frames related content and controls on a raised surface. The caller lays out the content inside. | `src/primitives/card/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
 | Combobox | primitive | Picks one value from a list by typing to filter it: a text field with the matching options in a dropdown under it. | `src/primitives/combobox/` |

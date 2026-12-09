@@ -7,6 +7,7 @@ export * as Avatar from "./primitives/avatar/avatar";
 export { Badge, type BadgeProps } from "./primitives/badge/badge";
 export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadcrumb";
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
+export { Card, type CardProps } from "./primitives/card/card";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
 export * as Collapsible from "./primitives/collapsible/collapsible";
 export * as Combobox from "./primitives/combobox/combobox";

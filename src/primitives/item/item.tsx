@@ -50,6 +50,7 @@ export type RootProps = {
  * - a file in the conversation composer, with its upload state: use Attachment
  * - a link in the app's sidebar navigation: use SidebarItem
  * - comparing records that share the same fields, in aligned columns: use Table
+ * - framing multiple controls or content blocks on one surface: use Card
  *
  * @kind layout
  */
