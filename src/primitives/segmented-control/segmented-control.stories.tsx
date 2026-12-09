@@ -11,6 +11,15 @@ export const Default: Story = {
   ),
 };
 
+export const Small: Story = {
+  render: () => (
+    <SegmentedControl.Root size="sm" aria-label="Message delivery" defaultValue="queue">
+      <SegmentedControl.Item value="send">Send now</SegmentedControl.Item>
+      <SegmentedControl.Item value="queue">Queue</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  ),
+};
+
 /** Each icon-only option is named with `aria-label`, which screen readers read in place of the icon. */
 export const Icons: Story = {
   render: () => (
