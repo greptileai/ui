@@ -66,6 +66,7 @@
   --color-primary: var(--color-ink); /* The one primary action on a surface: the ink color, so it's the strongest thing on the page in both schemes (Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
   --color-secondary-hover: color-mix(in srgb, var(--color-surface-muted), var(--color-surface-pressed) 8%); /* The secondary button's hover is softer than its pressed fill. */
+  --color-secondary-pressed: color-mix(in srgb, var(--color-surface-muted), var(--color-surface-pressed) 35%); /* Pressed secondary button fill. */
   --color-on-primary: var(--color-surface); /* Text on primary: the page color */
   --color-danger: light-dark(#770014, #ffcac7); /* Errors and destructive actions: error text, invalid borders, a destructive label (Studio danger-ink) */
   --color-on-danger: light-dark(#fefefe, #171717); /* Text on danger (neutral 50) */
