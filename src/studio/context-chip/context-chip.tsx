@@ -19,7 +19,7 @@ const endClasses = {
 export type ContextChipProps = {
   /** What the chip names, which picks its icon. */
   kind: keyof typeof icons;
-  /** The name, such as "greptile/studio" or "checkout.tsx". Long names wrap. */
+  /** The name, such as "greptile/studio" or "checkout.tsx". Long names stay on one line and end in an ellipsis. */
   label: string;
   /**
    * Shows a button that removes the reference, named "Remove" and the label. It appears when the pointer is over the
@@ -48,12 +48,12 @@ export function ContextChip({ kind, label, onRemove }: ContextChipProps) {
   return (
     <span
       className={cx(
-        "group/chip inline-flex min-h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface pl-2 text-caption text-ink shadow-surface-raised",
+        "group/chip inline-flex h-7 max-w-full items-center gap-1 rounded-lg border border-line bg-surface pl-2 text-caption text-ink shadow-surface-raised",
         onRemove ? endClasses.removable : endClasses.fixed,
       )}
     >
       <Icon aria-hidden className="size-3 shrink-0" />
-      <span className="min-w-0 wrap-anywhere">{label}</span>
+      <span className="min-w-0 truncate">{label}</span>
       {onRemove && (
         <span className="flex shrink-0 transition-opacity ease-standard duration-standard pointer-fine:opacity-0 pointer-fine:group-hover/chip:opacity-100 pointer-fine:group-focus-within/chip:opacity-100">
           <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${label}`} onClick={onRemove}>
