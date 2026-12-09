@@ -306,6 +306,22 @@
   --tint: --value(--color-brand-*);
 }
 
+/* Flat brand button fills gain more tint on interaction. The dark fill uses less tint to keep the pale label readable. */
+@utility button-tinted {
+  background-color: light-dark(
+    color-mix(in srgb, var(--color-surface), var(--tint) 32%),
+    color-mix(in srgb, var(--color-surface), var(--tint) 24%)
+  );
+  color: light-dark(oklch(from var(--tint) 0.35 c h), oklch(from var(--tint) 0.95 min(c, 0.08) h));
+}
+
+@utility button-tinted-pressed {
+  background-color: light-dark(
+    color-mix(in srgb, var(--color-surface), var(--tint) 46%),
+    color-mix(in srgb, var(--color-surface), var(--tint) 34%)
+  );
+}
+
 /*
  * A control tinted in its hue: the hue over the page at 40% fading to 30%, a matching edge and glow, and a label in the
  * same hue: dark (lightness 0.35) in the light scheme, pale (lightness 0.95, chroma at most 0.08) in the dark one. Every
