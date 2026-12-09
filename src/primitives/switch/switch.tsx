@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const trackClasses =
-  "relative flex h-4 w-7 shrink-0 items-center rounded-full border-2 border-transparent bg-ink-muted outline-none transition-colors ease-standard duration-standard before:absolute before:inset-x-0 before:top-1/2 before:h-6 before:-translate-y-1/2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
+  "flex h-5 w-8 shrink-0 items-center rounded-full border-2 border-transparent bg-ink-muted outline-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
 
 export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"> & {
   /**
@@ -37,7 +37,7 @@ export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"
 export function Switch({ label, ...props }: SwitchProps) {
   const control = (
     <BaseSwitch.Root {...strip(props)} className={trackClasses}>
-      <BaseSwitch.Thumb className="size-3 rounded-full bg-surface transition ease-standard duration-standard data-checked:translate-x-3 rtl:data-checked:-translate-x-3" />
+      <BaseSwitch.Thumb className="size-4 rounded-full bg-surface transition ease-standard duration-standard data-checked:translate-x-3 rtl:data-checked:-translate-x-3" />
     </BaseSwitch.Root>
   );
   if (label === undefined) return control;
