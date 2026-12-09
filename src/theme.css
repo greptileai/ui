@@ -112,8 +112,8 @@
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
   --radius-md: 0.375rem; /* 6px: buttons, selects */
-  --radius-lg: 0.5rem; /* 8px: text fields, alerts, popovers, menu items */
-  --radius-xl: 1.125rem; /* 18px: cards and panels, such as dialogs, state panels, menus and the composer (Studio's card radius) */
+  --radius-lg: 0.5rem; /* 8px: text fields, alerts, popovers, menus and their items */
+  --radius-xl: 1.125rem; /* 18px: cards and panels, such as dialogs, state panels and the composer (Studio's card radius) */
 
   /* Width: max-w-*, w-*. */
   --container-3xs: 16rem; /* 256px: tooltips, menus */

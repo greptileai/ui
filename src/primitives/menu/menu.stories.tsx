@@ -69,6 +69,48 @@ export const Groups: Story = {
   ),
 };
 
+export const Submenu: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Content>
+        <Menu.SubmenuRoot defaultOpen>
+          <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
+          <Menu.Content side="inline-end">
+            <Menu.Item>Export as CSV</Menu.Item>
+            <Menu.Item>Export as PDF</Menu.Item>
+          </Menu.Content>
+        </Menu.SubmenuRoot>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
+export const SearchableSubmenu: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Content>
+        <Menu.Item>Rename</Menu.Item>
+        <Menu.FilterProvider autoHighlight>
+          <Menu.SubmenuRoot defaultOpen>
+            <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
+            <Menu.Content side="inline-end">
+              <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
+              <Menu.Empty>No folders found.</Menu.Empty>
+              <Menu.List>
+                <Menu.Item>Top level</Menu.Item>
+                <Menu.Item>Design</Menu.Item>
+                <Menu.Item>Engineering</Menu.Item>
+              </Menu.List>
+            </Menu.Content>
+          </Menu.SubmenuRoot>
+        </Menu.FilterProvider>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
 function SortMenu() {
   const [sort, setSort] = useState("updated");
   return (
