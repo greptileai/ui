@@ -347,6 +347,12 @@
   );
 }
 
+@utility table-hide-empty-head {
+  &:has(> tbody > tr[data-table-empty]):not(:has(> tbody > tr:not([data-table-empty]))) > thead {
+    display: none;
+  }
+}
+
 /*
  * One column of a level meter drawn in dots, such as a voice waveform (ComposerSurface.Wave): round dots 4px apart,
  * stacked as high as --level (0 to 1) of 28px, and at least one. The column is a window over a full stack of dots
