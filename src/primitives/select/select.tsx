@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
@@ -75,8 +75,8 @@ export function Trigger({ children, size = "md", leadingIcon, ...props }: Trigge
     <BaseSelect.Trigger {...strip(props)} className={cx(triggerClasses, sizeClasses[size])}>
       {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       {children}
-      <BaseSelect.Icon className="flex shrink-0 items-center">
-        <CaretDownIcon aria-hidden weight="bold" className="size-3" />
+      <BaseSelect.Icon className="flex shrink-0 items-center transition-transform ease-standard duration-standard data-popup-open:rotate-90 motion-reduce:transition-none">
+        <CaretRightIcon aria-hidden weight="bold" className="size-3" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );

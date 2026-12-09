@@ -85,7 +85,7 @@ export function Header({ children }: HeaderProps) {
 
 const mediaClasses = {
   plain: "inline-flex shrink-0 items-center gap-1",
-  card: "flex size-6 shrink-0 items-center justify-center text-ink-muted",
+  card: "flex size-6 shrink-0 self-start items-center justify-center text-ink-muted",
 } as const;
 
 export type MediaProps = { children: ReactNode };

@@ -65,6 +65,7 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen }: 
   );
   return (
     <AgentCard
+      kind="result"
       title={title}
       description={description}
       icon={media ? icon : (icon ?? <Icon aria-hidden className="size-4" />)}
