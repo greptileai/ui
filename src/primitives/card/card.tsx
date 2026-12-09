@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type CardProps = { children: ReactNode };
 
 /**
- * Frames related content and controls on a raised surface. The caller lays out the content inside.
+ * Frames related content and controls on a bordered surface. The caller lays out the content inside.
  *
  * Use when:
  * - grouping related controls or content on one surface, such as a set of preferences
@@ -17,7 +17,7 @@ export type CardProps = { children: ReactNode };
  */
 export function Card({ children }: CardProps) {
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-surface text-ink shadow-surface-raised">
+    <div className="min-w-0 rounded-lg border border-line bg-surface text-ink">
       {children}
     </div>
   );
