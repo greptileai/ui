@@ -2,12 +2,14 @@ import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { IconSlot } from "./icon-slot";
 
+const iconToneClasses = { neutral: "text-ink-muted", info: "text-info", success: "text-success", warning: "text-warning", danger: "text-danger" } as const;
+
 const toneClasses = {
   neutral: "bg-surface-muted text-ink",
-  info: "bg-info-subtle text-info",
-  success: "bg-success-subtle text-success",
-  warning: "bg-warning-subtle text-warning",
-  danger: "bg-danger-subtle text-danger",
+  info: "bg-info-subtle text-ink",
+  success: "bg-success-subtle text-ink",
+  warning: "bg-warning-subtle text-ink",
+  danger: "bg-danger-subtle text-ink",
 } as const;
 
 export type RootProps = {
@@ -56,7 +58,7 @@ export function Root({ tone = "info", icon, live = false, children }: RootProps)
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
       className={cx("flex items-start gap-2 rounded-lg p-3 text-body", toneClasses[tone])}
     >
-      {icon == null || icon === false ? null : <IconSlot>{icon}</IconSlot>}
+      {icon == null || icon === false ? null : <span className={cx(iconToneClasses[tone], "opacity-70")}><IconSlot>{icon}</IconSlot></span>}
       <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">{children}</div>
     </div>
   );

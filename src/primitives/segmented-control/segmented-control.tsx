@@ -33,7 +33,7 @@ export function Root({ size = "md", ...props }: RootProps) {
   return (
     <RadioGroup
       {...strip(props)}
-      className={cx("inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted", sizeClasses[size])}
+      className={cx("inline-flex max-w-full flex-wrap items-center gap-0 rounded-lg bg-surface-muted", sizeClasses[size])}
     />
   );
 }
@@ -45,7 +45,7 @@ export function Item(props: ItemProps) {
   return (
     <BaseRadio.Root
       {...strip(props)}
-      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-surface data-checked:shadow-surface-control data-disabled:opacity-50"
+      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-surface data-disabled:opacity-50"
     />
   );
 }
