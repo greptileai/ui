@@ -8,7 +8,7 @@ import { strip, type Part } from "../../part";
 const variantClasses = {
   primary: "bg-primary text-on-primary hover:not-data-disabled:bg-primary-hover active:not-data-disabled:bg-primary-hover",
   secondary:
-    "bg-surface-muted text-ink hover:not-data-disabled:bg-secondary-hover active:not-data-disabled:bg-secondary-pressed",
+    "bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
   danger:
     "bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
