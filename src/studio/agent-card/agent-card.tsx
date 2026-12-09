@@ -11,7 +11,7 @@ export type AgentCardProps = {
    */
   description?: string;
   /**
-   * A word or two on where the request stands, such as "Approved", shown at the right of the title.
+   * A word or two on where the request stands, such as "Approved", shown next to the title.
    * @default undefined
    */
   status?: string;
@@ -107,7 +107,7 @@ export function AgentCard({ title, description, status, icon, kind = "approval",
         </Item.Media>
       )}
       <Item.Content>
-        <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <Item.Title>{title}</Item.Title>
           {status && <Badge size="sm" tone={statusTones[status]}>{status}</Badge>}
         </div>
