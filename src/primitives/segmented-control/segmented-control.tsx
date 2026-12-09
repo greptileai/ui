@@ -2,9 +2,18 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
+import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
-export type RootProps = Part<RadioGroup.Props>;
+const sizeClasses = {
+  sm: "p-0.5",
+  md: "p-1",
+} as const;
+
+export type RootProps = Part<RadioGroup.Props> & {
+  /** The track height on one line: 28px for `sm` and 32px for `md`. @default "md" */
+  size?: keyof typeof sizeClasses;
+};
 
 /**
  * Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`.
@@ -20,11 +29,11 @@ export type RootProps = Part<RadioGroup.Props>;
  *
  * @kind layout
  */
-export function Root(props: RootProps) {
+export function Root({ size = "md", ...props }: RootProps) {
   return (
     <RadioGroup
       {...strip(props)}
-      className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted p-1"
+      className={cx("inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted", sizeClasses[size])}
     />
   );
 }
