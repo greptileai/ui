@@ -10,7 +10,7 @@ Products built with Greptile UI are work tools people keep open for hours. The i
 - No decorative icons, and no emoji in interface text.
 - Icons come from [Phosphor](https://phosphoricons.com), at the weight that matches the text beside them. Nothing draws its own.
 - Text is sentence case. Buttons name what they do ("Delete project", not "OK" or "Confirm").
-- Use Greptile Sans Medium for H1–H3 (`font-heading font-medium`), DM Sans for interface and body text, and Space Mono for code. Use the compact 12/18 style (`text-caption`) for dense controls and code.
+- Use Archivo Variable Medium for H1–H6 (`font-heading font-medium`), DM Sans for interface and body text, and Space Mono for code. Use the compact 12/18 style (`text-caption`) for dense controls and code.
 - One primary button per surface.
 - Every component works in light and dark. The app picks the scheme for the whole page with a `scheme-*` class on `<html>`; nothing is styled for one scheme only.
 
