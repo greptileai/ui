@@ -1,4 +1,5 @@
 import type { Story } from "../../stories";
+import { Button } from "../button/button";
 import { Message, type MessageProps } from "./message";
 
 function Conversation() {
@@ -11,8 +12,13 @@ function Conversation() {
       <Message author="assistant" name="Studio" state="streaming" status="Updating checkout…">
         I’m simplifying the flow and checking the updated layout.
       </Message>
-      <Message author="assistant" name="Studio" state="error">
-        I could not finish that request. Your work is saved.
+      <Message author="assistant" state="error">
+        <div className="flex items-center gap-3">
+          <p className="min-w-0 flex-1">I could not finish that request. Your work is saved.</p>
+          <div className="shrink-0">
+            <Button size="compact" variant="primary">Retry</Button>
+          </div>
+        </div>
       </Message>
     </div>
   );
