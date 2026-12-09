@@ -12,7 +12,7 @@ const toneClasses = {
   "tree-frog": "tint-tree-frog surface-tinted",
 } as const;
 
-const bubbleSizes = { default: "py-3", compact: "py-2" } as const;
+const bubbleSizeClasses = { default: "py-3", compact: "py-2" } as const;
 
 export type MessageProps = {
   /** Who sent it: `user` for the person using the app, `assistant` for the agent answering them. */
@@ -89,7 +89,7 @@ export function Message({
       className={cx(
         "grid max-w-md min-w-0 gap-2",
         bubble && "w-fit rounded-xl px-4",
-        bubble && bubbleSizes[size],
+        bubble && bubbleSizeClasses[size],
         author === "user"
           ? cx("ms-auto rounded-ee-sm", toneClasses[bubbleTone])
           : assistantError ? "bg-danger-subtle text-danger" : "w-full text-ink",
