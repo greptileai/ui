@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { cx } from "../../cx";
 
 const toneClasses = {
@@ -10,9 +10,40 @@ const toneClasses = {
 } as const;
 
 const sizeClasses = {
-  md: "min-h-5 px-2 text-caption font-medium",
+  md: "h-5 px-2 text-caption font-medium",
   sm: "px-1 text-micro",
 } as const;
+
+function hasChildNodes(node: ReactNode): boolean {
+  return isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined;
+}
+
+function renderChildren(children: ReactNode): ReactNode {
+  const parts: ReactNode[] = [];
+  let inline: ReactNode[] = [];
+
+  const flushInline = () => {
+    if (inline.length === 0) return;
+    parts.push(
+      <span key={`t-${parts.length}`} className="min-w-0 truncate">
+        {inline}
+      </span>,
+    );
+    inline = [];
+  };
+
+  for (const child of Children.toArray(children)) {
+    if (typeof child === "string" || typeof child === "number" || hasChildNodes(child)) {
+      inline.push(child);
+    } else {
+      flushInline();
+      parts.push(child);
+    }
+  }
+  flushInline();
+
+  return parts;
+}
 
 export type BadgeProps = {
   /**
@@ -26,7 +57,7 @@ export type BadgeProps = {
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
-  /** A word or two. Longer text wraps inside the badge rather than being cut off. */
+  /** A word or two. Longer text stays on one line and ends in an ellipsis. */
   children: ReactNode;
 };
 
@@ -49,8 +80,14 @@ export type BadgeProps = {
  */
 export function Badge({ tone = "neutral", size = "md", children }: BadgeProps) {
   return (
-    <span className={cx("inline-flex max-w-full items-center rounded-sm", sizeClasses[size], toneClasses[tone])}>
-      {children}
+    <span
+      className={cx(
+        "inline-flex max-w-full items-center gap-1 overflow-hidden rounded-sm whitespace-nowrap",
+        sizeClasses[size],
+        toneClasses[tone],
+      )}
+    >
+      {renderChildren(children)}
     </span>
   );
 }
