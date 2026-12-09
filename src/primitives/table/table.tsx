@@ -153,7 +153,7 @@ export type RowHeaderProps = { children: ReactNode };
 /** The first cell of a data row, naming its record, such as a member or a project. */
 export function RowHeader({ children }: RowHeaderProps) {
   return (
-    <th scope="row" className={cx("text-start text-caption font-regular", bodyCellClasses)}>
+    <th scope="row" className={cx("text-start text-caption font-medium", bodyCellClasses)}>
       {children}
     </th>
   );
