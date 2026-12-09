@@ -15,3 +15,4 @@ export { QuestionCard, type QuestionCardProps } from "./question-card/question-c
 export { RunMetrics, type RunMetricsProps } from "./run-metrics/run-metrics";
 export { StatusVisual, type StatusTone, type StatusVisualProps } from "./status-visual/status-visual";
 export { ToolCall, type ToolCallProps } from "./tool-call/tool-call";
+export { ChangeComparison, type ChangeComparisonProps } from "./change-comparison/change-comparison";

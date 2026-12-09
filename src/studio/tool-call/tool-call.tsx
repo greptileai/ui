@@ -43,7 +43,7 @@ export type ToolCallProps = {
  */
 export function ToolCall({ title, state, description, details }: ToolCallProps) {
   return (
-    <AgentCard title={title} description={description} status={statusLabels[state]} icon={<FileTextIcon aria-hidden className="size-4" />}>
+    <AgentCard kind="tool" title={title} description={description} status={statusLabels[state]} icon={<FileTextIcon aria-hidden className="size-4" />}>
       {details ? (
         <Collapsible.Root>
           <Collapsible.Trigger size="sm">Tool details</Collapsible.Trigger>

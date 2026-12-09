@@ -61,6 +61,7 @@ Patterns for Studio's agent screens, imported from `@greptile/ui/studio`. Don't 
 | AgentHandoff | studio | A record in the conversation of work an agent handed to another agent, or shares with agents working in parallel, and where that work stands. | `src/studio/agent-handoff/` |
 | ApprovalCard | studio | An agent's request for a person's approval, inside the conversation: the request with Reject and Approve, and then the decision the app recorded. | `src/studio/approval-card/` |
 | ArtifactCard | studio | Something an agent made, such as code, an image, a preview or a document, shown in the conversation with a button that opens it. | `src/studio/artifact-card/` |
+| ChangeComparison | studio | Two values shown side by side to explain a change in a conversation. | `src/studio/change-comparison/` |
 | Composer | studio | A message input with a Send button, and room for attachments and the app's own controls, such as a mode picker. | `src/studio/composer/` |
 | ComposerSurface | studio | The surface, status line and transcript for composing a text or voice message. | `src/studio/composer-surface/` |
 | ContextChip | studio | Names a repository, file, branch, or issue attached to a conversation. | `src/studio/context-chip/` |

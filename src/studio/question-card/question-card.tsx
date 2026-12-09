@@ -1,6 +1,6 @@
 "use client";
 
-import { InfoIcon } from "@phosphor-icons/react/ssr";
+import { ChatCircleDotsIcon } from "@phosphor-icons/react/ssr";
 import { AgentCard } from "../agent-card/agent-card";
 import { Button } from "../../primitives/button/button";
 import * as Collapsible from "../../primitives/collapsible/collapsible";
@@ -68,8 +68,9 @@ export function QuestionCard(props: QuestionCardProps) {
   return (
     <AgentCard
       title={title}
+      kind="question"
       description={answered ? answer : description}
-      icon={<InfoIcon aria-hidden className="size-4" />}
+      icon={<ChatCircleDotsIcon aria-hidden className="size-4" />}
       status={answered ? "Answered" : undefined}
     >
       <Controls key={props.kind} {...props} />

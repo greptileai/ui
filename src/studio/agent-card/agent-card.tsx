@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import * as Item from "../../primitives/item/item";
+import { Badge, type BadgeProps } from "../../primitives/badge/badge";
 
 export type AgentCardProps = {
   /** What the agent asks or reports, in a short line, such as "Publish these changes?" */
@@ -10,7 +11,7 @@ export type AgentCardProps = {
    */
   description?: string;
   /**
-   * A word or two on where the request stands, such as "Approved", shown after the description.
+   * A word or two on where the request stands, such as "Approved", shown at the right of the title.
    * @default undefined
    */
   status?: string;
@@ -19,6 +20,10 @@ export type AgentCardProps = {
    * @default undefined
    */
   icon?: ReactNode;
+  /** Semantic role of the card, which determines its brand color. @default "approval" */
+  kind?: "approval" | "question" | "connection" | "result" | "tool" | "setting" | "credential";
+  /** Highlights a pending action with a gently pulsing outline. @default false */
+  attention?: boolean;
   /**
    * A preview across the top of the card, cropped to 16:9: an `<img>` with alt text, or an `<iframe>` with a title.
    * @default undefined
@@ -35,6 +40,40 @@ export type AgentCardProps = {
    */
   children?: ReactNode;
 };
+
+// Keep common agent states consistent with the semantic badge palette.
+const statusTones: Record<string, BadgeProps["tone"]> = {
+  Approved: "success",
+  "Approved for this session": "info",
+  Rejected: "danger",
+  Expired: "warning",
+  Answered: "info",
+  Saved: "success",
+  "Ready to use": "success",
+  Connected: "success",
+  "Not connected": "neutral",
+  "Action needed": "warning",
+  Unavailable: "warning",
+  Running: "info",
+  Complete: "success",
+  Done: "success",
+  Failed: "danger",
+  Delegated: "info",
+  "In parallel": "info",
+  Verified: "success",
+  "Continue in Settings": "info",
+  "Continue in Studio": "info",
+};
+
+const iconColorClasses = {
+  approval: "tint-green",
+  question: "tint-pond",
+  connection: "tint-tree-frog",
+  result: "tint-pollen",
+  tool: "tint-axolotl",
+  setting: "tint-axolotl",
+  credential: "tint-pollen",
+} as const;
 
 /**
  * A card in a conversation for something an agent asks or reports, such as a request to approve or a finished change:
@@ -56,23 +95,27 @@ export type AgentCardProps = {
  *
  * @kind layout
  */
-export function AgentCard({ title, description, status, icon, media, action, children }: AgentCardProps) {
+export function AgentCard({ title, description, status, icon, kind = "approval", attention = false, media, action, children }: AgentCardProps) {
   return (
-    <Item.Root variant="card">
+    <div className="relative w-full max-w-sm">
+      {attention && <span aria-hidden className={`pointer-events-none absolute inset-0 z-10 rounded-xl shadow-surface-tinted motion-safe:animate-pulse ${iconColorClasses[kind]}`} />}
+      <Item.Root variant="card">
       {media && <Item.Header>{media}</Item.Header>}
-      {icon && <Item.Media>{icon}</Item.Media>}
+      {icon && (
+        <Item.Media>
+          <span className={`button-tinted shadow-agent-icon flex size-6 items-center justify-center rounded-md ${iconColorClasses[kind]}`}>{icon}</span>
+        </Item.Media>
+      )}
       <Item.Content>
-        <Item.Title>{title}</Item.Title>
-        {(description || status) && (
-          <Item.Description>
-            {description}
-            {description && status && " · "}
-            {status}
-          </Item.Description>
-        )}
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+          <Item.Title>{title}</Item.Title>
+          {status && <Badge size="sm" tone={statusTones[status]}>{status}</Badge>}
+        </div>
+        {description && <Item.Description>{description}</Item.Description>}
       </Item.Content>
       {action && <Item.Actions>{action}</Item.Actions>}
       {children && <div className="grid min-w-0 gap-3">{children}</div>}
-    </Item.Root>
+      </Item.Root>
+    </div>
   );
 }
