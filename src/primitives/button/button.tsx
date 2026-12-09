@@ -6,25 +6,24 @@ import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
 const variantClasses = {
-  primary:
-    "shadow-surface-control bg-primary/90 text-on-primary hover:not-data-disabled:bg-primary-hover/90 active:not-data-disabled:bg-primary-hover/90",
+  primary: "bg-primary text-on-primary hover:not-data-disabled:bg-primary-hover active:not-data-disabled:bg-primary-hover",
   secondary:
-    "shadow-surface-control bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
+    "bg-surface-muted text-ink hover:not-data-disabled:bg-secondary-hover active:not-data-disabled:bg-surface-pressed",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
   danger:
-    "shadow-surface-control bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
+    "bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
   green:
-    "tint-green surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-green button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
   lichen:
-    "tint-lichen surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-lichen button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
   axolotl:
-    "tint-axolotl surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-axolotl button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
   pollen:
-    "tint-pollen surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-pollen button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
   pond:
-    "tint-pond surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-pond button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
   "tree-frog":
-    "tint-tree-frog surface-tinted hover:not-data-disabled:surface-tinted-pressed active:not-data-disabled:surface-tinted-pressed",
+    "tint-tree-frog button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
 } as const;
 
 const sizeClasses = {
