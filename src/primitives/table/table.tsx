@@ -10,7 +10,7 @@ const alignmentClasses = {
   end: "text-end tabular-nums",
 } as const;
 
-/** A body cell's padding, and the row highlight it shows while its row is hovered or holds focus. */
+/** A body cell's padding, and the row highlight it shows while an interactive row is hovered or holds focus. */
 const bodyCellClasses =
   "px-2 py-2 wrap-break-word transition-colors ease-standard duration-standard group-focus-within/row:bg-surface-muted group-hover/row:bg-surface-muted/70 sm:px-4";
 
@@ -102,11 +102,19 @@ export function Body({ children, "aria-hidden": ariaHidden }: BodyProps) {
   );
 }
 
-export type RowProps = { children: ReactNode };
+export type RowProps = {
+  /**
+   * Highlights the row on hover and while focus is inside it. Pass for clickable rows; leave off for read-only rows or
+   * rows whose only controls are cell actions.
+   * @default false
+   */
+  interactive?: boolean;
+  children: ReactNode;
+};
 
-/** One row of headers or cells. In Body, the row is highlighted while it's hovered or holds focus. */
-export function Row({ children }: RowProps) {
-  return <tr className="group/row h-10">{children}</tr>;
+/** One row of headers or cells. In Body, an `interactive` row is highlighted while it's hovered or holds focus. */
+export function Row({ interactive = false, children }: RowProps) {
+  return <tr className={cx("h-10", interactive && "group/row")}>{children}</tr>;
 }
 
 export type ColumnHeaderProps = {
