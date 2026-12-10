@@ -10,6 +10,7 @@ export const Kinds: Story = {
     <div className="grid gap-4">
       <ArtifactCard kind="code" title="Checkout refresh" description="3 files updated" onOpen={() => {}} />
       <ArtifactCard kind="image" title="Checkout flow.png" description="Image · 1280 × 800" onOpen={() => {}} />
+      <ArtifactCard kind="video" title="Checkout walkthrough.mp4" description="Video · 0:24" onOpen={() => {}} />
       <ArtifactCard kind="preview" title="Live checkout preview" description="Ready to explore" onOpen={() => {}} />
       <ArtifactCard kind="document" title="Implementation notes" description="Updated just now" />
     </div>
@@ -25,6 +26,17 @@ export const Media: Story = {
         description="Image · 1280 × 720"
         media={<Landscape />}
         onOpen={() => {}}
+        onCopy={() => {}}
+        onDownload={() => {}}
+      />
+      <ArtifactCard
+        kind="video"
+        title="Checkout walkthrough.mp4"
+        description="Video · 0:24"
+        media={<VideoPreview />}
+        onOpen={() => {}}
+        onCopy={() => {}}
+        onDownload={() => {}}
       />
       <ArtifactCard kind="preview" title="Field Notes" description="Website preview" media={<SitePreview />} onOpen={() => {}} />
     </div>
@@ -64,5 +76,18 @@ function SitePreview() {
       <rect x="12" y="42" width="136" height="40" rx="2" vectorEffect="non-scaling-stroke" />
       <path d="m12 72 30-20 18 14 16-10 24 16 14-8 34 14" vectorEffect="non-scaling-stroke" />
     </svg>
+  );
+}
+
+/** A sample `<video>` element for the stories, using an inline poster so it renders without external network traffic. */
+const videoPoster = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="136" height="66" rx="3"/><circle cx="80" cy="45" r="14"/><path d="m76 39 11 6-11 6Z" fill="#64748b"/></svg>',
+)}`;
+
+function VideoPreview() {
+  return (
+    <video controls muted playsInline preload="none" poster={videoPoster} aria-label="Checkout walkthrough video">
+      <track kind="captions" />
+    </video>
   );
 }
