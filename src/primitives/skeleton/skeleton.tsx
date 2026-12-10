@@ -1,9 +1,9 @@
 export type SkeletonProps = {
   /**
-   * The shape of the content it stands in for: `text` for a paragraph or a list row, `card` for a card with a header.
+   * The shape of the content it stands in for: `text` for a paragraph or a list row, `card` for a card with a header, `line` for a single bar such as a table cell.
    * @default "text"
    */
-  variant?: "text" | "card";
+  variant?: "text" | "card" | "line";
 };
 
 /**
@@ -15,6 +15,7 @@ export type SkeletonProps = {
  * - reserving space for text, a list row or a card while its data loads
  *
  * Don't use when:
+ * - reserving space for a loading data table: use TableSkeleton
  * - an action people started is running, such as a save: use Button
  *
  * @kind layout
@@ -29,7 +30,7 @@ export function Skeleton({ variant = "text" }: SkeletonProps) {
         </>
       )}
       <div className="h-2 rounded-sm bg-surface-muted" />
-      <div className="h-2 w-2/3 rounded-sm bg-surface-muted" />
+      {variant !== "line" && <div className="h-2 w-2/3 rounded-sm bg-surface-muted" />}
     </div>
   );
 }

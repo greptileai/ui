@@ -12,6 +12,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | --- | --- | --- | --- |
 | Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
+| TableSkeleton | composite | A loading placeholder in the shape of a Table: keeps the column headers and reserves row height with varied skeleton bars so the table card does not collapse until data arrives. | `src/composites/table-skeleton/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |

@@ -16,3 +16,11 @@ export const Card: Story = {
     </section>
   ),
 };
+
+export const Line: Story = {
+  render: () => (
+    <section aria-label="Table cell" aria-busy="true" className="max-w-sm">
+      <Skeleton variant="line" />
+    </section>
+  ),
+};

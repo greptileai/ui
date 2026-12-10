@@ -84,11 +84,22 @@ export function Head({ children }: HeadProps) {
   return <thead className="border-b border-line">{children}</thead>;
 }
 
-export type BodyProps = { children: ReactNode };
+export type BodyProps = {
+  children: ReactNode;
+  /**
+   * Hides placeholder rows from screen-reader table navigation while keeping column headers available.
+   * @default undefined
+   */
+  "aria-hidden"?: boolean;
+};
 
 /** Holds the data rows. */
-export function Body({ children }: BodyProps) {
-  return <tbody className="text-caption">{children}</tbody>;
+export function Body({ children, "aria-hidden": ariaHidden }: BodyProps) {
+  return (
+    <tbody aria-hidden={ariaHidden} className="text-caption">
+      {children}
+    </tbody>
+  );
 }
 
 export type RowProps = { children: ReactNode };
