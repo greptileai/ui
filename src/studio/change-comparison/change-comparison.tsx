@@ -4,6 +4,7 @@ import { useState, type ReactElement, type ReactNode } from "react";
 import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadSimpleIcon, PaperPlaneRightIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
+import * as Collapsible from "../../primitives/collapsible/collapsible";
 import * as InputGroup from "../../primitives/input-group/input-group";
 
 export type ChangeComparisonProps = {
@@ -65,10 +66,10 @@ export type ChangeComparisonProps = {
   onAccept?: () => void;
   /**
    * Requests changes to the proposed result. Clicking Modify reveals a text area and Send button that calls this with
-   * the entered feedback.
+   * the entered feedback. May return a promise; the text is kept if it rejects.
    * @default undefined
    */
-  onModify?: (feedback: string) => void;
+  onModify?: (feedback: string) => void | Promise<void>;
   /**
    * Placeholder text inside the Modify feedback text area.
    * @default "Describe what to change..."
@@ -177,17 +178,25 @@ export function ChangeComparison({
   proposedLabel,
 }: ChangeComparisonProps) {
   const [modifying, setModifying] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState("");
   const hasMedia = currentMedia !== undefined || proposedMedia !== undefined;
   const resolvedCurrentLabel = currentLabel ?? (hasMedia ? "Original" : "Current");
   const resolvedProposedLabel = proposedLabel ?? (hasMedia ? "Updated" : "Proposed");
 
-  const submitModify = () => {
+  const submitModify = async () => {
     const trimmed = feedback.trim();
-    if (!trimmed || !onModify) return;
-    onModify(trimmed);
-    setFeedback("");
-    setModifying(false);
+    if (!trimmed || !onModify || submitting) return;
+    setSubmitting(true);
+    try {
+      await onModify(trimmed);
+      setFeedback("");
+      setModifying(false);
+    } catch {
+      // Keep the entered feedback when the caller rejects so the user can retry.
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const body = hasMedia ? (
@@ -234,53 +243,64 @@ export function ChangeComparison({
 
   if (!onAccept && !onModify) return body;
 
+  if (!onModify) {
+    return (
+      <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
+        {body}
+        <div className="flex items-center justify-end gap-2">
+          <Button type="button" size="sm" variant="primary" onClick={onAccept}>
+            <CheckIcon aria-hidden className="size-4" />
+            Accept
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
       {body}
-      {modifying && onModify ? (
-        <InputGroup.Root size="md">
-          <InputGroup.Textarea
-            aria-label="Modification feedback"
-            rows={2}
-            placeholder={modifyPlaceholder}
-            value={feedback}
-            onChange={(event) => setFeedback(event.target.value)}
-          />
-          <InputGroup.Addon align="block-end">
-            <div className="flex w-full items-center justify-end gap-2">
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setModifying(false);
-                  setFeedback("");
-                }}
-              >
-                Cancel
-              </Button>
-              <Button type="button" size="sm" variant="primary" disabled={feedback.trim().length === 0} onClick={submitModify}>
-                <PaperPlaneRightIcon aria-hidden className="size-4" />
-                Send
-              </Button>
-            </div>
-          </InputGroup.Addon>
-        </InputGroup.Root>
-      ) : (
-        <div className="flex items-center justify-end gap-2">
-          {onModify && (
-            <Button type="button" size="sm" variant="secondary" onClick={() => setModifying(true)}>
-              Modify
-            </Button>
-          )}
+      <Collapsible.Root open={modifying} onOpenChange={setModifying}>
+        <div className="flex w-full items-center justify-end gap-2">
+          <Collapsible.Trigger size="sm" variant="secondary" disabled={submitting}>
+            Modify
+          </Collapsible.Trigger>
           {onAccept && (
-            <Button type="button" size="sm" variant="primary" onClick={onAccept}>
+            <Button type="button" size="sm" variant="primary" disabled={submitting} onClick={onAccept}>
               <CheckIcon aria-hidden className="size-4" />
               Accept
             </Button>
           )}
         </div>
-      )}
+        <Collapsible.Panel>
+          <InputGroup.Root size="md">
+            <InputGroup.Textarea
+              aria-label="Modification feedback"
+              rows={2}
+              placeholder={modifyPlaceholder}
+              value={feedback}
+              disabled={submitting}
+              onChange={(event) => setFeedback(event.target.value)}
+            />
+            <InputGroup.Addon align="block-end">
+              <div className="flex w-full items-center justify-end gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="primary"
+                  disabled={submitting || feedback.trim().length === 0}
+                  onClick={() => {
+                    void submitModify();
+                  }}
+                >
+                  <PaperPlaneRightIcon aria-hidden className="size-4" />
+                  Send
+                </Button>
+              </div>
+            </InputGroup.Addon>
+          </InputGroup.Root>
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </div>
   );
 }
