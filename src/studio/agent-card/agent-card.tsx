@@ -106,7 +106,7 @@ export function AgentCard({ title, description, status, icon, kind = "approval",
       {icon && (
         <Item.Media>
           {muted ? (
-            <span className="flex size-6 items-center justify-center rounded-md border border-line bg-surface-muted text-ink-muted">
+            <span className="flex size-6 items-center justify-center rounded-md bg-surface-muted text-ink-muted">
               <span className="flex items-center justify-center grayscale">{icon}</span>
             </span>
           ) : (
