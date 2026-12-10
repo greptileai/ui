@@ -11,6 +11,7 @@ export { ApprovalCard, type ApprovalCardProps } from "./approval-card/approval-c
 export { ArtifactCard, type ArtifactCardProps } from "./artifact-card/artifact-card";
 export { ContextChip, type ContextChipProps } from "./context-chip/context-chip";
 export { MentionPicker, type MentionOption, type MentionPickerProps } from "./mention-picker/mention-picker";
+export { Plan, type PlanProps } from "./plan/plan";
 export { QuestionCard, type QuestionCardProps } from "./question-card/question-card";
 export { RunMetrics, type RunMetricsProps } from "./run-metrics/run-metrics";
 export { StatusVisual, type StatusTone, type StatusVisualProps } from "./status-visual/status-visual";
