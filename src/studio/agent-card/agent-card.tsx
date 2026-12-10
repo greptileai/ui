@@ -24,6 +24,8 @@ export type AgentCardProps = {
   kind?: "approval" | "question" | "connection" | "result" | "tool" | "setting" | "credential";
   /** Highlights a pending action with a gently pulsing outline. @default false */
   attention?: boolean;
+  /** De-emphasizes an inactive or expired card: removes semantic colors while keeping actions unmuted. @default false */
+  muted?: boolean;
   /**
    * A preview across the top of the card, cropped to 16:9: an `<img>` with alt text, or an `<iframe>` with a title.
    * @default undefined
@@ -95,21 +97,27 @@ const iconColorClasses = {
  *
  * @kind layout
  */
-export function AgentCard({ title, description, status, icon, kind = "approval", attention = false, media, action, children }: AgentCardProps) {
+export function AgentCard({ title, description, status, icon, kind = "approval", attention = false, muted = false, media, action, children }: AgentCardProps) {
   return (
     <div className="relative w-full max-w-sm">
-      {attention && <span aria-hidden className={`pointer-events-none absolute inset-0 z-10 rounded-xl shadow-surface-tinted motion-safe:animate-pulse ${iconColorClasses[kind]}`} />}
+      {attention && !muted && <span aria-hidden className={`pointer-events-none absolute inset-0 z-10 rounded-xl shadow-surface-tinted motion-safe:animate-pulse ${iconColorClasses[kind]}`} />}
       <Item.Root variant="card">
       {media && <Item.Header>{media}</Item.Header>}
       {icon && (
         <Item.Media>
-          <span className={`button-tinted shadow-agent-icon flex size-6 items-center justify-center rounded-md ${iconColorClasses[kind]}`}>{icon}</span>
+          {muted ? (
+            <span className="flex size-6 items-center justify-center rounded-md border border-line bg-surface-muted text-ink-muted">
+              <span className="flex items-center justify-center grayscale">{icon}</span>
+            </span>
+          ) : (
+            <span className={`button-tinted shadow-agent-icon flex size-6 items-center justify-center rounded-md ${iconColorClasses[kind]}`}>{icon}</span>
+          )}
         </Item.Media>
       )}
       <Item.Content>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <Item.Title>{title}</Item.Title>
-          {status && <Badge size="sm" tone={statusTones[status]}>{status}</Badge>}
+          <Item.Title tone={muted ? "muted" : "ink"}>{title}</Item.Title>
+          {status && <Badge size="sm" tone={muted ? "neutral" : statusTones[status]}>{status}</Badge>}
         </div>
         {description && <Item.Description>{description}</Item.Description>}
       </Item.Content>
