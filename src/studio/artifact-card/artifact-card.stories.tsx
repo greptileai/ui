@@ -91,3 +91,8 @@ function VideoPreview() {
     </video>
   );
 }
+
+/** An image artifact while generating or loading, showing the sweeping shine placeholder. */
+export const ImageLoading: Story = {
+  render: () => <ArtifactCard kind="image" title="Mountain lake at sunrise" description="Generating image" loading />,
+};
