@@ -214,8 +214,8 @@ export type CheckboxItemProps = Part<BaseMenu.CheckboxItem.Props> & {
  */
 export function CheckboxItem({ children, indeterminate = false, ...props }: CheckboxItemProps) {
   const state = indeterminate ? "indeterminate" : "default";
-  return (
-    <BaseMenu.CheckboxItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
+  const content = (
+    <>
       <span aria-hidden className={cx(checkboxBoxClasses, checkboxStateClasses[state])}>
         {indeterminate ? (
           <MinusIcon aria-hidden weight="bold" className="size-3" />
@@ -226,6 +226,20 @@ export function CheckboxItem({ children, indeterminate = false, ...props }: Chec
         )}
       </span>
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+    </>
+  );
+
+  if (indeterminate) {
+    return (
+      <BaseMenu.CheckboxItem {...strip(props)} aria-checked="mixed" className={cx(itemClasses, "text-ink")}>
+        {content}
+      </BaseMenu.CheckboxItem>
+    );
+  }
+
+  return (
+    <BaseMenu.CheckboxItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
+      {content}
     </BaseMenu.CheckboxItem>
   );
 }

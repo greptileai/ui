@@ -197,7 +197,7 @@ function ColumnMenuTable() {
           <Table.ColumnHeader>Name</Table.ColumnHeader>
           <Table.ColumnHeader
             filtered={roles.length > 0}
-            sort={{ direction }}
+            sortDirection={direction}
             menu={
               <>
                 <Menu.Group>
@@ -222,6 +222,12 @@ function ColumnMenuTable() {
                       {role}
                     </Menu.CheckboxItem>
                   ))}
+                  {roles.length > 0 && (
+                    <>
+                      <Menu.Separator />
+                      <Menu.Item onClick={() => setRoles([])}>Clear filter</Menu.Item>
+                    </>
+                  )}
                 </Menu.Group>
               </>
             }
