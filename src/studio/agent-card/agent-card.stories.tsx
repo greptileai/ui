@@ -24,6 +24,7 @@ export const States: Story = {
       </AgentCard>
       <AgentCard
         kind="connection"
+        attention
         title="Sign in to GitHub"
         status="Expired"
         muted

@@ -229,6 +229,10 @@
   --shadow-agent-icon:
     inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 45%),
     0px 1px 3px light-dark(rgb(from var(--tint) r g b / 16%), rgb(from var(--tint) r g b / 10%));
+  /* The pulsing outline on an agent card waiting for the user to act: emphasizes the crisp outline over glow. */
+  --shadow-agent-attention:
+    inset 0px 0px 0px 1px light-dark(rgb(from var(--tint) r g b / 45%), rgb(from var(--tint) r g b / 50%)),
+    0px 1px 4px light-dark(rgb(from var(--tint) r g b / 14%), rgb(from var(--tint) r g b / 10%));
   /*
    * A panel lit from within, with bg-glow: a lit top edge (half as bright in dark, like shadow-surface-raised's), a lower
    * inner edge, a short lift, and a wide Greptile Green glow below.
