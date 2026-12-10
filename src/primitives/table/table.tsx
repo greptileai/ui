@@ -68,7 +68,7 @@ export function Root({ label, search, filters, actions, children }: RootProps) {
         </div>
       )}
       <div className="overflow-x-auto rounded-lg">
-        <table className="w-full border-collapse text-body">
+        <table className="table-hide-empty-head w-full border-collapse text-body">
           <caption className="sr-only">{label}</caption>
           {children}
         </table>
@@ -195,11 +195,11 @@ export type EmptyProps = {
 
 /**
  * Takes the place of the rows when there are none: an Empty with a title, a description and the next step, across every
- * column. Render it inside Body.
+ * column. Render it as the only row inside Body to hide the column headers.
  */
 export function Empty({ colSpan, title, description, action }: EmptyProps) {
   return (
-    <tr>
+    <tr data-table-empty>
       <td colSpan={colSpan} className="p-4">
         <EmptyState variant="plain" title={title} description={description} action={action} />
       </td>
