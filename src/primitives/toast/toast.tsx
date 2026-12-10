@@ -149,7 +149,7 @@ function Toasts() {
             </IconSlot>
           )}
           <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
-            <BaseToast.Title className={visual ? "font-medium" : undefined} />
+            <BaseToast.Title className={cx("font-sans", visual ? "font-medium" : undefined)} />
             <BaseToast.Description className="text-caption text-ink-muted" />
             {toast.actionProps && !inlineAction && (
               <div className="flex pt-1">
