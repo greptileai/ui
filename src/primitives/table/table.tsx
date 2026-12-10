@@ -143,7 +143,7 @@ export type ColumnHeaderProps = {
    */
   sortDirection?: "ascending" | "descending";
   /**
-   * Marks the column as actively filtered, showing a filled funnel icon on its header.
+   * Marks the column as actively filtered, showing a funnel icon on its header.
    * @default false
    */
   filtered?: boolean;
@@ -175,7 +175,7 @@ export function ColumnHeader({
     ) : direction === "descending" ? (
       <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" />
     ) : null;
-  const filterIcon = filtered ? <FunnelIcon aria-hidden weight="fill" className="size-3 shrink-0 text-ink" /> : null;
+  const filterIcon = filtered ? <FunnelIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" /> : null;
 
   return (
     <th
