@@ -10,7 +10,7 @@ const stateLabels = { idle: "Not started", working: "In progress", complete: "Co
 
 const stateIcons = { idle: SquareIcon, working: SquareIcon, complete: CheckSquareIcon } as const;
 
-/** The mark's color and weight. Only the working step's mark moves, so the text keeps its contrast. */
+/** The mark's color. The working step's mark is tinted; finished and pending ones stay neutral. */
 const markClasses = {
   idle: "text-ink-muted",
   working: "text-info",
