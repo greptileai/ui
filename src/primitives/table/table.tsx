@@ -1,9 +1,10 @@
-import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon } from "@phosphor-icons/react/ssr";
+import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, FunnelIcon } from "@phosphor-icons/react/ssr";
 import type { ReactElement, ReactNode } from "react";
 import { cx } from "../../cx";
 import { Button } from "../button/button";
 import { Card } from "../card/card";
 import { Empty as EmptyState } from "../empty/empty";
+import * as Menu from "../menu/menu";
 
 const alignmentClasses = {
   start: "text-start",
@@ -135,31 +136,77 @@ export type ColumnHeaderProps = {
     /** Called when the header is pressed, to sort by this column or reverse the order. */
     onToggle: () => void;
   };
+  /**
+   * The current sort order when sorting is controlled inside `menu` instead of `sort`. Sets `aria-sort` and shows the
+   * sort caret on the header.
+   * @default undefined
+   */
+  sortDirection?: "ascending" | "descending";
+  /**
+   * Marks the column as actively filtered, showing a filled funnel icon on its header.
+   * @default false
+   */
+  filtered?: boolean;
+  /**
+   * Menu items for ordering and filtering this column, rendered inside a Menu.Content anchored to the header.
+   * @default undefined
+   */
+  menu?: ReactNode;
 };
 
 /** A column's header. */
-export function ColumnHeader({ children, align = "start", sort }: ColumnHeaderProps) {
+export function ColumnHeader({
+  children,
+  align = "start",
+  sort,
+  sortDirection,
+  filtered = false,
+  menu,
+}: ColumnHeaderProps) {
+  const direction = sortDirection ?? sort?.direction;
+  const interactive = Boolean(menu || sort);
+  const emphasized = Boolean(filtered || direction);
+  const label = (
+    <span className={cx("wrap-normal", emphasized ? "font-medium text-ink" : "font-regular")}>{children}</span>
+  );
+  const sortIcon =
+    direction === "ascending" ? (
+      <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" />
+    ) : direction === "descending" ? (
+      <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" />
+    ) : null;
+  const filterIcon = filtered ? <FunnelIcon aria-hidden weight="fill" className="size-3 shrink-0 text-ink" /> : null;
+
   return (
     <th
       scope="col"
-      aria-sort={sort?.direction}
+      aria-sort={direction}
       className={cx(
         "text-caption font-regular text-ink-muted",
-        sort ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
+        interactive ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
         alignmentClasses[align],
       )}
     >
-      {sort ? (
+      {menu ? (
+        <Menu.Root>
+          <Menu.Trigger variant="ghost" size="sm">
+            {label}
+            {sortIcon}
+            {filterIcon ?? (!sortIcon && <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />)}
+          </Menu.Trigger>
+          <Menu.Content align={align === "end" ? "end" : "start"}>{menu}</Menu.Content>
+        </Menu.Root>
+      ) : sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
-          <span className="wrap-normal font-regular">{children}</span>
-          {sort.direction === "ascending" ? (
-            <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0" />
-          ) : sort.direction === "descending" ? (
-            <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
-          ) : (
-            <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />
-          )}
+          {label}
+          {sortIcon ?? <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />}
+          {filterIcon}
         </Button>
+      ) : filterIcon ? (
+        <span className="inline-flex items-center gap-1">
+          {label}
+          {filterIcon}
+        </span>
       ) : (
         children
       )}
