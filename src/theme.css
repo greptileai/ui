@@ -225,11 +225,13 @@
     0px 1px 4px light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%)),
     0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
     0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
-  /* The tinted mark on an agent card, with a visible glow in its semantic color. */
+  /* Subtle halo behind the tinted mark on an agent card, with no outline. */
   --shadow-agent-icon:
-    inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 40%),
-    0px 2px 10px rgb(from var(--tint) r g b / 45%),
-    0px 4px 16px rgb(from var(--tint) r g b / 24%);
+    0px 1px 4px light-dark(rgb(from var(--tint) r g b / 18%), rgb(from var(--tint) r g b / 12%));
+  /* Soft outer glow on an agent card waiting for the user to act, with no colored border. */
+  --shadow-agent-attention:
+    0px 1px 6px light-dark(rgb(from var(--tint) r g b / 22%), rgb(from var(--tint) r g b / 18%)),
+    0px 4px 16px light-dark(rgb(from var(--tint) r g b / 14%), rgb(from var(--tint) r g b / 12%));
   /*
    * A panel lit from within, with bg-glow: a lit top edge (half as bright in dark, like shadow-surface-raised's), a lower
    * inner edge, a short lift, and a wide Greptile Green glow below.
