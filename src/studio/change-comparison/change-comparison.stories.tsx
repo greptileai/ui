@@ -8,16 +8,35 @@ export const Default: Story = {
 export const Media: Story = {
   render: () => (
     <ChangeComparison
-      currentLabel="Before"
-      proposedLabel="After"
       currentMedia={<BeforePreview />}
       proposedMedia={<AfterPreview />}
+      onCurrentOpen={() => {}}
       onCurrentCopy={() => {}}
       onCurrentDownload={() => {}}
+      onProposedOpen={() => {}}
       onProposedCopy={() => {}}
       onProposedDownload={() => {}}
-      current="before-composer.png"
-      proposed="after-composer.png"
+      current="Plain filename link in reply"
+      proposed="Inline media card with preview"
+    />
+  ),
+};
+
+export const MediaWithReviewActions: Story = {
+  render: () => (
+    <ChangeComparison
+      currentMedia={<BeforePreview />}
+      proposedMedia={<AfterPreview />}
+      onCurrentOpen={() => {}}
+      onCurrentCopy={() => {}}
+      onCurrentDownload={() => {}}
+      onProposedOpen={() => {}}
+      onProposedCopy={() => {}}
+      onProposedDownload={() => {}}
+      onAccept={() => {}}
+      onModify={() => {}}
+      current="Plain filename link in reply"
+      proposed="Inline media card with preview"
     />
   ),
 };

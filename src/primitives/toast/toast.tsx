@@ -6,31 +6,33 @@ import {
   type ToastManagerUpdateOptions,
   type ToastObject,
 } from "@base-ui/react/toast";
-import { CheckIcon, InfoIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { CheckIcon, InfoIcon, WarningCircleIcon, XIcon } from "@phosphor-icons/react/ssr";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { IconSlot } from "../alert/icon-slot";
 import { Button } from "../button/button";
 
-/** Three of Alert's tones. Lint reads a class map only in the file that declares it, so Toast keeps its own copy. */
-const toneClasses = {
-  info: "bg-info-subtle text-info",
-  success: "bg-success-subtle text-success",
-  danger: "bg-danger-subtle text-danger",
+/** Icon color per tone; toasts sit on a neutral card so pop-ups stay quiet. */
+const iconToneClasses = {
+  neutral: "text-ink-muted",
+  info: "text-info",
+  success: "text-success",
+  danger: "text-danger",
 } as const;
 
 /** What a toast takes in `data`: a tone, or a status visual on a plain card. Not both. */
 export type Data =
   | {
       /**
-       * The message's color, which carries its meaning: `info` for work in progress, `success` for a finished action,
-       * `danger` for a failure. Every tone is announced politely, `danger` included: leave `priority` at its default,
-       * because Base UI hides a high-priority toast from screen readers while its buttons stay focusable. A failure that
-       * must interrupt belongs in an Alert on the page instead.
-       * @default "info"
+       * The message's semantic tone, carried on its leading icon on a neutral card: `neutral` for routine confirmations,
+       * `info` for work in progress, `success` for a finished action, `danger` for a failure. Every tone is announced
+       * politely, `danger` included: leave `priority` at its default, because Base UI hides a high-priority toast from
+       * screen readers while its buttons stay focusable. A failure that must interrupt belongs in an Alert on the page
+       * instead.
+       * @default "neutral"
        */
-      tone?: keyof typeof toneClasses;
+      tone?: keyof typeof iconToneClasses;
       visual?: never;
     }
   | {
@@ -118,16 +120,15 @@ function Toasts() {
   const { toasts } = BaseToast.useToastManager<Data>();
   return toasts.map((toast) => {
     const visual = toast.data?.visual;
-    const tone = toast.data?.tone ?? "info";
+    const tone = toast.data?.tone ?? "neutral";
     const inlineAction = Boolean(toast.actionProps) && !toast.description;
     return (
       <BaseToast.Root
         key={toast.id}
         toast={toast}
         className={cx(
-          "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-lg text-body shadow-overlay outline-none transition ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-ending-style:scale-95 data-ending-style:opacity-0 data-limited:hidden data-starting-style:scale-95 data-starting-style:opacity-0 data-swiping:transition-none",
+          "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) rounded-lg border border-line bg-surface text-body text-ink shadow-overlay outline-none transition ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-ending-style:scale-95 data-ending-style:opacity-0 data-limited:hidden data-starting-style:scale-95 data-starting-style:opacity-0 data-swiping:transition-none",
           inlineAction ? "px-3 py-2" : "p-3",
-          visual ? "border border-line bg-surface text-ink" : toneClasses[tone],
         )}
       >
         <BaseToast.Content className={cx("flex gap-2", visual || inlineAction ? "items-center" : "items-start")}>
@@ -138,12 +139,18 @@ function Toasts() {
             </span>
           ) : (
             <IconSlot>
-              {tone === "success" ? <CheckIcon aria-hidden className="size-4" /> : <InfoIcon aria-hidden className="size-4" />}
+              {tone === "success" ? (
+                <CheckIcon aria-hidden className={cx("size-4", iconToneClasses[tone])} />
+              ) : tone === "danger" ? (
+                <WarningCircleIcon aria-hidden className={cx("size-4", iconToneClasses[tone])} />
+              ) : (
+                <InfoIcon aria-hidden className={cx("size-4", iconToneClasses[tone])} />
+              )}
             </IconSlot>
           )}
           <div className="grid min-w-0 flex-1 gap-1 wrap-break-word">
             <BaseToast.Title className={visual ? "font-medium" : undefined} />
-            <BaseToast.Description className={cx("text-caption", !!visual && "text-ink-muted")} />
+            <BaseToast.Description className="text-caption text-ink-muted" />
             {toast.actionProps && !inlineAction && (
               <div className="flex pt-1">
                 <BaseToast.Action render={<Button size="sm" />} />

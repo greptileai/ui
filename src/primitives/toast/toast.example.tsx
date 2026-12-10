@@ -14,7 +14,7 @@ export function CopyLinkButton({ url }: { url: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      toast.add({ title: "Link copied", data: { tone: "success" } });
+      toast.add({ title: "Link copied" });
     } catch {
       toast.add({ title: "Couldn't copy the link", data: { tone: "danger" } });
     }

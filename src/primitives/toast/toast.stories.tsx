@@ -18,11 +18,12 @@ const tones: Message[] = [
   { id: "danger", title: "Upload failed. Try again.", data: { tone: "danger" } },
   { id: "success", title: "Pull request created.", data: { tone: "success" } },
   { id: "info", title: "Uploading your file…", data: { tone: "info" } },
+  { id: "neutral", title: "Session link copied", data: { tone: "neutral" } },
 ];
 
 export const Tones: Story = {
   render: () => (
-    <Toast.Root>
+    <Toast.Root limit={4}>
       <Show messages={tones} />
     </Toast.Root>
   ),
