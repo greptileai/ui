@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretDownIcon, CaretRightIcon, CheckCircleIcon, CircleIcon, CircleNotchIcon, ListChecksIcon } from "@phosphor-icons/react/ssr";
+import { CaretDownIcon, CaretRightIcon, CheckSquareIcon, ListChecksIcon, SquareIcon } from "@phosphor-icons/react/ssr";
 import { useState, type CSSProperties } from "react";
 import { cx } from "../../cx";
 import { Badge } from "../../primitives/badge/badge";
@@ -8,16 +8,16 @@ import * as Collapsible from "../../primitives/collapsible/collapsible";
 
 const stateLabels = { idle: "Not started", working: "In progress", complete: "Complete" } as const;
 
-const stateIcons = { idle: CircleIcon, working: CircleNotchIcon, complete: CheckCircleIcon } as const;
+const stateIcons = { idle: SquareIcon, working: SquareIcon, complete: CheckSquareIcon } as const;
 
 /** The mark's color and weight. Only the working step's mark moves, so the text keeps its contrast. */
 const markClasses = {
   idle: "text-ink-muted",
-  working: "text-info motion-safe:animate-spin",
-  complete: "text-success",
+  working: "text-info",
+  complete: "text-ink",
 } as const;
 
-const markWeights = { idle: "regular", working: "bold", complete: "fill" } as const;
+const markWeights = { idle: "regular", working: "duotone", complete: "fill" } as const;
 
 /** The step being worked on stands out; the others step back. */
 const rowClasses = {
@@ -74,13 +74,13 @@ export function Plan({ steps, title = "Plan", note }: PlanProps) {
           </span>
           <span className="min-w-0 font-heading text-body font-medium text-ink wrap-anywhere">{title}</span>
           <span className="flex shrink-0">
-            <Badge size="sm" tone={finished ? "success" : "neutral"}>
+            <Badge size="sm" tone="neutral">
               {done} of {steps.length}
             </Badge>
           </span>
           <span className="ms-auto flex shrink-0 items-center gap-2">
             <span aria-hidden className="flex h-1 w-12 overflow-hidden rounded-full bg-surface-muted">
-              <span style={{ "--plan-progress": `${percent}%` } as CSSProperties} className="h-full w-(--plan-progress) rounded-full bg-success transition-all ease-standard duration-standard" />
+              <span style={{ "--plan-progress": `${percent}%` } as CSSProperties} className="h-full w-(--plan-progress) rounded-full bg-ink transition-all ease-standard duration-standard" />
             </span>
             <Collapsible.Trigger variant="ghost" size="icon" aria-label={open ? "Hide steps" : "Show steps"}>
               <Caret weight="bold" aria-hidden className="size-4 text-ink-muted" />
