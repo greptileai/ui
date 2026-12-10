@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import { CaretRightIcon, CheckIcon, MagnifyingGlassIcon, MinusIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 import { Link } from "../../link";
 import { strip, type Part } from "../../part";
@@ -26,6 +26,7 @@ export type RootProps = BaseMenu.Root.Props;
  * - related commands grouped behind one button, such as Export as CSV and Export as PDF
  * - related actions behind a menu item: SubmenuRoot and SubmenuTrigger, with FilterProvider for a searchable list
  * - picking one option that applies right away, such as Sort by or the current workspace: a RadioGroup of RadioItems
+ * - toggling several options without closing the menu, such as multi-select filters: CheckboxItem
  * - links to other pages that don't fit on the surface: LinkItem
  *
  * Don't use when:
@@ -188,6 +189,44 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
         <CheckIcon aria-hidden weight="bold" className="size-4" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
+  );
+}
+
+const checkboxBoxClasses =
+  "flex size-4 shrink-0 items-center justify-center rounded-sm border text-surface transition-colors ease-standard duration-standard";
+
+const checkboxStateClasses = {
+  default: "border-ink-muted bg-surface in-data-checked:border-ink in-data-checked:bg-ink",
+  indeterminate: "border-ink bg-ink",
+} as const;
+
+export type CheckboxItemProps = Part<BaseMenu.CheckboxItem.Props> & {
+  /**
+   * Shows a partial selection (minus) when only some child options in a nested tier are checked.
+   * @default false
+   */
+  indeterminate?: boolean;
+};
+
+/**
+ * One toggleable option in a menu, shown with a leading checkbox. Stays open when toggled unless `closeOnClick` is set,
+ * so people can check several filters in one pass.
+ */
+export function CheckboxItem({ children, indeterminate = false, ...props }: CheckboxItemProps) {
+  const state = indeterminate ? "indeterminate" : "default";
+  return (
+    <BaseMenu.CheckboxItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
+      <span aria-hidden className={cx(checkboxBoxClasses, checkboxStateClasses[state])}>
+        {indeterminate ? (
+          <MinusIcon aria-hidden weight="bold" className="size-3" />
+        ) : (
+          <BaseMenu.CheckboxItemIndicator className="flex">
+            <CheckIcon aria-hidden weight="bold" className="size-3" />
+          </BaseMenu.CheckboxItemIndicator>
+        )}
+      </span>
+      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+    </BaseMenu.CheckboxItem>
   );
 }
 
