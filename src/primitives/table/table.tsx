@@ -191,7 +191,7 @@ export function ColumnHeader({
       ) : sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
           {label}
-          {sortIcon ?? (!filterIcon && <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />)}
+          {sortIcon ?? <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />}
           {filterIcon}
         </Button>
       ) : filterIcon ? (
