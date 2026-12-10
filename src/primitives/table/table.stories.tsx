@@ -30,6 +30,7 @@ function MembersTable({
 }) {
   const [query, setQuery] = useState("");
   const [inviteRequested, setInviteRequested] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
   const [ownersOnly, setOwnersOnly] = useState(false);
   const [activeOnly, setActiveOnly] = useState(false);
   const [sort, setSort] = useState<{ column: SortColumn; direction: "ascending" | "descending" }>();
@@ -111,7 +112,20 @@ function MembersTable({
       <Table.Body>
         {ordered.map((member) => (
           <Table.Row key={member.name} interactive={interactiveRows}>
-            <Table.RowHeader>{member.name}</Table.RowHeader>
+            <Table.RowHeader>
+              {interactiveRows ? (
+                <button
+                  type="button"
+                  onClick={() => setSelected(member.name)}
+                  className="text-start text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+                >
+                  {member.name}
+                  {selected === member.name ? " (selected)" : ""}
+                </button>
+              ) : (
+                member.name
+              )}
+            </Table.RowHeader>
             <Table.Cell>{member.role}</Table.Cell>
             {!compact && <Table.Cell>{member.lastActive}</Table.Cell>}
             <Table.Cell align="end">{member.runs}</Table.Cell>
