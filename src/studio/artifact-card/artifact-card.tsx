@@ -1,6 +1,6 @@
 "use client";
 
-import { BrowserIcon, CodeIcon, FileTextIcon, ImageIcon } from "@phosphor-icons/react/ssr";
+import { BrowserIcon, CodeIcon, FileTextIcon, ImageIcon, VideoCameraIcon } from "@phosphor-icons/react/ssr";
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "../../primitives/button/button";
 import { AgentCard } from "../agent-card/agent-card";
@@ -8,12 +8,13 @@ import { AgentCard } from "../agent-card/agent-card";
 const kinds = {
   code: { label: "Open code", Icon: CodeIcon },
   image: { label: "Open image", Icon: ImageIcon },
+  video: { label: "Open video", Icon: VideoCameraIcon },
   preview: { label: "Open preview", Icon: BrowserIcon },
   document: { label: "Open document", Icon: FileTextIcon },
 } as const;
 
 export type ArtifactCardProps = {
-  /** What the agent made: `code`, `image`, `preview` (a running app or website) or `document`. It picks the icon and the open button's label. */
+  /** What the agent made: `code`, `image`, `video`, `preview` (a running app or website) or `document`. It picks the icon and the open button's label. */
   kind: keyof typeof kinds;
   /** The artifact's name, such as "Checkout flow.png" */
   title: string;
@@ -30,8 +31,8 @@ export type ArtifactCardProps = {
   icon?: ReactNode;
   /**
    * A preview of the artifact across the top of the card, cropped to 16:9, such as an `<img>` of the image with alt
-   * text, or a screenshot of the website. The app supplies it. The open button then sits beside the title, as the
-   * card's primary action.
+   * text, a `<video>`, or a screenshot of the website. The app supplies it. The open button then sits beside the
+   * title, as the card's primary action.
    * @default undefined
    */
   media?: ReactElement;
@@ -43,12 +44,12 @@ export type ArtifactCardProps = {
 };
 
 /**
- * Something an agent made, such as code, an image, a preview or a document, shown in the conversation with a button
- * that opens it.
+ * Something an agent made, such as code, an image, a video, a preview or a document, shown in the conversation with a
+ * button that opens it.
  *
  * Use when:
- * - an agent produced code, an image, a running preview or a document
- * - showing a preview of it, such as the image itself or a screenshot of the website, with its name underneath
+ * - an agent produced code, an image, a video, a running preview or a document
+ * - showing a preview of it, such as the image itself, a video player, or a screenshot of the website, with its name underneath
  * - the app can open the result in its own viewer
  *
  * Don't use when:
