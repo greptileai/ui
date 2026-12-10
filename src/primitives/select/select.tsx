@@ -21,7 +21,7 @@ const popupClasses =
   "min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
 
 const itemClasses =
-  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink-muted outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted data-highlighted:text-ink data-selected:text-ink";
+  "flex cursor-default items-center gap-2 rounded-sm px-2 py-1 text-caption text-ink-muted outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted data-highlighted:text-ink data-selected:text-ink";
 
 export type RootProps<Value> = Omit<BaseSelect.Root.Props<Value>, "multiple">;
 
