@@ -100,7 +100,7 @@ const iconColorClasses = {
 export function AgentCard({ title, description, status, icon, kind = "approval", attention = false, muted = false, media, action, children }: AgentCardProps) {
   return (
     <div className="relative w-full max-w-sm">
-      {attention && !muted && <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl tint-pond shadow-agent-attention motion-safe:animate-pulse" />}
+      {attention && !muted && <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl tint-pond shadow-agent-icon motion-safe:animate-pulse" />}
       <Item.Root variant="card">
       {media && <Item.Header>{media}</Item.Header>}
       {icon && (

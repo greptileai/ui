@@ -225,14 +225,10 @@
     0px 1px 4px light-dark(rgb(from var(--tint) r g b / 15%), rgb(from var(--tint) r g b / 8%)),
     0px 2px 8px light-dark(rgb(from var(--tint) r g b / 10%), rgb(from var(--tint) r g b / 6%)),
     0px 4px 16px light-dark(rgb(from var(--tint) r g b / 5%), rgb(from var(--tint) r g b / 3%));
-  /* The tinted mark on an agent card: a crisp semantic outline with a subtle halo. */
+  /* Crisp semantic outline with a subtle halo for agent card icons and active attention outlines. */
   --shadow-agent-icon:
     inset 0px 0px 0px 1px rgb(from var(--tint) r g b / 45%),
     0px 1px 3px light-dark(rgb(from var(--tint) r g b / 16%), rgb(from var(--tint) r g b / 10%));
-  /* The pulsing outline on an agent card waiting for the user to act: emphasizes the crisp outline over glow. */
-  --shadow-agent-attention:
-    inset 0px 0px 0px 1px light-dark(rgb(from var(--tint) r g b / 45%), rgb(from var(--tint) r g b / 50%)),
-    0px 1px 4px light-dark(rgb(from var(--tint) r g b / 14%), rgb(from var(--tint) r g b / 10%));
   /*
    * A panel lit from within, with bg-glow: a lit top edge (half as bright in dark, like shadow-surface-raised's), a lower
    * inner edge, a short lift, and a wide Greptile Green glow below.
