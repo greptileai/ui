@@ -33,9 +33,7 @@ function skeletonSlot(index: number): SkeletonSlot {
 
 export type TableSkeletonColumn = string | { label: string; align?: Table.ColumnHeaderProps["align"] };
 
-export type TableSkeletonProps = {
-  /** Names the table for screen readers, as its caption. */
-  label: string;
+export type TableSkeletonProps = Pick<Table.RootProps, "label" | "search" | "filters" | "actions"> & {
   /** Column headers matching the loaded table, as labels or `{ label, align }` objects. */
   columns: readonly TableSkeletonColumn[];
   /**
@@ -58,7 +56,7 @@ export type TableSkeletonProps = {
  *
  * @kind layout
  */
-export function TableSkeleton({ label, columns, rows = 5 }: TableSkeletonProps) {
+export function TableSkeleton({ label, search, filters, actions, columns, rows = 5 }: TableSkeletonProps) {
   const normalized = columns.map((column) =>
     typeof column === "string"
       ? { label: column, align: "start" as const }
@@ -67,7 +65,7 @@ export function TableSkeleton({ label, columns, rows = 5 }: TableSkeletonProps) 
 
   return (
     <div aria-busy="true">
-      <Table.Root label={label}>
+      <Table.Root label={label} search={search} filters={filters} actions={actions}>
         <Table.Head>
           <Table.Row>
             {normalized.map((column, index) => (
@@ -77,7 +75,7 @@ export function TableSkeleton({ label, columns, rows = 5 }: TableSkeletonProps) 
             ))}
           </Table.Row>
         </Table.Head>
-        <Table.Body>
+        <Table.Body aria-hidden>
           {Array.from({ length: rows }, (_, rowIndex) => {
             const primarySlot = skeletonSlot(rowIndex);
             return (
