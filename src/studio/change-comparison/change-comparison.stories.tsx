@@ -18,6 +18,29 @@ export const Media: Story = {
   ),
 };
 
+export const MediaOnly: Story = {
+  render: () => (
+    <ChangeComparison
+      currentLabel="Before"
+      proposedLabel="After"
+      currentMedia={<BeforePreview />}
+      proposedMedia={<AfterPreview />}
+    />
+  ),
+};
+
+export const MediaMobile: Story = {
+  render: () => (
+    <ChangeComparison
+      currentLabel="Before"
+      proposedLabel="After"
+      currentMedia={<BeforePreview />}
+      proposedMedia={<AfterPreview />}
+    />
+  ),
+  viewport: "mobile",
+};
+
 function BeforePreview() {
   return (
     <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">

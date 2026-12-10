@@ -75,14 +75,15 @@ function SitePreview() {
   );
 }
 
-/** A sample video frame for the stories. An app passes a `<video>` element of the real clip. */
+/** A sample `<video>` element for the stories, using an inline poster so it renders without external network traffic. */
+const videoPoster = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="136" height="66" rx="3"/><circle cx="80" cy="45" r="14"/><path d="m76 39 11 6-11 6Z" fill="#64748b"/></svg>',
+)}`;
+
 function VideoPreview() {
   return (
-    <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-      <title>A video frame with a play indicator in the center</title>
-      <rect x="12" y="12" width="136" height="66" rx="3" vectorEffect="non-scaling-stroke" />
-      <circle cx="80" cy="45" r="14" vectorEffect="non-scaling-stroke" />
-      <path d="m76 39 11 6-11 6Z" fill="currentColor" vectorEffect="non-scaling-stroke" />
-    </svg>
+    <video controls muted playsInline preload="none" poster={videoPoster} aria-label="Checkout walkthrough video">
+      <track kind="captions" />
+    </video>
   );
 }

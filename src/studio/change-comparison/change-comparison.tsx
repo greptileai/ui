@@ -48,28 +48,30 @@ export function ChangeComparison({
 }: ChangeComparisonProps) {
   const hasMedia = currentMedia !== undefined || proposedMedia !== undefined;
   return (
-    <dl className={hasMedia ? "flex flex-col items-stretch gap-2 sm:flex-row" : "flex items-stretch gap-2"}>
-      <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
-        <dt className="text-caption text-ink-muted">{currentLabel}</dt>
-        {currentMedia && (
-          <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
-            {currentMedia}
-          </dd>
-        )}
-        {current !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{current}</dd>}
-      </div>
-      <div aria-hidden className={hasMedia ? "flex shrink-0 items-center justify-center text-ink-muted" : "flex shrink-0 items-center text-ink-muted"}>
-        <ArrowRightIcon className={hasMedia ? "size-4 rotate-90 sm:rotate-0" : "size-4"} />
-      </div>
-      <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
-        <dt className="text-caption text-ink-muted">{proposedLabel}</dt>
-        {proposedMedia && (
-          <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
-            {proposedMedia}
-          </dd>
-        )}
-        {proposed !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{proposed}</dd>}
-      </div>
-    </dl>
+    <div className={hasMedia ? "@container" : undefined}>
+      <dl className={hasMedia ? "flex flex-col items-stretch gap-2 @sm:flex-row" : "flex items-stretch gap-2"}>
+        <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
+          <dt className="text-caption text-ink-muted">{currentLabel}</dt>
+          {currentMedia && (
+            <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
+              {currentMedia}
+            </dd>
+          )}
+          {current !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{current}</dd>}
+        </div>
+        <div aria-hidden className={hasMedia ? "flex shrink-0 items-center justify-center text-ink-muted" : "flex shrink-0 items-center text-ink-muted"}>
+          <ArrowRightIcon className={hasMedia ? "size-4 rotate-90 @sm:rotate-0" : "size-4"} />
+        </div>
+        <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
+          <dt className="text-caption text-ink-muted">{proposedLabel}</dt>
+          {proposedMedia && (
+            <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
+              {proposedMedia}
+            </dd>
+          )}
+          {proposed !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{proposed}</dd>}
+        </div>
+      </dl>
+    </div>
   );
 }
