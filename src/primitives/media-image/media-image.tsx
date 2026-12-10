@@ -74,20 +74,44 @@ export function MediaImage({
   onLoad,
   onError,
 }: MediaImageProps) {
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const loaded = src !== undefined && loadedSrc === src;
-  const failed = src !== undefined && failedSrc === src;
+  return (
+    <MediaImageFrame
+      key={src ?? ""}
+      alt={alt}
+      src={src}
+      layout={layout}
+      fit={fit}
+      lazy={lazy}
+      noReferrer={noReferrer}
+      onLoad={onLoad}
+      onError={onError}
+    />
+  );
+}
+
+function MediaImageFrame({
+  alt,
+  src,
+  layout = "fill",
+  fit = "cover",
+  lazy = true,
+  noReferrer = false,
+  onLoad,
+  onError,
+}: MediaImageProps) {
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">("loading");
+  const loaded = src !== undefined && status === "loaded";
+  const failed = src !== undefined && status === "failed";
   const loading = !loaded && !failed;
   const fill = layout === "fill";
   const markLoaded = () => {
-    if (!src || loadedSrc === src) return;
-    setLoadedSrc(src);
+    if (!src || status === "loaded") return;
+    setStatus("loaded");
     onLoad?.();
   };
   const markFailed = () => {
-    if (!src || failedSrc === src) return;
-    setFailedSrc(src);
+    if (!src || status === "failed") return;
+    setStatus("failed");
     onError?.();
   };
   return (
@@ -122,11 +146,11 @@ export function MediaImage({
       {loading && <span aria-hidden className="pointer-events-none absolute inset-0 surface-shimmer" />}
       {failed && (
         <span
-          role="img"
-          aria-label={alt || "Image unavailable"}
+          aria-hidden={alt === "" || undefined}
           className="absolute inset-0 flex items-center justify-center bg-surface-muted text-ink-muted"
         >
           <ImageBrokenIcon aria-hidden className="size-5" />
+          {alt !== "" && <span className="sr-only">{alt}</span>}
         </span>
       )}
     </span>
