@@ -91,8 +91,11 @@ export function Root({ size = "md", value, defaultValue, onValueChange, children
     if (!group || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => measure(activeValue));
     observer.observe(group);
+    for (const node of itemsRef.current.values()) {
+      observer.observe(node);
+    }
     return () => observer.disconnect();
-  }, [activeValue, size, measure]);
+  }, [activeValue, size, children, measure]);
 
   return (
     <SegmentedControlContext value={{ size, hasIndicator: indicator !== null, registerItem }}>
