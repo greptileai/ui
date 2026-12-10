@@ -15,6 +15,7 @@ export type SkeletonProps = {
  * - reserving space for text, a list row or a card while its data loads
  *
  * Don't use when:
+ * - reserving space for an image while it loads or is generated: use MediaImage
  * - reserving space for a loading data table: use TableSkeleton
  * - an action people started is running, such as a save: use Button
  *

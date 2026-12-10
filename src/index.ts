@@ -21,6 +21,7 @@ export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filte
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export { LinkPreview, type LinkPreviewProps } from "./primitives/link-preview/link-preview";
+export { MediaImage, type MediaImageProps } from "./primitives/media-image/media-image";
 export * as Menu from "./primitives/menu/menu";
 export { Message, type MessageProps } from "./primitives/message/message";
 export { Meter, type MeterProps } from "./primitives/meter/meter";
