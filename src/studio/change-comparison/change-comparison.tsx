@@ -1,9 +1,10 @@
 "use client";
 
-import type { ReactElement, ReactNode } from "react";
-import { ArrowRightIcon, CopyIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
+import { useState, type ReactElement, type ReactNode } from "react";
+import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadSimpleIcon, PaperPlaneRightIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
+import * as InputGroup from "../../primitives/input-group/input-group";
 
 export type ChangeComparisonProps = {
   /**
@@ -17,12 +18,12 @@ export type ChangeComparisonProps = {
    */
   proposed?: ReactNode;
   /**
-   * Media for the current state, such as a before `<img>` or `<video>`, cropped to 16:9.
+   * Media for the current state, such as an original `<img>` or `<video>`, cropped to 16:9.
    * @default undefined
    */
   currentMedia?: ReactElement;
   /**
-   * Media for the proposed state, such as an after `<img>` or `<video>`, cropped to 16:9.
+   * Media for the proposed state, such as an updated `<img>` or `<video>`, cropped to 16:9.
    * @default undefined
    */
   proposedMedia?: ReactElement;
@@ -56,9 +57,32 @@ export type ChangeComparisonProps = {
    * @default undefined
    */
   onProposedDownload?: () => void;
-  /** Label for the current value. @default "Current" */
+  /**
+   * Accepts the proposed change. When `onAccept` or `onModify` is given, the comparison is framed in a card with
+   * Accept and Modify actions underneath.
+   * @default undefined
+   */
+  onAccept?: () => void;
+  /**
+   * Requests changes to the proposed result. Clicking Modify reveals a text area and Send button that calls this with
+   * the entered feedback.
+   * @default undefined
+   */
+  onModify?: (feedback: string) => void;
+  /**
+   * Placeholder text inside the Modify feedback text area.
+   * @default "Describe what to change..."
+   */
+  modifyPlaceholder?: string;
+  /**
+   * Label for the current value. Defaults to `"Original"` when media is shown, otherwise `"Current"`.
+   * @default undefined
+   */
   currentLabel?: string;
-  /** Label for the proposed value. @default "Proposed" */
+  /**
+   * Label for the proposed value. Defaults to `"Updated"` when media is shown, otherwise `"Proposed"`.
+   * @default undefined
+   */
   proposedLabel?: string;
 };
 
@@ -73,37 +97,46 @@ type MediaCardProps = {
 };
 
 function MediaComparisonCard({ label, tone, media, description, onOpen, onCopy, onDownload }: MediaCardProps) {
+  const isInteractiveMedia = media?.type === "video";
   return (
-    <figure className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-surface-raised">
-      {media && (
-        <div className="aspect-16/9 overflow-hidden bg-surface-muted *:block *:size-full *:object-cover">
-          {media}
-        </div>
-      )}
-      <figcaption className="flex items-start justify-between gap-2 p-3">
-        <div className="grid min-w-0 gap-1">
-          <div>
-            <Badge size="sm" tone={tone}>{label}</Badge>
-          </div>
-          {description !== undefined && (
-            <p className="whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</p>
-          )}
-        </div>
-        {(onCopy || onDownload) && (
-          <div className="relative z-20 flex shrink-0 items-center gap-1">
-            {onCopy && (
-              <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${label}`} onClick={onCopy}>
-                <CopyIcon aria-hidden className="size-4" />
-              </Button>
-            )}
-            {onDownload && (
-              <Button type="button" size="icon" variant="ghost" aria-label={`Download ${label}`} onClick={onDownload}>
-                <DownloadSimpleIcon aria-hidden className="size-4" />
-              </Button>
-            )}
+    <div className="relative flex min-w-0 flex-1 flex-col">
+      <figure className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-surface-raised">
+        {media && (
+          <div
+            className={
+              isInteractiveMedia
+                ? "relative z-20 aspect-16/9 overflow-hidden bg-surface-muted *:block *:size-full *:object-cover"
+                : "aspect-16/9 overflow-hidden bg-surface-muted *:block *:size-full *:object-cover"
+            }
+          >
+            {media}
           </div>
         )}
-      </figcaption>
+        <figcaption className="flex items-start justify-between gap-2 p-3">
+          <div className="grid min-w-0 gap-1">
+            <div>
+              <Badge size="sm" tone={tone}>{label}</Badge>
+            </div>
+            {description !== undefined && (
+              <div className="whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</div>
+            )}
+          </div>
+          {(onCopy || onDownload) && (
+            <div className="relative z-20 flex shrink-0 items-center gap-1">
+              {onCopy && (
+                <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${label}`} onClick={onCopy}>
+                  <CopyIcon aria-hidden className="size-4" />
+                </Button>
+              )}
+              {onDownload && (
+                <Button type="button" size="icon" variant="ghost" aria-label={`Download ${label}`} onClick={onDownload}>
+                  <DownloadSimpleIcon aria-hidden className="size-4" />
+                </Button>
+              )}
+            </div>
+          )}
+        </figcaption>
+      </figure>
       {onOpen && (
         <button
           type="button"
@@ -112,7 +145,7 @@ function MediaComparisonCard({ label, tone, media, description, onOpen, onCopy, 
           className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
         />
       )}
-    </figure>
+    </div>
   );
 }
 
@@ -122,7 +155,7 @@ function MediaComparisonCard({ label, tone, media, description, onOpen, onCopy, 
  * Use when:
  * - showing the current and proposed values in an agent's request
  * - showing the previous and saved values after a change
- * - comparing before and after screenshots or videos side by side
+ * - comparing original and updated screenshots or videos side by side, optionally with Accept and Modify actions
  *
  * @kind layout
  */
@@ -137,52 +170,117 @@ export function ChangeComparison({
   onProposedOpen,
   onProposedCopy,
   onProposedDownload,
-  currentLabel = "Current",
-  proposedLabel = "Proposed",
+  onAccept,
+  onModify,
+  modifyPlaceholder = "Describe what to change...",
+  currentLabel,
+  proposedLabel,
 }: ChangeComparisonProps) {
+  const [modifying, setModifying] = useState(false);
+  const [feedback, setFeedback] = useState("");
   const hasMedia = currentMedia !== undefined || proposedMedia !== undefined;
-  if (hasMedia) {
-    return (
-      <div className="@container">
-        <div className="flex flex-col items-stretch gap-2 @sm:flex-row">
-          <MediaComparisonCard
-            label={currentLabel}
-            tone="neutral"
-            media={currentMedia}
-            description={current}
-            onOpen={onCurrentOpen}
-            onCopy={onCurrentCopy}
-            onDownload={onCurrentDownload}
-          />
-          <div aria-hidden className="flex shrink-0 items-center justify-center text-ink-muted">
-            <ArrowRightIcon className="size-4 rotate-90 @sm:rotate-0" />
-          </div>
-          <MediaComparisonCard
-            label={proposedLabel}
-            tone="info"
-            media={proposedMedia}
-            description={proposed}
-            onOpen={onProposedOpen}
-            onCopy={onProposedCopy}
-            onDownload={onProposedDownload}
-          />
+  const resolvedCurrentLabel = currentLabel ?? (hasMedia ? "Original" : "Current");
+  const resolvedProposedLabel = proposedLabel ?? (hasMedia ? "Updated" : "Proposed");
+
+  const submitModify = () => {
+    const trimmed = feedback.trim();
+    if (!trimmed || !onModify) return;
+    onModify(trimmed);
+    setFeedback("");
+    setModifying(false);
+  };
+
+  const body = hasMedia ? (
+    <div className="@container">
+      <div className="flex flex-col items-stretch gap-2 @sm:flex-row">
+        <MediaComparisonCard
+          label={resolvedCurrentLabel}
+          tone="neutral"
+          media={currentMedia}
+          description={current}
+          onOpen={onCurrentOpen}
+          onCopy={onCurrentCopy}
+          onDownload={onCurrentDownload}
+        />
+        <div aria-hidden className="flex shrink-0 items-center justify-center text-ink-muted">
+          <ArrowRightIcon className="size-4 rotate-90 @sm:rotate-0" />
         </div>
+        <MediaComparisonCard
+          label={resolvedProposedLabel}
+          tone="info"
+          media={proposedMedia}
+          description={proposed}
+          onOpen={onProposedOpen}
+          onCopy={onProposedCopy}
+          onDownload={onProposedDownload}
+        />
       </div>
-    );
-  }
-  return (
+    </div>
+  ) : (
     <dl className="flex items-stretch gap-2">
       <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
-        <dt className="text-caption text-ink-muted">{currentLabel}</dt>
+        <dt className="text-caption text-ink-muted">{resolvedCurrentLabel}</dt>
         {current !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{current}</dd>}
       </div>
       <div aria-hidden className="flex shrink-0 items-center text-ink-muted">
         <ArrowRightIcon className="size-4" />
       </div>
       <div className="grid min-w-0 flex-1 content-start gap-2 rounded-lg border border-line bg-surface-muted p-3">
-        <dt className="text-caption text-ink-muted">{proposedLabel}</dt>
+        <dt className="text-caption text-ink-muted">{resolvedProposedLabel}</dt>
         {proposed !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{proposed}</dd>}
       </div>
     </dl>
+  );
+
+  if (!onAccept && !onModify) return body;
+
+  return (
+    <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
+      {body}
+      {modifying && onModify ? (
+        <InputGroup.Root size="md">
+          <InputGroup.Textarea
+            aria-label="Modification feedback"
+            rows={2}
+            placeholder={modifyPlaceholder}
+            value={feedback}
+            onChange={(event) => setFeedback(event.target.value)}
+          />
+          <InputGroup.Addon align="block-end">
+            <div className="flex w-full items-center justify-end gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setModifying(false);
+                  setFeedback("");
+                }}
+              >
+                Cancel
+              </Button>
+              <Button type="button" size="sm" variant="primary" disabled={feedback.trim().length === 0} onClick={submitModify}>
+                <PaperPlaneRightIcon aria-hidden className="size-4" />
+                Send
+              </Button>
+            </div>
+          </InputGroup.Addon>
+        </InputGroup.Root>
+      ) : (
+        <div className="flex items-center justify-end gap-2">
+          {onModify && (
+            <Button type="button" size="sm" variant="secondary" onClick={() => setModifying(true)}>
+              Modify
+            </Button>
+          )}
+          {onAccept && (
+            <Button type="button" size="sm" variant="primary" onClick={onAccept}>
+              <CheckIcon aria-hidden className="size-4" />
+              Accept
+            </Button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

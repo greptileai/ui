@@ -75,6 +75,7 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
   const isMediaCard = (kind === "image" || kind === "video") && media !== undefined;
 
   if (isMediaCard) {
+    const cardMedia = kind === "video" ? <div className="relative z-20 size-full *:block *:size-full *:object-cover">{media}</div> : media;
     const mediaActions = (onCopy || onDownload) && (
       <div className="relative z-20 flex items-center gap-1">
         {onCopy && (
@@ -91,7 +92,7 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
     );
     return (
       <div className="relative w-full max-w-3xs">
-        <AgentCard kind="result" title={title} description={description} icon={icon} media={media} action={mediaActions} />
+        <AgentCard kind="result" title={title} description={description} icon={icon} media={cardMedia} action={mediaActions} />
         {onOpen && (
           <button
             type="button"
