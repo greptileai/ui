@@ -38,7 +38,7 @@ export type PlanProps = {
    */
   title?: string;
   /**
-   * A muted line under the steps, such as "Later steps weren't sent."
+   * A muted line under the steps, such as "Later steps weren't sent." It stays visible when the steps are hidden.
    * @default undefined
    */
   note?: string;
@@ -47,7 +47,7 @@ export type PlanProps = {
 /**
  * The plan an agent is following, inside a conversation: a card with how many steps are done, and the steps in order,
  * each with a mark for whether it's done, in progress or not started. A plan that's already finished when it appears
- * starts with its steps hidden behind a button.
+ * starts with its steps hidden behind a button. Screen readers announce a step when its state changes.
  *
  * Use when:
  * - an agent shares or updates the list of steps it means to take, such as a to-do list it ticks off as it works
@@ -72,7 +72,7 @@ export function Plan({ steps, title = "Plan", note }: PlanProps) {
           <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md button-tinted shadow-agent-icon tint-pond">
             <ListChecksIcon className="size-4" />
           </span>
-          <span className="min-w-0 truncate font-heading text-body font-medium text-ink">{title}</span>
+          <span className="min-w-0 font-heading text-body font-medium text-ink wrap-anywhere">{title}</span>
           <span className="flex shrink-0">
             <Badge size="sm" tone={finished ? "success" : "neutral"}>
               {done} of {steps.length}
@@ -88,24 +88,24 @@ export function Plan({ steps, title = "Plan", note }: PlanProps) {
           </span>
         </div>
         <Collapsible.Panel>
-          <div className="grid gap-2 border-t border-line p-1">
+          <div className="border-t border-line p-1">
             <ol aria-label={title} className="grid gap-0.5">
               {steps.map(({ id, title: stepTitle, state }) => {
                 const Mark = stateIcons[state];
                 return (
                   <li key={id} className={cx("flex min-w-0 items-start gap-2 rounded-lg px-2 py-1 text-body", rowClasses[state])}>
                     <Mark weight={markWeights[state]} aria-hidden className={cx("mt-0.5 size-4 shrink-0", markClasses[state])} />
-                    <span className="min-w-0 wrap-anywhere">
+                    <output className="min-w-0 wrap-anywhere">
                       {stepTitle}
                       <span className="sr-only">, {stateLabels[state]}</span>
-                    </span>
+                    </output>
                   </li>
                 );
               })}
             </ol>
-            {note && <p className="px-2 pb-1 text-caption text-ink-muted">{note}</p>}
           </div>
         </Collapsible.Panel>
+        {note && <p className="px-3 pb-2 text-caption text-ink-muted">{note}</p>}
       </Collapsible.Root>
     </div>
   );

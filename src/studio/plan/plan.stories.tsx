@@ -20,6 +20,7 @@ export const States: Story = {
       <Plan steps={steps(["complete", "working", "idle"])} />
       <Plan steps={steps(["complete", "complete", "complete"])} />
       <Plan steps={steps(["complete", "working"])} note="Later steps weren't sent." />
+      <Plan steps={steps(["complete", "complete"])} note="Later steps weren't sent." />
     </div>
   ),
 };
