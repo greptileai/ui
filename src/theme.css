@@ -94,11 +94,11 @@
   --color-surface-muted: light-dark(#eeeeee, #343434); /* Hovered rows, sunken areas, secondary controls (neutral 100; dark: Studio's secondary fill) */
   --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
   --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
-  --color-ink: light-dark(#2a2a2a, #f7f7f7); /* Primary text and icons (neutral 900) */
+  --color-ink: light-dark(#3d3d3d, #ededed); /* Primary text and icons (neutral 800; dark: softer off-white than neutral 50) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
-  --color-primary: var(--color-ink); /* The one primary action on a surface: the ink color, so it's the strongest thing on the page in both schemes (Figma keeps charcoal in dark) */
+  --color-primary: light-dark(#2a2a2a, #f7f7f7); /* The one primary action on a surface: stays darker than ink so primary buttons remain the strongest thing on the page (neutral 900; dark: Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
   --color-on-primary: var(--color-surface); /* Text on primary: the page color */
   --color-danger: light-dark(#770014, #ffcac7); /* Errors and destructive actions: error text, invalid borders, a destructive label (Studio danger-ink) */
