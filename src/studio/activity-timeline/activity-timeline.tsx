@@ -27,6 +27,7 @@ export type ActivityTimelineProps = {
  * - keeping the steps and their results in the conversation after the run ends
  *
  * Don't use when:
+ * - the list of steps an agent plans to take, ticked off as it works: use Plan
  * - one status line for the agent or a run: use AgentActivity
  * - one tool the agent ran, with its details: use ToolCall
  *
