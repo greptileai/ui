@@ -1,5 +1,6 @@
 "use client";
 
+import { ImageBrokenIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import { cx } from "../../cx";
 
@@ -79,6 +80,16 @@ export function MediaImage({
   const failed = src !== undefined && failedSrc === src;
   const loading = !loaded && !failed;
   const fill = layout === "fill";
+  const markLoaded = () => {
+    if (!src || loadedSrc === src) return;
+    setLoadedSrc(src);
+    onLoad?.();
+  };
+  const markFailed = () => {
+    if (!src || failedSrc === src) return;
+    setFailedSrc(src);
+    onError?.();
+  };
   return (
     <span
       aria-busy={loading || undefined}
@@ -87,20 +98,19 @@ export function MediaImage({
         fill ? "size-full" : loaded ? "max-h-full max-w-full" : "aspect-16/9 w-full max-w-3xs rounded-lg",
       )}
     >
-      {src && (
+      {src && !failed && (
         <img
+          ref={(node) => {
+            if (!node?.complete) return;
+            if (node.naturalWidth > 0) markLoaded();
+            else markFailed();
+          }}
           alt={alt}
           src={src}
           loading={lazy ? "lazy" : "eager"}
           referrerPolicy={noReferrer ? "no-referrer" : undefined}
-          onLoad={() => {
-            setLoadedSrc(src);
-            onLoad?.();
-          }}
-          onError={() => {
-            setFailedSrc(src);
-            onError?.();
-          }}
+          onLoad={markLoaded}
+          onError={markFailed}
           className={cx(
             "block transition-opacity ease-standard duration-standard",
             fitClasses[fit],
@@ -110,6 +120,15 @@ export function MediaImage({
         />
       )}
       {loading && <span aria-hidden className="pointer-events-none absolute inset-0 surface-shimmer" />}
+      {failed && (
+        <span
+          role="img"
+          aria-label={alt || "Image unavailable"}
+          className="absolute inset-0 flex items-center justify-center bg-surface-muted text-ink-muted"
+        >
+          <ImageBrokenIcon aria-hidden className="size-5" />
+        </span>
+      )}
     </span>
   );
 }

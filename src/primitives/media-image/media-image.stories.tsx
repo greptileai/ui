@@ -23,12 +23,24 @@ export const Loading: Story = {
   ),
 };
 
-/** Sits in text at its own size, such as an image in a Markdown reply. */
+/** An image that fails to load, showing the muted fallback frame. */
+const broken = "data:image/png;base64,AA==";
+
+/** Sits in text at its own size, such as an image from an untrusted host in a Markdown reply. */
 export const Intrinsic: Story = {
   render: () => (
     <p className="max-w-sm text-body text-ink">
       Here is the screenshot:
-      <MediaImage alt="Mountain lake at sunrise" src={landscape} layout="intrinsic" fit="contain" lazy={false} />
+      <MediaImage alt="Mountain lake at sunrise" src={landscape} layout="intrinsic" fit="contain" lazy={false} noReferrer />
     </p>
+  ),
+};
+
+/** Failed image URL, showing the broken-image placeholder instead of an empty frame. */
+export const Failed: Story = {
+  render: () => (
+    <div className="aspect-16/9 w-full max-w-3xs overflow-hidden rounded-lg">
+      <MediaImage alt="Mountain lake at sunrise" src={broken} lazy={false} />
+    </div>
   ),
 };
