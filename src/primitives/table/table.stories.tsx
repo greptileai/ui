@@ -1,5 +1,6 @@
 import { DotsThreeIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
+import { Link } from "../../link";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Field from "../field/field";
@@ -30,7 +31,6 @@ function MembersTable({
 }) {
   const [query, setQuery] = useState("");
   const [inviteRequested, setInviteRequested] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
   const [ownersOnly, setOwnersOnly] = useState(false);
   const [activeOnly, setActiveOnly] = useState(false);
   const [sort, setSort] = useState<{ column: SortColumn; direction: "ascending" | "descending" }>();
@@ -114,14 +114,12 @@ function MembersTable({
           <Table.Row key={member.name} interactive={interactiveRows}>
             <Table.RowHeader>
               {interactiveRows ? (
-                <button
-                  type="button"
-                  onClick={() => setSelected(member.name)}
-                  className="text-start text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+                <Link
+                  href={`#${member.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="text-ink no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
                 >
                   {member.name}
-                  {selected === member.name ? " (selected)" : ""}
-                </button>
+                </Link>
               ) : (
                 member.name
               )}
