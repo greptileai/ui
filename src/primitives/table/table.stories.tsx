@@ -20,10 +20,12 @@ type SortColumn = "name" | "runs";
 function MembersTable({
   rows = members,
   interactive = false,
+  interactiveRows = false,
   compact = false,
 }: {
   rows?: typeof members;
   interactive?: boolean;
+  interactiveRows?: boolean;
   compact?: boolean;
 }) {
   const [query, setQuery] = useState("");
@@ -108,7 +110,7 @@ function MembersTable({
       </Table.Head>
       <Table.Body>
         {ordered.map((member) => (
-          <Table.Row key={member.name}>
+          <Table.Row key={member.name} interactive={interactiveRows}>
             <Table.RowHeader>{member.name}</Table.RowHeader>
             <Table.Cell>{member.role}</Table.Cell>
             {!compact && <Table.Cell>{member.lastActive}</Table.Cell>}
@@ -180,3 +182,6 @@ export const NarrowViewport: Story = {
 };
 
 export const ControlsOnMobile: Story = { viewport: "mobile", render: () => <MembersTable interactive compact /> };
+
+/** Rows that highlight on hover and focus-within when the whole row is clickable. */
+export const InteractiveRows: Story = { render: () => <MembersTable interactiveRows /> };
