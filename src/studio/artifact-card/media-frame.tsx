@@ -29,7 +29,7 @@ export function MediaFrame({ media, label, onCopy, onDownload }: MediaFrameProps
   return (
     <div className="group/media relative size-full">
       <div className="size-full *:block *:size-full *:object-cover">{media}</div>
-      <div className="pointer-events-none absolute top-2 right-2 z-10 flex items-center gap-1 rounded-md border border-line bg-surface p-1 opacity-0 shadow-surface-raised transition-opacity ease-standard duration-standard group-hover/media:pointer-events-auto group-hover/media:opacity-100 group-focus-within/media:pointer-events-auto group-focus-within/media:opacity-100">
+      <div className="pointer-events-none absolute top-2 right-2 z-10 flex items-center gap-1 rounded-md border border-line bg-surface p-1 opacity-0 shadow-surface-raised transition-opacity ease-standard duration-standard group-hover/media:pointer-events-auto group-hover/media:opacity-100 group-focus-within/media:pointer-events-auto group-focus-within/media:opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100">
         {onCopy && (
           <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${label}`} onClick={onCopy}>
             <CopyIcon aria-hidden className="size-4" />
