@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactElement, ReactNode } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { MediaFrame } from "../artifact-card/media-frame";
 
 export type ChangeComparisonProps = {
   /**
@@ -22,6 +25,26 @@ export type ChangeComparisonProps = {
    * @default undefined
    */
   proposedMedia?: ReactElement;
+  /**
+   * Copies `currentMedia` to the clipboard. Shown in the top-right corner of `currentMedia` on hover and focus.
+   * @default undefined
+   */
+  onCurrentCopy?: () => void;
+  /**
+   * Downloads `currentMedia`. Shown in the top-right corner of `currentMedia` on hover and focus.
+   * @default undefined
+   */
+  onCurrentDownload?: () => void;
+  /**
+   * Copies `proposedMedia` to the clipboard. Shown in the top-right corner of `proposedMedia` on hover and focus.
+   * @default undefined
+   */
+  onProposedCopy?: () => void;
+  /**
+   * Downloads `proposedMedia`. Shown in the top-right corner of `proposedMedia` on hover and focus.
+   * @default undefined
+   */
+  onProposedDownload?: () => void;
   /** Label for the current value. @default "Current" */
   currentLabel?: string;
   /** Label for the proposed value. @default "Proposed" */
@@ -43,6 +66,10 @@ export function ChangeComparison({
   proposed,
   currentMedia,
   proposedMedia,
+  onCurrentCopy,
+  onCurrentDownload,
+  onProposedCopy,
+  onProposedDownload,
   currentLabel = "Current",
   proposedLabel = "Proposed",
 }: ChangeComparisonProps) {
@@ -54,7 +81,12 @@ export function ChangeComparison({
           <dt className="text-caption text-ink-muted">{currentLabel}</dt>
           {currentMedia && (
             <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
-              {currentMedia}
+              <MediaFrame
+                media={currentMedia}
+                label={currentLabel}
+                onCopy={onCurrentCopy}
+                onDownload={onCurrentDownload}
+              />
             </dd>
           )}
           {current !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{current}</dd>}
@@ -66,7 +98,12 @@ export function ChangeComparison({
           <dt className="text-caption text-ink-muted">{proposedLabel}</dt>
           {proposedMedia && (
             <dd className="aspect-16/9 overflow-hidden rounded-md bg-surface *:block *:size-full *:object-cover">
-              {proposedMedia}
+              <MediaFrame
+                media={proposedMedia}
+                label={proposedLabel}
+                onCopy={onProposedCopy}
+                onDownload={onProposedDownload}
+              />
             </dd>
           )}
           {proposed !== undefined && <dd className="whitespace-pre-wrap text-body text-ink wrap-anywhere">{proposed}</dd>}

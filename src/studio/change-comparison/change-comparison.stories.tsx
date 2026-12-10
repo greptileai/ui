@@ -12,6 +12,10 @@ export const Media: Story = {
       proposedLabel="After"
       currentMedia={<BeforePreview />}
       proposedMedia={<AfterPreview />}
+      onCurrentCopy={() => {}}
+      onCurrentDownload={() => {}}
+      onProposedCopy={() => {}}
+      onProposedDownload={() => {}}
       current="before-composer.png"
       proposed="after-composer.png"
     />

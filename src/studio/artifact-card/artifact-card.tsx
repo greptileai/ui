@@ -4,6 +4,7 @@ import { BrowserIcon, CodeIcon, FileTextIcon, ImageIcon, VideoCameraIcon } from 
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "../../primitives/button/button";
 import { AgentCard } from "../agent-card/agent-card";
+import { MediaFrame } from "./media-frame";
 
 const kinds = {
   code: { label: "Open code", Icon: CodeIcon },
@@ -41,6 +42,16 @@ export type ArtifactCardProps = {
    * @default undefined
    */
   onOpen?: () => void;
+  /**
+   * Copies the artifact's media to the clipboard. Shown in the top-right corner of `media` on hover and focus.
+   * @default undefined
+   */
+  onCopy?: () => void;
+  /**
+   * Downloads the artifact. Shown in the top-right corner of `media` on hover and focus.
+   * @default undefined
+   */
+  onDownload?: () => void;
 };
 
 /**
@@ -57,20 +68,21 @@ export type ArtifactCardProps = {
  *
  * @kind layout
  */
-export function ArtifactCard({ kind, title, description, icon, media, onOpen }: ArtifactCardProps) {
+export function ArtifactCard({ kind, title, description, icon, media, onOpen, onCopy, onDownload }: ArtifactCardProps) {
   const { label, Icon } = kinds[kind];
   const open = onOpen && (
     <Button type="button" size="sm" variant={media ? "primary" : "secondary"} onClick={onOpen}>
       {label}
     </Button>
   );
+  const preview = media && <MediaFrame media={media} label={title} onCopy={onCopy} onDownload={onDownload} />;
   return (
     <AgentCard
       kind="result"
       title={title}
       description={description}
       icon={media ? icon : (icon ?? <Icon aria-hidden className="size-4" />)}
-      media={media}
+      media={preview}
       action={media ? open : undefined}
     >
       {!media && open && <div className="flex justify-end">{open}</div>}

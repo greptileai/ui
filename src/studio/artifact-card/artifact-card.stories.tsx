@@ -26,6 +26,8 @@ export const Media: Story = {
         description="Image · 1280 × 720"
         media={<Landscape />}
         onOpen={() => {}}
+        onCopy={() => {}}
+        onDownload={() => {}}
       />
       <ArtifactCard
         kind="video"
@@ -33,6 +35,8 @@ export const Media: Story = {
         description="Video · 0:24"
         media={<VideoPreview />}
         onOpen={() => {}}
+        onCopy={() => {}}
+        onDownload={() => {}}
       />
       <ArtifactCard kind="preview" title="Field Notes" description="Website preview" media={<SitePreview />} onOpen={() => {}} />
     </div>
