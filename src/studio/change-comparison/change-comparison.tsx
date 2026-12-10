@@ -260,7 +260,13 @@ export function ChangeComparison({
   return (
     <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
       {body}
-      <Collapsible.Root open={modifying} onOpenChange={setModifying}>
+      <Collapsible.Root
+        open={modifying}
+        onOpenChange={(nextOpen) => {
+          setModifying(nextOpen);
+          if (!nextOpen) setFeedback("");
+        }}
+      >
         <div className="flex w-full items-center justify-end gap-2">
           <Collapsible.Trigger size="sm" variant="secondary" disabled={submitting}>
             Modify
@@ -288,12 +294,13 @@ export function ChangeComparison({
                   type="button"
                   size="sm"
                   variant="primary"
-                  disabled={submitting || feedback.trim().length === 0}
+                  loading={submitting}
+                  disabled={feedback.trim().length === 0}
+                  leadingIcon={<PaperPlaneRightIcon aria-hidden className="size-4" />}
                   onClick={() => {
                     void submitModify();
                   }}
                 >
-                  <PaperPlaneRightIcon aria-hidden className="size-4" />
                   Send
                 </Button>
               </div>
