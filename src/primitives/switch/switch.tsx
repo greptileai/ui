@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 
 const trackClasses =
-  "relative flex h-4 w-7 shrink-0 items-center rounded-full border-2 border-transparent bg-ink-muted outline-none transition-colors ease-standard duration-standard before:absolute before:inset-x-0 before:top-1/2 before:h-6 before:-translate-y-1/2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
+  "relative flex h-4 w-7 shrink-0 items-center rounded-full border-2 border-transparent bg-surface-pressed outline-none transition-colors ease-standard duration-standard before:absolute before:inset-x-0 before:top-1/2 before:h-6 before:-translate-y-1/2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-ink data-invalid:border-danger";
 
 export type SwitchProps = Omit<Part<BaseSwitch.Root.Props, "onBlur">, "children"> & {
   /**
