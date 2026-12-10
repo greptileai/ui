@@ -1,5 +1,6 @@
 export { Attachment, type AttachmentProps } from "./composites/attachment/attachment";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
+export { TableSkeleton, type TableSkeletonColumn, type TableSkeletonProps } from "./composites/table-skeleton/table-skeleton";
 
 export * as Alert from "./primitives/alert/alert";
 export * as AlertDialog from "./primitives/alert-dialog/alert-dialog";
