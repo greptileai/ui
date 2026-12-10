@@ -55,6 +55,13 @@ export type ArtifactCardProps = {
    * @default undefined
    */
   onDownload?: () => void;
+  /**
+   * Shows a sweeping shine across the 16:9 media frame while an `image` or `video` artifact is generating or loading.
+   * Keeps any supplied `media` mounted underneath so `<img>` load events still fire, and hides click-to-open and
+   * copy/download actions until ready.
+   * @default false
+   */
+  loading?: boolean;
 };
 
 /**
@@ -70,13 +77,27 @@ export type ArtifactCardProps = {
  *
  * @kind layout
  */
-export function ArtifactCard({ kind, title, description, icon, media, onOpen, onCopy, onDownload }: ArtifactCardProps) {
+export function ArtifactCard({ kind, title, description, icon, media, onOpen, onCopy, onDownload, loading = false }: ArtifactCardProps) {
   const { label, Icon } = kinds[kind];
-  const isMediaCard = (kind === "image" || kind === "video") && media !== undefined;
+  const isMediaCard = (kind === "image" || kind === "video") && (media !== undefined || loading);
 
   if (isMediaCard) {
-    const cardMedia = kind === "video" ? <div className="relative z-20 size-full *:block *:size-full *:object-cover">{media}</div> : media;
-    const mediaActions = (onCopy || onDownload) && (
+    const baseMedia = media ? (
+      kind === "video" ? (
+        <div className="relative z-20 size-full *:block *:size-full *:object-cover">{media}</div>
+      ) : (
+        <div className="size-full *:block *:size-full *:object-cover">{media}</div>
+      )
+    ) : null;
+    const cardMedia = loading ? (
+      <div className="relative size-full">
+        {baseMedia}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-20 surface-shimmer" />
+      </div>
+    ) : (
+      (baseMedia ?? undefined)
+    );
+    const mediaActions = !loading && (onCopy || onDownload) && (
       <div className="relative z-20 flex items-center gap-1">
         {onCopy && (
           <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${title}`} onClick={onCopy}>
@@ -91,9 +112,9 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
       </div>
     );
     return (
-      <div className="relative w-full max-w-3xs">
+      <div className="relative w-full max-w-3xs" aria-busy={loading || undefined}>
         <AgentCard kind="result" title={title} description={description} icon={icon} media={cardMedia} action={mediaActions} />
-        {onOpen && (
+        {!loading && onOpen && (
           <button
             type="button"
             aria-label={`${label}: ${title}`}
