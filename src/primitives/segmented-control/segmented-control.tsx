@@ -1,7 +1,8 @@
 "use client";
 
-import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { createContext, useContext } from "react";
+import { Radio as BaseRadio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
@@ -17,16 +18,28 @@ const itemSizeClasses = {
 
 type SegmentedControlSize = keyof typeof sizeClasses;
 
-const SegmentedControlContext = createContext<{ size: SegmentedControlSize; disabled: boolean }>({
+type IndicatorRect = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+type SegmentedControlContextValue = {
+  size: SegmentedControlSize;
+  hasIndicator: boolean;
+  registerItem: (value: unknown, node: HTMLElement | null) => void;
+};
+
+const SegmentedControlContext = createContext<SegmentedControlContextValue>({
   size: "md",
-  disabled: false,
+  hasIndicator: false,
+  registerItem: () => {},
 });
 
-export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation"> & {
+export type RootProps = Part<RadioGroup.Props> & {
   /** The track height on one line: 28px for `sm` and 36px for `md`. @default "md" */
   size?: SegmentedControlSize;
-  /** Disables every option in the control. @default false */
-  disabled?: boolean;
 };
 
 /**
@@ -43,48 +56,100 @@ export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation"> & {
  *
  * @kind layout
  */
-export function Root({
-  size = "md",
-  disabled = false,
-  children,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
-  ...props
-}: RootProps) {
+export function Root({ size = "md", value, defaultValue, onValueChange, children, ...props }: RootProps) {
+  const [uncontrolledValue, setUncontrolledValue] = useState<unknown>(defaultValue);
+  const activeValue = value !== undefined ? value : uncontrolledValue;
+  const groupRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef(new Map<unknown, HTMLElement>());
+  const [indicator, setIndicator] = useState<IndicatorRect | null>(null);
+
+  const measure = useCallback((current: unknown) => {
+    const node = itemsRef.current.get(current);
+    if (!node) {
+      setIndicator(null);
+      return;
+    }
+    const next: IndicatorRect = {
+      left: node.offsetLeft,
+      top: node.offsetTop,
+      width: node.offsetWidth,
+      height: node.offsetHeight,
+    };
+    setIndicator((prev) =>
+      prev && prev.left === next.left && prev.top === next.top && prev.width === next.width && prev.height === next.height ? prev : next,
+    );
+  }, []);
+
+  const registerItem = useCallback((itemValue: unknown, node: HTMLElement | null) => {
+    if (node) itemsRef.current.set(itemValue, node);
+    else itemsRef.current.delete(itemValue);
+  }, []);
+
+  useLayoutEffect(() => {
+    measure(activeValue);
+    const group = groupRef.current;
+    if (!group || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => measure(activeValue));
+    observer.observe(group);
+    return () => observer.disconnect();
+  }, [activeValue, size, measure]);
+
   return (
-    <SegmentedControlContext value={{ size, disabled }}>
-      <BaseTabs.Root {...strip(props)} className="inline-flex max-w-full">
-        <BaseTabs.List
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          className={cx(
-            "relative isolate inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted",
-            sizeClasses[size],
-          )}
-        >
-          <BaseTabs.Indicator
-            renderBeforeHydration
+    <SegmentedControlContext value={{ size, hasIndicator: indicator !== null, registerItem }}>
+      <RadioGroup
+        {...strip(props)}
+        ref={groupRef}
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={(nextValue, eventDetails) => {
+          if (value === undefined) setUncontrolledValue(nextValue);
+          onValueChange?.(nextValue, eventDetails);
+        }}
+        className={cx(
+          "relative isolate inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted",
+          sizeClasses[size],
+        )}
+      >
+        {indicator && (
+          <span
+            aria-hidden
+            style={
+              {
+                "--active-tab-left": `${indicator.left}px`,
+                "--active-tab-top": `${indicator.top}px`,
+                "--active-tab-width": `${indicator.width}px`,
+                "--active-tab-height": `${indicator.height}px`,
+              } as CSSProperties
+            }
             className="tab-indicator pointer-events-none rounded-md bg-surface shadow-surface-control"
           />
-          {children}
-        </BaseTabs.List>
-      </BaseTabs.Root>
+        )}
+        {children}
+      </RadioGroup>
     </SegmentedControlContext>
   );
 }
 
-export type ItemProps = Part<BaseTabs.Tab.Props>;
+export type ItemProps = Omit<Part<BaseRadio.Root.Props>, "nativeButton">;
 
 /** One option: a word, or an icon with an `aria-label` naming the option. */
-export function Item({ disabled, ...props }: ItemProps) {
-  const ctx = useContext(SegmentedControlContext);
+export function Item({ value, ...props }: ItemProps) {
+  const { size, hasIndicator, registerItem } = useContext(SegmentedControlContext);
+  const itemRef = useCallback(
+    (node: HTMLElement | null) => {
+      registerItem(value, node);
+    },
+    [registerItem, value],
+  );
   return (
-    <BaseTabs.Tab
+    <BaseRadio.Root
       {...strip(props)}
-      disabled={disabled || ctx.disabled}
+      ref={itemRef}
+      value={value}
       className={cx(
-        "relative inline-flex cursor-default items-center justify-center gap-1 rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
-        itemSizeClasses[ctx.size],
+        "relative inline-flex cursor-default items-center justify-center gap-1 rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-checked:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        itemSizeClasses[size],
+        !hasIndicator && "data-checked:bg-surface data-checked:shadow-surface-control",
       )}
     />
   );
