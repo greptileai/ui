@@ -1,3 +1,4 @@
+import { WarningCircleIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 
@@ -37,9 +38,8 @@ export type MessageProps = {
    */
   status?: string;
   /**
-   * The color of the person's own bubble: `neutral`, or the Greptile brand color they picked for their messages. Only
-   * `user` messages have a bubble, so an assistant's message ignores it. A failed message stays neutral, so its red text
-   * reads.
+   * The color of the person's own bubble: `neutral`, or the Greptile brand color they picked for their messages.
+   * An assistant's message ignores it, and a person's failed message stays neutral so its red text reads.
    * @default "neutral"
    */
   tone?: keyof typeof toneClasses;
@@ -49,8 +49,9 @@ export type MessageProps = {
 
 /**
  * One message in a conversation with an assistant, with its author, time, and a streaming or error state. The person's
- * messages sit in a bubble at the end of the line; the assistant's are plain text under its name. Put a conversation's
- * messages in an element with `role="log"` and a label, so screen readers announce new ones.
+ * messages sit in a bubble at the end of the line; the assistant's are plain text under its name, and a reply that failed
+ * sits in a red bubble at the start. Put a conversation's messages in an element with `role="log"` and a label, so screen
+ * readers announce new ones.
  *
  * Use when:
  * - displaying a message that a person or assistant sent
@@ -64,21 +65,25 @@ export type MessageProps = {
  */
 export function Message({ author, name, time, state = "complete", status, tone = "neutral", children }: MessageProps) {
   const bubbleTone = state === "error" ? "neutral" : tone;
+  const assistantError = author === "assistant" && state === "error";
+  const bubble = author === "user" || assistantError;
   // A tinted bubble's label color (from surface-tinted) is the one that reads on it, so its name, time and status keep it.
   const tinted = author === "user" && bubbleTone !== "neutral";
   return (
     <article
       className={cx(
         "grid max-w-md min-w-0 gap-2",
+        bubble && "w-fit rounded-xl px-4 py-2",
         author === "user"
-          ? cx("ms-auto w-fit rounded-xl rounded-ee-sm px-4 py-3", toneClasses[bubbleTone])
-          : "w-full text-ink",
+          ? cx("ms-auto rounded-ee-sm", toneClasses[bubbleTone])
+          : assistantError ? "bg-danger-subtle text-danger" : "w-full text-ink",
       )}
     >
-      {/* A person's message without a name or time shows no header, but screen readers still hear who sent it. */}
+      {/* A person's message without a name or time shows no header, and neither does a failed reply, whose red bubble
+          stands apart; screen readers still hear who sent it. */}
       <header
         className={
-          author === "assistant" || name || time
+          !assistantError && (author === "assistant" || name || time)
             ? cx("flex flex-wrap items-baseline justify-between gap-2 text-caption", !tinted && "text-ink-muted")
             : "sr-only"
         }
@@ -86,8 +91,18 @@ export function Message({ author, name, time, state = "complete", status, tone =
         {name ?? (author === "assistant" ? "Assistant" : "You")}
         {time}
       </header>
-      <div className={state === "error" ? "text-body wrap-anywhere text-danger" : "text-body wrap-anywhere"}>
-        {children}
+      <div className={cx("text-body wrap-anywhere", state === "error" && "text-danger")}>
+        {assistantError ? (
+          <div className="flex min-w-0 items-baseline gap-2">
+            {/* The zero-width space gives the icon's box the first line's baseline, so the icon centers on that line however
+                the app lays out what follows, such as text beside a Retry button. */}
+            <span aria-hidden className="flex shrink-0 items-center">
+              {"\u200B"}
+              <WarningCircleIcon className="size-4" />
+            </span>
+            <div className="min-w-0 flex-1">{children}</div>
+          </div>
+        ) : children}
       </div>
       {(status || state === "streaming") && (
         <output className={cx("text-caption", !tinted && "text-ink-muted")}>{status ?? "Working…"}</output>
