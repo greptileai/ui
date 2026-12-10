@@ -23,6 +23,27 @@ export const Default: Story = {
   ),
 };
 
+export const Small: Story = {
+  render: () => (
+    <Tabs.Root defaultValue="all">
+      <Tabs.List size="sm">
+        <Tabs.Tab value="all">All</Tabs.Tab>
+        <Tabs.Tab value="sessions">Sessions</Tabs.Tab>
+        <Tabs.Tab value="actions">Actions</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="all">
+        <p>All commands and recent sessions.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="sessions">
+        <p>Recent sessions.</p>
+      </Tabs.Panel>
+      <Tabs.Panel value="actions">
+        <p>Quick actions.</p>
+      </Tabs.Panel>
+    </Tabs.Root>
+  ),
+};
+
 const sections = [
   "Overview",
   "Activity",

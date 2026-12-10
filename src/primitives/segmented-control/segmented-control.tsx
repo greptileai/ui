@@ -1,7 +1,7 @@
 "use client";
 
-import { Radio as BaseRadio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";
+import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import { createContext, useContext } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
@@ -10,9 +10,23 @@ const sizeClasses = {
   md: "p-1",
 } as const;
 
-export type RootProps = Part<RadioGroup.Props> & {
-  /** The track height on one line: 28px for `sm` and 32px for `md`. @default "md" */
-  size?: keyof typeof sizeClasses;
+const itemSizeClasses = {
+  sm: "h-6 px-2",
+  md: "min-h-7 px-3",
+} as const;
+
+type SegmentedControlSize = keyof typeof sizeClasses;
+
+const SegmentedControlContext = createContext<{ size: SegmentedControlSize; disabled: boolean }>({
+  size: "md",
+  disabled: false,
+});
+
+export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation"> & {
+  /** The track height on one line: 28px for `sm` and 36px for `md`. @default "md" */
+  size?: SegmentedControlSize;
+  /** Disables every option in the control. @default false */
+  disabled?: boolean;
 };
 
 /**
@@ -29,23 +43,49 @@ export type RootProps = Part<RadioGroup.Props> & {
  *
  * @kind layout
  */
-export function Root({ size = "md", ...props }: RootProps) {
+export function Root({
+  size = "md",
+  disabled = false,
+  children,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  ...props
+}: RootProps) {
   return (
-    <RadioGroup
-      {...strip(props)}
-      className={cx("inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted", sizeClasses[size])}
-    />
+    <SegmentedControlContext value={{ size, disabled }}>
+      <BaseTabs.Root {...strip(props)} className="inline-flex max-w-full">
+        <BaseTabs.List
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          className={cx(
+            "relative isolate inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted",
+            sizeClasses[size],
+          )}
+        >
+          <BaseTabs.Indicator
+            renderBeforeHydration
+            className="tab-indicator pointer-events-none rounded-md bg-surface shadow-surface-control"
+          />
+          {children}
+        </BaseTabs.List>
+      </BaseTabs.Root>
+    </SegmentedControlContext>
   );
 }
 
-export type ItemProps = Omit<Part<BaseRadio.Root.Props>, "nativeButton">;
+export type ItemProps = Part<BaseTabs.Tab.Props>;
 
 /** One option: a word, or an icon with an `aria-label` naming the option. */
-export function Item(props: ItemProps) {
+export function Item({ disabled, ...props }: ItemProps) {
+  const ctx = useContext(SegmentedControlContext);
   return (
-    <BaseRadio.Root
+    <BaseTabs.Tab
       {...strip(props)}
-      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-micro whitespace-nowrap text-ink outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-surface data-checked:shadow-surface-control data-disabled:opacity-50"
+      disabled={disabled || ctx.disabled}
+      className={cx(
+        "relative inline-flex cursor-default items-center justify-center gap-1 rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        itemSizeClasses[ctx.size],
+      )}
     />
   );
 }

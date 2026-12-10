@@ -4,11 +4,30 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { XIcon } from "@phosphor-icons/react/ssr";
-import { useRef } from "react";
+import { createContext, useContext, useRef } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import * as Menu from "../menu/menu";
 import { Tooltip } from "../tooltip/tooltip";
+
+const listSizeClasses = {
+  sm: "p-0.5",
+  md: "p-1",
+} as const;
+
+const tabSizeClasses = {
+  sm: "h-6 px-2",
+  md: "min-h-7 px-3",
+} as const;
+
+const closableTabSizeClasses = {
+  sm: "h-6 pl-2 pr-7",
+  md: "min-h-7 pl-3 pr-7",
+} as const;
+
+type TabsSize = keyof typeof listSizeClasses;
+
+const TabsSizeContext = createContext<TabsSize>("md");
 
 export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
 
@@ -32,15 +51,29 @@ export function Root(props: RootProps) {
   return <BaseTabs.Root {...strip(props)} className="flex min-w-0 flex-col gap-4" />;
 }
 
-export type ListProps = Part<BaseTabs.List.Props>;
+export type ListProps = Part<BaseTabs.List.Props> & {
+  /** The rail height on one line: 28px for `sm` and 36px for `md`. @default "md" */
+  size?: TabsSize;
+};
 
-/** The row of tabs in a compact rail. It scrolls sideways when the tabs don't fit. */
-export function List(props: ListProps) {
+/** The row of tabs in a compact rail with a sliding active pill. It scrolls sideways when the tabs don't fit. */
+export function List({ size = "md", children, ...props }: ListProps) {
   return (
-    <BaseTabs.List
-      {...strip(props)}
-      className="inline-flex max-w-full items-center gap-1 self-start overflow-x-auto rounded-lg bg-surface-muted/50 p-1"
-    />
+    <TabsSizeContext value={size}>
+      <BaseTabs.List
+        {...strip(props)}
+        className={cx(
+          "relative isolate inline-flex max-w-full items-center gap-1 self-start overflow-x-auto rounded-lg bg-surface-muted",
+          listSizeClasses[size],
+        )}
+      >
+        <BaseTabs.Indicator
+          renderBeforeHydration
+          className="tab-indicator pointer-events-none rounded-md bg-surface shadow-surface-control"
+        />
+        {children}
+      </BaseTabs.List>
+    </TabsSizeContext>
   );
 }
 
@@ -62,8 +95,9 @@ export type TabProps = Part<BaseTabs.Tab.Props> &
     | { onClose?: undefined; closeLabel?: undefined }
   );
 
-/** One tab. Inactive tabs sit bare in the rail; the selected one uses the raised button surface. */
+/** One tab. Inactive tabs sit bare in the rail; the selected one rides on the sliding active pill. */
 export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
+  const size = useContext(TabsSizeContext);
   const chipRef = useRef<HTMLDivElement>(null);
   const neighborRef = useRef<HTMLElement>(null);
   const tab = (
@@ -71,15 +105,13 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "flex min-h-7 cursor-default items-center pl-3 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
-        onClose ? "pr-1" : "pr-3",
+        "relative flex shrink-0 cursor-default items-center rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        onClose ? closableTabSizeClasses[size] : tabSizeClasses[size],
       )}
     />
   );
-  const chipClasses =
-    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none hover:not-has-data-disabled:not-has-data-active:bg-surface-muted/50 has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
-  if (!onClose) return <div className={chipClasses}>{tab}</div>;
+  if (!onClose) return tab;
 
   // The X is for pointers only: a tab list holds only tabs, so keyboard and screen reader users close the tab from its
   // context menu instead, and the X's Tooltip names it for the pointer users who see it. The menu leaves with the tab, so once the tab is gone it hands focus to the nearest enabled
@@ -98,7 +130,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
 
   return (
     <ContextMenu.Root disabled={disabled}>
-      <div ref={chipRef} className={chipClasses}>
+      <div ref={chipRef} className="group relative flex shrink-0 items-center">
         <ContextMenu.Trigger render={tab} />
         <Tooltip content={closeLabel}>
           <BaseButton
@@ -108,7 +140,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
             tabIndex={-1}
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClose}
-            className="mr-1 flex size-6 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
+            className="absolute right-1 flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
           >
             <XIcon aria-hidden weight="bold" className="size-3" />
           </BaseButton>
@@ -127,7 +159,7 @@ export function Panel(props: PanelProps) {
   return (
     <BaseTabs.Panel
       {...strip(props)}
-      className="rounded-sm text-body text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+      className="rounded-sm text-body text-ink outline-none motion-safe:animate-tab-panel-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
     />
   );
 }
