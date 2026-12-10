@@ -91,8 +91,12 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
     ) : null;
     const cardMedia = loading ? (
       <div className="relative size-full">
-        {baseMedia}
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-20 surface-shimmer" />
+        {baseMedia && (
+          <div aria-hidden className="pointer-events-none size-full">
+            {baseMedia}
+          </div>
+        )}
+        <div aria-hidden className="absolute inset-0 z-30 surface-shimmer" />
       </div>
     ) : (
       (baseMedia ?? undefined)
