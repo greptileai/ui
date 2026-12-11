@@ -203,10 +203,17 @@ export async function buttonContrast(page: Page, { pressed }: { pressed: boolean
           // Something on top, such as a dialog's backdrop, means the button isn't what's seen there.
           if (!button.contains(document.elementFromPoint(box.left + 4, box.top + box.height / 2))) continue;
           // The fill beside the label: inside the left padding, clear of the 1px edge, across the middle of the button.
+          // An unpadded transparent button (such as variant="plain") has its first glyph at box.left, so sample just outside it.
+          const style = getComputedStyle(button);
+          const unpaddedTransparent =
+            parseFloat(style.paddingLeft) < 5 &&
+            rgb(style.backgroundColor)[3] === 0 &&
+            style.backgroundImage === "none";
+          const startX = unpaddedTransparent && box.left >= 5 ? box.left - 5 : box.left + 2;
           const fill = [0, 0, 0];
           let count = 0;
           for (let y = box.top + box.height * 0.3; y < box.top + box.height * 0.7; y++) {
-            for (let x = box.left + 2; x < box.left + 5; x++) {
+            for (let x = startX; x < startX + 3; x++) {
               const pixel = context.getImageData(Math.round(x * scale), Math.round(y * scale), 1, 1).data;
               fill[0] += pixel[0];
               fill[1] += pixel[1];
@@ -215,7 +222,7 @@ export async function buttonContrast(page: Page, { pressed }: { pressed: boolean
             }
           }
           const a = luminance(fill.map((v) => v / count));
-          const b = luminance(rgb(getComputedStyle(button).color));
+          const b = luminance(rgb(style.color));
           const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
           if (ratio < 4.5) failures.push(`button "${label}": label contrast ${ratio.toFixed(1)}:1, under 4.5:1`);
         }
