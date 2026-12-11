@@ -62,7 +62,9 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   variant?: keyof typeof variantClasses;
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
-   * `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an `aria-label`.
+   * With `variant="plain"`, `compact`–`lg` pick the text size (`micro`, `caption`, `body`, `title`) without padding or
+   * a fixed height. `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an
+   * `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -86,6 +88,7 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
  * - submitting or cancelling a form
  * - an action on the current page or item, such as Save, Export, Publish
  * - an icon-only action in a toolbar or row, labelled with aria-label
+ * - a flush inline text disclosure or trigger, with `variant="plain"`
  *
  * Don't use when:
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
