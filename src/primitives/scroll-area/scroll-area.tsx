@@ -21,7 +21,7 @@ const viewportClasses = {
 const fadeClasses = {
   vertical: "scroll-fade-y",
   horizontal: "scroll-fade-x",
-  both: "scroll-fade-y",
+  both: "scroll-fade-both",
 } as const;
 
 const scrollbarBaseClasses =
@@ -71,8 +71,9 @@ export function ScrollArea({
   const showHorizontal = scrollbar && (orientation === "horizontal" || orientation === "both");
 
   return (
-    <BaseScrollArea.Root {...strip(props)} className={rootClasses[orientation]}>
+    <BaseScrollArea.Root {...strip(props)} data-scroll-area="" className={rootClasses[orientation]}>
       <BaseScrollArea.Viewport
+        data-scroll-area-viewport=""
         className={cx(viewportClasses[orientation], fadeEdges && fadeClasses[orientation])}
       >
         {fadeEdges ? <BaseScrollArea.Content>{children}</BaseScrollArea.Content> : children}

@@ -66,3 +66,18 @@ export const HiddenScrollbar: Story = {
     </div>
   ),
 };
+
+export const BothAxes: Story = {
+  render: () => (
+    <div className="flex max-h-16 w-full max-w-3xs flex-col rounded-lg border border-line bg-surface">
+      <ScrollArea orientation="both" fadeEdges>
+        <pre className="p-2 font-mono text-caption text-ink">
+          {items
+            .slice(0, 12)
+            .map((item) => `${item} — long diagnostic line extending past the viewport edge`)
+            .join("\n")}
+        </pre>
+      </ScrollArea>
+    </div>
+  ),
+};
