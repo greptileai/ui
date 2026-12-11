@@ -76,7 +76,7 @@ export const Submenu: Story = {
       <Menu.Content>
         <Menu.SubmenuRoot defaultOpen>
           <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
-          <Menu.Content side="inline-end">
+          <Menu.Content>
             <Menu.Item>Export as CSV</Menu.Item>
             <Menu.Item>Export as PDF</Menu.Item>
           </Menu.Content>
@@ -95,7 +95,7 @@ export const SearchableSubmenu: Story = {
         <Menu.FilterProvider autoHighlight>
           <Menu.SubmenuRoot defaultOpen>
             <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
-            <Menu.Content side="inline-end">
+            <Menu.Content>
               <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
               <Menu.Empty>No folders found.</Menu.Empty>
               <Menu.List>
