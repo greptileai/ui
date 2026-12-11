@@ -48,6 +48,7 @@ export type ProgressProps = {
  * Don't use when:
  * - waiting on a button's own action, such as Save: use Button
  * - showing how much of a limit is used, such as spend against a budget: use Meter
+ * - showing progress through named form stages: use Stepper
  *
  * @kind feedback
  */

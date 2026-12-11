@@ -25,6 +25,7 @@ export type RootProps = Omit<Part<BaseTabs.Root.Props>, "orientation">;
  * - choosing a value that's saved with a form: use Select
  * - turning one setting on or off: use Switch
  * - a list of actions to run on the page or item: use Menu
+ * - showing progress through named form stages: use Stepper
  *
  * @kind layout
  */
