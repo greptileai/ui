@@ -1,4 +1,4 @@
-import { CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Icon } from "./icon";
 
@@ -7,7 +7,13 @@ export const Default: Story = {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4 text-ink-muted">
         <span className="inline-flex items-center gap-2">
+          <Icon icon={InfoIcon} size="xs" /> Extra small
+        </span>
+        <span className="inline-flex items-center gap-2">
           <Icon icon={InfoIcon} size="sm" /> Small
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <Icon icon={InfoIcon} size="sm-md" /> Small–medium
         </span>
         <span className="inline-flex items-center gap-2">
           <Icon icon={InfoIcon} /> Medium
@@ -17,6 +23,12 @@ export const Default: Story = {
         </span>
         <span className="inline-flex items-center gap-2">
           <Icon icon={InfoIcon} size="xl" /> Extra large
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <Icon icon={InfoIcon} size="2xl" /> 2XL
+        </span>
+        <span className="inline-flex items-center gap-2 text-heading">
+          <Icon icon={InfoIcon} size="inherit" /> Inherit
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-4">
@@ -38,6 +50,12 @@ export const Default: Story = {
         <span className="inline-flex items-center gap-2">
           <Icon icon={CheckCircleIcon} tone="danger" /> Danger
         </span>
+        <span className="inline-flex items-center gap-2">
+          <Icon icon={CheckCircleIcon} tone="accent" /> Accent
+        </span>
+      </div>
+      <div className="flex max-w-16 items-center gap-2">
+        <Icon icon={ArrowRightIcon} mirrored shrink={false} /> Mirrored
       </div>
     </div>
   ),

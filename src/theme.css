@@ -127,14 +127,16 @@
   --color-brand-bloom: #ff6d6d; /* Bloom */
 
   /*
-   * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
+   * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale with a few intermediate steps. Tailwind's
    * --spacing multiplier still makes p-9 work, but the library's own lint rejects it in components.
    */
   --spacing-0: 0rem; /* Flush */
   --spacing-0_5: 0.125rem; /* 2px: hairline gap between adjacent menu and list items */
   --spacing-1: 0.25rem; /* 4px */
   --spacing-2: 0.5rem; /* 8px */
+  --spacing-2_5: 0.625rem; /* 10px: a glyph inside a compact control */
   --spacing-3: 0.75rem; /* 12px */
+  --spacing-3_5: 0.875rem; /* 14px: a glyph beside body text */
   --spacing-4: 1rem; /* 16px */
   --spacing-5: 1.25rem; /* 20px */
   --spacing-6: 1.5rem; /* 24px */
