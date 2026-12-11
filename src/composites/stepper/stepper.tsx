@@ -1,7 +1,7 @@
 import { CheckIcon } from "@phosphor-icons/react/ssr";
-import { cx } from "../../cx";
-import { Badge } from "../badge/badge";
-import { Icon } from "../icon/icon";
+import { Badge } from "../../primitives/badge/badge";
+import { Icon } from "../../primitives/icon/icon";
+import { Description } from "../../primitives/item/item";
 
 export type StepperStep = {
   /** Unique identifier within the list. */
@@ -40,11 +40,11 @@ export function Stepper({ label, steps, current, completed }: StepperProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-caption text-ink-muted">
+      <Description>
         {currentIndex === -1
           ? `${completed} of ${steps.length} steps complete`
           : `Step ${currentIndex + 1} of ${steps.length}`}
-      </p>
+      </Description>
       <ol aria-label={label} className="flex flex-wrap items-center gap-2">
         {steps.map((step, index) => {
           const active = index === currentIndex;
@@ -55,9 +55,9 @@ export function Stepper({ label, steps, current, completed }: StepperProps) {
             <li
               key={step.value}
               aria-current={active ? "step" : undefined}
-              className={cx("flex min-w-0 max-w-full", active && "rounded-sm ring-1 ring-brand-green")}
+              className="flex min-w-0 max-w-full"
             >
-              <Badge tone={active || complete ? "success" : "neutral"}>
+              <Badge tone={active || complete ? "success" : "neutral"} variant={active ? "outlined" : "soft"} wrap>
                 {complete && <Icon icon={CheckIcon} size="xs" weight="bold" />}
                 {index + 1}. {step.label}
                 {complete && <span className="sr-only"> · Complete</span>}

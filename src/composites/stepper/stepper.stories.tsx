@@ -25,7 +25,7 @@ export const NarrowViewport: Story = {
       label="Environment creation steps"
       steps={[
         { value: "general", label: "General" },
-        { value: "permissions", label: "Repository permissions and access settings" },
+        { value: "permissions", label: "Repository permissions and access settings for the environment" },
         { value: "setup", label: "Setup" },
         { value: "advanced", label: "Advanced" },
       ]}

@@ -12,6 +12,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | --- | --- | --- | --- |
 | Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
+| Stepper | composite | Shows where someone is in a sequence of named form steps. The form owns navigation and validation. | `src/composites/stepper/` |
 | TableSkeleton | composite | A loading placeholder in the shape of a Table: keeps the column headers and reserves row height with varied skeleton bars so the table card does not collapse until data arrives. | `src/composites/table-skeleton/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
@@ -46,7 +47,6 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | SidebarItem | primitive | A link in an app's sidebar navigation, with an optional icon, details under the label, an unread count and row actions. The current page's link is filled. Put the items in a `<nav>` with an `aria-label`. | `src/primitives/sidebar-item/` |
 | Skeleton | primitive | A placeholder in the shape of content that's still loading, such as text, a list row or a card, so the layout holds until the data arrives. It's hidden from screen readers: set `aria-busy` on the region it fills until the content replaces it. | `src/primitives/skeleton/` |
-| Stepper | primitive | Shows where someone is in a sequence of named form steps. The form owns navigation and validation. | `src/primitives/stepper/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
 | Table | primitive | A data table: records in rows and their fields in aligned columns, on a card, with optional sortable columns, a bar for search, filters and table actions, and an empty state that says what to do next. | `src/primitives/table/` |
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
