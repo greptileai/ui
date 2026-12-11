@@ -47,6 +47,7 @@ type Drag = {
   direction: number;
   latestValue: number;
   publishedValue: number;
+  publishedBounded: number;
   frame?: number;
   onDragStateChange?: ResizeHandleProps["onDragStateChange"];
 };
@@ -107,9 +108,11 @@ export function ResizeHandle({
     return Math.min(max, Math.max(min, rawValue));
   }
 
-  function commit(rawValue: number, publish = true) {
+  function commit(rawValue: number, published?: Drag) {
     const bounded = bound(rawValue);
-    if (publish) onResize(bounded, { rawValue });
+    if (!published || rawValue !== published.publishedValue || bounded !== published.publishedBounded) {
+      onResize(bounded, { rawValue });
+    }
     onResizeCommit?.(bounded, { rawValue });
   }
 
@@ -130,6 +133,7 @@ export function ResizeHandle({
       direction: direction(event.currentTarget),
       latestValue: startValue,
       publishedValue: startValue,
+      publishedBounded: startValue,
       onDragStateChange,
     };
     setDragging(true);
@@ -143,9 +147,12 @@ export function ResizeHandle({
     if (current.frame !== undefined) return;
     current.frame = requestAnimationFrame(() => {
       current.frame = undefined;
-      if (current.publishedValue === current.latestValue) return;
-      current.publishedValue = current.latestValue;
-      onResize(bound(current.latestValue), { rawValue: current.latestValue });
+      const rawValue = current.latestValue;
+      const bounded = bound(rawValue);
+      if (current.publishedValue === rawValue && current.publishedBounded === bounded) return;
+      current.publishedValue = rawValue;
+      current.publishedBounded = bounded;
+      onResize(bounded, { rawValue });
     });
   }
 
@@ -157,14 +164,19 @@ export function ResizeHandle({
     setDragging(false);
     current.onDragStateChange?.(false);
     if (!released) {
-      if (current.publishedValue !== current.startValue) {
-        onResize(bound(current.startValue), { rawValue: current.startValue });
+      const bounded = bound(current.startValue);
+      if (current.publishedValue !== current.startValue || current.publishedBounded !== bounded) {
+        onResize(bounded, { rawValue: current.startValue });
       }
       return;
     }
     const rawValue = current.startValue + (position(event) - current.startPosition) * current.direction;
-    if (rawValue !== current.startValue || current.publishedValue !== current.startValue) {
-      commit(rawValue, rawValue !== current.publishedValue);
+    if (
+      rawValue !== current.startValue ||
+      current.publishedValue !== current.startValue ||
+      current.publishedBounded !== bound(rawValue)
+    ) {
+      commit(rawValue, current);
     }
   }
 
