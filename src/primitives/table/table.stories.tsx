@@ -1,5 +1,6 @@
 import { DotsThreeIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
+import { Link } from "../../link";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import * as Field from "../field/field";
@@ -20,10 +21,12 @@ type SortColumn = "name" | "runs";
 function MembersTable({
   rows = members,
   interactive = false,
+  interactiveRows = false,
   compact = false,
 }: {
   rows?: typeof members;
   interactive?: boolean;
+  interactiveRows?: boolean;
   compact?: boolean;
 }) {
   const [query, setQuery] = useState("");
@@ -108,8 +111,19 @@ function MembersTable({
       </Table.Head>
       <Table.Body>
         {ordered.map((member) => (
-          <Table.Row key={member.name}>
-            <Table.RowHeader>{member.name}</Table.RowHeader>
+          <Table.Row key={member.name} interactive={interactiveRows}>
+            <Table.RowHeader>
+              {interactiveRows ? (
+                <Link
+                  href={`#${member.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="text-ink no-underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
+                >
+                  {member.name}
+                </Link>
+              ) : (
+                member.name
+              )}
+            </Table.RowHeader>
             <Table.Cell>{member.role}</Table.Cell>
             {!compact && <Table.Cell>{member.lastActive}</Table.Cell>}
             <Table.Cell align="end">{member.runs}</Table.Cell>
@@ -180,3 +194,77 @@ export const NarrowViewport: Story = {
 };
 
 export const ControlsOnMobile: Story = { viewport: "mobile", render: () => <MembersTable interactive compact /> };
+
+/** Rows that highlight on hover and focus-within when the whole row is clickable. */
+export const InteractiveRows: Story = { render: () => <MembersTable interactiveRows /> };
+
+function ColumnMenuTable() {
+  const [roles, setRoles] = useState<string[]>(["Owner", "Admin"]);
+  const [direction, setDirection] = useState<"ascending" | "descending">("ascending");
+  const toggleRole = (role: string) =>
+    setRoles((current) => (current.includes(role) ? current.filter((item) => item !== role) : [...current, role]));
+  const visible = members
+    .filter((member) => roles.length === 0 || roles.includes(member.role))
+    .sort((a, b) => (direction === "ascending" ? a.role.localeCompare(b.role) : b.role.localeCompare(a.role)));
+
+  return (
+    <Table.Root label="Workspace members">
+      <Table.Head>
+        <Table.Row>
+          <Table.ColumnHeader>Name</Table.ColumnHeader>
+          <Table.ColumnHeader
+            filtered={roles.length > 0}
+            sortDirection={direction}
+            menu={
+              <>
+                <Menu.Group>
+                  <Menu.GroupLabel>Order</Menu.GroupLabel>
+                  <Menu.RadioGroup
+                    value={direction}
+                    onValueChange={(value) => setDirection(value as "ascending" | "descending")}
+                  >
+                    <Menu.RadioItem value="ascending">Sort A to Z</Menu.RadioItem>
+                    <Menu.RadioItem value="descending">Sort Z to A</Menu.RadioItem>
+                  </Menu.RadioGroup>
+                </Menu.Group>
+                <Menu.Separator />
+                <Menu.Group>
+                  <Menu.GroupLabel>Filter</Menu.GroupLabel>
+                  {["Owner", "Admin", "Member"].map((role) => (
+                    <Menu.CheckboxItem
+                      key={role}
+                      checked={roles.includes(role)}
+                      onCheckedChange={() => toggleRole(role)}
+                    >
+                      {role}
+                    </Menu.CheckboxItem>
+                  ))}
+                  {roles.length > 0 && (
+                    <>
+                      <Menu.Separator />
+                      <Menu.Item onClick={() => setRoles([])}>Clear filter</Menu.Item>
+                    </>
+                  )}
+                </Menu.Group>
+              </>
+            }
+          >
+            Role
+          </Table.ColumnHeader>
+          <Table.ColumnHeader align="end">Runs</Table.ColumnHeader>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {visible.map((member) => (
+          <Table.Row key={member.name}>
+            <Table.RowHeader>{member.name}</Table.RowHeader>
+            <Table.Cell>{member.role}</Table.Cell>
+            <Table.Cell align="end">{member.runs}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
+  );
+}
+
+export const ColumnMenu: Story = { render: () => <ColumnMenuTable /> };

@@ -44,7 +44,7 @@ export type ContentProps = Part<BaseDialog.Popup.Props> & {
 export function Content({ size = "md", ...props }: ContentProps) {
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <BaseDialog.Backdrop className="fixed inset-0 bg-scrim scrim-blur transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseDialog.Popup
           {...strip(props)}

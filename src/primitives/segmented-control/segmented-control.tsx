@@ -109,7 +109,7 @@ export function Root({ size = "md", value, defaultValue, onValueChange, children
           onValueChange?.(nextValue, eventDetails);
         }}
         className={cx(
-          "relative isolate inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-surface-muted",
+          "relative isolate inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted",
           sizeClasses[size],
         )}
       >

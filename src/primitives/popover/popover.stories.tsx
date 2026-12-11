@@ -27,3 +27,14 @@ export const NarrowViewport: Story = {
   render: () => <Example body="Everyone on the project sees this date and gets a reminder the day before." />,
   viewport: "mobile",
 };
+
+export const LoadingTrigger: Story = {
+  render: () => (
+    <Popover.Root>
+      <Popover.Trigger loading>Saving model</Popover.Trigger>
+      <Popover.Content>
+        <Popover.Title>Model</Popover.Title>
+      </Popover.Content>
+    </Popover.Root>
+  ),
+};

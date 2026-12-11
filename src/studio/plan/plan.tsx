@@ -42,6 +42,11 @@ export type PlanProps = {
    * @default undefined
    */
   note?: string;
+  /**
+   * `raised` keeps the card's soft elevation shadow. `flat` removes it while keeping the hairline border.
+   * @default "raised"
+   */
+  elevation?: "raised" | "flat";
 };
 
 /**
@@ -58,7 +63,7 @@ export type PlanProps = {
  *
  * @kind layout
  */
-export function Plan({ steps, title = "Plan", note }: PlanProps) {
+export function Plan({ steps, title = "Plan", note, elevation = "raised" }: PlanProps) {
   const done = steps.filter((step) => step.state === "complete").length;
   const finished = steps.length > 0 && done === steps.length;
   const [open, setOpen] = useState(!finished);
@@ -66,7 +71,12 @@ export function Plan({ steps, title = "Plan", note }: PlanProps) {
   const Caret = open ? CaretDownIcon : CaretRightIcon;
 
   return (
-    <div className="w-full min-w-0 overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-surface-raised">
+    <div
+      className={cx(
+        "w-full min-w-0 overflow-hidden rounded-xl border border-line bg-surface text-ink",
+        elevation === "raised" && "shadow-surface-raised",
+      )}
+    >
       <Collapsible.Root open={open} onOpenChange={setOpen}>
         <div className="flex w-full min-w-0 items-center gap-2 px-3 py-2">
           <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md button-tinted shadow-agent-icon tint-pond">

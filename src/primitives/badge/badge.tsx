@@ -75,6 +75,7 @@ export type BadgeProps = {
  * - a filter people turn on or off, such as Owners only: use Toggle
  * - a filter in a row of filter chips, which people can remove: use FilterChip
  * - extra detail about a control, shown on hover or focus: use Tooltip
+ * - a keyboard shortcut or keycap: use Kbd
  *
  * @kind feedback
  */

@@ -130,3 +130,38 @@ function SortMenu() {
 }
 
 export const Radio: Story = { render: () => <SortMenu /> };
+
+function FilterCheckboxesMenu() {
+  const [slack, setSlack] = useState(true);
+  const [schedule, setSchedule] = useState(false);
+  const [prOpened, setPrOpened] = useState(true);
+  const [issueCreated, setIssueCreated] = useState(false);
+  const githubSome = prOpened !== issueCreated;
+  const githubAll = prOpened && issueCreated;
+
+  return (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Filter</Menu.Trigger>
+      <Menu.Content>
+        <Menu.CheckboxItem checked={schedule} onCheckedChange={setSchedule}>
+          Schedule
+        </Menu.CheckboxItem>
+        <Menu.CheckboxItem checked={slack} onCheckedChange={setSlack}>
+          Slack
+        </Menu.CheckboxItem>
+        <Menu.CheckboxItem
+          checked={githubAll}
+          indeterminate={githubSome}
+          onCheckedChange={(checked) => {
+            setPrOpened(checked);
+            setIssueCreated(checked);
+          }}
+        >
+          GitHub
+        </Menu.CheckboxItem>
+      </Menu.Content>
+    </Menu.Root>
+  );
+}
+
+export const Checkboxes: Story = { render: () => <FilterCheckboxesMenu /> };

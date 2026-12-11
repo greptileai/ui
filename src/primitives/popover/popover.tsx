@@ -2,7 +2,7 @@
 
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { strip, type Part } from "../../part";
-import { Button, type ButtonLook } from "../button/button";
+import { Button, type ButtonLook, type ButtonProps } from "../button/button";
 import { panelPopupOffset } from "../../constants";
 
 export type RootProps = BasePopover.Root.Props;
@@ -29,10 +29,17 @@ export function Root(props: RootProps) {
   return <BasePopover.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BasePopover.Trigger.Props, "onClick"> & ButtonLook;
+export type TriggerProps = Part<BasePopover.Trigger.Props, "onClick"> &
+  ButtonLook & {
+    /**
+     * Shows a spinner in the trigger while a pick is saving.
+     * @default false
+     */
+    loading?: ButtonProps["loading"];
+  };
 
-export function Trigger({ variant, size, ...props }: TriggerProps) {
-  return <BasePopover.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
+export function Trigger({ variant, size, loading, ...props }: TriggerProps) {
+  return <BasePopover.Trigger {...strip(props)} render={<Button variant={variant} size={size} loading={loading} />} />;
 }
 
 export type ContentProps = Part<BasePopover.Popup.Props> & {

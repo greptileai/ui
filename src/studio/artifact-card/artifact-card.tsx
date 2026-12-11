@@ -62,6 +62,11 @@ export type ArtifactCardProps = {
    * @default false
    */
   loading?: boolean;
+  /**
+   * `raised` keeps the card's soft elevation shadow. `flat` removes it while keeping the hairline border.
+   * @default "raised"
+   */
+  elevation?: "raised" | "flat";
 };
 
 /**
@@ -77,7 +82,18 @@ export type ArtifactCardProps = {
  *
  * @kind layout
  */
-export function ArtifactCard({ kind, title, description, icon, media, onOpen, onCopy, onDownload, loading = false }: ArtifactCardProps) {
+export function ArtifactCard({
+  kind,
+  title,
+  description,
+  icon,
+  media,
+  onOpen,
+  onCopy,
+  onDownload,
+  loading = false,
+  elevation = "raised",
+}: ArtifactCardProps) {
   const { label, Icon } = kinds[kind];
   const isMediaCard = (kind === "image" || kind === "video") && (media !== undefined || loading);
 
@@ -102,7 +118,7 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
       (baseMedia ?? undefined)
     );
     const mediaActions = !loading && (onCopy || onDownload) && (
-      <div className="relative z-20 flex items-center gap-1">
+      <div className="relative z-20 flex items-center gap-0.5">
         {onCopy && (
           <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${title}`} onClick={onCopy}>
             <CopyIcon aria-hidden className="size-4" />
@@ -117,7 +133,16 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
     );
     return (
       <div className="relative w-full max-w-3xs" aria-busy={loading || undefined}>
-        <AgentCard kind="result" title={title} description={description} icon={icon} media={cardMedia} action={mediaActions} />
+        <AgentCard
+          kind="result"
+          title={title}
+          description={description}
+          icon={icon}
+          media={cardMedia}
+          action={mediaActions}
+          elevation={elevation}
+          compact
+        />
         {!loading && onOpen && (
           <button
             type="button"
@@ -144,6 +169,7 @@ export function ArtifactCard({ kind, title, description, icon, media, onOpen, on
       icon={media ? icon : (icon ?? <Icon aria-hidden className="size-4" />)}
       media={preview}
       action={media ? open : undefined}
+      elevation={elevation}
     >
       {!media && open && <div className="flex justify-end">{open}</div>}
     </AgentCard>

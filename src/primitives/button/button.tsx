@@ -9,6 +9,8 @@ const variantClasses = {
   primary: "bg-primary text-on-primary hover:not-data-disabled:bg-primary-hover active:not-data-disabled:bg-primary-hover",
   secondary:
     "bg-surface-muted text-ink hover:not-data-disabled:bg-surface-pressed active:not-data-disabled:bg-surface-pressed",
+  outline:
+    "border border-line bg-surface text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed data-popup-open:bg-surface-muted",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
   danger:
     "bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
@@ -26,25 +28,30 @@ const variantClasses = {
     "tint-tree-frog button-tinted hover:not-data-disabled:button-tinted-pressed active:not-data-disabled:button-tinted-pressed",
 } as const;
 
+const ghostIconClasses =
+  "text-ink-muted hover:not-data-disabled:bg-surface-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink";
+
 const sizeClasses = {
-  compact: "min-h-6 gap-1 px-2 py-1 text-micro",
-  sm: "min-h-7 gap-2 px-2 py-1 text-caption",
-  md: "min-h-8 gap-2 px-3 py-1 text-body",
-  lg: "min-h-10 gap-2 px-4 py-1 text-body",
-  icon: "size-6 shrink-0",
+  compact: "min-h-6 gap-1 rounded-md px-2 py-1 text-micro",
+  sm: "min-h-7 gap-2 rounded-md px-2 py-1 text-caption",
+  md: "min-h-8 gap-2 rounded-md px-3 py-1 text-body",
+  lg: "min-h-10 gap-2 rounded-md px-4 py-1 text-body",
+  icon: "size-6 shrink-0 rounded-md",
+  "icon-round": "size-8 shrink-0 rounded-full shadow-surface-control",
 } as const;
 
 export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   /**
-   * `primary` for the one main action on a surface, `secondary` for the others, `ghost` for toolbars and a row's menu
-   * trigger, `danger` for a destructive action. The colored variants tint the button in a Greptile brand color, for the
-   * occasional expressive action: reach for `green` first.
+   * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
+   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `danger` for a destructive action.
+   * The colored variants tint the button in a Greptile brand color, for the occasional expressive action: reach for
+   * `green` first.
    * @default "secondary"
    */
   variant?: keyof typeof variantClasses;
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
-   * `icon` is a 24px square for an icon-only button, which needs an `aria-label`.
+   * `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -100,8 +107,8 @@ export function Button({
       aria-busy={loading || undefined}
       data-loading={loading ? "" : undefined}
       className={cx(
-        "inline-flex max-w-full items-center justify-center rounded-md text-center font-medium wrap-break-word outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:not-data-loading:opacity-50",
-        variantClasses[variant],
+        "inline-flex max-w-full items-center justify-center text-center font-medium wrap-break-word outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:not-data-loading:opacity-50",
+        variant === "ghost" && (size === "icon" || size === "icon-round") ? ghostIconClasses : variantClasses[variant],
         sizeClasses[size],
       )}
     >
@@ -110,7 +117,7 @@ export function Button({
           {icon}
         </span>
       )}
-      {size === "icon" && loading ? null : children}
+      {(size === "icon" || size === "icon-round") && loading ? null : children}
     </BaseButton>
   );
 }

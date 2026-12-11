@@ -63,7 +63,7 @@ export function List({ size = "md", children, ...props }: ListProps) {
       <BaseTabs.List
         {...strip(props)}
         className={cx(
-          "relative isolate inline-flex max-w-full items-center gap-1 self-start overflow-x-auto rounded-lg bg-surface-muted",
+          "relative isolate inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg bg-surface-muted",
           listSizeClasses[size],
         )}
       >

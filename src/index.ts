@@ -20,6 +20,7 @@ export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
+export { Kbd, type KbdProps } from "./primitives/kbd/kbd";
 export { LinkPreview, type LinkPreviewProps } from "./primitives/link-preview/link-preview";
 export { MediaImage, type MediaImageProps } from "./primitives/media-image/media-image";
 export * as Menu from "./primitives/menu/menu";
@@ -38,6 +39,7 @@ export * as Table from "./primitives/table/table";
 export * as Tabs from "./primitives/tabs/tabs";
 export * as Toast from "./primitives/toast/toast";
 export { Toggle, type ToggleProps } from "./primitives/toggle/toggle";
+export * as Toolbar from "./primitives/toolbar/toolbar";
 export { Tooltip, type TooltipProps } from "./primitives/tooltip/tooltip";
 
 export { LinkProvider, type LinkComponent, type LinkComponentProps, type LinkProviderProps } from "./link";

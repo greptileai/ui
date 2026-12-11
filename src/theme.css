@@ -448,7 +448,6 @@
     }
   }
 }
-
 /* Positions a Base UI Tabs.Indicator behind the active tab and glides it smoothly between tabs. */
 @utility tab-indicator {
   position: absolute;
@@ -464,5 +463,15 @@
     top var(--transition-duration-standard) var(--ease-standard);
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+}
+
+/* Softly blurs the page behind a modal scrim; turns off when reduced transparency is preferred. */
+@utility scrim-blur {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
