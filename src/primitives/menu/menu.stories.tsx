@@ -86,6 +86,24 @@ export const Submenu: Story = {
   ),
 };
 
+export const Searchable: Story = {
+  render: () => (
+    <Menu.FilterProvider>
+      <Menu.Root defaultOpen>
+        <Menu.Trigger>New tab</Menu.Trigger>
+        <Menu.Content aria-label="New tab">
+          <Menu.Input aria-label="Search sessions, bots, or settings" placeholder="Search or jump to…" />
+          <Menu.List>
+            <Menu.Item>New session</Menu.Item>
+            <Menu.Item>Settings</Menu.Item>
+          </Menu.List>
+          <Menu.Empty>No matches found.</Menu.Empty>
+        </Menu.Content>
+      </Menu.Root>
+    </Menu.FilterProvider>
+  ),
+};
+
 export const SearchableSubmenu: Story = {
   render: () => (
     <Menu.Root defaultOpen>
