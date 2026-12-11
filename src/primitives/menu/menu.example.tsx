@@ -23,7 +23,7 @@ export function ProjectActions({ onDuplicate, folders, onMove, onDelete }: Actio
           <Menu.FilterProvider>
             <Menu.SubmenuRoot>
               <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
-              <Menu.Content side="inline-end">
+              <Menu.Content>
                 <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
                 <Menu.Empty>No folders found.</Menu.Empty>
                 <Menu.List>

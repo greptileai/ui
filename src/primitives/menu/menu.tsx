@@ -108,7 +108,7 @@ export function List(props: ListProps) {
 export type ContentProps = Part<BaseMenu.Popup.Props> & {
   /**
    * The side of the trigger the list opens on. It flips when there's no room.
-   * @default "bottom"
+   * @default "bottom" for top-level menus, "inline-end" for submenus
    */
   side?: BaseMenu.Positioner.Props["side"];
   /**
@@ -119,7 +119,7 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
 };
 
 /** The list of items. */
-export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
+export function Content({ side, align = "start", ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
       <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
