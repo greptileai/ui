@@ -10,7 +10,7 @@ const toneClasses = {
 } as const;
 
 const sizeClasses = {
-  md: "h-5 px-2 text-caption font-medium",
+  md: "px-2 text-caption font-medium",
   sm: "px-1 text-micro",
 } as const;
 
@@ -18,14 +18,14 @@ function hasChildNodes(node: ReactNode): boolean {
   return isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined;
 }
 
-function renderChildren(children: ReactNode): ReactNode {
+function renderChildren(children: ReactNode, wrap: boolean): ReactNode {
   const parts: ReactNode[] = [];
   let inline: ReactNode[] = [];
 
   const flushInline = () => {
     if (inline.length === 0) return;
     parts.push(
-      <span key={`t-${parts.length}`} className="min-w-0 truncate">
+      <span key={`t-${parts.length}`} className={cx("min-w-0", wrap ? "wrap-anywhere whitespace-normal" : "truncate")}>
         {inline}
       </span>,
     );
@@ -57,7 +57,11 @@ export type BadgeProps = {
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
-  /** A word or two. Longer text stays on one line and ends in an ellipsis. */
+  /** Adds a ring around the filled badge; the success outline uses brand green. @default "soft" */
+  variant?: "soft" | "outlined";
+  /** Lets the full label wrap in narrow containers rather than ending in an ellipsis. @default false */
+  wrap?: boolean;
+  /** A short label, optionally with an icon. */
   children: ReactNode;
 };
 
@@ -79,16 +83,18 @@ export type BadgeProps = {
  *
  * @kind feedback
  */
-export function Badge({ tone = "neutral", size = "md", children }: BadgeProps) {
+export function Badge({ tone = "neutral", size = "md", variant = "soft", wrap = false, children }: BadgeProps) {
   return (
     <span
       className={cx(
         "inline-flex max-w-full items-center gap-1 overflow-hidden rounded-sm whitespace-nowrap",
         sizeClasses[size],
+        size === "md" && (wrap ? "min-h-5" : "h-5"),
         toneClasses[tone],
+        variant === "outlined" && (tone === "success" ? "ring-1 ring-brand-green" : "ring-1 ring-current"),
       )}
     >
-      {renderChildren(children)}
+      {renderChildren(children, wrap)}
     </span>
   );
 }

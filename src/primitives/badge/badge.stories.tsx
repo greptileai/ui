@@ -31,3 +31,14 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+export const OutlinedAndWrapped: Story = {
+  render: () => (
+    <div className="flex max-w-3xs flex-col items-start gap-2">
+      <Badge tone="success" variant="outlined">In progress</Badge>
+      <Badge tone="warning" variant="outlined" wrap>
+        Waiting on legal review before the contract can be renewed
+      </Badge>
+    </div>
+  ),
+};
