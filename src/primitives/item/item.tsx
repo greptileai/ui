@@ -28,6 +28,7 @@ type Density = keyof typeof cardDensityClasses;
 
 const VariantContext = createContext<Variant>("plain");
 const DensityContext = createContext<Density>("default");
+const PhrasingContentContext = createContext(false);
 
 const linkClasses =
   "text-ink no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
@@ -62,7 +63,7 @@ type ItemLink = Part<Pick<LinkComponentProps, "href" | "target" | "rel" | "id" |
 };
 
 type ItemAction = Part<Pick<BaseButton.Props, "onClick" | "disabled" | "id" | "aria-label">, "onClick"> & {
-  /** Runs an action. Use only Media and Content (no headings or nested interactive controls) inside the button. */
+  /** Runs an action. Use Media and Content with phrasing content and no nested interactive controls. */
   onClick: NonNullable<BaseButton.Props["onClick"]>;
   href?: never;
   target?: never;
@@ -105,6 +106,7 @@ export function Root({
   variant = "plain", elevation = "raised", density = "default", href, onClick, disabled, target, rel, children, ...props
 }: RootProps) {
   const Tag = variant === "card" ? "article" : "div";
+  const phrasingContent = (variant === "row" || variant === "tile") && (href !== undefined || onClick !== undefined);
   const rootClasses = cx(
     variantClasses[variant],
     variant === "card" && elevationClasses[elevation],
@@ -113,23 +115,25 @@ export function Root({
   return (
     <VariantContext.Provider value={variant}>
       <DensityContext.Provider value={density}>
-        {href !== undefined ? (
-          <Link {...strip(props)} href={href} target={target} rel={rel} className={cx(rootClasses, linkClasses)}>
-            {children}
-          </Link>
-        ) : onClick ? (
-          <BaseButton
-            {...strip(props)}
-            type="button"
-            onClick={onClick}
-            disabled={disabled}
-            className={cx(rootClasses, linkClasses, "disabled:opacity-50 disabled:hover:bg-transparent")}
-          >
-            {children}
-          </BaseButton>
-        ) : (
-          <Tag {...strip(props)} className={rootClasses}>{children}</Tag>
-        )}
+        <PhrasingContentContext.Provider value={phrasingContent}>
+          {href !== undefined ? (
+            <Link {...strip(props)} href={href} target={target} rel={rel} className={cx(rootClasses, linkClasses)}>
+              {children}
+            </Link>
+          ) : onClick ? (
+            <BaseButton
+              {...strip(props)}
+              type="button"
+              onClick={onClick}
+              disabled={disabled}
+              className={cx(rootClasses, linkClasses, "disabled:opacity-50 disabled:hover:bg-transparent")}
+            >
+              {children}
+            </BaseButton>
+          ) : (
+            <Tag {...strip(props)} className={rootClasses}>{children}</Tag>
+          )}
+        </PhrasingContentContext.Provider>
       </DensityContext.Provider>
     </VariantContext.Provider>
   );
@@ -177,11 +181,12 @@ export type ContentProps = { children: ReactNode };
 export function Content({ children }: ContentProps) {
   const variant = useContext(VariantContext);
   const density = useContext(DensityContext);
+  const Tag = useContext(PhrasingContentContext) ? "span" : "div";
   if (variant === "row" || variant === "tile") {
     return (
-      <span data-item-part className={cx("flex min-w-0 flex-col gap-0.5", variant === "row" && "flex-1")}>
+      <Tag data-item-part className={cx("flex min-w-0 flex-col gap-0.5", variant === "row" && "flex-1")}>
         {children}
-      </span>
+      </Tag>
     );
   }
   return (
@@ -205,7 +210,8 @@ const titleToneClasses = {
 
 export type TitleProps = {
   /**
-   * Makes the title a heading of this level, for a row that heads a section. Leave it out for a row in a list.
+   * Makes the title a heading of this level for an item that heads a section. Linked and action rows and tiles
+   * always use a span.
    * @default undefined
    */
   level?: keyof typeof headingTags;
@@ -223,7 +229,8 @@ export type TitleProps = {
 };
 
 export function Title({ level, size = "md", tone = "ink", children }: TitleProps) {
-  const Tag = level === undefined ? "span" : headingTags[level];
+  const phrasingContent = useContext(PhrasingContentContext);
+  const Tag = level === undefined || phrasingContent ? "span" : headingTags[level];
   return (
     <Tag className={cx("min-w-0 break-words", titleSizeClasses[size], titleToneClasses[tone])}>
       {children}

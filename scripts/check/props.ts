@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import ts from "typescript";
+import { checkMarkup } from "./markup";
 
 // What parts accept, typechecked as a file that exists only in memory, so lint never sees its deliberate mistakes. Each
 // line marked `// refused: <prop>` must fail on that prop, and every other line must pass.
@@ -78,3 +79,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log("props: parts refuse styling, behavior attributes and unnamed event handlers");
+
+checkMarkup();
