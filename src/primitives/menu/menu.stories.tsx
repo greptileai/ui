@@ -86,6 +86,23 @@ export const Submenu: Story = {
   ),
 };
 
+export const ClosedSubmenu: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Content>
+        <Menu.SubmenuRoot>
+          <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
+          <Menu.Content side="inline-end">
+            <Menu.Item>Export as CSV</Menu.Item>
+            <Menu.Item>Export as PDF</Menu.Item>
+          </Menu.Content>
+        </Menu.SubmenuRoot>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
 export const Searchable: Story = {
   render: () => (
     <Menu.FilterProvider>
