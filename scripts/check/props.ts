@@ -3,7 +3,7 @@ import ts from "typescript";
 
 // What parts accept, typechecked as a file that exists only in memory, so lint never sees its deliberate mistakes. Each
 // line marked `// refused: <prop>` must fail on that prop, and every other line must pass.
-const cases = `import { Button, Checkbox, Dialog, Field, Menu, Select, Tabs } from "@greptile/ui";
+const cases = `import { Button, Checkbox, Dialog, Field, Menu, Select, SplitButton, Tabs } from "@greptile/ui";
 
 const noop = () => {};
 
@@ -19,10 +19,14 @@ export const autoFocus = <Field.Input autoFocus />; // refused: autoFocus
 export const html = <Dialog.Description dangerouslySetInnerHTML={{ __html: "<b>Hi</b>" }} />; // refused: dangerouslySetInnerHTML
 export const hidden = <Select.Trigger hidden />; // refused: hidden
 export const Spread = (props: { onClick: () => void; children: string }) => <Dialog.Title {...props} />; // refused: onClick
+export const splitRoot = <SplitButton.Root className="bg-danger" />; // refused: className
+export const splitAction = <SplitButton.Action style={{ color: "red" }}>Send</SplitButton.Action>; // refused: style
+export const splitTrigger = <SplitButton.Trigger aria-label="Send options" render={<button />} />; // refused: render
 
 export const click = <Button onClick={noop}>Save</Button>;
 export const close = <Dialog.Close onClick={noop}>Done</Dialog.Close>;
 export const item = <Menu.Item onClick={noop}>Rename</Menu.Item>;
+export const splitClick = <SplitButton.Action onClick={noop}>Send</SplitButton.Action>;
 export const input = <Field.Input name="email" onChange={noop} onBlur={noop} onKeyDown={noop} />;
 export const checkbox = <Checkbox label="Email me" onCheckedChange={noop} onBlur={noop} />;
 export const names = <Button id="pin" aria-label="Pin project" data-testid="pin">P</Button>;
