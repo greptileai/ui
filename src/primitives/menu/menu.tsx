@@ -81,12 +81,12 @@ export type InputProps = Part<BaseMenu.Input.Props>;
 /** Filters the current menu's items. Give the search field an accessible name. */
 export function Input(props: InputProps) {
   return (
-    <div className="-mx-1 flex items-center gap-2 border-b border-line px-3 pb-1 text-ink-muted">
-      <MagnifyingGlassIcon aria-hidden className="size-4 shrink-0" />
+    <div className="relative -mx-1 flex items-center border-b border-line px-2 pb-1 text-ink-muted">
       <BaseMenu.Input
         {...strip(props)}
-        className="min-h-6 min-w-0 flex-1 rounded-sm bg-transparent text-caption text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus"
+        className="min-h-6 min-w-0 flex-1 rounded-sm bg-transparent ps-7 pe-1 text-caption text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       />
+      <MagnifyingGlassIcon aria-hidden className="pointer-events-none absolute start-3 size-4" />
     </div>
   );
 }
