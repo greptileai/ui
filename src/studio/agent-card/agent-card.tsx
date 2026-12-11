@@ -27,6 +27,17 @@ export type AgentCardProps = {
   /** De-emphasizes an inactive or expired card: removes semantic colors while keeping actions unmuted. @default false */
   muted?: boolean;
   /**
+   * `raised` keeps the card's soft elevation shadow. `flat` removes it while keeping the hairline border, for routine,
+   * media, or resolved cards.
+   * @default "raised"
+   */
+  elevation?: "raised" | "flat";
+  /**
+   * Tightens the footer layout and truncates the title and description to one line, for compact media cards.
+   * @default false
+   */
+  compact?: boolean;
+  /**
    * A preview across the top of the card, cropped to 16:9: an `<img>` with alt text, or an `<iframe>` with a title.
    * @default undefined
    */
@@ -97,11 +108,24 @@ const iconColorClasses = {
  *
  * @kind layout
  */
-export function AgentCard({ title, description, status, icon, kind = "approval", attention = false, muted = false, media, action, children }: AgentCardProps) {
+export function AgentCard({
+  title,
+  description,
+  status,
+  icon,
+  kind = "approval",
+  attention = false,
+  muted = false,
+  elevation = "raised",
+  compact = false,
+  media,
+  action,
+  children,
+}: AgentCardProps) {
   return (
     <div className="relative w-full max-w-sm">
       {attention && !muted && <span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl tint-pond shadow-agent-attention motion-safe:animate-pulse" />}
-      <Item.Root variant="card">
+      <Item.Root variant="card" elevation={elevation} density={compact ? "compact" : "default"}>
       {media && <Item.Header>{media}</Item.Header>}
       {icon && (
         <Item.Media>
@@ -115,8 +139,10 @@ export function AgentCard({ title, description, status, icon, kind = "approval",
         </Item.Media>
       )}
       <Item.Content>
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <Item.Title tone={muted ? "muted" : "ink"}>{title}</Item.Title>
+        <div className={compact ? "flex min-w-0 flex-nowrap items-center gap-2" : "flex min-w-0 flex-wrap items-center gap-2"}>
+          <Item.Title size={compact ? "sm" : "md"} tone={muted ? "muted" : "ink"} truncate={compact}>
+            {title}
+          </Item.Title>
           {status && <Badge size="sm" tone={muted ? "neutral" : statusTones[status]}>{status}</Badge>}
         </div>
         {description && <Item.Description>{description}</Item.Description>}

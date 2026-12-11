@@ -23,6 +23,18 @@ export const Default: Story = {
   ),
 };
 
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-6">
+      <Avatar.Root name="Riley Ortiz" initials="R" size="sm" />
+      <Avatar.Root name="Riley Ortiz" initials="R" size="md" />
+      <Avatar.Root name="Riley Ortiz" initials="R" size="lg" />
+      <Avatar.Root name="Studio agent" initials="S" variant="agent" size="sm" src={photo} />
+      <Avatar.Root name="Studio agent" initials="S" variant="agent" size="lg" src={photo} />
+    </div>
+  ),
+};
+
 export const Image: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-6">

@@ -5,6 +5,7 @@ import { Button } from "./button";
 const variants = [
   ["primary", "Primary"],
   ["secondary", "Secondary"],
+  ["outline", "Outline"],
   ["ghost", "Ghost"],
   ["danger", "Danger"],
   ["green", "Green"],

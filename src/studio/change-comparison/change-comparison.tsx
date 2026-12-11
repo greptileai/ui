@@ -2,6 +2,7 @@
 
 import { useState, type ReactElement, type ReactNode } from "react";
 import { ArrowRightIcon, CheckIcon, CopyIcon, DownloadSimpleIcon, PaperPlaneRightIcon } from "@phosphor-icons/react/ssr";
+import { cx } from "../../cx";
 import { Badge } from "../../primitives/badge/badge";
 import { Button } from "../../primitives/button/button";
 import * as Collapsible from "../../primitives/collapsible/collapsible";
@@ -85,6 +86,11 @@ export type ChangeComparisonProps = {
    * @default undefined
    */
   proposedLabel?: string;
+  /**
+   * `raised` keeps the card's soft elevation shadow. `flat` removes it while keeping the hairline border.
+   * @default "raised"
+   */
+  elevation?: "raised" | "flat";
 };
 
 type MediaCardProps = {
@@ -92,16 +98,22 @@ type MediaCardProps = {
   tone: "neutral" | "info";
   media?: ReactElement;
   description?: ReactNode;
+  elevation: "raised" | "flat";
   onOpen?: () => void;
   onCopy?: () => void;
   onDownload?: () => void;
 };
 
-function MediaComparisonCard({ label, tone, media, description, onOpen, onCopy, onDownload }: MediaCardProps) {
+function MediaComparisonCard({ label, tone, media, description, elevation, onOpen, onCopy, onDownload }: MediaCardProps) {
   const isInteractiveMedia = media?.type === "video";
   return (
     <div className="relative flex min-w-0 flex-1 flex-col">
-      <figure className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-surface-raised">
+      <figure
+        className={cx(
+          "flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-line bg-surface",
+          elevation === "raised" && "shadow-surface-raised",
+        )}
+      >
         {media && (
           <div
             className={
@@ -113,28 +125,28 @@ function MediaComparisonCard({ label, tone, media, description, onOpen, onCopy, 
             {media}
           </div>
         )}
-        <figcaption className="flex items-start justify-between gap-2 p-3">
-          <div className="grid min-w-0 gap-1">
-            <div>
+        <figcaption className="flex flex-col gap-0.5 px-3 py-2">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center">
               <Badge size="sm" tone={tone}>{label}</Badge>
             </div>
-            {description !== undefined && (
-              <div className="whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</div>
+            {(onCopy || onDownload) && (
+              <div className="relative z-20 flex shrink-0 items-center gap-0.5">
+                {onCopy && (
+                  <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${label}`} onClick={onCopy}>
+                    <CopyIcon aria-hidden className="size-4" />
+                  </Button>
+                )}
+                {onDownload && (
+                  <Button type="button" size="icon" variant="ghost" aria-label={`Download ${label}`} onClick={onDownload}>
+                    <DownloadSimpleIcon aria-hidden className="size-4" />
+                  </Button>
+                )}
+              </div>
             )}
           </div>
-          {(onCopy || onDownload) && (
-            <div className="relative z-20 flex shrink-0 items-center gap-1">
-              {onCopy && (
-                <Button type="button" size="icon" variant="ghost" aria-label={`Copy ${label}`} onClick={onCopy}>
-                  <CopyIcon aria-hidden className="size-4" />
-                </Button>
-              )}
-              {onDownload && (
-                <Button type="button" size="icon" variant="ghost" aria-label={`Download ${label}`} onClick={onDownload}>
-                  <DownloadSimpleIcon aria-hidden className="size-4" />
-                </Button>
-              )}
-            </div>
+          {description !== undefined && (
+            <div className="line-clamp-2 whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</div>
           )}
         </figcaption>
       </figure>
@@ -176,6 +188,7 @@ export function ChangeComparison({
   modifyPlaceholder = "Describe what to change...",
   currentLabel,
   proposedLabel,
+  elevation = "raised",
 }: ChangeComparisonProps) {
   const [modifying, setModifying] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -207,6 +220,7 @@ export function ChangeComparison({
           tone="neutral"
           media={currentMedia}
           description={current}
+          elevation={elevation}
           onOpen={onCurrentOpen}
           onCopy={onCurrentCopy}
           onDownload={onCurrentDownload}
@@ -219,6 +233,7 @@ export function ChangeComparison({
           tone="info"
           media={proposedMedia}
           description={proposed}
+          elevation={elevation}
           onOpen={onProposedOpen}
           onCopy={onProposedCopy}
           onDownload={onProposedDownload}

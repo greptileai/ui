@@ -437,3 +437,13 @@
     }
   }
 }
+
+/* Softly blurs the page behind a modal scrim; turns off when reduced transparency is preferred. */
+@utility scrim-blur {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  @media (prefers-reduced-transparency: reduce) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

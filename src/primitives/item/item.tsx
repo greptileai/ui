@@ -6,12 +6,24 @@ import { Link } from "../../link";
 
 const variantClasses = {
   plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
-  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 gap-y-3 overflow-hidden rounded-xl border border-line bg-surface p-3 text-ink shadow-surface-raised *:not-data-item-part:basis-full",
+  card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 overflow-hidden rounded-xl border border-line bg-surface px-3 pt-3 text-ink *:not-data-item-part:basis-full",
+} as const;
+
+const elevationClasses = {
+  raised: "shadow-surface-raised",
+  flat: "",
+} as const;
+
+const cardDensityClasses = {
+  default: "gap-y-3 pb-3",
+  compact: "gap-y-2 pb-2",
 } as const;
 
 type Variant = keyof typeof variantClasses;
+type Density = keyof typeof cardDensityClasses;
 
 const VariantContext = createContext<Variant>("plain");
+const DensityContext = createContext<Density>("default");
 
 const linkClasses =
   "text-ink no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
@@ -24,6 +36,17 @@ export type RootProps = {
    * @default "plain"
    */
   variant?: Variant;
+  /**
+   * `raised` adds the card surface shadow. `flat` removes the shadow while keeping the hairline border, for routine or
+   * resolved cards. Applies to `variant="card"`.
+   * @default "raised"
+   */
+  elevation?: keyof typeof elevationClasses;
+  /**
+   * `compact` tightens vertical spacing inside `variant="card"`, such as media card footers.
+   * @default "default"
+   */
+  density?: Density;
   /**
    * Where the row goes when it's clicked. The whole row becomes one link, rendered with the app's router (see
    * LinkProvider). Without it the row is plain, and anything clickable goes in Actions.
@@ -54,17 +77,24 @@ export type RootProps = {
  *
  * @kind layout
  */
-export function Root({ variant = "plain", href, children }: RootProps) {
+export function Root({ variant = "plain", elevation = "raised", density = "default", href, children }: RootProps) {
   const Tag = variant === "card" ? "article" : "div";
+  const rootClasses = cx(
+    variantClasses[variant],
+    variant === "card" && elevationClasses[elevation],
+    variant === "card" && cardDensityClasses[density],
+  );
   return (
     <VariantContext.Provider value={variant}>
-      {href === undefined ? (
-        <Tag className={variantClasses[variant]}>{children}</Tag>
-      ) : (
-        <Link href={href} className={cx(variantClasses[variant], linkClasses)}>
-          {children}
-        </Link>
-      )}
+      <DensityContext.Provider value={density}>
+        {href === undefined ? (
+          <Tag className={rootClasses}>{children}</Tag>
+        ) : (
+          <Link href={href} className={cx(rootClasses, linkClasses)}>
+            {children}
+          </Link>
+        )}
+      </DensityContext.Provider>
     </VariantContext.Provider>
   );
 }
@@ -107,8 +137,9 @@ export type ContentProps = { children: ReactNode };
 
 /** The title and description, stacked. It takes the room the actions leave. */
 export function Content({ children }: ContentProps) {
+  const density = useContext(DensityContext);
   return (
-    <div data-item-part className="flex min-w-0 grow basis-2/5 flex-col gap-1">
+    <div data-item-part className={cx("flex min-w-0 grow basis-2/5 flex-col", density === "compact" ? "gap-0.5" : "gap-1")}>
       {children}
     </div>
   );
@@ -142,12 +173,21 @@ export type TitleProps = {
    * @default "ink"
    */
   tone?: keyof typeof titleToneClasses;
+  /**
+   * Truncates long titles to a single line with an ellipsis.
+   * @default false
+   */
+  truncate?: boolean;
   children: ReactNode;
 };
 
-export function Title({ level, size = "md", tone = "ink", children }: TitleProps) {
+export function Title({ level, size = "md", tone = "ink", truncate = false, children }: TitleProps) {
   const Tag = level === undefined ? "span" : headingTags[level];
-  return <Tag className={cx("min-w-0 break-words", titleSizeClasses[size], titleToneClasses[tone])}>{children}</Tag>;
+  return (
+    <Tag className={cx("min-w-0", truncate ? "truncate" : "break-words", titleSizeClasses[size], titleToneClasses[tone])}>
+      {children}
+    </Tag>
+  );
 }
 
 const descriptionClasses = {
@@ -155,12 +195,15 @@ const descriptionClasses = {
   card: "min-w-0 break-words text-caption whitespace-pre-line text-ink-muted",
 } as const;
 
+const compactDescriptionClasses = "min-w-0 truncate text-micro text-ink-muted";
+
 export type DescriptionProps = { children: ReactNode };
 
 /** A line or two of detail under the title, such as who did something and when. In a card, line breaks in it are kept. */
 export function Description({ children }: DescriptionProps) {
   const variant = useContext(VariantContext);
-  return <span className={descriptionClasses[variant]}>{children}</span>;
+  const density = useContext(DensityContext);
+  return <span className={density === "compact" ? compactDescriptionClasses : descriptionClasses[variant]}>{children}</span>;
 }
 
 export type ActionsProps = { children: ReactNode };

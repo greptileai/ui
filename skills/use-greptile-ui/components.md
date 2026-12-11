@@ -31,6 +31,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | FilterChip | primitive | A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off in place, and can remove it. Pressed, it shows a check and a filled background. | `src/primitives/filter-chip/` |
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
 | Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
+| Kbd | primitive | A keyboard shortcut or keycap shown beside a command, menu item, or hint. | `src/primitives/kbd/` |
 | LinkPreview | primitive | A link in running text that shows a preview of where it goes, such as the page's title, a line of detail and an image, when people hover over or focus it. The preview is extra: it doesn't open on touch screens, screen readers read only the link, and nothing in it can be clicked, so everything it shows must also be at the destination. | `src/primitives/link-preview/` |
 | MediaImage | primitive | An image that shows a sweeping shine in its place while it is generated or loads, then fades in. | `src/primitives/media-image/` |
 | Menu | primitive | A list of actions that opens from a button, such as a row's Duplicate, Move, Remove. | `src/primitives/menu/` |
@@ -49,6 +50,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |
 | Toast | primitive | A short message that floats over the page and goes away by itself, reporting the progress or result of an action. Wrap the app in `Toast.Root` once, and add toasts with `Toast.useToast()`. | `src/primitives/toast/` |
 | Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |
+| Toolbar | primitive | A row or column of action buttons that acts as one tab stop, with arrow keys moving focus between controls. | `src/primitives/toolbar/` |
 | Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |
 
 ## Studio only
