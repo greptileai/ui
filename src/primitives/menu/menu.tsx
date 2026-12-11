@@ -187,7 +187,7 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
     <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
       <BaseMenu.RadioItemIndicator className="flex shrink-0">
-        <CheckIcon aria-hidden weight="bold" className="size-4" />
+        <CheckIcon aria-hidden weight="regular" className="size-4" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
   );

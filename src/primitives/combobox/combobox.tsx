@@ -80,7 +80,7 @@ export function Item({ children, ...props }: ItemProps) {
     <BaseCombobox.Item {...strip(props)} className={itemClasses}>
       <span className="min-w-0 flex-1 wrap-anywhere">{children}</span>
       <BaseCombobox.ItemIndicator className="flex shrink-0">
-        <CheckIcon aria-hidden weight="bold" className="size-4" />
+        <CheckIcon aria-hidden weight="regular" className="size-4" />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   );
