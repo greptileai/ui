@@ -31,6 +31,7 @@ const rowDensityClasses = {
 
 type Variant = keyof typeof variantClasses;
 type Density = keyof typeof cardDensityClasses;
+type RowDensity = keyof typeof rowDensityClasses;
 
 const VariantContext = createContext<Variant>("plain");
 const DensityContext = createContext<Density>("default");
@@ -53,15 +54,30 @@ type RootLook = {
    * @default "raised"
    */
   elevation?: keyof typeof elevationClasses;
-  /**
-   * `compact` tightens vertical spacing inside `variant="card"`, such as media card footers.
-   * For `variant="row"`, `comfortable` adds 6px vertical and 8px horizontal padding for launchers,
-   * and `spacious` adds 8px vertical and 12px horizontal padding for featured rows.
-   * @default "default"
-   */
-  density?: Density | keyof typeof rowDensityClasses;
   children: ReactNode;
 };
+
+type CardLook = {
+  variant: "card";
+  /**
+   * `compact` tightens vertical spacing, such as for media card footers.
+   * @default "default"
+   */
+  density?: Density;
+};
+
+type RowLook = {
+  variant: "row";
+  /**
+   * `comfortable` uses 6px vertical and 8px horizontal padding for launchers,
+   * and `spacious` uses 8px vertical and 12px horizontal padding for featured rows.
+   * @default "default"
+   */
+  density?: RowDensity;
+};
+
+type DefaultRowOrTileLook = { variant: "row" | "tile"; density?: never };
+type PlainLook = { variant?: "plain"; density?: never };
 
 type ItemLink = Part<Pick<LinkComponentProps, "href" | "target" | "rel" | "id" | "aria-label">> & {
   /** The item's destination. External URLs and new-tab targets use browser navigation. */
@@ -85,8 +101,10 @@ type StaticItem = Part<Pick<LinkComponentProps, "id" | "aria-label">> & {
   disabled?: never;
 };
 
-export type RootProps = (RootLook & (ItemLink | StaticItem)) |
-  (Omit<RootLook, "variant"> & { variant: "row" | "tile" } & ItemAction);
+export type RootProps = RootLook & (
+  ((CardLook | PlainLook) & (ItemLink | StaticItem)) |
+  ((RowLook | DefaultRowOrTileLook) & (ItemLink | StaticItem | ItemAction))
+);
 
 /**
  * A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a
@@ -111,12 +129,13 @@ export type RootProps = (RootLook & (ItemLink | StaticItem)) |
  * @kind layout
  */
 export function Root({
-  variant = "plain", elevation = "raised", density = "default", href, onClick, disabled, target, rel, children, ...props
+  variant: itemVariant, elevation = "raised", density, href, onClick, disabled, target, rel, children, ...props
 }: RootProps) {
+  const variant = itemVariant ?? "plain";
   const Tag = variant === "card" ? "article" : "div";
   const phrasingContent = (variant === "row" || variant === "tile") && (href !== undefined || onClick !== undefined);
-  const contentDensity = density === "compact" ? "compact" : "default";
-  const rowDensity = density === "compact" ? "default" : density;
+  const contentDensity = itemVariant === "card" ? density ?? "default" : "default";
+  const rowDensity = itemVariant === "row" ? density ?? "default" : "default";
   const rootClasses = cx(
     variantClasses[variant],
     variant === "card" && elevationClasses[elevation],
