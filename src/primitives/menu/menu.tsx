@@ -62,9 +62,9 @@ export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">
 /** Opens a nested menu on hover, click, or via the keyboard. */
 export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:bg-surface-muted")}>
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted")}>
       {children}
-      <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 rtl:rotate-180" />
+      <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 transition-transform ease-standard duration-standard group-data-popup-open:rotate-90 motion-reduce:transition-none" />
     </BaseMenu.SubmenuTrigger>
   );
 }

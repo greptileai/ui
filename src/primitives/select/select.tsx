@@ -75,7 +75,7 @@ export function Trigger({ children, size = "md", leadingIcon, ...props }: Trigge
     <BaseSelect.Trigger {...strip(props)} className={cx(triggerClasses, sizeClasses[size])}>
       {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       {children}
-      <BaseSelect.Icon className="flex shrink-0 items-center transition-transform ease-standard duration-standard data-popup-open:rotate-180 motion-reduce:transition-none">
+      <BaseSelect.Icon className="flex shrink-0 items-center transition-transform ease-standard duration-standard motion-reduce:transition-none">
         <CaretDownIcon aria-hidden weight="bold" className="size-3" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
