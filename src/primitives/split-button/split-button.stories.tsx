@@ -3,13 +3,19 @@ import * as Menu from "../menu/menu";
 import * as SplitButton from "./split-button";
 
 function SendActions({
+  actionDisabled,
   children = "Steer",
+  triggerDisabled,
   ...props
-}: Pick<SplitButton.RootProps, "variant" | "size" | "disabled" | "defaultOpen"> & { children?: string }) {
+}: Pick<SplitButton.RootProps, "variant" | "size" | "disabled" | "defaultOpen"> & {
+  actionDisabled?: boolean;
+  children?: string;
+  triggerDisabled?: boolean;
+}) {
   return (
     <SplitButton.Root {...props}>
-      <SplitButton.Action>{children}</SplitButton.Action>
-      <SplitButton.Trigger aria-label="Send options" />
+      <SplitButton.Action disabled={actionDisabled}>{children}</SplitButton.Action>
+      <SplitButton.Trigger aria-label="Send options" disabled={triggerDisabled} />
       <Menu.Content align="end">
         <Menu.Item>Steer current run</Menu.Item>
         <Menu.Item>Queue for next run</Menu.Item>
@@ -41,6 +47,14 @@ export const Sizes: Story = {
 
 export const Disabled: Story = {
   render: () => <SendActions variant="primary" disabled />,
+};
+
+export const DisabledAction: Story = {
+  render: () => <SendActions variant="primary" actionDisabled />,
+};
+
+export const DisabledTrigger: Story = {
+  render: () => <SendActions variant="primary" triggerDisabled />,
 };
 
 export const LongLabel: Story = {
