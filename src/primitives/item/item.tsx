@@ -10,7 +10,7 @@ const variantClasses = {
   plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
   card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 overflow-hidden rounded-xl border border-line bg-surface px-3 pt-3 text-ink *:not-data-item-part:basis-full",
   tile: "flex w-full min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center",
-  row: "flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1 text-start",
+  row: "flex w-full min-w-0 items-center gap-2 rounded-md text-start",
 } as const;
 
 const elevationClasses = {
@@ -23,8 +23,15 @@ const cardDensityClasses = {
   compact: "gap-y-2 pb-2",
 } as const;
 
+const rowDensityClasses = {
+  default: "px-2 py-1",
+  comfortable: "px-2 py-1.5",
+  spacious: "px-3 py-2",
+} as const;
+
 type Variant = keyof typeof variantClasses;
 type Density = keyof typeof cardDensityClasses;
+type RowDensity = keyof typeof rowDensityClasses;
 
 const VariantContext = createContext<Variant>("plain");
 const DensityContext = createContext<Density>("default");
@@ -47,13 +54,30 @@ type RootLook = {
    * @default "raised"
    */
   elevation?: keyof typeof elevationClasses;
+  children: ReactNode;
+};
+
+type CardLook = {
+  variant: "card";
   /**
-   * `compact` tightens vertical spacing inside `variant="card"`, such as media card footers.
+   * `compact` tightens vertical spacing, such as for media card footers.
    * @default "default"
    */
   density?: Density;
-  children: ReactNode;
 };
+
+type RowLook = {
+  variant: "row";
+  /**
+   * `comfortable` uses 6px vertical and 8px horizontal padding for launchers,
+   * and `spacious` uses 8px vertical and 12px horizontal padding for featured rows.
+   * @default "default"
+   */
+  density?: RowDensity;
+};
+
+type DefaultRowOrTileLook = { variant: "row" | "tile"; density?: never };
+type PlainLook = { variant?: "plain"; density?: never };
 
 type ItemLink = Part<Pick<LinkComponentProps, "href" | "target" | "rel" | "id" | "aria-label">> & {
   /** The item's destination. External URLs and new-tab targets use browser navigation. */
@@ -77,8 +101,10 @@ type StaticItem = Part<Pick<LinkComponentProps, "id" | "aria-label">> & {
   disabled?: never;
 };
 
-export type RootProps = (RootLook & (ItemLink | StaticItem)) |
-  (Omit<RootLook, "variant"> & { variant: "row" | "tile" } & ItemAction);
+export type RootProps = RootLook & (
+  ((CardLook | PlainLook) & (ItemLink | StaticItem)) |
+  ((RowLook | DefaultRowOrTileLook) & (ItemLink | StaticItem | ItemAction))
+);
 
 /**
  * A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a
@@ -103,18 +129,22 @@ export type RootProps = (RootLook & (ItemLink | StaticItem)) |
  * @kind layout
  */
 export function Root({
-  variant = "plain", elevation = "raised", density = "default", href, onClick, disabled, target, rel, children, ...props
+  variant: itemVariant, elevation = "raised", density, href, onClick, disabled, target, rel, children, ...props
 }: RootProps) {
+  const variant = itemVariant ?? "plain";
   const Tag = variant === "card" ? "article" : "div";
   const phrasingContent = (variant === "row" || variant === "tile") && (href !== undefined || onClick !== undefined);
+  const contentDensity = itemVariant === "card" ? density ?? "default" : "default";
+  const rowDensity = itemVariant === "row" ? density ?? "default" : "default";
   const rootClasses = cx(
     variantClasses[variant],
     variant === "card" && elevationClasses[elevation],
-    variant === "card" && cardDensityClasses[density],
+    variant === "card" && cardDensityClasses[contentDensity],
+    variant === "row" && rowDensityClasses[rowDensity],
   );
   return (
     <VariantContext.Provider value={variant}>
-      <DensityContext.Provider value={density}>
+      <DensityContext.Provider value={contentDensity}>
         <PhrasingContentContext.Provider value={phrasingContent}>
           {href !== undefined ? (
             <Link {...strip(props)} href={href} target={target} rel={rel} className={cx(rootClasses, linkClasses)}>

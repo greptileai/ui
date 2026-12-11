@@ -12,6 +12,10 @@ export const classes = <Button className="bg-danger">Delete</Button>; // refused
 export const linkClass = <Button href="/report.txt" className="bg-danger">Download</Button>; // refused: className
 export const tileClass = <Item.Root variant="tile" href="/apps" className="bg-danger">Apps</Item.Root>; // refused: className
 export const rowClass = <Item.Root variant="row" onClick={noop} className="bg-danger">Tools</Item.Root>; // refused: className
+export const cardDensity = <Item.Root variant="card" density="comfortable">Card</Item.Root>; // refused: density
+export const rowDensity = <Item.Root variant="row" density="compact" onClick={noop}>Tools</Item.Root>; // refused: density
+export const tileDensity = <Item.Root variant="tile" density="spacious" href="/apps">Apps</Item.Root>; // refused: density
+export const plainDensity = <Item.Root variant="plain" density="spacious">Plain</Item.Root>; // refused: density
 export const style = <Button style={{ color: "red" }}>Delete</Button>; // refused: style
 export const render = <Button render={<a href="/docs" />}>Docs</Button>; // refused: render
 export const clickableTitle = <Dialog.Title onClick={noop}>Rename</Dialog.Title>; // refused: onClick

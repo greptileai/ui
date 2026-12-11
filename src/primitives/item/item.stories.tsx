@@ -31,10 +31,14 @@ export const LauncherRows: Story = {
   render: () => (
     <div className="flex w-sm flex-col gap-1">
       <Item.Root variant="row" onClick={() => {}}>
+        <Item.Media><FileTextIcon aria-hidden className="size-4" /></Item.Media>
+        <Item.Content><Item.Title>Files</Item.Title></Item.Content>
+      </Item.Root>
+      <Item.Root variant="row" density="comfortable" onClick={() => {}}>
         <Item.Media><TerminalIcon aria-hidden className="size-4" /></Item.Media>
         <Item.Content><Item.Title>Terminal</Item.Title></Item.Content>
       </Item.Root>
-      <Item.Root variant="row" href="/preview" target="_blank">
+      <Item.Root variant="row" density="spacious" href="/preview" target="_blank">
         <Item.Media><GlobeIcon aria-hidden className="size-4" /></Item.Media>
         <Item.Content>
           <Item.Title>Open preview</Item.Title>

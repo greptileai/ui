@@ -134,6 +134,7 @@
   --spacing-0: 0rem; /* Flush */
   --spacing-0_5: 0.125rem; /* 2px: hairline gap between adjacent menu and list items */
   --spacing-1: 0.25rem; /* 4px */
+  --spacing-1_5: 0.375rem; /* 6px: step between 4px and 8px */
   --spacing-2: 0.5rem; /* 8px */
   --spacing-2_5: 0.625rem; /* 10px: a glyph inside a compact control */
   --spacing-3: 0.75rem; /* 12px */
