@@ -171,11 +171,11 @@ export function ColumnHeader({
   );
   const sortIcon =
     direction === "ascending" ? (
-      <CaretUpIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" />
+      <CaretUpIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink" />
     ) : direction === "descending" ? (
-      <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" />
+      <CaretDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink" />
     ) : null;
-  const filterIcon = filtered ? <FunnelIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink" /> : null;
+  const filterIcon = filtered ? <FunnelIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink" /> : null;
 
   return (
     <th
@@ -192,14 +192,14 @@ export function ColumnHeader({
           <Menu.Trigger variant="ghost" size="sm">
             {label}
             {sortIcon}
-            {filterIcon ?? (!sortIcon && <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />)}
+            {filterIcon ?? (!sortIcon && <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink-muted" />)}
           </Menu.Trigger>
           <Menu.Content align={align === "end" ? "end" : "start"}>{menu}</Menu.Content>
         </Menu.Root>
       ) : sort ? (
         <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
           {label}
-          {sortIcon ?? <CaretUpDownIcon aria-hidden weight="bold" className="size-3 shrink-0" />}
+          {sortIcon ?? <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink-muted" />}
           {filterIcon}
         </Button>
       ) : filterIcon ? (
