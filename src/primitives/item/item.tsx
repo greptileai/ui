@@ -1,12 +1,16 @@
 "use client";
 
+import { Button as BaseButton } from "@base-ui/react/button";
 import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
-import { Link } from "../../link";
+import { Link, type LinkComponentProps } from "../../link";
+import { strip, type Part } from "../../part";
 
 const variantClasses = {
   plain: "flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-sm px-2 py-1",
   card: "flex w-full max-w-sm min-w-0 flex-wrap items-center gap-x-2 overflow-hidden rounded-xl border border-line bg-surface px-3 pt-3 text-ink *:not-data-item-part:basis-full",
+  tile: "flex w-full min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center",
+  row: "flex w-full min-w-0 items-center gap-2 rounded-md px-2 py-1 text-start",
 } as const;
 
 const elevationClasses = {
@@ -28,11 +32,11 @@ const DensityContext = createContext<Density>("default");
 const linkClasses =
   "text-ink no-underline outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
 
-export type RootProps = {
+type RootLook = {
   /**
    * `plain` for a row in a list or a section heading. `card` for a bordered box that stands on its own, such as a card
    * in a conversation: it can open with a Header, and anything after Media, Content and Actions goes on its own line
-   * underneath.
+   * underneath. `tile` stacks media and a centered label for a grid, and `row` is a full-width start-aligned launcher.
    * @default "plain"
    */
   variant?: Variant;
@@ -47,24 +51,44 @@ export type RootProps = {
    * @default "default"
    */
   density?: Density;
-  /**
-   * Where the row goes when it's clicked. The whole row becomes one link, rendered with the app's router (see
-   * LinkProvider). Without it the row is plain, and anything clickable goes in Actions.
-   * @default undefined
-   */
-  href?: string;
   children: ReactNode;
 };
 
+type ItemLink = Part<Pick<LinkComponentProps, "href" | "target" | "rel" | "id" | "aria-label">> & {
+  /** The item's destination. External URLs and new-tab targets use browser navigation. */
+  href: string;
+  onClick?: never;
+  disabled?: never;
+};
+
+type ItemAction = Part<Pick<BaseButton.Props, "onClick" | "disabled" | "id" | "aria-label">, "onClick"> & {
+  /** Runs an action. Use only Media and Content (no headings or nested interactive controls) inside the button. */
+  onClick: NonNullable<BaseButton.Props["onClick"]>;
+  href?: never;
+  target?: never;
+  rel?: never;
+};
+
+type StaticItem = Part<Pick<LinkComponentProps, "id" | "aria-label">> & {
+  href?: never;
+  target?: never;
+  rel?: never;
+  disabled?: never;
+};
+
+export type RootProps = (RootLook & (ItemLink | StaticItem)) |
+  (Omit<RootLook, "variant"> & { variant: "row" | "tile" } & ItemAction);
+
 /**
- * One row of content: a title with optional media before it, a description under it, and actions beside it. The whole
- * row can be a link.
+ * A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a
+ * row or tile can be an action button.
  *
  * Use when:
  * - a row in a list people scan or open: a notification, a recent run, a search result
  * - a section's title with its actions beside it, such as Recent runs with View all
  * - leading a row with an Avatar, an icon or a status, and following it with buttons or a Menu
  * - a card that stands on its own, such as an agent's request in a conversation, with `variant="card"`
+ * - an app tile or launcher row that navigates with `href` or runs an action with `onClick`
  *
  * Don't use when:
  * - a label and description for a control, such as a setting's switch: use Field
@@ -77,7 +101,9 @@ export type RootProps = {
  *
  * @kind layout
  */
-export function Root({ variant = "plain", elevation = "raised", density = "default", href, children }: RootProps) {
+export function Root({
+  variant = "plain", elevation = "raised", density = "default", href, onClick, disabled, target, rel, children, ...props
+}: RootProps) {
   const Tag = variant === "card" ? "article" : "div";
   const rootClasses = cx(
     variantClasses[variant],
@@ -87,12 +113,22 @@ export function Root({ variant = "plain", elevation = "raised", density = "defau
   return (
     <VariantContext.Provider value={variant}>
       <DensityContext.Provider value={density}>
-        {href === undefined ? (
-          <Tag className={rootClasses}>{children}</Tag>
-        ) : (
-          <Link href={href} className={cx(rootClasses, linkClasses)}>
+        {href !== undefined ? (
+          <Link {...strip(props)} href={href} target={target} rel={rel} className={cx(rootClasses, linkClasses)}>
             {children}
           </Link>
+        ) : onClick ? (
+          <BaseButton
+            {...strip(props)}
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            className={cx(rootClasses, linkClasses, "disabled:opacity-50 disabled:hover:bg-transparent")}
+          >
+            {children}
+          </BaseButton>
+        ) : (
+          <Tag {...strip(props)} className={rootClasses}>{children}</Tag>
         )}
       </DensityContext.Provider>
     </VariantContext.Provider>
@@ -116,6 +152,8 @@ export function Header({ children }: HeaderProps) {
 const mediaClasses = {
   plain: "inline-flex shrink-0 items-center gap-1",
   card: "flex size-6 shrink-0 self-start items-center justify-center text-ink-muted",
+  tile: "flex shrink-0 items-center justify-center",
+  row: "flex size-5 shrink-0 items-center justify-center text-ink-muted",
 } as const;
 
 export type MediaProps = { children: ReactNode };
@@ -137,7 +175,15 @@ export type ContentProps = { children: ReactNode };
 
 /** The title and description, stacked. It takes the room the actions leave. */
 export function Content({ children }: ContentProps) {
+  const variant = useContext(VariantContext);
   const density = useContext(DensityContext);
+  if (variant === "row" || variant === "tile") {
+    return (
+      <span data-item-part className={cx("flex min-w-0 flex-col gap-0.5", variant === "row" && "flex-1")}>
+        {children}
+      </span>
+    );
+  }
   return (
     <div data-item-part className={cx("flex min-w-0 grow basis-2/5 flex-col", density === "compact" ? "gap-0.5" : "gap-1")}>
       {children}
@@ -188,6 +234,8 @@ export function Title({ level, size = "md", tone = "ink", children }: TitleProps
 const descriptionClasses = {
   plain: "min-w-0 break-words text-caption text-ink-muted",
   card: "min-w-0 break-words text-caption whitespace-pre-line text-ink-muted",
+  tile: "min-w-0 break-words text-caption text-ink-muted",
+  row: "min-w-0 break-words text-caption text-ink-muted",
 } as const;
 
 const compactDescriptionClasses = "min-w-0 break-words text-micro text-ink-muted";
@@ -203,7 +251,7 @@ export function Description({ children }: DescriptionProps) {
 
 export type ActionsProps = { children: ReactNode };
 
-/** Buttons or a Menu at the end of the row. Don't use with `href`: a link can't hold other controls. */
+/** Buttons or a Menu at the end of a static row. Don't use inside a linked item or action button. */
 export function Actions({ children }: ActionsProps) {
   return (
     <div data-item-part className="flex flex-wrap items-center gap-2">

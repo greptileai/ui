@@ -19,7 +19,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |
-| Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
+| Button | primitive | Runs an action on the current page or links to a destination. | `src/primitives/button/` |
 | Card | primitive | Frames related content and controls on a bordered surface. The caller lays out the content inside. | `src/primitives/card/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
@@ -32,7 +32,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | FilterChip | primitive | A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off in place, and can remove it. Pressed, it shows a check and a filled background. | `src/primitives/filter-chip/` |
 | Icon | primitive | A Phosphor icon sized with the theme's spacing tokens. Screen readers skip it; the nearby text or control's label names what it means. | `src/primitives/icon/` |
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
-| Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
+| Item | primitive | A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a row or tile can be an action button. | `src/primitives/item/` |
 | Kbd | primitive | A keyboard shortcut or keycap shown beside a command, menu item, or hint. | `src/primitives/kbd/` |
 | LinkPreview | primitive | A link in running text that shows a preview of where it goes, such as the page's title, a line of detail and an image, when people hover over or focus it. The preview is extra: it doesn't open on touch screens, screen readers read only the link, and nothing in it can be clicked, so everything it shows must also be at the destination. | `src/primitives/link-preview/` |
 | MediaImage | primitive | An image that shows a sweeping shine in its place while it is generated or loads, then fades in. | `src/primitives/media-image/` |
