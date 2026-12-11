@@ -120,7 +120,7 @@ export function Item({ children, leadingIcon, ...props }: ItemProps) {
       {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0 items-center">
-        <CheckIcon aria-hidden weight="bold" className="size-3" />
+        <CheckIcon aria-hidden weight="regular" className="size-3" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );
