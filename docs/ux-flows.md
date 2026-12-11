@@ -15,11 +15,12 @@ Engineers and review bots should check UI changes against these rules before shi
 
 | Rule | **Do** | **Don't** |
 | --- | --- | --- |
+| Use drawers (side sheets) only for chat; use a centered dialog or inline controls for other content, or a dedicated page for a full workflow. | Open **Share app** in a centered dialog. | Open app sharing in a side drawer. |
 | Place **Cancel** on the left and one verb–object confirm button on the right; use destructive red for destructive or irreversible loss (delete, remove, revoke, disconnect, discard), and primary otherwise. | Put **Cancel** on the left and the red **Delete key** button on the right. | Use a neutral **Revoke access** button for an action that removes access. |
 | Always confirm delete, remove, and disconnect actions; if a dialog is already open, confirm inline rather than opening a second modal. | Ask for confirmation inside **Share app** before removing a member. | Remove the member immediately or stack a confirmation modal over **Share app**. |
 | Put warnings in an amber callout, not on the button; warned constructive actions stay neutral black, and destructive actions stay red. | Show an amber warning above the neutral black **Create organization** button. | Turn **Create organization** orange to carry the warning. |
 | Use neutral primary buttons for ordinary actions; reserve green for sign-up, onboarding, and brand moments. | Use a neutral **Save skill** button. | Make **Save skill** green just because it's the main action. |
-| Show transient and action errors in a toast rather than an inline page error block. | Toast “Couldn't save skill” when saving fails. | Insert a persistent error block into the editor for the failed save. |
+| Show a one-line error next to what failed, with a chevron or **Learn more** to expand details inline; toast only when there's no anchor (a background job, after navigation, or after the action's dialog closes), and never use both for one failure. | Show “Couldn't save skill” next to **Save skill**, with **Learn more** to expand the details. | Show a long error block by default and repeat the same error in a toast. |
 
 ## Empty states and recovery
 
@@ -27,7 +28,7 @@ Engineers and review bots should check UI changes against these rules before shi
 | --- | --- | --- |
 | Center empty states with zero or one action in the main card, following the no-sessions-found pattern. | Center “No apps yet” and **Create app** in the apps card. | Put the empty message and button in a banner above a blank card. |
 | In permission-aware empty states, show one neutral CTA the viewer can use; give read-only viewers explanatory copy instead of a dead CTA. | Show editors a neutral **Create app** button and viewers “No apps yet. An admin can create one.” | Show viewers a disabled or nonfunctional **Create app** button. |
-| When an editor save conflicts, toast the conflict, keep the draft, offer **Copy** and **Compare**, and discard only on explicit user choice. | Toast “This skill changed elsewhere”; keep the draft available to copy or compare until the user explicitly discards it. | Reload the latest skill over the unsaved draft when saving conflicts. |
+| When an editor save conflicts, show a one-line error next to Save, keep the draft, offer **Copy** and **Compare**, and discard only on explicit user choice. | Show “This skill changed elsewhere” next to **Save skill**; keep the draft available to copy or compare until the user explicitly discards it. | Reload the latest skill over the unsaved draft when saving conflicts. |
 | If a flow needs a connection, offer a direct **Connect [X]** step and return to the pending flow with the draft intact. | **Connect GitHub** takes the user straight to connection and then back to their prefilled app setup. | Send the user to generic settings and make them restart app setup. |
 
 ## Search and filters
@@ -49,4 +50,4 @@ Engineers and review bots should check UI changes against these rules before shi
 
 | Rule | **Do** | **Don't** |
 | --- | --- | --- |
-| Report batch partial outcomes, retry only failed items, and toast the outcome of each batch or individual list action. | Toast “Archived 3 of 5 sessions; 2 failed,” retry just those two, and show a separate toast when restoring a session from its row. | Report “Archive failed” for the whole batch, retry all five, and leave a separate restore silent. |
+| Report partial batch outcomes and each list action's result next to its control, toast only when there is no anchor, and retry only failed items. | Show “Archived 3 of 5 sessions; 2 failed” next to the batch action and retry just those two; show a separate restore result on its row. | Report “Archive failed” for the whole batch, retry all five, and leave a separate restore silent. |
