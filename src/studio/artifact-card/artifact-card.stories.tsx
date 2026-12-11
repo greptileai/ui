@@ -96,3 +96,16 @@ function VideoPreview() {
 export const ImageLoading: Story = {
   render: () => <ArtifactCard kind="image" title="Mountain lake at sunrise" description="Generating image" loading />,
 };
+
+export const FlatElevation: Story = {
+  render: () => (
+    <ArtifactCard
+      kind="image"
+      title="Alpine lake.png"
+      description="Image · 1280 × 720"
+      elevation="flat"
+      media={<Landscape />}
+      onOpen={() => {}}
+    />
+  ),
+};
