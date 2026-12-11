@@ -34,8 +34,12 @@ export type ResizeHandleProps = {
   onReset?: () => void;
   /** Reports when a pointer starts or finishes resizing. @default undefined */
   onDragStateChange?: (dragging: boolean) => void;
+  /** Reports this handle's own hover, visible focus, or drag highlight, excluding the active prop. @default undefined */
+  onHighlightChange?: (highlighted: boolean) => void;
   /** Highlights this rail when another handle for the same split is active. @default false */
   active?: boolean;
+  /** A plain or glowing vertical rail. Has no effect on horizontal handles or dotted grips. @default "plain" */
+  variant?: "plain" | "glow";
   /** Shows a centered dotted grip instead of a plain rail. @default false */
   showGrip?: boolean;
 };
@@ -58,11 +62,11 @@ const verticalEdgeClasses = {
 } as const;
 
 /**
- * A focusable separator that resizes an adjacent pane by pointer or keyboard.
+ * A focusable separator that resizes an adjacent pane by pointer or keyboard, with optional coordinated highlighting.
  *
  * Use when:
  * - a pane can grow or shrink relative to an adjacent pane
- * - two rail segments control the same pane size
+ * - two rail segments control the same pane size and highlight together
  *
  * @kind layout
  */
@@ -80,20 +84,51 @@ export function ResizeHandle({
   onResizeCommit,
   onReset,
   onDragStateChange,
+  onHighlightChange,
   active = false,
+  variant = "plain",
   showGrip = false,
 }: ResizeHandleProps) {
   const drag = useRef<Drag | null>(null);
+  const highlight = useRef({
+    hovered: false,
+    focused: false,
+    dragging: false,
+    notify: undefined as ResizeHandleProps["onHighlightChange"],
+  });
   const [dragging, setDragging] = useState(false);
+  const [highlighted, setHighlighted] = useState(false);
   const vertical = orientation === "vertical";
+  const glow = vertical && !showGrip && variant === "glow";
 
   useEffect(() => () => {
     const current = drag.current;
-    if (!current) return;
-    if (current.frame !== undefined) cancelAnimationFrame(current.frame);
+    if (current?.frame !== undefined) cancelAnimationFrame(current.frame);
     drag.current = null;
-    current.onDragStateChange?.(false);
+    current?.onDragStateChange?.(false);
+    const local = highlight.current;
+    const notify = local.notify;
+    local.hovered = local.focused = local.dragging = false;
+    local.notify = undefined;
+    notify?.(false);
   }, []);
+
+  function updateHighlight(source: "hovered" | "focused" | "dragging", next: boolean) {
+    const local = highlight.current;
+    const previous = local.hovered || local.focused || local.dragging;
+    local[source] = next;
+    const nextHighlight = local.hovered || local.focused || local.dragging;
+    if (previous === nextHighlight) return;
+    setHighlighted(nextHighlight);
+    if (nextHighlight) {
+      local.notify = onHighlightChange;
+      local.notify?.(true);
+    } else {
+      const notify = local.notify;
+      local.notify = undefined;
+      notify?.(false);
+    }
+  }
 
   function direction(handle: HTMLElement) {
     const backwards = vertical && getComputedStyle(handle).direction === "rtl";
@@ -138,6 +173,7 @@ export function ResizeHandle({
     };
     setDragging(true);
     onDragStateChange?.(true);
+    updateHighlight("dragging", true);
   }
 
   function update(event: PointerEvent<HTMLDivElement>) {
@@ -163,6 +199,7 @@ export function ResizeHandle({
     drag.current = null;
     setDragging(false);
     current.onDragStateChange?.(false);
+    updateHighlight("dragging", false);
     if (!released) {
       const bounded = bound(current.startValue);
       if (current.publishedValue !== current.startValue || current.publishedBounded !== bounded) {
@@ -181,6 +218,7 @@ export function ResizeHandle({
   }
 
   function keyDown(event: KeyboardEvent<HTMLDivElement>) {
+    updateHighlight("focused", event.currentTarget.matches(":focus-visible"));
     if (event.defaultPrevented || drag.current) return;
     const negative = vertical ? "ArrowLeft" : "ArrowUp";
     const positive = vertical ? "ArrowRight" : "ArrowDown";
@@ -208,12 +246,24 @@ export function ResizeHandle({
       aria-valuenow={bound(value)}
       data-active={active ? "" : undefined}
       data-dragging={dragging ? "" : undefined}
+      data-highlighted={glow && (active || highlighted) ? "" : undefined}
       className={cx(
-        "group z-20 grid touch-none select-none place-items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        "group z-20 grid touch-none select-none place-items-center rounded-sm",
+        glow
+          ? "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-solid"
+          : "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
         vertical
           ? cx("absolute w-2 cursor-col-resize", verticalEdgeClasses[edge])
           : "relative h-3 w-full shrink-0 cursor-row-resize",
       )}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") updateHighlight("hovered", true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "touch") updateHighlight("hovered", false);
+      }}
+      onFocus={(event) => updateHighlight("focused", event.currentTarget.matches(":focus-visible"))}
+      onBlur={() => updateHighlight("focused", false)}
       onPointerDown={start}
       onPointerMove={update}
       onPointerUp={(event) => stop(event, true)}
@@ -229,6 +279,8 @@ export function ResizeHandle({
           <span className="size-0_5 rounded-full bg-current" />
           <span className="size-0_5 rounded-full bg-current" />
         </span>
+      ) : glow ? (
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-resize-rail opacity-0 transition-resize-rail ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:w-0_5 group-data-highlighted:opacity-100 group-data-highlighted:shadow-resize-rail" />
       ) : vertical ? (
         <span aria-hidden className="pointer-events-none h-full w-0_5 rounded-full bg-transparent transition-colors ease-standard duration-standard motion-reduce:transition-none group-hover:bg-ink-muted group-focus-visible:bg-ink-muted group-data-active:bg-ink-muted group-data-dragging:bg-ink-muted" />
       ) : (
