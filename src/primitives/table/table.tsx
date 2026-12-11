@@ -5,6 +5,7 @@ import { Button } from "../button/button";
 import { Card } from "../card/card";
 import { Empty as EmptyState } from "../empty/empty";
 import * as Menu from "../menu/menu";
+import { ScrollArea } from "../scroll-area/scroll-area";
 
 const alignmentClasses = {
   start: "text-start",
@@ -68,11 +69,13 @@ export function Root({ label, search, filters, actions, children }: RootProps) {
           )}
         </div>
       )}
-      <div className="overflow-x-auto rounded-lg">
-        <table className="table-hide-empty-head w-full border-collapse text-body">
-          <caption className="sr-only">{label}</caption>
-          {children}
-        </table>
+      <div className="overflow-hidden rounded-lg">
+        <ScrollArea orientation="horizontal">
+          <table className="table-hide-empty-head w-full border-collapse text-body">
+            <caption className="sr-only">{label}</caption>
+            {children}
+          </table>
+        </ScrollArea>
       </div>
     </Card>
   );

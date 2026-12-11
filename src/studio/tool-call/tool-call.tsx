@@ -3,6 +3,7 @@
 import { FileTextIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import * as Collapsible from "../../primitives/collapsible/collapsible";
+import { ScrollArea } from "../../primitives/scroll-area/scroll-area";
 import { AgentCard } from "../agent-card/agent-card";
 
 const statusLabels = { running: "Running", complete: "Complete", failed: "Failed" } as const;
@@ -48,7 +49,11 @@ export function ToolCall({ title, state, description, details }: ToolCallProps) 
         <Collapsible.Root>
           <Collapsible.Trigger size="sm">Tool details</Collapsible.Trigger>
           <Collapsible.Panel>
-            <div className="overflow-auto rounded-md border border-line p-2 wrap-anywhere">{details}</div>
+            <div className="overflow-hidden rounded-md border border-line">
+              <ScrollArea orientation="both">
+                <div className="p-2 wrap-anywhere">{details}</div>
+              </ScrollArea>
+            </div>
           </Collapsible.Panel>
         </Collapsible.Root>
       ) : null}
