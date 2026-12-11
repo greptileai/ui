@@ -173,18 +173,13 @@ export type TitleProps = {
    * @default "ink"
    */
   tone?: keyof typeof titleToneClasses;
-  /**
-   * Truncates long titles to a single line with an ellipsis.
-   * @default false
-   */
-  truncate?: boolean;
   children: ReactNode;
 };
 
-export function Title({ level, size = "md", tone = "ink", truncate = false, children }: TitleProps) {
+export function Title({ level, size = "md", tone = "ink", children }: TitleProps) {
   const Tag = level === undefined ? "span" : headingTags[level];
   return (
-    <Tag className={cx("min-w-0", truncate ? "truncate" : "break-words", titleSizeClasses[size], titleToneClasses[tone])}>
+    <Tag className={cx("min-w-0 break-words", titleSizeClasses[size], titleToneClasses[tone])}>
       {children}
     </Tag>
   );
@@ -195,7 +190,7 @@ const descriptionClasses = {
   card: "min-w-0 break-words text-caption whitespace-pre-line text-ink-muted",
 } as const;
 
-const compactDescriptionClasses = "min-w-0 truncate text-micro text-ink-muted";
+const compactDescriptionClasses = "min-w-0 break-words text-micro text-ink-muted";
 
 export type DescriptionProps = { children: ReactNode };
 

@@ -146,7 +146,7 @@ function MediaComparisonCard({ label, tone, media, description, elevation, onOpe
             )}
           </div>
           {description !== undefined && (
-            <div className="line-clamp-2 whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</div>
+            <div className="whitespace-pre-wrap text-caption text-ink-muted wrap-anywhere">{description}</div>
           )}
         </figcaption>
       </figure>
@@ -260,7 +260,12 @@ export function ChangeComparison({
 
   if (!onModify) {
     return (
-      <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
+      <div
+        className={cx(
+          "grid gap-3 rounded-xl border border-line bg-surface p-3",
+          elevation === "raised" && "shadow-surface-raised",
+        )}
+      >
         {body}
         <div className="flex items-center justify-end gap-2">
           <Button type="button" size="sm" variant="primary" onClick={onAccept}>
@@ -273,7 +278,12 @@ export function ChangeComparison({
   }
 
   return (
-    <div className="grid gap-3 rounded-xl border border-line bg-surface p-3 shadow-surface-raised">
+    <div
+      className={cx(
+        "grid gap-3 rounded-xl border border-line bg-surface p-3",
+        elevation === "raised" && "shadow-surface-raised",
+      )}
+    >
       {body}
       <Collapsible.Root
         open={modifying}

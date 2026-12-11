@@ -40,6 +40,9 @@ export const Sizes: Story = {
       <Button size="icon" aria-label="Upload">
         {arrowUp}
       </Button>
+      <Button size="icon-round" variant="outline" aria-label="Jump to latest">
+        {arrowUp}
+      </Button>
     </div>
   ),
 };
@@ -72,6 +75,9 @@ export const Loading: Story = {
         Uploading
       </Button>
       <Button size="icon" aria-label="Uploading" loading>
+        {arrowUp}
+      </Button>
+      <Button size="icon-round" variant="outline" aria-label="Loading latest" loading>
         {arrowUp}
       </Button>
     </div>

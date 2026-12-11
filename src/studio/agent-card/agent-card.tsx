@@ -33,7 +33,7 @@ export type AgentCardProps = {
    */
   elevation?: "raised" | "flat";
   /**
-   * Tightens the footer layout and truncates the title and description to one line, for compact media cards.
+   * Tightens the footer layout and text scale, for compact media cards.
    * @default false
    */
   compact?: boolean;
@@ -139,8 +139,8 @@ export function AgentCard({
         </Item.Media>
       )}
       <Item.Content>
-        <div className={compact ? "flex min-w-0 flex-nowrap items-center gap-2" : "flex min-w-0 flex-wrap items-center gap-2"}>
-          <Item.Title size={compact ? "sm" : "md"} tone={muted ? "muted" : "ink"} truncate={compact}>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Item.Title size={compact ? "sm" : "md"} tone={muted ? "muted" : "ink"}>
             {title}
           </Item.Title>
           {status && <Badge size="sm" tone={muted ? "neutral" : statusTones[status]}>{status}</Badge>}

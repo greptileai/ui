@@ -48,16 +48,25 @@ export const States: Story = {
 
 export const Media: Story = {
   render: () => (
-    <AgentCard
-      title="Checkout preview"
-      description="Staging"
-      media={<CheckoutScreenshot />}
-      action={
-        <Button type="button" size="sm" variant="primary">
-          Open preview
-        </Button>
-      }
-    />
+    <div className="grid gap-4">
+      <AgentCard
+        title="Checkout preview"
+        description="Staging"
+        media={<CheckoutScreenshot />}
+        action={
+          <Button type="button" size="sm" variant="primary">
+            Open preview
+          </Button>
+        }
+      />
+      <AgentCard
+        title="Compact flat preview"
+        description="1920x1080 · PNG"
+        elevation="flat"
+        compact
+        media={<CheckoutScreenshot />}
+      />
+    </div>
   ),
 };
 
