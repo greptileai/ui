@@ -97,6 +97,7 @@ export function ResizeHandle({
     notify: undefined as ResizeHandleProps["onHighlightChange"],
   });
   const [dragging, setDragging] = useState(false);
+  const [highlighted, setHighlighted] = useState(false);
   const vertical = orientation === "vertical";
   const glow = vertical && !showGrip && variant === "glow";
 
@@ -116,9 +117,10 @@ export function ResizeHandle({
     const local = highlight.current;
     const previous = local.hovered || local.focused || local.dragging;
     local[source] = next;
-    const highlighted = local.hovered || local.focused || local.dragging;
-    if (previous === highlighted) return;
-    if (highlighted) {
+    const nextHighlight = local.hovered || local.focused || local.dragging;
+    if (previous === nextHighlight) return;
+    setHighlighted(nextHighlight);
+    if (nextHighlight) {
       local.notify = onHighlightChange;
       local.notify?.(true);
     } else {
@@ -244,9 +246,12 @@ export function ResizeHandle({
       aria-valuenow={bound(value)}
       data-active={active ? "" : undefined}
       data-dragging={dragging ? "" : undefined}
+      data-highlighted={glow && (active || highlighted) ? "" : undefined}
       className={cx(
         "group z-20 grid touch-none select-none place-items-center rounded-sm",
-        !glow && "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        glow
+          ? "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-solid"
+          : "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
         vertical
           ? cx("absolute w-2 cursor-col-resize", verticalEdgeClasses[edge])
           : "relative h-3 w-full shrink-0 cursor-row-resize",
@@ -275,7 +280,7 @@ export function ResizeHandle({
           <span className="size-0_5 rounded-full bg-current" />
         </span>
       ) : glow ? (
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-resize-rail opacity-0 transition-resize-rail ease-standard duration-resize-rail motion-reduce:transition-none group-hover:w-resize-rail group-hover:opacity-100 group-hover:shadow-resize-rail group-focus-visible:w-resize-rail group-focus-visible:opacity-100 group-focus-visible:shadow-resize-rail group-data-active:w-resize-rail group-data-active:opacity-100 group-data-active:shadow-resize-rail group-data-dragging:w-resize-rail group-data-dragging:opacity-100 group-data-dragging:shadow-resize-rail" />
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-resize-rail opacity-0 transition-resize-rail ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:w-0_5 group-data-highlighted:opacity-100 group-data-highlighted:shadow-resize-rail" />
       ) : vertical ? (
         <span aria-hidden className="pointer-events-none h-full w-0_5 rounded-full bg-transparent transition-colors ease-standard duration-standard motion-reduce:transition-none group-hover:bg-ink-muted group-focus-visible:bg-ink-muted group-data-active:bg-ink-muted group-data-dragging:bg-ink-muted" />
       ) : (
