@@ -55,18 +55,29 @@ export const Default: Story = {
 
 export const Card: Story = {
   render: () => (
-    <Item.Root variant="card">
-      <Item.Media>
-        <FileTextIcon className="size-4" />
-      </Item.Media>
-      <Item.Content>
-        <Item.Title>checkout-reference.png</Item.Title>
-        <Item.Description>248 KB · Attached</Item.Description>
-      </Item.Content>
-      <div className="flex justify-end">
-        <Button size="sm">Remove</Button>
-      </div>
-    </Item.Root>
+    <div className="grid gap-4">
+      <Item.Root variant="card">
+        <Item.Media>
+          <FileTextIcon className="size-4" />
+        </Item.Media>
+        <Item.Content>
+          <Item.Title>checkout-reference.png</Item.Title>
+          <Item.Description>248 KB · Attached</Item.Description>
+        </Item.Content>
+        <div className="flex justify-end">
+          <Button size="sm">Remove</Button>
+        </div>
+      </Item.Root>
+      <Item.Root variant="card" elevation="flat" density="compact">
+        <Item.Media>
+          <FileTextIcon className="size-4" />
+        </Item.Media>
+        <Item.Content>
+          <Item.Title size="sm">compact-preview.png</Item.Title>
+          <Item.Description>120 KB · Flat compact card</Item.Description>
+        </Item.Content>
+      </Item.Root>
+    </div>
   ),
 };
 

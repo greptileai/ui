@@ -39,7 +39,7 @@ export function List(props: ListProps) {
   return (
     <BaseTabs.List
       {...strip(props)}
-      className="inline-flex max-w-full items-center gap-1 self-start overflow-x-auto rounded-lg bg-surface-muted/50 p-1"
+      className="inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg bg-surface-muted p-0.5"
     />
   );
 }
@@ -71,13 +71,13 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "flex min-h-7 cursor-default items-center pl-3 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
-        onClose ? "pr-1" : "pr-3",
+        "flex h-6 cursor-default items-center pl-2 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
+        onClose ? "pr-1" : "pr-2",
       )}
     />
   );
   const chipClasses =
-    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none hover:not-has-data-disabled:not-has-data-active:bg-surface-muted/50 has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
+    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none has-data-active:bg-surface has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 
@@ -108,7 +108,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
             tabIndex={-1}
             onMouseDown={(event) => event.preventDefault()}
             onClick={onClose}
-            className="mr-1 flex size-6 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
+            className="mr-1 flex size-5 shrink-0 cursor-default items-center justify-center rounded-sm text-ink-muted opacity-60 outline-none transition ease-standard duration-standard group-hover:opacity-100 group-has-data-active:opacity-100 hover:not-data-disabled:bg-surface-pressed hover:not-data-disabled:text-ink"
           >
             <XIcon aria-hidden weight="bold" className="size-3" />
           </BaseButton>

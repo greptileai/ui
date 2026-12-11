@@ -10,6 +10,12 @@ const variantClasses = {
   agent: "bg-success-subtle",
 } as const;
 
+const sizeClasses = {
+  sm: "size-5 text-micro",
+  md: "size-7 text-caption",
+  lg: "size-12 text-title",
+} as const;
+
 export type RootProps = Omit<Part<BaseAvatar.Root.Props>, "children"> & {
   /** Who the avatar stands for. It's the image's alt text and what screen readers announce in place of the initials. */
   name: string;
@@ -25,6 +31,11 @@ export type RootProps = Omit<Part<BaseAvatar.Root.Props>, "children"> & {
    * @default "person"
    */
   variant?: keyof typeof variantClasses;
+  /**
+   * The avatar's diameter: `sm` 20px for compact rows and headers, `md` 28px by default, `lg` 48px for profile headers.
+   * @default "md"
+   */
+  size?: keyof typeof sizeClasses;
 };
 
 /**
@@ -36,13 +47,14 @@ export type RootProps = Omit<Part<BaseAvatar.Root.Props>, "children"> & {
  *
  * @kind layout
  */
-export function Root({ name, initials, src, variant = "person", ...props }: RootProps) {
+export function Root({ name, initials, src, variant = "person", size = "md", ...props }: RootProps) {
   return (
     <BaseAvatar.Root
       {...strip(props)}
       className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full text-caption font-medium text-ink",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium text-ink",
         variantClasses[variant],
+        sizeClasses[size],
       )}
     >
       {src && <BaseAvatar.Image src={src} alt={name} className="size-full object-cover" />}

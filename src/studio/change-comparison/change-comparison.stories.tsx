@@ -52,6 +52,20 @@ export const MediaOnly: Story = {
   ),
 };
 
+export const FlatElevation: Story = {
+  render: () => (
+    <ChangeComparison
+      elevation="flat"
+      currentMedia={<BeforePreview />}
+      proposedMedia={<AfterPreview />}
+      onAccept={() => {}}
+      onModify={() => {}}
+      current="Plain filename link in reply"
+      proposed="Inline media card with preview"
+    />
+  ),
+};
+
 export const MediaMobile: Story = {
   render: () => (
     <ChangeComparison

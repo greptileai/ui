@@ -25,6 +25,10 @@ export const States: Story = {
   ),
 };
 
+export const FlatElevation: Story = {
+  render: () => <Plan elevation="flat" steps={steps(["complete", "working", "idle"])} />,
+};
+
 export const LongContent: Story = {
   render: () => (
     <Plan
