@@ -18,6 +18,7 @@ export { Empty, type EmptyProps } from "./primitives/empty/empty";
 export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
+export { Icon, type IconProps } from "./primitives/icon/icon";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export { Kbd, type KbdProps } from "./primitives/kbd/kbd";
