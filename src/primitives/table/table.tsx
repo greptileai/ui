@@ -1,5 +1,5 @@
 import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, FunnelIcon } from "@phosphor-icons/react/ssr";
-import type { ReactElement, ReactNode } from "react";
+import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { Button } from "../button/button";
 import { Card } from "../card/card";
@@ -154,6 +154,13 @@ export type ColumnHeaderProps = {
   menu?: ReactNode;
 };
 
+function extractText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(extractText).join(" ");
+  if (isValidElement<{ children?: ReactNode }>(node)) return extractText(node.props.children);
+  return "";
+}
+
 /** A column's header. */
 export function ColumnHeader({
   children,
@@ -165,7 +172,7 @@ export function ColumnHeader({
 }: ColumnHeaderProps) {
   const direction = sortDirection ?? sort?.direction;
   const emphasized = Boolean(filtered || direction);
-  const labelText = typeof children === "string" ? children.trim() : undefined;
+  const labelText = extractText(children).replace(/\s+/g, " ").trim();
   const label = (
     <span className={cx("wrap-normal", emphasized ? "font-medium text-ink" : "font-regular")}>{children}</span>
   );
