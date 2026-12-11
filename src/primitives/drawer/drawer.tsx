@@ -5,6 +5,7 @@ import { createContext, useContext, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
+import { ScrollArea } from "../scroll-area/scroll-area";
 
 type Side = "right" | "left";
 
@@ -78,12 +79,14 @@ export function Content({ size = "md", children, ...props }: ContentProps) {
         <BaseDrawer.Popup
           {...strip(props)}
           className={cx(
-            "h-full w-full overflow-y-auto overscroll-contain border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
+            "flex h-full w-full flex-col overflow-hidden border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-swiping:transition-none",
             widthClasses[size],
             sideClasses[side].popup,
           )}
         >
-          <BaseDrawer.Content className="flex min-h-full flex-col gap-3 p-4">{children}</BaseDrawer.Content>
+          <ScrollArea>
+            <BaseDrawer.Content className="flex min-h-full flex-col gap-3 p-4">{children}</BaseDrawer.Content>
+          </ScrollArea>
         </BaseDrawer.Popup>
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>

@@ -41,6 +41,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
+| ScrollArea | primitive | A scroll container whose scrollbar floats over its content instead of reserving layout space, fading in only while hovered or scrolling. | `src/primitives/scroll-area/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | SidebarItem | primitive | A link in an app's sidebar navigation, with an optional icon, details under the label, an unread count and row actions. The current page's link is filled. Put the items in a `<nav>` with an `aria-label`. | `src/primitives/sidebar-item/` |
