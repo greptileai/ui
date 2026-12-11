@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { ResizableSidebar } from "./resize-handle.example";
+import { CoordinatedGlowRails, ResizableSidebar } from "./resize-handle.example";
 import { ResizeHandle } from "./resize-handle";
 
 export const Default: Story = { render: () => <ResizableSidebar /> };
@@ -87,3 +87,5 @@ function CoordinatedRails() {
 }
 
 export const Coordinated: Story = { render: () => <CoordinatedRails /> };
+
+export const CoordinatedGlow: Story = { render: () => <CoordinatedGlowRails /> };
