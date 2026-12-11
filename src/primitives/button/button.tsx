@@ -12,6 +12,7 @@ const variantClasses = {
   outline:
     "border border-line bg-surface text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed data-popup-open:bg-surface-muted",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
+  plain: "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:text-ink focus-visible:text-ink",
   danger:
     "bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
   green:
@@ -40,10 +41,20 @@ const sizeClasses = {
   "icon-round": "size-8 shrink-0 rounded-full shadow-surface-control",
 } as const;
 
+const plainSizeClasses = {
+  compact: "gap-1 rounded-sm text-micro",
+  sm: "gap-1 rounded-sm text-caption",
+  md: "gap-1 rounded-sm text-body",
+  lg: "gap-1 rounded-sm text-title",
+  icon: "size-6 shrink-0 rounded-sm",
+  "icon-round": "size-8 shrink-0 rounded-full",
+} as const;
+
 export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
-   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `danger` for a destructive action.
+   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `plain` for flush inline text
+   * disclosures that brighten on hover without a fill box, `danger` for a destructive action.
    * The colored variants tint the button in a Greptile brand color, for the occasional expressive action: reach for
    * `green` first.
    * @default "secondary"
@@ -51,7 +62,9 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   variant?: keyof typeof variantClasses;
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
-   * `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an `aria-label`.
+   * With `variant="plain"`, `compact`–`lg` pick the text size (`micro`, `caption`, `body`, `title`) without padding or
+   * a fixed height. `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an
+   * `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -75,6 +88,7 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
  * - submitting or cancelling a form
  * - an action on the current page or item, such as Save, Export, Publish
  * - an icon-only action in a toolbar or row, labelled with aria-label
+ * - a flush inline text disclosure or trigger, with `variant="plain"`
  *
  * Don't use when:
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
@@ -107,9 +121,10 @@ export function Button({
       aria-busy={loading || undefined}
       data-loading={loading ? "" : undefined}
       className={cx(
-        "inline-flex max-w-full items-center justify-center text-center font-medium wrap-break-word outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:not-data-loading:opacity-50",
+        "inline-flex max-w-full items-center justify-center text-center wrap-break-word outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:not-data-loading:opacity-50",
+        variant === "plain" ? "font-regular" : "font-medium",
         variant === "ghost" && (size === "icon" || size === "icon-round") ? ghostIconClasses : variantClasses[variant],
-        sizeClasses[size],
+        variant === "plain" ? plainSizeClasses[size] : sizeClasses[size],
       )}
     >
       {icon == null || icon === false ? null : (

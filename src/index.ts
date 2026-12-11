@@ -31,6 +31,7 @@ export * as Popover from "./primitives/popover/popover";
 export { Progress, type ProgressProps } from "./primitives/progress/progress";
 export { Pagination, type PaginationProps } from "./primitives/pagination/pagination";
 export * as Radio from "./primitives/radio/radio";
+export { ResizeHandle, type ResizeHandleProps } from "./primitives/resize-handle/resize-handle";
 export { ScrollArea, type ScrollAreaProps } from "./primitives/scroll-area/scroll-area";
 export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
