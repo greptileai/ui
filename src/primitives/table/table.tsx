@@ -126,14 +126,14 @@ export type ColumnHeaderProps = {
    */
   align?: keyof typeof alignmentClasses;
   /**
-   * Makes the column sortable: the header becomes a button that calls `onToggle`, and screen readers hear the
-   * `direction`. The app sorts the rows and keeps the direction.
+   * Makes the column sortable: shows a sort icon button beside the header label that calls `onToggle`, and screen
+   * readers hear the `direction`. The app sorts the rows and keeps the direction.
    * @default undefined
    */
   sort?: {
     /** The current order, on the column the rows are sorted by. Leave it out on the others. */
     direction?: "ascending" | "descending";
-    /** Called when the header is pressed, to sort by this column or reverse the order. */
+    /** Called when the sort icon button is pressed, to sort by this column or reverse the order. */
     onToggle: () => void;
   };
   /**
@@ -164,8 +164,8 @@ export function ColumnHeader({
   menu,
 }: ColumnHeaderProps) {
   const direction = sortDirection ?? sort?.direction;
-  const interactive = Boolean(menu || sort);
   const emphasized = Boolean(filtered || direction);
+  const labelText = typeof children === "string" ? children.trim() : undefined;
   const label = (
     <span className={cx("wrap-normal", emphasized ? "font-medium text-ink" : "font-regular")}>{children}</span>
   );
@@ -176,32 +176,43 @@ export function ColumnHeader({
       <CaretDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink" />
     ) : null;
   const filterIcon = filtered ? <FunnelIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink" /> : null;
+  const menuTriggerSize = sortIcon && filterIcon ? "compact" : "icon";
 
   return (
     <th
       scope="col"
       aria-sort={direction}
-      className={cx(
-        "text-caption font-regular text-ink-muted",
-        interactive ? "py-1 sm:px-2" : "px-2 py-2 sm:px-4",
-        alignmentClasses[align],
-      )}
+      className={cx("px-2 py-2 text-caption font-regular text-ink-muted sm:px-4", alignmentClasses[align])}
     >
       {menu ? (
-        <Menu.Root>
-          <Menu.Trigger variant="ghost" size="sm">
-            {label}
-            {sortIcon}
-            {filterIcon ?? (!sortIcon && <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink-muted" />)}
-          </Menu.Trigger>
-          <Menu.Content align={align === "end" ? "end" : "start"}>{menu}</Menu.Content>
-        </Menu.Root>
-      ) : sort ? (
-        <Button type="button" variant="ghost" size="sm" onClick={sort.onToggle}>
+        <span className="inline-flex items-center gap-1">
           {label}
-          {sortIcon ?? <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0 text-ink-muted" />}
+          <Menu.Root>
+            <Menu.Trigger
+              variant="ghost"
+              size={menuTriggerSize}
+              aria-label={labelText ? `Sort or filter ${labelText}` : "Sort or filter column"}
+            >
+              {sortIcon}
+              {filterIcon ?? (!sortIcon && <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0" />)}
+            </Menu.Trigger>
+            <Menu.Content align={align === "end" ? "end" : "start"}>{menu}</Menu.Content>
+          </Menu.Root>
+        </span>
+      ) : sort ? (
+        <span className="inline-flex items-center gap-1">
+          {label}
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={labelText ? `Sort by ${labelText}` : "Sort column"}
+            onClick={sort.onToggle}
+          >
+            {sortIcon ?? <CaretUpDownIcon aria-hidden weight="regular" className="size-3 shrink-0" />}
+          </Button>
           {filterIcon}
-        </Button>
+        </span>
       ) : filterIcon ? (
         <span className="inline-flex items-center gap-1">
           {label}
