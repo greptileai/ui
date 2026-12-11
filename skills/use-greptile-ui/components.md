@@ -12,6 +12,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | --- | --- | --- | --- |
 | Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
 | ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
+| Stepper | composite | Shows where someone is in a sequence of named form steps. The form owns navigation and validation. | `src/composites/stepper/` |
 | TableSkeleton | composite | A loading placeholder in the shape of a Table: keeps the column headers and reserves row height with varied skeleton bars so the table card does not collapse until data arrives. | `src/composites/table-skeleton/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
 | AlertDialog | primitive | Asks the user to confirm or cancel an important action, usually destructive or irreversible, with content you assemble yourself. Clicking outside doesn't dismiss it. | `src/primitives/alert-dialog/` |
@@ -42,7 +43,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Popover | primitive | A small panel that opens from a button and stays anchored to it, for help text or a quick one- or two-field edit. The rest of the page stays usable. | `src/primitives/popover/` |
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
-| ResizeHandle | primitive | A focusable separator that resizes an adjacent pane by pointer or keyboard. | `src/primitives/resize-handle/` |
+| ResizeHandle | primitive | A focusable separator that resizes an adjacent pane by pointer or keyboard, with optional coordinated highlighting. | `src/primitives/resize-handle/` |
 | ScrollArea | primitive | A scroll container whose scrollbar floats over its content instead of reserving layout space, fading in only while hovered or scrolling. | `src/primitives/scroll-area/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |

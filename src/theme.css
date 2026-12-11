@@ -97,6 +97,7 @@
   --color-ink: light-dark(#3d3d3d, #ededed); /* Primary text and icons (neutral 800; dark: softer off-white than neutral 50) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
+  --color-resize-rail: color-mix(in srgb, var(--color-ink-muted) 45%, var(--color-line)); /* Neutral line inside a glowing pane divider */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
   --color-primary: light-dark(#2a2a2a, #f7f7f7); /* The one primary action on a surface: stays darker than ink so primary buttons remain the strongest thing on the page (neutral 900; dark: Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
@@ -206,6 +207,7 @@
   /* Shadow: shadow-*. For things that float, a soft lift under filled controls and raised cards, and a glowing panel. */
   --shadow-raised: 0px 1px 2px 0px #18181b14; /* Things that sit slightly above the page */
   --shadow-overlay: 0px 12px 32px -8px #18181b33; /* Dialogs, drawers, popovers */
+  --shadow-resize-rail: 0 0 6px 1px color-mix(in srgb, var(--color-ink-muted) 22%, transparent); /* Halo around a highlighted pane divider */
   /* Compact filled controls: top highlight, lower inner edge, and short lift. */
   --shadow-surface-control:
     inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 16%, transparent),
@@ -294,6 +296,7 @@
    */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
+  --transition-duration-resize-rail: 150ms; /* Reveal and fade of the glowing pane divider */
   --animate-spin: spin 1s linear infinite; /* Loading spinners */
   @keyframes spin {
     to {
@@ -317,6 +320,10 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@utility transition-resize-rail {
+  transition-property: opacity, width, box-shadow;
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */
