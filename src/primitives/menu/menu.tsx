@@ -30,6 +30,7 @@ export type RootProps = BaseMenu.Root.Props;
  * - links to other pages that don't fit on the surface: LinkItem
  *
  * Don't use when:
+ * - one action should run directly, with related actions behind a chevron: use SplitButton
  * - choosing a value that stays selected and shows in the field, such as a status or an owner: use Select
  * - anything besides actions, such as help text or a small form: use Popover
  * - one or two actions that fit on the surface: use Button
