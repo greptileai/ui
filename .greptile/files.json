@@ -2,6 +2,7 @@
   "files": [
     { "path": "AGENTS.md", "description": "The library's rules and layout, including what primitives and composites may import and style" },
     { "path": "DESIGN.md", "description": "Design intent: quiet, dense, color for meaning only, no decoration" },
+    { "path": "docs/ux-flows.md", "description": "Canonical Studio UX flow rules with examples and anti-examples for UI reviews" },
     { "path": "src/theme.css", "description": "Every token, each commented with what it's for: the only values components and apps use" },
     { "path": "skills/use-greptile-ui/components.md", "description": "Generated list of every component and what it's for; use it to spot overlap", "scope": ["src/primitives/**", "src/composites/**", "src/index.ts"] },
     { "path": "scripts/component-doc.ts", "description": "The doc comment format, the two layers, and the stories each kind of component must have", "scope": ["src/primitives/**", "src/composites/**"] },

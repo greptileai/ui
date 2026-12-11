@@ -15,9 +15,9 @@ Engineers and review bots should check UI changes against these rules before shi
 
 | Rule | **Do** | **Don't** |
 | --- | --- | --- |
-| Place **Cancel** on the left and one verb–object confirm button on the right; use the primary variant except for deletes, which use the destructive variant. | Put **Cancel** on the left and the red **Delete key** button on the right. | Put **OK** on the left and **Cancel** on the right. |
+| Place **Cancel** on the left and one verb–object confirm button on the right; use destructive red for destructive or irreversible loss (delete, remove, revoke, disconnect, discard), and primary otherwise. | Put **Cancel** on the left and the red **Delete key** button on the right. | Use a neutral **Revoke access** button for an action that removes access. |
 | Always confirm delete, remove, and disconnect actions; if a dialog is already open, confirm inline rather than opening a second modal. | Ask for confirmation inside **Share app** before removing a member. | Remove the member immediately or stack a confirmation modal over **Share app**. |
-| Put warnings in an amber callout, not on the button; a warned confirm stays neutral black, while a delete stays destructive red. | Show an amber warning above the neutral **Create organization** button. | Turn **Create organization** orange to carry the warning. |
+| Put warnings in an amber callout, not on the button; warned constructive actions stay neutral black, and destructive actions stay red. | Show an amber warning above the neutral black **Create organization** button. | Turn **Create organization** orange to carry the warning. |
 | Use neutral primary buttons for ordinary actions; reserve green for sign-up, onboarding, and brand moments. | Use a neutral **Save skill** button. | Make **Save skill** green just because it's the main action. |
 | Show transient and action errors in a toast rather than an inline page error block. | Toast “Couldn't save skill” when saving fails. | Insert a persistent error block into the editor for the failed save. |
 
