@@ -30,6 +30,13 @@ async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })
       problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
       problems.push(...(await buttonContrast(page, { pressed: false })));
       problems.push(...(await buttonContrast(page, { pressed: true })).map((p) => `${p}, pressed`));
+      if (story.play) {
+        try {
+          await story.play(page);
+        } catch (error) {
+          problems.push(`interaction error: ${String(error)}`);
+        }
+      }
     }
     problems.push(...new Set(errors.map((e) => `console error: ${e.split("\n")[0]}`)));
     if (problems.length) failures.push(`${story.id} (${story.scheme}${story.viewport === "mobile" ? ", mobile" : ""})\n    ${problems.join("\n    ")}`);
