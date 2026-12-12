@@ -11,7 +11,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
 | Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
-| ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
+| ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, a confirm action, and a top-right Close button. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Stepper | composite | Shows where someone is in a sequence of named form steps. The form owns navigation and validation. | `src/composites/stepper/` |
 | TableSkeleton | composite | A loading placeholder in the shape of a Table: keeps the column headers and reserves row height with varied skeleton bars so the table card does not collapse until data arrives. | `src/composites/table-skeleton/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
@@ -24,7 +24,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
 | Combobox | primitive | Picks one value from a list by typing to filter it: a text field with the matching options in a dropdown under it. | `src/primitives/combobox/` |
-| Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
+| Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. Content has a top-right Close button by default; set `showCloseButton={false}` when providing another way to dismiss it. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Empty | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/empty/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |

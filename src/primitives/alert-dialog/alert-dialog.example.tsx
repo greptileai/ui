@@ -9,7 +9,7 @@ export function DeleteWorkspace({ name, onDelete }: { name: string; onDelete: ()
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger variant="danger">Delete workspace</AlertDialog.Trigger>
-      <AlertDialog.Content>
+      <AlertDialog.Content showCloseButton>
         <AlertDialog.Header>
           <AlertDialog.Title>Delete "{name}"?</AlertDialog.Title>
           <AlertDialog.Description>This deletes every project in the workspace. It can't be undone.</AlertDialog.Description>
@@ -19,7 +19,6 @@ export function DeleteWorkspace({ name, onDelete }: { name: string; onDelete: ()
           <Field.Input value={typed} onValueChange={setTyped} />
         </Field.Root>
         <AlertDialog.Footer>
-          <AlertDialog.Close>Cancel</AlertDialog.Close>
           <AlertDialog.Close variant="danger" disabled={typed !== name} onClick={onDelete}>
             Delete workspace
           </AlertDialog.Close>

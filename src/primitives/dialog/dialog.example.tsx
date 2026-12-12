@@ -14,7 +14,6 @@ export function NewProject({ onCreate }: { onCreate: () => void }) {
           <Field.Input placeholder="Website redesign" />
         </Field.Root>
         <Dialog.Footer>
-          <Dialog.Close>Cancel</Dialog.Close>
           <Button variant="primary" onClick={onCreate}>
             Create project
           </Button>

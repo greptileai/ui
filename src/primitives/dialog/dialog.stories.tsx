@@ -4,18 +4,21 @@ import { Button } from "../button/button";
 import * as Field from "../field/field";
 import * as Dialog from "./dialog";
 
-function Example({ body }: { body: string }) {
+function Example({ body, showCloseButton }: { body: string; showCloseButton?: boolean }) {
   return (
     <Dialog.Root defaultOpen>
       <Dialog.Trigger>Edit project</Dialog.Trigger>
-      <Dialog.Content>
+      <Dialog.Content showCloseButton={showCloseButton}>
         <Dialog.Header>
           <Dialog.Title>Edit project</Dialog.Title>
           <Dialog.Description>{body}</Dialog.Description>
         </Dialog.Header>
         <Dialog.Footer>
-          <Dialog.Close>Cancel</Dialog.Close>
-          <Button variant="primary">Save</Button>
+          {showCloseButton === false ? (
+            <Dialog.Close variant="primary">Save</Dialog.Close>
+          ) : (
+            <Button variant="primary">Save</Button>
+          )}
         </Dialog.Footer>
       </Dialog.Content>
     </Dialog.Root>
@@ -23,6 +26,10 @@ function Example({ body }: { body: string }) {
 }
 
 export const Open: Story = { render: () => <Example body="The new name is shown to everyone in the workspace." /> };
+
+export const WithoutCloseButton: Story = {
+  render: () => <Example body="Save to close the dialog." showCloseButton={false} />,
+};
 
 export const LongContent: Story = {
   render: () => <Example body={"The new name is shown to everyone in the workspace. ".repeat(40)} />,
@@ -56,7 +63,6 @@ function FormExample() {
             <Field.Input defaultValue="Checkout improvements" required />
           </Field.Root>
           <Dialog.Footer>
-            <Dialog.Close size="sm">Cancel</Dialog.Close>
             <Button size="sm" variant="primary" type="submit">
               Create project
             </Button>
