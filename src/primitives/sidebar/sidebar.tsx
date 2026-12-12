@@ -61,7 +61,7 @@ export type HeaderProps = {
 export function Header({ title, actions }: HeaderProps) {
   return (
     <header className="flex min-h-8 shrink-0 items-center gap-1 ps-1 pe-2">
-      <div className="flex min-w-0 flex-1 items-center text-body font-medium whitespace-nowrap text-ink">
+      <div className="-m-1 flex min-w-0 flex-1 items-center overflow-hidden p-1 text-body font-medium whitespace-nowrap text-ink">
         {typeof title === "string" ? <span className="min-w-0 truncate">{title}</span> : title}
       </div>
       {actions == null || actions === false ? null : <div className="flex shrink-0 items-center gap-1">{actions}</div>}
