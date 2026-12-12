@@ -506,3 +506,26 @@
     backdrop-filter: none;
   }
 }
+
+/*
+ * Sidebar folder disclosure alignment: a disclosure row lays out [12px pill padding] [10px caret] [8px gap]
+ * [16px icon] [8px gap] [label]. Child rows align their labels with the folder's label (54px at depth 1), and
+ * nested folders shift their caret right by one caret step (10px + 8px = 18px) so it sits under the parent's icon.
+ * --sidebar-disclosure-inset is exposed on the children container for app-specific child rows or guide lines.
+ */
+@utility sidebar-disclosure-content {
+  --sidebar-step: calc(var(--spacing-2_5) + var(--spacing-2));
+  --sidebar-disclosure-inset: calc(
+    var(--spacing-3) + var(--spacing-2_5) + var(--spacing-2) + var(--spacing-4) + var(--spacing-2) +
+      (var(--sidebar-depth, 1) - 1) * var(--sidebar-step)
+  );
+  --sidebar-disclosure-start: calc(var(--spacing-3) + var(--sidebar-depth, 1) * var(--sidebar-step));
+}
+
+@utility sidebar-row {
+  padding-inline-start: var(--sidebar-disclosure-inset, var(--spacing-3));
+}
+
+@utility sidebar-disclosure-row {
+  padding-inline-start: var(--sidebar-disclosure-start, var(--spacing-3));
+}
