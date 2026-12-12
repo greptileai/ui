@@ -43,6 +43,7 @@ export const DefaultTone: Story = {
 
 function MenuExample() {
   const [deleting, setDeleting] = useState(false);
+  const [deleted, setDeleted] = useState(false);
   return (
     <>
       <Menu.Root>
@@ -61,13 +62,26 @@ function MenuExample() {
         title='Delete "Website redesign"?'
         description="This deletes the project and its history. It can't be undone."
         confirmLabel="Delete project"
-        onConfirm={() => {}}
+        onConfirm={() => setDeleted(true)}
       />
+      {deleted && <output>Project deleted.</output>}
     </>
   );
 }
 
-export const FromMenu: Story = { render: () => <MenuExample /> };
+export const FromMenu: Story = {
+  render: () => <MenuExample />,
+  play: async (page) => {
+    await page.getByRole("button", { name: "Actions" }).click();
+    await page.getByRole("menuitem", { name: "Delete", exact: true }).click();
+    const dialog = page.getByRole("alertdialog");
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+    await dialog.waitFor({ state: "hidden" });
+    if (await page.getByRole("status").count()) {
+      throw new Error("Closing ConfirmDialog called onConfirm");
+    }
+  },
+};
 
 /** Leaving with unsaved changes, one of the Studio confirmation prompts. */
 export const Leave: Story = {

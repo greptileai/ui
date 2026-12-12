@@ -4,10 +4,11 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, relative, resolve } from "node:path";
 import type { Page } from "playwright";
+import type { Story } from "../src/stories";
 
 export type Violation = { id: string; impact?: string | null; help: string; nodes: { target: unknown[] }[] };
 export type Viewport = "desktop" | "mobile";
-export type StoryEntry = { id: string; viewport: Viewport };
+export type StoryEntry = { id: string; viewport: Viewport; play?: Story["play"] };
 
 export const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } } as const;
 
@@ -34,9 +35,9 @@ function storyFiles(root: string): [string, string][] {
 export async function listStories(root: string): Promise<StoryEntry[]> {
   const entries: StoryEntry[] = [];
   for (const [component, file] of storyFiles(root)) {
-    const stories: Record<string, { viewport?: "mobile" }> = await import(file);
+    const stories: Record<string, Story> = await import(file);
     for (const [name, story] of Object.entries(stories)) {
-      entries.push({ id: `${component}/${name}`, viewport: storyViewport(story) });
+      entries.push({ id: `${component}/${name}`, viewport: storyViewport(story), play: story.play });
     }
   }
   return entries;

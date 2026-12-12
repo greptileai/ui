@@ -1,17 +1,20 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { XIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
 
 const widthClasses = { sm: "max-w-sm", md: "max-w-md", lg: "max-w-xl" } as const;
+const closeLayoutClasses = "relative *:first:pe-8";
+const closeButtonClasses = "absolute end-4 top-3";
 
 export type RootProps = BaseDialog.Root.Props;
 
 /**
- * A focused task in a centered window that blocks the page until it's done or dismissed.
+ * A focused task in a centered window that blocks the page until it's done or dismissed. Content has a top-right Close button by default; set `showCloseButton={false}` when providing another way to dismiss it.
  *
  * Use when:
  * - creating or editing one record with a short form
@@ -39,9 +42,14 @@ export type ContentProps = Part<BaseDialog.Popup.Props> & {
    * @default "md"
    */
   size?: keyof typeof widthClasses;
+  /**
+   * Shows the top-right Close button.
+   * @default true
+   */
+  showCloseButton?: boolean;
 };
 
-export function Content({ size = "md", ...props }: ContentProps) {
+export function Content({ size = "md", showCloseButton = true, children, ...props }: ContentProps) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 bg-scrim scrim-blur transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
@@ -51,8 +59,18 @@ export function Content({ size = "md", ...props }: ContentProps) {
           className={cx(
             "flex max-h-full w-full flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
             widthClasses[size],
+            showCloseButton && closeLayoutClasses,
           )}
-        />
+        >
+          {children}
+          {showCloseButton && (
+            <span className={closeButtonClasses}>
+              <BaseDialog.Close aria-label="Close" render={<Button variant="ghost" size="icon" />}>
+                <XIcon aria-hidden className="size-4" />
+              </BaseDialog.Close>
+            </span>
+          )}
+        </BaseDialog.Popup>
       </BaseDialog.Viewport>
     </BaseDialog.Portal>
   );
