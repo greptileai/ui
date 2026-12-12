@@ -123,6 +123,7 @@ export type ButtonProps = ActionProps | InlineLinkProps;
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - switching something on and off with the same button, such as a filter or Pause: use Toggle
  * - a filter in a row of filters above a list: use FilterChip
+ * - a primary action at the top of a sidebar, such as New session or Create bot: use Sidebar
  *
  * @kind action
  */
