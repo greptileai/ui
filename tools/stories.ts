@@ -64,7 +64,22 @@ async function sidebarFontSizes(page: Page): Promise<string[]> {
         measure(".sr-only > .text-h2", "fontSize", 20 * (1 + (scale - 1) * 0.6), size);
         measure(".sr-only > .text-h1", "fontSize", 26 * (1 + (scale - 1) * 0.6), size);
       }
+      root.style.fontSize = "125%";
+      for (const [size, scale, label, micro, icon, avatar] of [
+        [9, "0.75", 13.75, 12.5, 17.5, 25],
+        [12, "1", 13.75, 12.5, 17.5, 25],
+        [18, "calc(18 / 12)", 16.25, 18.75, 22.5, 30],
+      ] as const) {
+        root.style.setProperty("--ui-text-scale", scale);
+        measure("html", "fontSize", 20, size);
+        measure(".text-switcher", "fontSize", 20, size);
+        measure(".text-section-label", "fontSize", label, size);
+        measure(".sr-only > .text-micro", "fontSize", micro, size);
+        measure(".size-sidebar-footer-icon", "width", icon, size);
+        measure(".size-sidebar-footer-avatar", "width", avatar, size);
+      }
     } finally {
+      root.style.removeProperty("font-size");
       root.style.removeProperty("--ui-text-scale");
       typography.remove();
     }

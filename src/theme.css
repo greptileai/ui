@@ -149,8 +149,8 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
-  --spacing-sidebar-footer-icon: clamp(14px, calc(14px * var(--ui-text-scale, 1)), 18px); /* Sidebar footer action icons */
-  --spacing-sidebar-footer-avatar: clamp(20px, calc(20px * var(--ui-text-scale, 1)), 24px); /* Sidebar account avatar */
+  --spacing-sidebar-footer-icon: clamp(0.875rem, calc(0.875rem * var(--ui-text-scale, 1)), 1.125rem); /* Sidebar footer action icons */
+  --spacing-sidebar-footer-avatar: clamp(1.25rem, calc(1.25rem * var(--ui-text-scale, 1)), 1.5rem); /* Sidebar account avatar */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
@@ -171,7 +171,7 @@
   --breakpoint-lg: 64rem; /* 1024px: laptops and up */
 
   /* Text sizes follow --ui-text-scale without resizing rem-based layout. Heading sizes grow more slowly. */
-  --text-micro: max(10px, calc(0.625rem * var(--ui-text-scale, 1))); /* Dense controls and field errors */
+  --text-micro: max(0.625rem, calc(0.625rem * var(--ui-text-scale, 1))); /* Dense controls and field errors */
   --text-micro--line-height: 1.4;
   --text-micro--letter-spacing: 0em;
   --text-micro--font-weight: 400;
@@ -179,7 +179,7 @@
   --text-caption--line-height: 1.45;
   --text-caption--letter-spacing: 0em;
   --text-caption--font-weight: 400;
-  --text-section-label: clamp(11px, calc(0.6875rem * var(--ui-text-scale, 1)), 13px); /* Sidebar list labels stay smaller than rows */
+  --text-section-label: clamp(0.6875rem, calc(0.6875rem * var(--ui-text-scale, 1)), 0.8125rem); /* Sidebar list labels stay smaller than rows */
   --text-section-label--line-height: 1.45;
   --text-section-label--letter-spacing: 0em;
   --text-section-label--font-weight: 500;
@@ -191,7 +191,7 @@
   --text-body--line-height: 1.5;
   --text-body--letter-spacing: -0.008em;
   --text-body--font-weight: 400;
-  --text-switcher: 16px; /* Fixed product title in the sidebar switcher */
+  --text-switcher: 1rem; /* Sidebar product title, independent of Appearance */
   --text-switcher--line-height: 1.25;
   --text-switcher--letter-spacing: -0.015em;
   --text-switcher--font-weight: 500;

@@ -27,8 +27,8 @@ export type RootProps = {
 /**
  * The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section
  * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. Rows use `text-sidebar`
- * (12px by default), a 28px minimum height and 14px icon slots. Section labels scale from 11px up to 13px, while the
- * product Switcher title stays at 16px. Set `--ui-text-scale` on the root for Appearance without changing rem spacing.
+ * (12px by default), a 28px minimum height and 14px icon slots. At a 16px root, section labels scale from 11px up to
+ * 13px and the product Switcher stays at 16px. Set `--ui-text-scale` on the root for Appearance without changing rem spacing.
  *
  * Use when:
  * - an app's sidebar, settings sidebar or the section list inside a settings dialog

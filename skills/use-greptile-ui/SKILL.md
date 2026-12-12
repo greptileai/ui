@@ -32,7 +32,7 @@ description: Use when building or changing UI in an app that depends on @greptil
 
 Tailwind's own classes work in the app's markup. To match the library's components, use the token instead:
 
-For Appearance, set `--ui-text-scale` on `html` to `1` (default), `calc(13 / 12)`, `calc(14 / 12)`, `calc(15 / 12)`, `calc(16 / 12)` or `calc(18 / 12)`. Keep the root font size unchanged: spacing is independent of the text scale. Sidebar section labels use `text-section-label` and the product switcher stays at 16px.
+For Appearance, set `--ui-text-scale` on `html` to `1` (default), `calc(13 / 12)`, `calc(14 / 12)`, `calc(15 / 12)`, `calc(16 / 12)` or `calc(18 / 12)`. Leave the root font size to the browser. Text tokens apply Appearance on top of their rem sizes; the product Switcher (`1rem`) and the rem bounds for section labels, micro text, and footer icons and avatars follow the root font without applying the Appearance scale to those bounds.
 
 For a sidebar account footer, use `min-h-7 py-1 text-sidebar` on the account trigger, `size-sidebar-footer-avatar` on its avatar, and `size-sidebar-footer-icon` on Settings or music icons inside `min-h-7 min-w-7` controls.
 
