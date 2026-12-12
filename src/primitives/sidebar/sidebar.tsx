@@ -10,7 +10,7 @@ import * as Menu from "../menu/menu";
 import { Skeleton } from "../skeleton/skeleton";
 
 const rowClasses =
-  "flex min-h-8 w-full min-w-0 items-center justify-start gap-2 rounded-lg px-3 py-1 text-start text-body font-regular text-ink no-underline";
+  "flex min-h-8 w-full min-w-0 items-center justify-start gap-2 rounded-lg px-3 py-1 text-start text-sidebar font-regular text-ink no-underline";
 const interactiveRowClasses =
   "transition-colors ease-standard duration-standard outline-none hover:bg-surface-muted data-current:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
 
@@ -21,9 +21,8 @@ export type RootProps = {
 
 /**
  * The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section
- * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. Every part shares one row
- * geometry (32px rows, body text, a 16px icon slot, 2px between rows), so every sidebar built from it stays the same
- * size, and changing it here resizes all of them.
+ * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (12px)
+ * for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title.
  *
  * Use when:
  * - an app's sidebar, settings sidebar or the section list inside a settings dialog
@@ -41,7 +40,7 @@ export type RootProps = {
  * @kind layout
  */
 export function Root({ children }: RootProps) {
-  return <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">{children}</div>;
+  return <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2 text-sidebar">{children}</div>;
 }
 
 export type HeaderProps = {
@@ -55,13 +54,13 @@ export type HeaderProps = {
 };
 
 /**
- * The row at the top of a sidebar: a title in body text and controls at the end. It's 32px tall, and 40px with a
+ * The row at the top of a sidebar: a title in sidebar text and controls at the end. It's 32px tall, and 40px with a
  * Switcher as its title.
  */
 export function Header({ title, actions }: HeaderProps) {
   return (
     <header className="flex min-h-8 shrink-0 items-center gap-1 ps-1 pe-2">
-      <div className="-m-1 flex min-w-0 flex-1 items-center overflow-hidden p-1 text-body font-medium whitespace-nowrap text-ink">
+      <div className="-m-1 flex min-w-0 flex-1 items-center overflow-hidden p-1 text-sidebar font-medium whitespace-nowrap text-ink">
         {typeof title === "string" ? <span className="min-w-0 truncate">{title}</span> : title}
       </div>
       {actions == null || actions === false ? null : <div className="flex shrink-0 items-center gap-1">{actions}</div>}
@@ -133,7 +132,7 @@ export type SectionLabelProps = {
  * `onExpandedChange` it's a button inside it that shows and hides the section.
  */
 export function SectionLabel({ children, expanded = false, onExpandedChange, "aria-controls": controls, actions }: SectionLabelProps) {
-  const labelClasses = "flex min-h-6 min-w-0 flex-1 items-center gap-1.5 px-3 py-0.5 text-start text-caption font-regular text-ink-muted";
+  const labelClasses = "flex min-h-6 min-w-0 flex-1 items-center gap-1.5 px-3 py-0.5 text-start text-sidebar font-regular text-ink-muted";
   return (
     <div className="flex min-w-0 items-center">
       <h2 className="mb-0.5 grid min-w-0 flex-1">
@@ -288,7 +287,7 @@ function RowInner({ children, icon, detail, trailing }: RowContent) {
 
 /**
  * A one-line sidebar row: a link with `href`, a button with `onClick`, or plain text with neither. It's 32px tall with
- * body text, and hovered or current rows are filled.
+ * sidebar text, and hovered or current rows are filled.
  */
 export function Row({ children, icon, detail, trailing, current = false, ...target }: RowProps) {
   const content = (
