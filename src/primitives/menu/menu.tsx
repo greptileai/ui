@@ -107,7 +107,7 @@ export function List(props: ListProps) {
 
 export type ContentProps = Part<BaseMenu.Popup.Props> & {
   /**
-   * The side of the trigger the list opens on. It flips when there's no room.
+   * The side of the trigger the list opens on. It flips when there's no room, unless `flip` is off.
    * @default "bottom" for top-level menus, "inline-end" for submenus
    */
   side?: BaseMenu.Positioner.Props["side"];
@@ -116,13 +116,24 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
    * @default "start"
    */
   align?: BaseMenu.Positioner.Props["align"];
+  /**
+   * Whether the list moves to the opposite side when there's no room. Turn it off for a list that should always open
+   * on its `side`, such as a product switcher at the top of a sidebar.
+   * @default true
+   */
+  flip?: boolean;
 };
 
 /** The list of items. */
-export function Content({ side, align = "start", ...props }: ContentProps) {
+export function Content({ side, align = "start", flip = true, ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
-      <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
+      <BaseMenu.Positioner
+        side={side}
+        align={align}
+        sideOffset={popupOffset}
+        collisionAvoidance={flip ? undefined : { side: "none" }}
+      >
         <BaseMenu.Popup
           {...strip(props)}
           className="flex max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-lg border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"

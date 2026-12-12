@@ -1,17 +1,24 @@
 import {
   AppWindowIcon,
+  BellIcon,
   CaretLeftIcon,
   ChatCircleIcon,
+  CreditCardIcon,
+  FolderIcon,
+  FolderOpenIcon,
   FolderPlusIcon,
   GearIcon,
   NotePencilIcon,
   PlusIcon,
   RobotIcon,
+  PaletteIcon,
   UserIcon,
+  UsersIcon,
 } from "@phosphor-icons/react/ssr";
 import { useId, useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
+import * as Menu from "../menu/menu";
 import * as Sidebar from "./sidebar";
 
 const icon = (Glyph: typeof ChatCircleIcon) => <Glyph aria-hidden className="size-4" />;
@@ -33,12 +40,48 @@ function Section({ name, children, actions }: { name: string; children: React.Re
   );
 }
 
+const frameClasses = "flex h-dvh w-3xs flex-col border-e border-line bg-surface p-2";
+
+function Switcher({ current }: { current: "Code" | "Bots" | "Apps" }) {
+  return (
+    <Sidebar.Switcher label={current}>
+      <Menu.RadioGroup value={current}>
+        {["Code", "Bots", "Apps"].map((name) => (
+          <Menu.RadioItem key={name} value={name} closeOnClick>
+            {name}
+          </Menu.RadioItem>
+        ))}
+      </Menu.RadioGroup>
+    </Sidebar.Switcher>
+  );
+}
+
+function Folder({ name, children }: { name: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(true);
+  const id = useId();
+  return (
+    <>
+      <Sidebar.Row
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-controls={id}
+        icon={icon(open ? FolderOpenIcon : FolderIcon)}
+      >
+        {name}
+      </Sidebar.Row>
+      <div id={id} hidden={!open} className="flex flex-col gap-0.5">
+        {children}
+      </div>
+    </>
+  );
+}
+
 function CodeSidebar() {
   return (
-    <div className="flex h-dvh w-3xs flex-col border-e border-line bg-surface p-2">
+    <div className={frameClasses}>
       <Sidebar.Root>
         <Sidebar.Header
-          title="Code"
+          title={<Switcher current="Code" />}
           actions={
             <Button variant="ghost" size="icon" aria-label="Settings">
               {icon(GearIcon)}
@@ -49,12 +92,10 @@ function CodeSidebar() {
           New session
         </Sidebar.Action>
         <Section name="Pinned">
-          <Sidebar.Row href="#s1" icon={icon(ChatCircleIcon)} current>
+          <Sidebar.Row href="#s1" current>
             Fix the checkout retry loop
           </Sidebar.Row>
-          <Sidebar.Row href="#s2" icon={icon(ChatCircleIcon)}>
-            Migrate the billing service to the new payments provider
-          </Sidebar.Row>
+          <Sidebar.Row href="#s2">Migrate the billing service to the new payments provider</Sidebar.Row>
         </Section>
         <Section
           name="Recent"
@@ -64,12 +105,12 @@ function CodeSidebar() {
             </Button>
           }
         >
-          <Sidebar.Row href="#s3" icon={icon(ChatCircleIcon)}>
-            Update billing copy
-          </Sidebar.Row>
-          <Sidebar.Row href="#s4" icon={icon(ChatCircleIcon)}>
-            Draft the launch email
-          </Sidebar.Row>
+          <Folder name="Launch">
+            <Sidebar.Row href="#s5">Draft the launch email</Sidebar.Row>
+            <Sidebar.Row href="#s6">Pricing page copy</Sidebar.Row>
+          </Folder>
+          <Sidebar.Row href="#s3">Update billing copy</Sidebar.Row>
+          <Sidebar.Row href="#s4">Investigate flaky deploys</Sidebar.Row>
         </Section>
       </Sidebar.Root>
     </div>
@@ -78,11 +119,13 @@ function CodeSidebar() {
 
 export const Default: Story = { render: () => <CodeSidebar /> };
 
+export const Code: Story = { render: () => <CodeSidebar /> };
+
 export const Bots: Story = {
   render: () => (
-    <div className="flex w-3xs flex-col p-2">
+    <div className={frameClasses}>
       <Sidebar.Root>
-        <Sidebar.Header title="Bots" />
+        <Sidebar.Header title={<Switcher current="Bots" />} />
         <Sidebar.Action onClick={() => {}} icon={icon(PlusIcon)}>
           Create bot
         </Sidebar.Action>
@@ -94,14 +137,36 @@ export const Bots: Story = {
           <Sidebar.Row href="#b2" icon={icon(RobotIcon)} detail="Answers support questions in Slack">
             Support
           </Sidebar.Row>
+          <Sidebar.Row href="#b3" icon={icon(RobotIcon)} detail="Triages new issues">
+            Triage
+          </Sidebar.Row>
         </Sidebar.List>
+      </Sidebar.Root>
+    </div>
+  ),
+};
+
+export const Apps: Story = {
+  render: () => (
+    <div className={frameClasses}>
+      <Sidebar.Root>
+        <Sidebar.Header title={<Switcher current="Apps" />} />
+        <Sidebar.Action href="#new-app" icon={icon(PlusIcon)}>
+          New app
+        </Sidebar.Action>
         <Sidebar.SectionLabel>Published apps</Sidebar.SectionLabel>
         <Sidebar.List as="nav" aria-label="Published apps">
-          <Sidebar.Row href="#a1" icon={icon(AppWindowIcon)}>
-            status.example.com
+          <Sidebar.Row href="#a1" icon={icon(AppWindowIcon)} detail="status.example.com" current>
+            Status page
           </Sidebar.Row>
-          <Sidebar.Row onClick={() => {}} icon={icon(AppWindowIcon)} aria-label="App details for Draft dashboard">
-            Draft dashboard
+          <Sidebar.Row href="#a2" icon={icon(AppWindowIcon)} detail="Internal">
+            Billing dashboard
+          </Sidebar.Row>
+        </Sidebar.List>
+        <Sidebar.SectionLabel>Drafts</Sidebar.SectionLabel>
+        <Sidebar.List as="nav" aria-label="Draft apps">
+          <Sidebar.Row href="#a3" icon={icon(AppWindowIcon)}>
+            Launch countdown
           </Sidebar.Row>
         </Sidebar.List>
       </Sidebar.Root>
@@ -124,7 +189,7 @@ function SettingsSections() {
 
 export const Settings: Story = {
   render: () => (
-    <div className="flex w-3xs flex-col p-2">
+    <div className={frameClasses}>
       <Sidebar.Root>
         <Sidebar.Header
           title={
@@ -139,17 +204,38 @@ export const Settings: Story = {
           <Sidebar.Row href="#profile" icon={icon(UserIcon)} current>
             Profile
           </Sidebar.Row>
+          <Sidebar.Row href="#notifications" icon={icon(BellIcon)}>
+            Notifications
+          </Sidebar.Row>
+          <Sidebar.Row href="#appearance" icon={icon(PaletteIcon)}>
+            Appearance
+          </Sidebar.Row>
+        </Sidebar.List>
+        <Sidebar.SectionLabel>Organization</Sidebar.SectionLabel>
+        <Sidebar.List as="nav" aria-label="Organization settings">
+          <Sidebar.Row href="#members" icon={icon(UsersIcon)}>
+            Members
+          </Sidebar.Row>
+          <Sidebar.Row href="#billing" icon={icon(CreditCardIcon)} detail="Pro plan">
+            Billing
+          </Sidebar.Row>
           <Sidebar.Row href="#search" icon={icon(GearIcon)} detail="Account · Notifications">
             Email notifications
           </Sidebar.Row>
         </Sidebar.List>
-        <Sidebar.SectionLabel>Loading</Sidebar.SectionLabel>
-        <Sidebar.List aria-busy>
-          <Sidebar.PendingRow icon="square" />
-          <Sidebar.PendingRow icon="circle" />
-          <Sidebar.PendingRow />
-        </Sidebar.List>
       </Sidebar.Root>
+    </div>
+  ),
+};
+
+export const Loading: Story = {
+  render: () => (
+    <div className="flex w-3xs flex-col p-2">
+      <Sidebar.List aria-busy>
+        <Sidebar.PendingRow icon="square" />
+        <Sidebar.PendingRow icon="circle" />
+        <Sidebar.PendingRow />
+      </Sidebar.List>
     </div>
   ),
 };

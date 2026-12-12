@@ -1,10 +1,12 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
-import { CaretRightIcon } from "@phosphor-icons/react/ssr";
+import { Menu as BaseMenu } from "@base-ui/react/menu";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { Link } from "../../link";
+import * as Menu from "../menu/menu";
 import { Skeleton } from "../skeleton/skeleton";
 
 const rowClasses =
@@ -25,6 +27,7 @@ export type RootProps = {
  *
  * Use when:
  * - an app's sidebar, settings sidebar or the section list inside a settings dialog
+ * - switching between an app's products, such as Code, Bots and Apps, at the top of its sidebar: Switcher
  * - a primary action at the top of a sidebar, such as New session or Create bot
  * - small section labels over groups of sidebar rows, such as Pinned, Recent or Shared, shown or hidden in place
  * - one-line sidebar rows that truncate, with an optional muted detail after the name
@@ -42,7 +45,7 @@ export function Root({ children }: RootProps) {
 }
 
 export type HeaderProps = {
-  /** What the sidebar is, such as a product switcher or a Back link. Long titles truncate. */
+  /** What the sidebar is: a Switcher for the app's products, a Back link, or plain text. Long titles truncate. */
   title: ReactNode;
   /**
    * Controls at the end of the header, such as `Button variant="ghost" size="icon"` with an `aria-label`.
@@ -51,13 +54,49 @@ export type HeaderProps = {
   actions?: ReactNode;
 };
 
-/** The 32px row at the top of a sidebar: a title in body text and controls at the end. */
+/**
+ * The row at the top of a sidebar: a title in body text and controls at the end. It's 32px tall, and 40px with a
+ * Switcher as its title.
+ */
 export function Header({ title, actions }: HeaderProps) {
   return (
-    <header className="flex h-8 shrink-0 items-center gap-1 ps-1 pe-2">
+    <header className="flex min-h-8 shrink-0 items-center gap-1 ps-1 pe-2">
       <div className="min-w-0 flex-1 truncate text-body font-medium text-ink">{title}</div>
       {actions == null || actions === false ? null : <div className="flex shrink-0 items-center gap-1">{actions}</div>}
     </header>
+  );
+}
+
+export type SwitcherProps = {
+  /** The name of the product people are in, such as Code, Bots or Apps. */
+  label: string;
+  /** The products to switch to: a `Menu.LinkItem` for each, or a `Menu.RadioGroup` of `Menu.RadioItem`s. */
+  children: ReactNode;
+  /**
+   * Names the trigger for screen readers.
+   * @default `${label}, switch product`
+   */
+  "aria-label"?: string;
+};
+
+/**
+ * The product switcher at the top of a sidebar, as the Header's `title`: the current product's name in large text with
+ * a caret, opening a menu of the other products that always opens below it.
+ */
+export function Switcher({ label, children, "aria-label": name }: SwitcherProps) {
+  return (
+    <Menu.Root modal={false}>
+      <BaseMenu.Trigger
+        aria-label={name ?? `${label}, switch product`}
+        className="flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-heading font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
+      >
+        <span className="min-w-0 truncate">{label}</span>
+        <CaretDownIcon aria-hidden weight="bold" className="size-4 shrink-0 text-ink-muted" />
+      </BaseMenu.Trigger>
+      <Menu.Content side="bottom" flip={false}>
+        {children}
+      </Menu.Content>
+    </Menu.Root>
   );
 }
 
