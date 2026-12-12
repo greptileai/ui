@@ -385,11 +385,9 @@ function DisclosureRowInner({
           !hideCaret && expanded && "rotate-90",
         )}
       />
-      {icon == null || icon === false ? null : (
-        <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
-          {icon}
-        </span>
-      )}
+      <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
+        {icon == null || icon === false ? null : icon}
+      </span>
       {hasDetail ? (
         <span className="flex min-w-0 flex-1 items-center gap-1.5">
           <span className="min-w-0 truncate">{children}</span>
@@ -560,7 +558,7 @@ export function Folder({
       className="flex min-w-0 flex-col"
     >
       {editing ? (
-        <DisclosureRow icon={resolvedIcon} current>
+        <DisclosureRow icon={resolvedIcon} current={current}>
           {label}
         </DisclosureRow>
       ) : (
