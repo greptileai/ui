@@ -24,7 +24,7 @@ export type RootProps = {
 
 /**
  * The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section
- * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (12px)
+ * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (14px)
  * for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title.
  *
  * Use when:
