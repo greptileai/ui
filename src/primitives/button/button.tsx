@@ -118,6 +118,7 @@ export type ButtonProps = ActionProps | InlineLinkProps;
  * - an inline link, including opening or downloading a file, with `href`
  *
  * Don't use when:
+ * - adding a custom option beside circular appearance previews: use Swatch
  * - offering a default action with a menu of alternatives: use SplitButton
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - switching something on and off with the same button, such as a filter or Pause: use Toggle

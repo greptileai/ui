@@ -38,6 +38,7 @@ export * as Select from "./primitives/select/select";
 export { SidebarItem, type SidebarItemProps } from "./primitives/sidebar-item/sidebar-item";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
 export * as SplitButton from "./primitives/split-button/split-button";
+export * as Swatch from "./primitives/swatch/swatch";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Table from "./primitives/table/table";
 export * as Tabs from "./primitives/tabs/tabs";
