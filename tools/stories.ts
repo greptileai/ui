@@ -17,7 +17,8 @@ const browser = await chromium.launch();
 const failures: string[] = [];
 
 async function sidebarFontSizes(page: Page): Promise<string[]> {
-  return page.getByRole("link", { name: "Fix the checkout retry loop" }).evaluate((row) => {
+  const label = await page.getByRole("button", { name: "Code, switch product" }).getByText("Code", { exact: true }).elementHandle();
+  return page.getByRole("link", { name: "Fix the checkout retry loop" }).evaluate((row, label) => {
     const root = document.documentElement;
     const problems: string[] = [];
     try {
@@ -25,12 +26,14 @@ async function sidebarFontSizes(page: Page): Promise<string[]> {
         root.style.fontSize = size === 14 ? "" : `calc(${size} / 14 * 100%)`;
         const actual = getComputedStyle(row).fontSize;
         if (actual !== `${size}px`) problems.push(`sidebar row font size: expected ${size}px, got ${actual}`);
+        const switcherSize = getComputedStyle(label).fontSize;
+        if (switcherSize !== "16px") problems.push(`sidebar switcher at Appearance size ${size}: expected 16px, got ${switcherSize}`);
       }
     } finally {
       root.style.removeProperty("font-size");
     }
     return problems;
-  });
+  }, label);
 }
 
 async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })[]) {

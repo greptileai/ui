@@ -175,6 +175,8 @@
   --text-body--line-height: calc(20 / 14);
   --text-sidebar: var(--text-body); /* Sidebar text and matching app navigation tabs */
   --text-sidebar--line-height: var(--text-body--line-height);
+  --text-sidebar-switcher: 16px; /* Fixed product switcher label, independent of root font size */
+  --text-sidebar-switcher--line-height: 1.5;
   --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
   --text-title--line-height: 1.5;
   --text-heading: 1.25rem; /* 20px on 28px: large text; the same size as text-h3 */

@@ -25,7 +25,7 @@ export type RootProps = {
 /**
  * The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section
  * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (14px)
- * for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title.
+ * for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher has a fixed 16px title.
  *
  * Use when:
  * - an app's sidebar, settings sidebar or the section list inside a settings dialog
@@ -85,15 +85,15 @@ export type SwitcherProps = {
 };
 
 /**
- * The product switcher at the top of a sidebar, as the Header's `title`: the current product's name in large text with
- * a caret, opening a menu of the other products that always opens below it.
+ * The product switcher at the top of a sidebar, as the Header's `title`: the current product's name at a fixed 16px
+ * with a caret, opening a menu of the other products that always opens below it.
  */
 export function Switcher({ label, children, "aria-label": name }: SwitcherProps) {
   return (
     <Menu.Root modal={false}>
       <BaseMenu.Trigger
         aria-label={name ?? `${label}, switch product`}
-        className="flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-heading font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
+        className="flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-sidebar-switcher font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
       >
         <span className="min-w-0 truncate">{label}</span>
         <CaretDownIcon aria-hidden weight="bold" className="size-4 shrink-0 text-ink-muted" />
