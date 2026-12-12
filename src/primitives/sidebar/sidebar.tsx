@@ -55,7 +55,7 @@ export type HeaderProps = {
 };
 
 /**
- * The row at the top of a sidebar: a title in body text and controls at the end. It's 32px tall, and 40px with a
+ * The row at the top of a sidebar: a title in body text and controls at the end. It's 32px tall, and 48px with a
  * Switcher as its title.
  */
 export function Header({ title, actions }: HeaderProps) {
@@ -90,10 +90,10 @@ export function Switcher({ label, children, "aria-label": name }: SwitcherProps)
     <Menu.Root modal={false}>
       <BaseMenu.Trigger
         aria-label={name ?? `${label}, switch product`}
-        className="flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-heading font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
+        className="flex h-12 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-h2 font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
       >
         <span className="min-w-0 truncate">{label}</span>
-        <CaretDownIcon aria-hidden weight="bold" className="size-4 shrink-0 text-ink-muted" />
+        <CaretDownIcon aria-hidden weight="bold" className="size-5 shrink-0 text-ink-muted" />
       </BaseMenu.Trigger>
       <Menu.Content side="bottom" flip={false}>
         {children}
