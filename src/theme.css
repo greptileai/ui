@@ -319,6 +319,17 @@
       transform: translateX(100%);
     }
   }
+  --animate-tab-panel-in: tab-panel-in var(--transition-duration-standard) var(--ease-standard); /* Subtle entrance when switching tab panels */
+  @keyframes tab-panel-in {
+    from {
+      opacity: 0;
+      translate: 0 0.25rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
 }
@@ -490,6 +501,23 @@
     &::after {
       animation: none;
     }
+  }
+}
+/* Positions a Base UI Tabs.Indicator behind the active tab and glides it smoothly between tabs. */
+@utility tab-indicator {
+  position: absolute;
+  top: var(--active-tab-top);
+  left: 0;
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  transform: translateX(var(--active-tab-left));
+  transition:
+    transform var(--transition-duration-standard) var(--ease-standard),
+    width var(--transition-duration-standard) var(--ease-standard),
+    height var(--transition-duration-standard) var(--ease-standard),
+    top var(--transition-duration-standard) var(--ease-standard);
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
