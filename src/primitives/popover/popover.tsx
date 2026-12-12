@@ -3,6 +3,7 @@
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook, type ButtonProps } from "../button/button";
+import { ScrollArea } from "../scroll-area/scroll-area";
 import { panelPopupOffset } from "../../constants";
 
 export type RootProps = BasePopover.Root.Props;
@@ -56,14 +57,18 @@ export type ContentProps = Part<BasePopover.Popup.Props> & {
 };
 
 /** The panel. */
-export function Content({ side = "bottom", align = "center", ...props }: ContentProps) {
+export function Content({ side = "bottom", align = "center", children, ...props }: ContentProps) {
   return (
     <BasePopover.Portal>
       <BasePopover.Positioner side={side} align={align} sideOffset={panelPopupOffset} className="max-w-(--available-width)">
         <BasePopover.Popup
           {...strip(props)}
-          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col gap-2 overflow-y-auto rounded-lg border border-line bg-surface p-4 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
-        />
+          className="flex max-h-(--available-height) max-w-sm origin-(--transform-origin) flex-col overflow-hidden rounded-lg border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+        >
+          <ScrollArea>
+            <div className="flex flex-col gap-2 p-4">{children}</div>
+          </ScrollArea>
+        </BasePopover.Popup>
       </BasePopover.Positioner>
     </BasePopover.Portal>
   );

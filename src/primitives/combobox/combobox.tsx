@@ -5,9 +5,10 @@ import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { strip, type Part } from "../../part";
 import { panelPopupOffset } from "../../constants";
 import { BoxedComboboxInput, type ComboboxInputProps, type InputSize } from "../field/text-control";
+import { ScrollArea } from "../scroll-area/scroll-area";
 
 const popupClasses =
-  "max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-y-auto rounded-md border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
+  "flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-md border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0";
 
 const itemClasses =
   "flex min-h-8 cursor-default items-center gap-2 rounded-sm px-2 py-1 text-body text-ink outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
@@ -48,11 +49,15 @@ export function Input({ size = "md", ...props }: InputProps) {
 export type ContentProps = Part<BaseCombobox.Popup.Props>;
 
 /** The dropdown under the field. Put `Empty` and `List` inside it. It opens below the field, or above it when there's no room. */
-export function Content(props: ContentProps) {
+export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseCombobox.Portal>
       <BaseCombobox.Positioner align="start" sideOffset={panelPopupOffset} className="outline-none">
-        <BaseCombobox.Popup {...strip(props)} className={popupClasses} />
+        <BaseCombobox.Popup {...strip(props)} className={popupClasses}>
+          <ScrollArea>
+            <div className="p-1">{children}</div>
+          </ScrollArea>
+        </BaseCombobox.Popup>
       </BaseCombobox.Positioner>
     </BaseCombobox.Portal>
   );

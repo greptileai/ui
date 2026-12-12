@@ -4,6 +4,7 @@ import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import type { ReactNode } from "react";
 import { strip, type Part } from "../../part";
 import { Button, type ButtonLook } from "../button/button";
+import { ScrollArea } from "../scroll-area/scroll-area";
 
 export type RootProps = BaseAlertDialog.Root.Props;
 
@@ -31,15 +32,19 @@ export function Trigger({ variant, size, ...props }: TriggerProps) {
 
 export type ContentProps = Part<BaseAlertDialog.Popup.Props>;
 
-export function Content(props: ContentProps) {
+export function Content({ children, ...props }: ContentProps) {
   return (
     <BaseAlertDialog.Portal>
       <BaseAlertDialog.Backdrop className="fixed inset-0 bg-scrim scrim-blur transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0" />
       <BaseAlertDialog.Viewport className="fixed inset-0 flex items-center justify-center p-4">
         <BaseAlertDialog.Popup
           {...strip(props)}
-          className="flex max-h-full w-full max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-line bg-surface px-4 py-3 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
-        />
+          className="flex max-h-full w-full max-w-sm flex-col overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
+        >
+          <ScrollArea>
+            <div className="flex flex-col gap-3 px-4 py-3">{children}</div>
+          </ScrollArea>
+        </BaseAlertDialog.Popup>
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
   );

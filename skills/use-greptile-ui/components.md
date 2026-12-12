@@ -45,6 +45,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Progress | primitive | A segmented bar showing how far one task has got, with its label and percentage. | `src/primitives/progress/` |
 | Radio | primitive | Picks exactly one of a few mutually exclusive options, all shown at once. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/radio/` |
 | ResizeHandle | primitive | A focusable separator that resizes an adjacent pane by pointer or keyboard, with optional coordinated highlighting. | `src/primitives/resize-handle/` |
+| ScrollArea | primitive | A scroll container whose scrollbar floats over its content instead of reserving layout space, fading in only while hovered or scrolling. | `src/primitives/scroll-area/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
 | Sidebar | primitive | The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (12px) for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title. | `src/primitives/sidebar/` |
