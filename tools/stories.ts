@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // bun tools/stories.ts [<component>...]   renders every story, or only the named components' stories, such as `dialog menu`
-import { chromium, type Browser } from "playwright";
+import { chromium, type Browser, type Page } from "playwright";
 import { audit, buildStoryPage, buttonContrast, describeViolation, isSerious, listStories, openStory, schemes, serve, viewports, watchErrors, type Scheme, type StoryEntry } from "./harness";
 
 const root = process.cwd();
@@ -16,6 +16,23 @@ const server = await serve(dist);
 const browser = await chromium.launch();
 const failures: string[] = [];
 
+async function sidebarFontSizes(page: Page): Promise<string[]> {
+  return page.getByRole("link", { name: "Fix the checkout retry loop" }).evaluate((row) => {
+    const root = document.documentElement;
+    const problems: string[] = [];
+    try {
+      for (const size of [12, 14, 16, 18]) {
+        root.style.fontSize = size === 14 ? "" : `calc(${size} / 14 * 100%)`;
+        const actual = getComputedStyle(row).fontSize;
+        if (actual !== `${size}px`) problems.push(`sidebar row font size: expected ${size}px, got ${actual}`);
+      }
+    } finally {
+      root.style.removeProperty("font-size");
+    }
+    return problems;
+  });
+}
+
 async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })[]) {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -27,6 +44,7 @@ async function worker(browser: Browser, queue: (StoryEntry & { scheme: Scheme })
     const renderError = await openStory(page, server.url, story.id, story.scheme);
     if (renderError) problems.push(`render error: ${renderError}`);
     else {
+      if (story.id === "sidebar/Default") problems.push(...(await sidebarFontSizes(page)));
       problems.push(...(await audit(page, { storyPage: true })).filter(isSerious).map(describeViolation));
       problems.push(...(await buttonContrast(page, { pressed: false })));
       problems.push(...(await buttonContrast(page, { pressed: true })).map((p) => `${p}, pressed`));
