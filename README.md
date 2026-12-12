@@ -2,6 +2,8 @@
 
 React components and a theme for Greptile's apps. Every app gets the same components, colors, type and spacing, whether a person or a coding agent builds the UI.
 
+test
+
 - Primitives and composites, listed with what each is for in [`components.md`](skills/use-greptile-ui/components.md). [Base UI](https://base-ui.com) handles their focus, keyboard and screen reader behavior.
 - A theme, `src/theme.css`, that sets the colors, type, spacing, radius, shadows and motion.
 - A doc comment on each component that says when to use it and what to use instead. Coding agents find them through a skill.
