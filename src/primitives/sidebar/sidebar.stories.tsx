@@ -42,21 +42,6 @@ function Section({ name, children, actions }: { name: string; children: React.Re
 
 const frameClasses = "flex h-dvh w-3xs flex-col border-e border-line bg-surface p-2";
 
-function Switcher({ initial }: { initial: string }) {
-  const [current, setCurrent] = useState(initial);
-  return (
-    <Sidebar.Switcher label={current}>
-      <Menu.RadioGroup value={current} onValueChange={(value: string) => setCurrent(value)}>
-        {["Code", "Bots", "Apps"].map((name) => (
-          <Menu.RadioItem key={name} value={name} closeOnClick>
-            {name}
-          </Menu.RadioItem>
-        ))}
-      </Menu.RadioGroup>
-    </Sidebar.Switcher>
-  );
-}
-
 function Folder({ name, children }: { name: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
   const id = useId();
@@ -77,103 +62,124 @@ function Folder({ name, children }: { name: string; children: React.ReactNode })
   );
 }
 
-function CodeSidebar() {
+type Product = "Code" | "Bots" | "Apps";
+
+function CodeRows() {
+  return (
+    <>
+      <Sidebar.Action href="#new" icon={icon(NotePencilIcon)}>
+        New session
+      </Sidebar.Action>
+      <Section name="Pinned">
+        <Sidebar.Row href="#s1" current>
+          Fix the checkout retry loop
+        </Sidebar.Row>
+        <Sidebar.Row href="#s2">Migrate the billing service to the new payments provider</Sidebar.Row>
+      </Section>
+      <Section
+        name="Recent"
+        actions={
+          <Button variant="ghost" size="icon" aria-label="New folder">
+            {icon(FolderPlusIcon)}
+          </Button>
+        }
+      >
+        <Folder name="Launch">
+          <Sidebar.Row href="#s5">Draft the launch email</Sidebar.Row>
+          <Sidebar.Row href="#s6">Pricing page copy</Sidebar.Row>
+        </Folder>
+        <Sidebar.Row href="#s3">Update billing copy</Sidebar.Row>
+        <Sidebar.Row href="#s4">Investigate flaky deploys</Sidebar.Row>
+      </Section>
+    </>
+  );
+}
+
+function BotRows() {
+  return (
+    <>
+      <Sidebar.Action onClick={() => {}} icon={icon(PlusIcon)}>
+        Create bot
+      </Sidebar.Action>
+      <Sidebar.SectionLabel>Bots</Sidebar.SectionLabel>
+      <Sidebar.List as="nav" aria-label="Bots">
+        <Sidebar.Row href="#b1" icon={icon(RobotIcon)} detail="Reviews every pull request" current>
+          Reviewer
+        </Sidebar.Row>
+        <Sidebar.Row href="#b2" icon={icon(RobotIcon)} detail="Answers support questions in Slack">
+          Support
+        </Sidebar.Row>
+        <Sidebar.Row href="#b3" icon={icon(RobotIcon)} detail="Triages new issues">
+          Triage
+        </Sidebar.Row>
+      </Sidebar.List>
+    </>
+  );
+}
+
+function AppRows() {
+  return (
+    <>
+      <Sidebar.Action href="#new-app" icon={icon(PlusIcon)}>
+        New app
+      </Sidebar.Action>
+      <Sidebar.SectionLabel>Published apps</Sidebar.SectionLabel>
+      <Sidebar.List as="nav" aria-label="Published apps">
+        <Sidebar.Row href="#a1" icon={icon(AppWindowIcon)} detail="status.example.com" current>
+          Status page
+        </Sidebar.Row>
+        <Sidebar.Row href="#a2" icon={icon(AppWindowIcon)} detail="Internal">
+          Billing dashboard
+        </Sidebar.Row>
+      </Sidebar.List>
+      <Sidebar.SectionLabel>Drafts</Sidebar.SectionLabel>
+      <Sidebar.List as="nav" aria-label="Draft apps">
+        <Sidebar.Row href="#a3" icon={icon(AppWindowIcon)}>
+          Launch countdown
+        </Sidebar.Row>
+      </Sidebar.List>
+    </>
+  );
+}
+
+function ProductSidebar({ initial }: { initial: Product }) {
+  const [product, setProduct] = useState<Product>(initial);
   return (
     <div className={frameClasses}>
       <Sidebar.Root>
         <Sidebar.Header
-          title={<Switcher initial="Code" />}
+          title={
+            <Sidebar.Switcher label={product}>
+              <Menu.RadioGroup value={product} onValueChange={(value: Product) => setProduct(value)}>
+                {(["Code", "Bots", "Apps"] as const).map((name) => (
+                  <Menu.RadioItem key={name} value={name} closeOnClick>
+                    {name}
+                  </Menu.RadioItem>
+                ))}
+              </Menu.RadioGroup>
+            </Sidebar.Switcher>
+          }
           actions={
-            <Button variant="ghost" size="icon" aria-label="Settings">
-              {icon(GearIcon)}
-            </Button>
+            product === "Code" && (
+              <Button variant="ghost" size="icon" aria-label="Settings">
+                {icon(GearIcon)}
+              </Button>
+            )
           }
         />
-        <Sidebar.Action href="#new" icon={icon(NotePencilIcon)}>
-          New session
-        </Sidebar.Action>
-        <Section name="Pinned">
-          <Sidebar.Row href="#s1" current>
-            Fix the checkout retry loop
-          </Sidebar.Row>
-          <Sidebar.Row href="#s2">Migrate the billing service to the new payments provider</Sidebar.Row>
-        </Section>
-        <Section
-          name="Recent"
-          actions={
-            <Button variant="ghost" size="icon" aria-label="New folder">
-              {icon(FolderPlusIcon)}
-            </Button>
-          }
-        >
-          <Folder name="Launch">
-            <Sidebar.Row href="#s5">Draft the launch email</Sidebar.Row>
-            <Sidebar.Row href="#s6">Pricing page copy</Sidebar.Row>
-          </Folder>
-          <Sidebar.Row href="#s3">Update billing copy</Sidebar.Row>
-          <Sidebar.Row href="#s4">Investigate flaky deploys</Sidebar.Row>
-        </Section>
+        {product === "Code" ? <CodeRows /> : product === "Bots" ? <BotRows /> : <AppRows />}
       </Sidebar.Root>
     </div>
   );
 }
 
-export const Default: Story = { render: () => <CodeSidebar /> };
+export const Default: Story = { render: () => <ProductSidebar initial="Code" /> };
 
-export const Code: Story = { render: () => <CodeSidebar /> };
+export const Code: Story = { render: () => <ProductSidebar initial="Code" /> };
 
-export const Bots: Story = {
-  render: () => (
-    <div className={frameClasses}>
-      <Sidebar.Root>
-        <Sidebar.Header title={<Switcher initial="Bots" />} />
-        <Sidebar.Action onClick={() => {}} icon={icon(PlusIcon)}>
-          Create bot
-        </Sidebar.Action>
-        <Sidebar.SectionLabel>Bots</Sidebar.SectionLabel>
-        <Sidebar.List as="nav" aria-label="Bots">
-          <Sidebar.Row href="#b1" icon={icon(RobotIcon)} detail="Reviews every pull request" current>
-            Reviewer
-          </Sidebar.Row>
-          <Sidebar.Row href="#b2" icon={icon(RobotIcon)} detail="Answers support questions in Slack">
-            Support
-          </Sidebar.Row>
-          <Sidebar.Row href="#b3" icon={icon(RobotIcon)} detail="Triages new issues">
-            Triage
-          </Sidebar.Row>
-        </Sidebar.List>
-      </Sidebar.Root>
-    </div>
-  ),
-};
+export const Bots: Story = { render: () => <ProductSidebar initial="Bots" /> };
 
-export const Apps: Story = {
-  render: () => (
-    <div className={frameClasses}>
-      <Sidebar.Root>
-        <Sidebar.Header title={<Switcher initial="Apps" />} />
-        <Sidebar.Action href="#new-app" icon={icon(PlusIcon)}>
-          New app
-        </Sidebar.Action>
-        <Sidebar.SectionLabel>Published apps</Sidebar.SectionLabel>
-        <Sidebar.List as="nav" aria-label="Published apps">
-          <Sidebar.Row href="#a1" icon={icon(AppWindowIcon)} detail="status.example.com" current>
-            Status page
-          </Sidebar.Row>
-          <Sidebar.Row href="#a2" icon={icon(AppWindowIcon)} detail="Internal">
-            Billing dashboard
-          </Sidebar.Row>
-        </Sidebar.List>
-        <Sidebar.SectionLabel>Drafts</Sidebar.SectionLabel>
-        <Sidebar.List as="nav" aria-label="Draft apps">
-          <Sidebar.Row href="#a3" icon={icon(AppWindowIcon)}>
-            Launch countdown
-          </Sidebar.Row>
-        </Sidebar.List>
-      </Sidebar.Root>
-    </div>
-  ),
-};
+export const Apps: Story = { render: () => <ProductSidebar initial="Apps" /> };
 
 function SettingsSections() {
   const [current, setCurrent] = useState("Profile");
