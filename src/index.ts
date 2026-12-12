@@ -20,6 +20,7 @@ export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export { Icon, type IconProps } from "./primitives/icon/icon";
+export { InlineLink, type InlineLinkProps } from "./primitives/inline-link/inline-link";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export { Kbd, type KbdProps } from "./primitives/kbd/kbd";

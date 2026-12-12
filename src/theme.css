@@ -405,6 +405,8 @@
   color: light-dark(oklch(from var(--tint) 0.35 c h), oklch(from var(--tint) 0.95 min(c, 0.08) h));
 }
 
+@custom-variant in-surface-tinted (.surface-tinted &);
+
 /*
  * A hovered or pressed tinted control: the same gradient in a deeper, richer shade of the hue (chroma doubled up to 0.18,
  * so pale colors gain the most and strong ones only deepen instead of shifting hue). It changes the color more than the
