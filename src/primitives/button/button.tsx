@@ -118,6 +118,7 @@ export type ButtonProps = ActionProps | InlineLinkProps;
  * - an inline link, including opening or downloading a file, with `href`
  *
  * Don't use when:
+ * - linking or acting inside prose where the typography must match the text: use InlineLink
  * - adding a custom option beside circular appearance previews: use Swatch
  * - offering a default action with a menu of alternatives: use SplitButton
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
