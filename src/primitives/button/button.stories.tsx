@@ -1,4 +1,4 @@
-import { ArrowUpIcon } from "@phosphor-icons/react/ssr";
+import { ArrowUpIcon, MonitorIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Button } from "./button";
 
@@ -7,6 +7,7 @@ const variants = [
   ["secondary", "Secondary"],
   ["outline", "Outline"],
   ["ghost", "Ghost"],
+  ["plain", "Plain"],
   ["danger", "Danger"],
   ["green", "Green"],
   ["lichen", "Lichen"],
@@ -17,6 +18,27 @@ const variants = [
 ] as const;
 
 const arrowUp = <ArrowUpIcon aria-hidden weight="bold" className="size-4" />;
+
+export const VisualSurface: Story = {
+  render: () => (
+    <div className="relative grid aspect-16/9 w-sm place-items-center rounded-md border border-line bg-surface-muted text-ink">
+      <div className="flex flex-col items-center gap-2 text-caption">
+        <MonitorIcon aria-hidden className="size-8" />
+        Sandbox desktop preview
+      </div>
+      <Button variant="overlay" aria-label="Take control of desktop" />
+    </div>
+  ),
+};
+
+export const FilePreviewLinks: Story = {
+  render: () => (
+    <div className="flex flex-wrap items-baseline gap-3">
+      <Button href="/preview/report.txt" target="_blank">Open in new tab</Button>
+      <Button href="data:text/plain,Sample%20report" download="report.txt">Download</Button>
+    </div>
+  ),
+};
 
 export const Variants: Story = {
   render: () => (

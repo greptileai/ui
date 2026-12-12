@@ -3,7 +3,7 @@
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
-import { Button, type ButtonProps } from "../button/button";
+import { Button, type ButtonLook, type ButtonProps } from "../button/button";
 
 const orientationClasses = {
   horizontal: "inline-flex items-center",
@@ -54,7 +54,7 @@ export function Root({ orientation = "horizontal", gap = "tight", ...props }: Ro
 }
 
 export type ToolbarButtonProps = Part<BaseToolbar.Button.Props, "onClick"> &
-  Pick<ButtonProps, "variant" | "size" | "leadingIcon" | "loading">;
+  ButtonLook & Pick<ButtonProps, "leadingIcon" | "loading">;
 
 /** A Button inside a Toolbar, participating in its roving arrow-key focus. */
 export function ToolbarButton({ variant, size, leadingIcon, loading, ...props }: ToolbarButtonProps) {

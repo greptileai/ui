@@ -97,6 +97,7 @@
   --color-ink: light-dark(#3d3d3d, #ededed); /* Primary text and icons (neutral 800; dark: softer off-white than neutral 50) */
   --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
   --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
+  --color-resize-rail: color-mix(in srgb, var(--color-ink-muted) 45%, var(--color-line)); /* Neutral line inside a glowing pane divider */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
   --color-primary: light-dark(#2a2a2a, #f7f7f7); /* The one primary action on a surface: stays darker than ink so primary buttons remain the strongest thing on the page (neutral 900; dark: Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
@@ -127,14 +128,17 @@
   --color-brand-bloom: #ff6d6d; /* Bloom */
 
   /*
-   * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale; these steps are the only ones. Tailwind's
+   * Spacing: p-*, m-*, gap-*, inset-*, h-*, w-*, size-*. A 4px scale with a few intermediate steps. Tailwind's
    * --spacing multiplier still makes p-9 work, but the library's own lint rejects it in components.
    */
   --spacing-0: 0rem; /* Flush */
   --spacing-0_5: 0.125rem; /* 2px: hairline gap between adjacent menu and list items */
   --spacing-1: 0.25rem; /* 4px */
+  --spacing-1_5: 0.375rem; /* 6px: step between 4px and 8px */
   --spacing-2: 0.5rem; /* 8px */
+  --spacing-2_5: 0.625rem; /* 10px: a glyph inside a compact control */
   --spacing-3: 0.75rem; /* 12px */
+  --spacing-3_5: 0.875rem; /* 14px: a glyph beside body text */
   --spacing-4: 1rem; /* 16px */
   --spacing-5: 1.25rem; /* 20px */
   --spacing-6: 1.5rem; /* 24px */
@@ -204,6 +208,7 @@
   /* Shadow: shadow-*. For things that float, a soft lift under filled controls and raised cards, and a glowing panel. */
   --shadow-raised: 0px 1px 2px 0px #18181b14; /* Things that sit slightly above the page */
   --shadow-overlay: 0px 12px 32px -8px #18181b33; /* Dialogs, drawers, popovers */
+  --shadow-resize-rail: 0 0 6px 1px color-mix(in srgb, var(--color-ink-muted) 22%, transparent); /* Halo around a highlighted pane divider */
   /* Compact filled controls: top highlight, lower inner edge, and short lift. */
   --shadow-surface-control:
     inset 0px 1px 1px color-mix(in srgb, var(--color-highlight) 16%, transparent),
@@ -292,6 +297,7 @@
    */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
   --transition-duration-standard: 180ms; /* Every transition's duration */
+  --transition-duration-resize-rail: 150ms; /* Reveal and fade of the glowing pane divider */
   --animate-spin: spin 1s linear infinite; /* Loading spinners */
   @keyframes spin {
     to {
@@ -326,6 +332,55 @@
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
+}
+
+@utility transition-resize-rail {
+  transition-property: opacity, width, box-shadow;
+}
+
+/* Keep each track's selected anchor private and match its disabled treatment. */
+@utility segmented-track {
+  anchor-scope: --segmented-choice;
+
+  &:not(:has(.segmented-item[data-checked])) > .segmented-pill {
+    display: none;
+  }
+
+  &:has(.segmented-item[data-checked][data-disabled]) > .segmented-pill {
+    @apply opacity-50;
+  }
+}
+
+/* An individual checked surface remains the fallback for browsers without scoped anchors. */
+@utility segmented-item {
+  &[data-checked] {
+    @apply bg-surface shadow-surface-control;
+
+    @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+      anchor-name: --segmented-choice;
+      @apply bg-transparent shadow-none;
+    }
+  }
+}
+
+/* Place one shared surface behind the checked option, including in a wrapped track. */
+@utility segmented-pill {
+  @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+    position-anchor: --segmented-choice;
+    left: anchor(left);
+    top: anchor(top);
+    width: anchor-size(width);
+    height: anchor-size(height);
+  }
+
+  @supports not ((anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width))) {
+    display: none;
+  }
+}
+
+/* Slide and resize the shared surface during a selection change. */
+@utility transition-segmented-pill {
+  transition-property: left, top, width;
 }
 
 /* The hue of a tinted control, from the brand colors: tint-pond. */

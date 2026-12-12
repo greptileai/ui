@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as BaseSelect } from "@base-ui/react/select";
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr";
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
@@ -75,8 +75,8 @@ export function Trigger({ children, size = "md", leadingIcon, ...props }: Trigge
     <BaseSelect.Trigger {...strip(props)} className={cx(triggerClasses, sizeClasses[size])}>
       {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       {children}
-      <BaseSelect.Icon className="flex shrink-0 items-center transition-transform ease-standard duration-standard data-popup-open:rotate-90 motion-reduce:transition-none">
-        <CaretRightIcon aria-hidden weight="bold" className="size-3" />
+      <BaseSelect.Icon className="flex shrink-0 items-center transition-transform ease-standard duration-standard motion-reduce:transition-none">
+        <CaretDownIcon aria-hidden weight="bold" className="size-3" />
       </BaseSelect.Icon>
     </BaseSelect.Trigger>
   );
@@ -120,7 +120,7 @@ export function Item({ children, leadingIcon, ...props }: ItemProps) {
       {leadingIcon != null && <LeadingIcon>{leadingIcon}</LeadingIcon>}
       <BaseSelect.ItemText className="min-w-0 flex-1">{children}</BaseSelect.ItemText>
       <BaseSelect.ItemIndicator className="flex shrink-0 items-center">
-        <CheckIcon aria-hidden weight="bold" className="size-3" />
+        <CheckIcon aria-hidden weight="regular" className="size-3" />
       </BaseSelect.ItemIndicator>
     </BaseSelect.Item>
   );

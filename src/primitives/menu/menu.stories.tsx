@@ -76,6 +76,23 @@ export const Submenu: Story = {
       <Menu.Content>
         <Menu.SubmenuRoot defaultOpen>
           <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
+          <Menu.Content>
+            <Menu.Item>Export as CSV</Menu.Item>
+            <Menu.Item>Export as PDF</Menu.Item>
+          </Menu.Content>
+        </Menu.SubmenuRoot>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
+export const ClosedSubmenu: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Content>
+        <Menu.SubmenuRoot>
+          <Menu.SubmenuTrigger>Export</Menu.SubmenuTrigger>
           <Menu.Content side="inline-end">
             <Menu.Item>Export as CSV</Menu.Item>
             <Menu.Item>Export as PDF</Menu.Item>
@@ -83,6 +100,24 @@ export const Submenu: Story = {
         </Menu.SubmenuRoot>
       </Menu.Content>
     </Menu.Root>
+  ),
+};
+
+export const Searchable: Story = {
+  render: () => (
+    <Menu.FilterProvider>
+      <Menu.Root defaultOpen>
+        <Menu.Trigger>New tab</Menu.Trigger>
+        <Menu.Content aria-label="New tab">
+          <Menu.Input aria-label="Search sessions, bots, or settings" placeholder="Search or jump to…" />
+          <Menu.List>
+            <Menu.Item>New session</Menu.Item>
+            <Menu.Item>Settings</Menu.Item>
+          </Menu.List>
+          <Menu.Empty>No matches found.</Menu.Empty>
+        </Menu.Content>
+      </Menu.Root>
+    </Menu.FilterProvider>
   ),
 };
 
@@ -95,7 +130,7 @@ export const SearchableSubmenu: Story = {
         <Menu.FilterProvider autoHighlight>
           <Menu.SubmenuRoot defaultOpen>
             <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
-            <Menu.Content side="inline-end">
+            <Menu.Content>
               <Menu.Input aria-label="Find a folder" placeholder="Find a folder" />
               <Menu.Empty>No folders found.</Menu.Empty>
               <Menu.List>

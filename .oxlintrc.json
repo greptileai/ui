@@ -131,6 +131,15 @@
       }
     },
     {
+      // Base UI Separator provides the role and orientation, but no behavior for a focusable pane splitter.
+      "files": [
+        "src/primitives/resize-handle/resize-handle.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/no-noninteractive-element-interactions": "off"
+      }
+    },
+    {
       "files": [
         "src/primitives/alert/**"
       ],

@@ -1,5 +1,6 @@
 export { Attachment, type AttachmentProps } from "./composites/attachment/attachment";
 export { ConfirmDialog, type ConfirmDialogProps } from "./composites/confirm-dialog/confirm-dialog";
+export { Stepper, type StepperProps, type StepperStep } from "./composites/stepper/stepper";
 export { TableSkeleton, type TableSkeletonColumn, type TableSkeletonProps } from "./composites/table-skeleton/table-skeleton";
 
 export * as Alert from "./primitives/alert/alert";
@@ -18,6 +19,7 @@ export { Empty, type EmptyProps } from "./primitives/empty/empty";
 export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
+export { Icon, type IconProps } from "./primitives/icon/icon";
 export * as InputGroup from "./primitives/input-group/input-group";
 export * as Item from "./primitives/item/item";
 export { Kbd, type KbdProps } from "./primitives/kbd/kbd";
@@ -30,10 +32,13 @@ export * as Popover from "./primitives/popover/popover";
 export { Progress, type ProgressProps } from "./primitives/progress/progress";
 export { Pagination, type PaginationProps } from "./primitives/pagination/pagination";
 export * as Radio from "./primitives/radio/radio";
+export { ResizeHandle, type ResizeHandleProps } from "./primitives/resize-handle/resize-handle";
 export * as SegmentedControl from "./primitives/segmented-control/segmented-control";
 export * as Select from "./primitives/select/select";
 export { SidebarItem, type SidebarItemProps } from "./primitives/sidebar-item/sidebar-item";
 export { Skeleton, type SkeletonProps } from "./primitives/skeleton/skeleton";
+export * as SplitButton from "./primitives/split-button/split-button";
+export * as Swatch from "./primitives/swatch/swatch";
 export { Switch, type SwitchProps } from "./primitives/switch/switch";
 export * as Table from "./primitives/table/table";
 export * as Tabs from "./primitives/tabs/tabs";

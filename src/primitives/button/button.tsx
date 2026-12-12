@@ -3,6 +3,7 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import type { ReactNode } from "react";
 import { cx } from "../../cx";
+import { Link, type LinkComponentProps } from "../../link";
 import { strip, type Part } from "../../part";
 
 const variantClasses = {
@@ -12,6 +13,8 @@ const variantClasses = {
   outline:
     "border border-line bg-surface text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed data-popup-open:bg-surface-muted",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
+  plain: "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:text-ink focus-visible:text-ink",
+  overlay: "absolute inset-0 cursor-pointer bg-transparent",
   danger:
     "bg-danger-subtle text-danger hover:not-data-disabled:bg-danger-subtle-pressed active:not-data-disabled:bg-danger-subtle-pressed",
   green:
@@ -40,10 +43,26 @@ const sizeClasses = {
   "icon-round": "size-8 shrink-0 rounded-full shadow-surface-control",
 } as const;
 
-export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
+const plainSizeClasses = {
+  compact: "gap-1 rounded-sm text-micro",
+  sm: "gap-1 rounded-sm text-caption",
+  md: "gap-1 rounded-sm text-body",
+  lg: "gap-1 rounded-sm text-title",
+  icon: "size-6 shrink-0 rounded-sm",
+  "icon-round": "size-8 shrink-0 rounded-full",
+} as const;
+
+const focusClasses =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
+
+type ActionProps = Part<BaseButton.Props, "onClick"> & {
+  href?: never;
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
-   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `danger` for a destructive action.
+   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `plain` for flush inline text
+   * disclosures that brighten on hover without a fill box, `danger` for a destructive action.
+   * `overlay` fills a positioned visual surface with a transparent hit target; leave it empty and give it an
+   * `aria-label`. It does not use size.
    * The colored variants tint the button in a Greptile brand color, for the occasional expressive action: reach for
    * `green` first.
    * @default "secondary"
@@ -51,7 +70,9 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   variant?: keyof typeof variantClasses;
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
-   * `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an `aria-label`.
+   * With `variant="plain"`, `compact`–`lg` pick the text size (`micro`, `caption`, `body`, `title`) without padding or
+   * a fixed height. `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an
+   * `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -68,22 +89,61 @@ export type ButtonProps = Part<BaseButton.Props, "onClick"> & {
   loading?: boolean;
 };
 
+type InlineLinkProps = Part<Pick<LinkComponentProps, "href" | "target" | "rel" | "download" | "id" | "aria-label" | "children">> & {
+  leadingIcon?: never;
+  loading?: never;
+  /**
+   * A small inline text link with no button chrome; using `href` selects this look.
+   * @default "link"
+   */
+  variant?: "link";
+  /**
+   * `sm` for caption text or `md` for body text.
+   * @default "sm"
+   */
+  size?: "sm" | "md";
+};
+
+export type ButtonProps = ActionProps | InlineLinkProps;
+
 /**
- * Runs an action on the current page.
+ * Runs an action on the current page or links to a destination.
  *
  * Use when:
  * - submitting or cancelling a form
  * - an action on the current page or item, such as Save, Export, Publish
  * - an icon-only action in a toolbar or row, labelled with aria-label
+ * - a flush inline text disclosure or trigger, with `variant="plain"`
+ * - a transparent action over visual content, with `variant="overlay"`
+ * - an inline link, including opening or downloading a file, with `href`
  *
  * Don't use when:
+ * - adding a custom option beside circular appearance previews: use Swatch
+ * - offering a default action with a menu of alternatives: use SplitButton
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - switching something on and off with the same button, such as a filter or Pause: use Toggle
  * - a filter in a row of filters above a list: use FilterChip
  *
  * @kind action
  */
-export function Button({
+export function Button(props: ButtonProps) {
+  if (props.href !== undefined) {
+    const { variant: _variant, size = "sm", ...linkProps } = props;
+    return (
+      <Link
+        {...strip(linkProps)}
+        className={cx(
+          focusClasses,
+          "rounded-sm font-regular text-info no-underline hover:underline focus-visible:underline",
+          size === "sm" ? "text-caption" : "text-body",
+        )}
+      />
+    );
+  }
+  return renderAction(props);
+}
+
+function renderAction({
   variant = "secondary",
   size = "md",
   leadingIcon,
@@ -92,7 +152,8 @@ export function Button({
   focusableWhenDisabled,
   children,
   ...props
-}: ButtonProps) {
+}: ActionProps) {
+  const overlay = variant === "overlay";
   const icon = loading ? (
     <span className="size-3 rounded-full border border-current border-r-transparent motion-safe:animate-spin" />
   ) : (
@@ -107,9 +168,12 @@ export function Button({
       aria-busy={loading || undefined}
       data-loading={loading ? "" : undefined}
       className={cx(
-        "inline-flex max-w-full items-center justify-center text-center font-medium wrap-break-word outline-none select-none transition-colors ease-standard duration-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-disabled:not-data-loading:opacity-50",
+        focusClasses,
+        "data-disabled:not-data-loading:opacity-50",
+        !overlay && "inline-flex max-w-full items-center justify-center text-center wrap-break-word select-none transition-colors ease-standard duration-standard",
+        !overlay && (variant === "plain" ? "font-regular" : "font-medium"),
         variant === "ghost" && (size === "icon" || size === "icon-round") ? ghostIconClasses : variantClasses[variant],
-        sizeClasses[size],
+        !overlay && (variant === "plain" ? plainSizeClasses[size] : sizeClasses[size]),
       )}
     >
       {icon == null || icon === false ? null : (
@@ -123,4 +187,4 @@ export function Button({
 }
 
 /** Props for parts that render as a Button (triggers and close buttons). */
-export type ButtonLook = Pick<ButtonProps, "variant" | "size">;
+export type ButtonLook = Pick<ActionProps, "variant" | "size">;
