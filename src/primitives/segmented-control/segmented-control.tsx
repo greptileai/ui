@@ -30,13 +30,21 @@ export type RootProps = Part<RadioGroup.Props> & {
  *
  * @kind layout
  */
-export function Root({ size = "md", children, onValueChange, ...props }: RootProps) {
+export function Root({ size = "md", children, value, defaultValue, onValueChange, ...props }: RootProps) {
   const indicator = useRef<HTMLSpanElement>(null);
+  const [uncontrolledValue, setUncontrolledValue] = useState(() => defaultValue);
+  const selected = value === undefined ? uncontrolledValue : value;
+  const [previousSelected, setPreviousSelected] = useState(() => selected);
   const [animating, setAnimating] = useState(false);
+
+  if (!Object.is(previousSelected, selected)) {
+    setPreviousSelected(() => selected);
+    setAnimating(true);
+  }
 
   useLayoutEffect(() => {
     if (animating && !indicator.current?.getAnimations().length) setAnimating(false);
-  }, [animating]);
+  }, [animating, selected]);
 
   function finishAnimation(event: React.TransitionEvent<HTMLSpanElement>) {
     if (!event.currentTarget.getAnimations().length) setAnimating(false);
@@ -45,9 +53,11 @@ export function Root({ size = "md", children, onValueChange, ...props }: RootPro
   return (
     <RadioGroup
       {...strip(props)}
-      onValueChange={(value, details) => {
-        onValueChange?.(value, details);
-        if (!details.isCanceled) setAnimating(true);
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={(next, details) => {
+        onValueChange?.(next, details);
+        if (value === undefined && !details.isCanceled) setUncontrolledValue(() => next);
       }}
       className={cx("segmented-track relative isolate inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted", sizeClasses[size])}
     >
