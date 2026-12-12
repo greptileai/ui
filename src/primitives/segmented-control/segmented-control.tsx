@@ -24,6 +24,7 @@ export type RootProps = Part<RadioGroup.Props> & {
  * - two to five options short enough for a toolbar or a panel header: a word each, or an icon with an `aria-label`
  *
  * Don't use when:
+ * - choosing an appearance from circular previews: use Swatch
  * - moving between sections of content, such as Overview, Activity and Settings: use Tabs
  * - a choice that's saved when a form is submitted, or too many options for one row: use Select
  * - turning one setting on or off: use Switch
