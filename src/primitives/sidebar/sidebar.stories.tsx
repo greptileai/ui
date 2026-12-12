@@ -113,7 +113,7 @@ function SettingsSections() {
   const [current, setCurrent] = useState("Profile");
   return (
     <Sidebar.List as="nav" aria-label="Bot settings sections" mobileLayout="row">
-      {["Profile", "Instructions", "Integrations", "Schedule"].map((name) => (
+      {["Profile", "Instructions", "Integrations", "Schedule", "Usage and billing", "Danger zone"].map((name) => (
         <Sidebar.Row key={name} onClick={() => setCurrent(name)} current={current === name}>
           {name}
         </Sidebar.Row>

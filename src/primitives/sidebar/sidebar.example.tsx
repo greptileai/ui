@@ -17,8 +17,7 @@ export function SessionsSidebar({ currentPath, sessions }: { currentPath: string
       <Sidebar.SectionLabel expanded={open} onExpandedChange={setOpen} aria-controls={recentId}>
         Recent
       </Sidebar.SectionLabel>
-      {open && (
-        <div id={recentId}>
+      <div id={recentId} hidden={!open}>
           <Sidebar.List as="nav" aria-label="Recent sessions">
             {sessions.map((session) => (
               <Sidebar.Row key={session.id} href={`/s/${session.id}`} icon={chat} current={currentPath === `/s/${session.id}`}>
@@ -26,8 +25,7 @@ export function SessionsSidebar({ currentPath, sessions }: { currentPath: string
               </Sidebar.Row>
             ))}
           </Sidebar.List>
-        </div>
-      )}
+      </div>
     </Sidebar.Root>
   );
 }

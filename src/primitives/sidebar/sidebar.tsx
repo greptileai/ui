@@ -158,7 +158,9 @@ export function List({ children, as: Element = "div", mobileLayout = "column", "
       aria-busy={busy}
       className={cx(
         "flex gap-0.5",
-        mobileLayout === "row" ? "overflow-x-auto sm:flex-col sm:overflow-x-visible sm:overflow-y-auto" : "flex-col",
+        mobileLayout === "row"
+          ? "overflow-x-auto max-sm:*:w-auto max-sm:*:shrink-0 sm:flex-col sm:overflow-x-visible sm:overflow-y-auto"
+          : "flex-col",
       )}
     >
       {children}
@@ -176,7 +178,8 @@ type RowContent = {
    */
   icon?: ReactNode;
   /**
-   * Muted text after the name, such as a bot's description or a setting's section. It truncates first.
+   * Muted text after the name, such as a bot's description or a setting's section. It takes the space the name
+   * doesn't need and truncates first.
    * @default undefined
    */
   detail?: ReactNode;
@@ -231,8 +234,8 @@ function RowInner({ children, icon, detail, trailing }: RowContent) {
       )}
       {hasDetail ? (
         <span className="flex min-w-0 flex-1 items-center gap-1.5">
-          <span className="max-w-1/2 shrink-0 truncate">{children}</span>
-          <span className="min-w-0 truncate text-ink-muted">{detail}</span>
+          <span className="min-w-0 truncate">{children}</span>
+          <span className="min-w-0 flex-1 basis-0 truncate text-ink-muted">{detail}</span>
         </span>
       ) : (
         <span className="min-w-0 flex-1 truncate">{children}</span>
