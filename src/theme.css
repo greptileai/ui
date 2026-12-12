@@ -171,6 +171,8 @@
   --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
+  --text-sidebar: var(--text-caption); /* Sidebar text and matching app navigation tabs */
+  --text-sidebar--line-height: var(--text-caption--line-height);
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
   --text-body--line-height: calc(20 / 14);
   --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */

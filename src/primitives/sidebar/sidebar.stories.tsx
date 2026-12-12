@@ -181,6 +181,20 @@ export const Bots: Story = { render: () => <ProductSidebar initial="Bots" /> };
 
 export const Apps: Story = { render: () => <ProductSidebar initial="Apps" /> };
 
+export const PlainHeader: Story = {
+  render: () => (
+    <div className={frameClasses}>
+      <Sidebar.Root>
+        <Sidebar.Header title="Sessions" />
+        <Sidebar.SectionLabel>Recent</Sidebar.SectionLabel>
+        <Sidebar.List>
+          <Sidebar.Row detail="Draft">Billing update</Sidebar.Row>
+        </Sidebar.List>
+      </Sidebar.Root>
+    </div>
+  ),
+};
+
 function SettingsSections() {
   const [current, setCurrent] = useState("Profile");
   return (
