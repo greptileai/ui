@@ -19,7 +19,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Avatar | primitive | A compact identity marker for a person or agent, with an image or initials. | `src/primitives/avatar/` |
 | Badge | primitive | A short, non-interactive label that shows an item's status or category, such as Draft, Paused, or Overdue. | `src/primitives/badge/` |
 | Breadcrumb | primitive | The trail of pages above the current one, each a link, ending with the page people are on. It can fold the middle pages into a menu. | `src/primitives/breadcrumb/` |
-| Button | primitive | Runs an action on the current page. | `src/primitives/button/` |
+| Button | primitive | Runs an action on the current page or links to a destination. | `src/primitives/button/` |
 | Card | primitive | Frames related content and controls on a bordered surface. The caller lays out the content inside. | `src/primitives/card/` |
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
@@ -31,8 +31,9 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
 | FilterChip | primitive | A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off in place, and can remove it. Pressed, it shows a check and a filled background. | `src/primitives/filter-chip/` |
 | Icon | primitive | A Phosphor icon sized with the theme's spacing tokens. Screen readers skip it; the nearby text or control's label names what it means. | `src/primitives/icon/` |
+| InlineLink | primitive | Underlined text that follows the surrounding font size and line height. It renders a link with `href`, a button with `onClick`, or a non-interactive span with neither. On a tinted surface it uses the surrounding text color. | `src/primitives/inline-link/` |
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
-| Item | primitive | One row of content: a title with optional media before it, a description under it, and actions beside it. The whole row can be a link. | `src/primitives/item/` |
+| Item | primitive | A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a row or tile can be an action button. | `src/primitives/item/` |
 | Kbd | primitive | A keyboard shortcut or keycap shown beside a command, menu item, or hint. | `src/primitives/kbd/` |
 | LinkPreview | primitive | A link in running text that shows a preview of where it goes, such as the page's title, a line of detail and an image, when people hover over or focus it. The preview is extra: it doesn't open on touch screens, screen readers read only the link, and nothing in it can be clicked, so everything it shows must also be at the destination. | `src/primitives/link-preview/` |
 | MediaImage | primitive | An image that shows a sweeping shine in its place while it is generated or loads, then fades in. | `src/primitives/media-image/` |
@@ -47,8 +48,11 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | ScrollArea | primitive | A scroll container whose scrollbar floats over its content instead of reserving layout space, fading in only while hovered or scrolling. | `src/primitives/scroll-area/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
+| Sidebar | primitive | The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (12px) for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title. | `src/primitives/sidebar/` |
 | SidebarItem | primitive | A link in an app's sidebar navigation, with an optional icon, details under the label, an unread count and row actions. The current page's link is filled. Put the items in a `<nav>` with an `aria-label`. | `src/primitives/sidebar-item/` |
 | Skeleton | primitive | A placeholder in the shape of content that's still loading, such as text, a list row or a card, so the layout holds until the data arrives. It's hidden from screen readers: set `aria-busy` on the region it fills until the content replaces it. | `src/primitives/skeleton/` |
+| SplitButton | primitive | Joins a default action to a chevron that opens a menu of alternatives. | `src/primitives/split-button/` |
+| Swatch | primitive | A row of circular or shaped previews for choosing one appearance, with an optional dashed plus button for adding a custom choice. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/swatch/` |
 | Switch | primitive | Turns a setting on or off, taking effect as soon as it's flipped. Save the new value in `onCheckedChange`. | `src/primitives/switch/` |
 | Table | primitive | A data table: records in rows and their fields in aligned columns, on a card, with optional sortable columns, a bar for search, filters and table actions, and an empty state that says what to do next. | `src/primitives/table/` |
 | Tabs | primitive | Switches between a few related views of the same page or item, showing one panel at a time. Horizontal only. | `src/primitives/tabs/` |

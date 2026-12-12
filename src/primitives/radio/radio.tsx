@@ -18,6 +18,7 @@ export type RootProps = Part<RadioGroup.Props>;
  * - a form setting with a handful of named options, such as how often to send a digest
  *
  * Don't use when:
+ * - the options are circular previews of colors, shapes, or patterns: use Swatch
  * - too many options to show at once, or too little room for them: use Select
  * - choosing any number of options, or a single yes/no choice: use Checkbox
  * - an on/off setting that takes effect as soon as it's flipped: use Switch

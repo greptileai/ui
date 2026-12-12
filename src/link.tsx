@@ -12,8 +12,8 @@ const LinkContext = createContext<LinkComponent | "a">("a");
 
 export type LinkProviderProps = {
   /**
-   * The app's link component. Every library component that navigates renders its links with it, so the app's router
-   * handles the click instead of the browser reloading the page.
+   * The app's link component. The app's router handles local links, while external URLs, downloads and links targeting
+   * a different browsing context use the browser.
    */
   link: LinkComponent;
   children: ReactNode;
@@ -32,5 +32,12 @@ export function LinkProvider({ link, children }: LinkProviderProps) {
  * `<Link href=…>`, or pass it to a Base UI part's `render`.
  */
 export function Link(props: LinkComponentProps) {
-  return createElement(useContext(LinkContext), props);
+  const RouterLink = useContext(LinkContext);
+  const { href, target, download, rel } = props;
+  const browser = (target && target !== "_self") || (download != null && download !== false) ||
+    /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+  return createElement(browser ? "a" : RouterLink, {
+    ...props,
+    rel: target === "_blank" ? (rel ?? "noopener noreferrer") : rel,
+  });
 }

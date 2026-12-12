@@ -52,6 +52,7 @@ export type SidebarItemProps = {
  * Don't use when:
  * - switching between views of the same page or item: use Tabs
  * - running an action, such as New project: use Button
+ * - a compact one-line sidebar row, a section label such as Recent, or a sidebar action such as New session: use Sidebar
  * - a list of actions that opens from a button: use Menu
  * - a row in a list on the page that people scan or open, such as a notification: use Item
  *

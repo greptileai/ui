@@ -134,6 +134,7 @@
   --spacing-0: 0rem; /* Flush */
   --spacing-0_5: 0.125rem; /* 2px: hairline gap between adjacent menu and list items */
   --spacing-1: 0.25rem; /* 4px */
+  --spacing-1_5: 0.375rem; /* 6px: step between 4px and 8px */
   --spacing-2: 0.5rem; /* 8px */
   --spacing-2_5: 0.625rem; /* 10px: a glyph inside a compact control */
   --spacing-3: 0.75rem; /* 12px */
@@ -170,6 +171,8 @@
   --text-micro--line-height: calc(16 / 11);
   --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
   --text-caption--line-height: 1.5;
+  --text-sidebar: var(--text-caption); /* Sidebar text and matching app navigation tabs */
+  --text-sidebar--line-height: var(--text-caption--line-height);
   --text-body: 0.875rem; /* 14px on 20px: body text and controls */
   --text-body--line-height: calc(20 / 14);
   --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
@@ -326,6 +329,51 @@
   transition-property: opacity, width, box-shadow;
 }
 
+/* Keep each track's selected anchor private and match its disabled treatment. */
+@utility segmented-track {
+  anchor-scope: --segmented-choice;
+
+  &:not(:has(.segmented-item[data-checked])) > .segmented-pill {
+    display: none;
+  }
+
+  &:has(.segmented-item[data-checked][data-disabled]) > .segmented-pill {
+    @apply opacity-50;
+  }
+}
+
+/* An individual checked surface remains the fallback for browsers without scoped anchors. */
+@utility segmented-item {
+  &[data-checked] {
+    @apply bg-surface shadow-surface-control;
+
+    @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+      anchor-name: --segmented-choice;
+      @apply bg-transparent shadow-none;
+    }
+  }
+}
+
+/* Place one shared surface behind the checked option, including in a wrapped track. */
+@utility segmented-pill {
+  @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+    position-anchor: --segmented-choice;
+    left: anchor(left);
+    top: anchor(top);
+    width: anchor-size(width);
+    height: anchor-size(height);
+  }
+
+  @supports not ((anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width))) {
+    display: none;
+  }
+}
+
+/* Slide and resize the shared surface during a selection change. */
+@utility transition-segmented-pill {
+  transition-property: left, top, width;
+}
+
 /* The hue of a tinted control, from the brand colors: tint-pond. */
 @utility tint-* {
   --tint: --value(--color-brand-*);
@@ -358,6 +406,8 @@
   background-image: linear-gradient(180deg, rgb(from var(--tint) r g b / 40%), rgb(from var(--tint) r g b / 30%));
   color: light-dark(oklch(from var(--tint) 0.35 c h), oklch(from var(--tint) 0.95 min(c, 0.08) h));
 }
+
+@custom-variant in-surface-tinted (.surface-tinted &);
 
 /*
  * A hovered or pressed tinted control: the same gradient in a deeper, richer shade of the hue (chroma doubled up to 0.18,
@@ -457,6 +507,29 @@
   }
 }
 
+/*
+ * Sidebar folder disclosure alignment: a disclosure row lays out [12px pill padding] [10px caret] [8px gap]
+ * [16px icon] [8px gap] [label]. Child rows align their labels with the folder's label (54px at depth 1), and
+ * nested folders shift their caret right by one caret step (10px + 8px = 18px) so it sits under the parent's icon.
+ * --sidebar-disclosure-inset is exposed on the children container for app-specific child rows or guide lines.
+ */
+@utility sidebar-disclosure-content {
+  --sidebar-step: calc(var(--spacing-2_5) + var(--spacing-2));
+  --sidebar-disclosure-inset: calc(
+    var(--spacing-3) + var(--spacing-2_5) + var(--spacing-2) + var(--spacing-4) + var(--spacing-2) +
+      (var(--sidebar-depth, 1) - 1) * var(--sidebar-step)
+  );
+  --sidebar-disclosure-start: calc(var(--spacing-3) + var(--sidebar-depth, 1) * var(--sidebar-step));
+}
+
+@utility sidebar-row {
+  padding-inline-start: var(--sidebar-disclosure-inset, var(--spacing-3));
+}
+
+@utility sidebar-disclosure-row {
+  padding-inline-start: var(--sidebar-disclosure-start, var(--spacing-3));
+}
+
 /* Fades clipped vertical edges of a Base UI ScrollArea viewport using its overflow-edge data attributes. */
 @utility scroll-fade-y {
   --scroll-fade-start: 0px;
@@ -507,6 +580,7 @@
   }
 }
 
+/* Fades clipped vertical and horizontal edges of a Base UI ScrollArea viewport using its overflow-edge data attributes. */
 @utility scroll-fade-both {
   --scroll-fade-y-start: 0px;
   --scroll-fade-y-end: 0px;

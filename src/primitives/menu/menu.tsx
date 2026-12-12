@@ -30,6 +30,7 @@ export type RootProps = BaseMenu.Root.Props;
  * - links to other pages that don't fit on the surface: LinkItem
  *
  * Don't use when:
+ * - one action should run directly, with related actions behind a chevron: use SplitButton
  * - choosing a value that stays selected and shows in the field, such as a status or an owner: use Select
  * - anything besides actions, such as help text or a small form: use Popover
  * - one or two actions that fit on the surface: use Button
@@ -61,9 +62,9 @@ export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">
 /** Opens a nested menu on hover, click, or via the keyboard. */
 export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "text-ink data-popup-open:bg-surface-muted")}>
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted")}>
       {children}
-      <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 rtl:rotate-180" />
+      <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 transition-transform ease-standard duration-standard group-data-popup-open:rotate-90 motion-reduce:transition-none" />
     </BaseMenu.SubmenuTrigger>
   );
 }
@@ -80,12 +81,12 @@ export type InputProps = Part<BaseMenu.Input.Props>;
 /** Filters the current menu's items. Give the search field an accessible name. */
 export function Input(props: InputProps) {
   return (
-    <div className="-mx-1 flex items-center gap-2 border-b border-line px-3 pb-1 text-ink-muted">
-      <MagnifyingGlassIcon aria-hidden className="size-4 shrink-0" />
+    <div className="relative -mx-1 flex items-center border-b border-line px-2 pb-1 text-ink-muted">
       <BaseMenu.Input
         {...strip(props)}
-        className="min-h-6 min-w-0 flex-1 rounded-sm bg-transparent text-caption text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus"
+        className="min-h-6 min-w-0 flex-1 rounded-sm bg-transparent ps-7 pe-1 text-caption text-ink outline-none placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus"
       />
+      <MagnifyingGlassIcon aria-hidden className="pointer-events-none absolute start-3 size-4" />
     </div>
   );
 }
@@ -106,8 +107,8 @@ export function List(props: ListProps) {
 
 export type ContentProps = Part<BaseMenu.Popup.Props> & {
   /**
-   * The side of the trigger the list opens on. It flips when there's no room.
-   * @default "bottom"
+   * The side of the trigger the list opens on. It flips when there's no room, unless `flip` is off.
+   * @default "bottom" for top-level menus, "inline-end" for submenus
    */
   side?: BaseMenu.Positioner.Props["side"];
   /**
@@ -115,13 +116,24 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
    * @default "start"
    */
   align?: BaseMenu.Positioner.Props["align"];
+  /**
+   * Whether the list moves to the opposite side when there's no room. Turn it off for a list that should always open
+   * on its `side`, such as a product switcher at the top of a sidebar.
+   * @default true
+   */
+  flip?: boolean;
 };
 
 /** The list of items. */
-export function Content({ side = "bottom", align = "start", ...props }: ContentProps) {
+export function Content({ side, align = "start", flip = true, ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
-      <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
+      <BaseMenu.Positioner
+        side={side}
+        align={align}
+        sideOffset={popupOffset}
+        collisionAvoidance={flip ? undefined : { side: "none" }}
+      >
         <BaseMenu.Popup
           {...strip(props)}
           className="flex max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-lg border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
@@ -186,7 +198,7 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
     <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
       <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
       <BaseMenu.RadioItemIndicator className="flex shrink-0">
-        <CheckIcon aria-hidden weight="bold" className="size-4" />
+        <CheckIcon aria-hidden weight="regular" className="size-4" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
   );

@@ -1,8 +1,53 @@
 import type { Story } from "../../stories";
-import { FileTextIcon } from "@phosphor-icons/react/ssr";
+import { AppWindowIcon, FileTextIcon, GlobeIcon, TerminalIcon } from "@phosphor-icons/react/ssr";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import * as Item from "./item";
+
+export const AppTiles: Story = {
+  render: () => (
+    <div className="grid w-sm grid-cols-2 gap-2">
+      <Item.Root variant="tile" href="https://example.com" target="_blank" aria-label="Open Dashboard in new tab">
+        <Item.Media>
+          <span className="grid size-12 place-items-center rounded-xl bg-info-subtle text-info">
+            <AppWindowIcon aria-hidden className="size-6" />
+          </span>
+        </Item.Media>
+        <Item.Content><Item.Title>Dashboard</Item.Title></Item.Content>
+      </Item.Root>
+      <Item.Root variant="tile" onClick={() => {}} aria-label="App details for Reports">
+        <Item.Media>
+          <span className="grid size-12 place-items-center rounded-xl bg-surface-muted text-ink-muted">
+            <FileTextIcon aria-hidden className="size-6" />
+          </span>
+        </Item.Media>
+        <Item.Content><Item.Title>Reports</Item.Title></Item.Content>
+      </Item.Root>
+    </div>
+  ),
+};
+
+export const LauncherRows: Story = {
+  render: () => (
+    <div className="flex w-sm flex-col gap-1">
+      <Item.Root variant="row" onClick={() => {}}>
+        <Item.Media><FileTextIcon aria-hidden className="size-4" /></Item.Media>
+        <Item.Content><Item.Title>Files</Item.Title></Item.Content>
+      </Item.Root>
+      <Item.Root variant="row" density="comfortable" onClick={() => {}}>
+        <Item.Media><TerminalIcon aria-hidden className="size-4" /></Item.Media>
+        <Item.Content><Item.Title>Terminal</Item.Title></Item.Content>
+      </Item.Root>
+      <Item.Root variant="row" density="spacious" href="/preview" target="_blank">
+        <Item.Media><GlobeIcon aria-hidden className="size-4" /></Item.Media>
+        <Item.Content>
+          <Item.Title>Open preview</Item.Title>
+          <Item.Description>localhost:3000 · opens in a new tab</Item.Description>
+        </Item.Content>
+      </Item.Root>
+    </div>
+  ),
+};
 
 export const Default: Story = {
   render: () => (
