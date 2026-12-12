@@ -2,6 +2,7 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../cx";
 import { strip, type Part } from "../../part";
 
@@ -29,12 +30,37 @@ export type RootProps = Part<RadioGroup.Props> & {
  *
  * @kind layout
  */
-export function Root({ size = "md", ...props }: RootProps) {
+export function Root({ size = "md", children, onValueChange, ...props }: RootProps) {
+  const indicator = useRef<HTMLSpanElement>(null);
+  const [animating, setAnimating] = useState(false);
+
+  useLayoutEffect(() => {
+    if (animating && !indicator.current?.getAnimations().length) setAnimating(false);
+  }, [animating]);
+
+  function finishAnimation(event: React.TransitionEvent<HTMLSpanElement>) {
+    if (!event.currentTarget.getAnimations().length) setAnimating(false);
+  }
+
   return (
     <RadioGroup
       {...strip(props)}
-      className={cx("inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted", sizeClasses[size])}
-    />
+      onValueChange={(value, details) => {
+        onValueChange?.(value, details);
+        if (!details.isCanceled) setAnimating(true);
+      }}
+      className={cx("segmented-track relative isolate inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-lg bg-surface-muted", sizeClasses[size])}
+    >
+      {children}
+      <span
+        ref={indicator}
+        aria-hidden="true"
+        data-animating={animating || undefined}
+        onTransitionEnd={finishAnimation}
+        onTransitionCancel={finishAnimation}
+        className="segmented-pill pointer-events-none absolute -z-1 rounded-md bg-surface shadow-surface-control transition-none ease-standard duration-standard motion-safe:data-animating:transition-segmented-pill"
+      />
+    </RadioGroup>
   );
 }
 
@@ -45,7 +71,7 @@ export function Item(props: ItemProps) {
   return (
     <BaseRadio.Root
       {...strip(props)}
-      className="inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none hover:not-data-disabled:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:bg-surface data-checked:text-ink data-checked:shadow-surface-control data-disabled:opacity-50"
+      className="segmented-item inline-flex h-6 cursor-default items-center justify-center gap-1 rounded-md px-2 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition ease-standard duration-standard motion-reduce:transition-none hover:not-data-disabled:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-checked:text-ink data-disabled:opacity-50"
     />
   );
 }
