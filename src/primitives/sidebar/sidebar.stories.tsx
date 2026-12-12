@@ -42,10 +42,11 @@ function Section({ name, children, actions }: { name: string; children: React.Re
 
 const frameClasses = "flex h-dvh w-3xs flex-col border-e border-line bg-surface p-2";
 
-function Switcher({ current }: { current: "Code" | "Bots" | "Apps" }) {
+function Switcher({ initial }: { initial: string }) {
+  const [current, setCurrent] = useState(initial);
   return (
     <Sidebar.Switcher label={current}>
-      <Menu.RadioGroup value={current}>
+      <Menu.RadioGroup value={current} onValueChange={(value: string) => setCurrent(value)}>
         {["Code", "Bots", "Apps"].map((name) => (
           <Menu.RadioItem key={name} value={name} closeOnClick>
             {name}
@@ -81,7 +82,7 @@ function CodeSidebar() {
     <div className={frameClasses}>
       <Sidebar.Root>
         <Sidebar.Header
-          title={<Switcher current="Code" />}
+          title={<Switcher initial="Code" />}
           actions={
             <Button variant="ghost" size="icon" aria-label="Settings">
               {icon(GearIcon)}
@@ -125,7 +126,7 @@ export const Bots: Story = {
   render: () => (
     <div className={frameClasses}>
       <Sidebar.Root>
-        <Sidebar.Header title={<Switcher current="Bots" />} />
+        <Sidebar.Header title={<Switcher initial="Bots" />} />
         <Sidebar.Action onClick={() => {}} icon={icon(PlusIcon)}>
           Create bot
         </Sidebar.Action>
@@ -150,7 +151,7 @@ export const Apps: Story = {
   render: () => (
     <div className={frameClasses}>
       <Sidebar.Root>
-        <Sidebar.Header title={<Switcher current="Apps" />} />
+        <Sidebar.Header title={<Switcher initial="Apps" />} />
         <Sidebar.Action href="#new-app" icon={icon(PlusIcon)}>
           New app
         </Sidebar.Action>
