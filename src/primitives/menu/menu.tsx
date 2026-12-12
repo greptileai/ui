@@ -9,7 +9,7 @@ import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-7 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-caption outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "nav-leading-icon flex min-h-7 cursor-default items-center gap-1.5 rounded-md px-2 py-1 text-caption outline-none select-none active:bg-surface-muted data-disabled:opacity-50 data-highlighted:not-active:bg-surface-muted/50";
 
 const toneClasses = {
   default: "text-ink",
@@ -62,7 +62,7 @@ export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">
 /** Opens a nested menu on hover, click, or via the keyboard. */
 export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted")}>
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted data-popup-open:data-highlighted:bg-surface-muted")}>
       {children}
       <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 transition-transform ease-standard duration-standard group-data-popup-open:rotate-90 motion-reduce:transition-none" />
     </BaseMenu.SubmenuTrigger>
@@ -196,7 +196,7 @@ export type RadioItemProps = Part<BaseMenu.RadioItem.Props>;
 export function RadioItem({ children, ...props }: RadioItemProps) {
   return (
     <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
-      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <span className="nav-leading-icon flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
       <BaseMenu.RadioItemIndicator className="flex shrink-0">
         <CheckIcon aria-hidden weight="regular" className="size-4" />
       </BaseMenu.RadioItemIndicator>
@@ -205,7 +205,7 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
 }
 
 const checkboxBoxClasses =
-  "flex size-4 shrink-0 items-center justify-center rounded-sm border text-surface transition-colors ease-standard duration-standard";
+  "flex size-3.5 shrink-0 items-center justify-center rounded-sm border text-surface transition-colors ease-standard duration-standard";
 
 const checkboxStateClasses = {
   default: "border-ink-muted bg-surface in-data-checked:border-ink in-data-checked:bg-ink",
@@ -237,7 +237,7 @@ export function CheckboxItem({ children, indeterminate = false, ...props }: Chec
           </BaseMenu.CheckboxItemIndicator>
         )}
       </span>
-      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <span className="nav-leading-icon flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
     </>
   );
 

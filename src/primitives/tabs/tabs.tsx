@@ -40,7 +40,7 @@ export function List(props: ListProps) {
   return (
     <BaseTabs.List
       {...strip(props)}
-      className="inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg bg-surface-muted p-0.5"
+      className="inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg p-0.5"
     />
   );
 }
@@ -72,13 +72,13 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "flex h-6 cursor-default items-center pl-2 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
-        onClose ? "pr-1" : "pr-2",
+        "nav-leading-icon flex h-6 cursor-default items-center gap-1.5 rounded-md py-1 text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink",
+        onClose ? "ps-2 pe-1" : "px-2",
       )}
     />
   );
   const chipClasses =
-    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none has-data-active:bg-surface has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
+    "group flex shrink-0 items-center rounded-md transition ease-standard duration-standard motion-reduce:transition-none hover:not-has-data-active:not-has-data-disabled:bg-surface-muted/50 has-data-active:bg-surface-muted has-data-active:shadow-surface-control has-data-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid has-focus-visible:outline-focus";
 
   if (!onClose) return <div className={chipClasses}>{tab}</div>;
 

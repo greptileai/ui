@@ -32,18 +32,23 @@ description: Use when building or changing UI in an app that depends on @greptil
 
 Tailwind's own classes work in the app's markup. To match the library's components, use the token instead:
 
+For Appearance, set `--ui-text-scale` on `html` to `1` (default), `calc(13 / 12)`, `calc(14 / 12)`, `calc(15 / 12)`, `calc(16 / 12)` or `calc(18 / 12)`. Keep the root font size unchanged: spacing is independent of the text scale. Sidebar section labels use `text-section-label` and the product switcher stays at 16px.
+
+For a sidebar account footer, use `min-h-7 py-1 text-sidebar` on the account trigger, `size-sidebar-footer-avatar` on its avatar, and `size-sidebar-footer-icon` on Settings or music icons inside `min-h-7 min-w-7` controls.
+
 | Tailwind habit | Token |
 | --- | --- |
-| `text-xs` | `text-caption` (12px) |
-| `text-sm`, or `text-base` for body text | `text-body` (14px) |
-| `text-base` or `text-lg` for body copy or a dialog or section title | `text-title` (16px) |
-| `text-xl` | `text-h3` for a subsection heading, otherwise `text-heading` (20px) |
-| `text-2xl` | `text-h2` (24px) |
-| `text-3xl` and up | `text-h1` (32px) |
+| `text-xs` | `text-caption` (11px) |
+| `text-sm`, or `text-base` for body text | `text-body` (12px) |
+| `text-base` or `text-lg` for a dialog or section title | `text-title` (14px) |
+| `text-xl` | `text-h3` for a subsection heading, otherwise `text-heading` (16px) |
+| `text-2xl` | `text-h2` (20px) |
+| `text-3xl` and up | `text-h1` (26px) |
 | `font-normal`, `font-light` | `font-regular` |
 | `font-bold`, `font-extrabold` | `font-semibold` |
 | `text-gray-700` to `-950`, `text-black` | `text-ink` |
 | `text-gray-400` to `-600` | `text-ink-muted` |
+| Tertiary labels | `text-ink-subtle` |
 | `border-gray-200`, `divide-gray-200` | `border-line`, `divide-line` |
 | `bg-white` | `bg-surface` |
 | `bg-gray-50`, `hover:bg-gray-100` | `bg-surface-muted` |

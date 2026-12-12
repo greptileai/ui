@@ -10,6 +10,8 @@ import {
   PlusIcon,
   RobotIcon,
   PaletteIcon,
+  SpeakerHighIcon,
+  SpeakerSlashIcon,
   UserIcon,
   UsersIcon,
 } from "@phosphor-icons/react/ssr";
@@ -20,7 +22,7 @@ import * as Field from "../field/field";
 import * as Menu from "../menu/menu";
 import * as Sidebar from "./sidebar";
 
-const icon = (Glyph: typeof ChatCircleIcon) => <Glyph aria-hidden className="size-4" />;
+const icon = (Glyph: typeof ChatCircleIcon) => <Glyph aria-hidden className="size-3.5" />;
 
 function Section({ name, children, actions }: { name: string; children: React.ReactNode; actions?: React.ReactNode }) {
   const [open, setOpen] = useState(true);
@@ -121,6 +123,27 @@ function AppRows() {
   );
 }
 
+const footerActionClasses = "flex min-h-7 min-w-7 items-center justify-center rounded-md text-ink-muted hover:bg-surface-muted/50 hover:text-ink";
+
+function FooterExample() {
+  const [muted, setMuted] = useState(false);
+  const SpeakerIcon = muted ? SpeakerSlashIcon : SpeakerHighIcon;
+  return (
+    <footer className="flex items-center gap-1">
+      <a href="#account" className="flex min-h-7 min-w-0 flex-1 items-center gap-1.5 rounded-md px-2 py-1 text-sidebar text-ink hover:bg-surface-muted/50">
+        <span aria-hidden className="flex size-sidebar-footer-avatar shrink-0 items-center justify-center rounded-full bg-surface-muted text-micro">MC</span>
+        <span className="truncate">Maya Chen</span>
+      </a>
+      <button type="button" aria-label="Theme music" aria-pressed={!muted} onClick={() => setMuted(!muted)} className={footerActionClasses}>
+        <SpeakerIcon aria-hidden className="size-sidebar-footer-icon" />
+      </button>
+      <a href="#settings" aria-label="Settings" className={footerActionClasses}>
+        <GearIcon aria-hidden className="size-sidebar-footer-icon" />
+      </a>
+    </footer>
+  );
+}
+
 function ProductSidebar({ initial }: { initial: Product }) {
   const [product, setProduct] = useState<Product>(initial);
   return (
@@ -148,6 +171,7 @@ function ProductSidebar({ initial }: { initial: Product }) {
         />
         {product === "Code" ? <CodeRows /> : product === "Bots" ? <BotRows /> : <AppRows />}
       </Sidebar.Root>
+      {product === "Code" && <FooterExample />}
     </div>
   );
 }

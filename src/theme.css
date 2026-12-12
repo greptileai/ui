@@ -76,6 +76,7 @@
 @layer base {
   :where(:root) {
     color-scheme: light;
+    --ui-text-scale: 1;
   }
 
   :where(h1, h2, h3, h4, h5, h6) {
@@ -95,7 +96,8 @@
   --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
   --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
   --color-ink: light-dark(#3d3d3d, #ededed); /* Primary text and icons (neutral 800; dark: softer off-white than neutral 50) */
-  --color-ink-muted: light-dark(#696969, #a3a3a3); /* Secondary text (neutral 600) */
+  --color-ink-muted: light-dark(#565656, #a3a3a3); /* Secondary text with contrast headroom for tertiary ink */
+  --color-ink-subtle: color-mix(in srgb, var(--color-ink-muted) 82%, var(--color-surface)); /* Tertiary text, following the current palette */
   --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
   --color-resize-rail: color-mix(in srgb, var(--color-ink-muted) 45%, var(--color-line)); /* Neutral line inside a glowing pane divider */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
@@ -147,11 +149,13 @@
   --spacing-10: 2.5rem; /* 40px */
   --spacing-12: 3rem; /* 48px */
   --spacing-16: 4rem; /* 64px */
+  --spacing-sidebar-footer-icon: clamp(14px, calc(14px * var(--ui-text-scale, 1)), 18px); /* Sidebar footer action icons */
+  --spacing-sidebar-footer-avatar: clamp(20px, calc(20px * var(--ui-text-scale, 1)), 24px); /* Sidebar account avatar */
 
   /* Radius: rounded-*. rounded-full (pills, avatars, switch tracks) needs no token. */
   --radius-sm: 0.25rem; /* 4px: badges, small controls */
   --radius-md: 0.375rem; /* 6px: buttons, selects */
-  --radius-lg: 0.5rem; /* 8px: text fields, alerts, popovers, menus and their items */
+  --radius-lg: 0.5rem; /* 8px: text fields, alerts, popovers and menus */
   --radius-xl: 1.125rem; /* 18px: cards and panels, such as dialogs, state panels and the composer (Studio's card radius) */
 
   /* Width: max-w-*, w-*. */
@@ -166,25 +170,51 @@
   --breakpoint-md: 48rem; /* 768px: tablets and up */
   --breakpoint-lg: 64rem; /* 1024px: laptops and up */
 
-  /* Text size: text-* sets the size and its line height together. Line heights land on even pixels. */
-  --text-micro: 0.6875rem; /* 11px on 16px: dense controls, such as compact buttons and fields, and a field's error message */
-  --text-micro--line-height: calc(16 / 11);
-  --text-caption: 0.75rem; /* 12px on 18px: compact controls, metadata, captions and code */
-  --text-caption--line-height: 1.5;
-  --text-body: 0.875rem; /* 14px on 20px: body text and controls */
-  --text-body--line-height: calc(20 / 14);
-  --text-sidebar: var(--text-body); /* Sidebar text and matching app navigation tabs */
-  --text-sidebar--line-height: var(--text-body--line-height);
-  --text-title: 1rem; /* 16px on 24px: body copy, dialog and section titles */
-  --text-title--line-height: 1.5;
-  --text-heading: 1.25rem; /* 20px on 28px: large text; the same size as text-h3 */
-  --text-heading--line-height: 1.4;
-  --text-h3: 1.25rem; /* 20px on 28px: subsection headings */
-  --text-h3--line-height: 1.4;
-  --text-h2: 1.5rem; /* 24px on 32px: section headings */
-  --text-h2--line-height: calc(32 / 24);
-  --text-h1: 2rem; /* 32px on 38px: page headings */
-  --text-h1--line-height: calc(38 / 32);
+  /* Text sizes follow --ui-text-scale without resizing rem-based layout. Heading sizes grow more slowly. */
+  --text-micro: max(10px, calc(0.625rem * var(--ui-text-scale, 1))); /* Dense controls and field errors */
+  --text-micro--line-height: 1.4;
+  --text-micro--letter-spacing: 0em;
+  --text-micro--font-weight: 400;
+  --text-caption: calc(0.6875rem * var(--ui-text-scale, 1)); /* Compact controls, metadata, captions and code */
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0em;
+  --text-caption--font-weight: 400;
+  --text-section-label: clamp(11px, calc(0.6875rem * var(--ui-text-scale, 1)), 13px); /* Sidebar list labels stay smaller than rows */
+  --text-section-label--line-height: 1.45;
+  --text-section-label--letter-spacing: 0em;
+  --text-section-label--font-weight: 500;
+  --text-sidebar: calc(0.75rem * var(--ui-text-scale, 1)); /* Sidebar rows and matching navigation */
+  --text-sidebar--line-height: 1.33;
+  --text-sidebar--letter-spacing: -0.008em;
+  --text-sidebar--font-weight: 400;
+  --text-body: calc(0.75rem * var(--ui-text-scale, 1)); /* Body text and controls */
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.008em;
+  --text-body--font-weight: 400;
+  --text-switcher: 16px; /* Fixed product title in the sidebar switcher */
+  --text-switcher--line-height: 1.25;
+  --text-switcher--letter-spacing: -0.015em;
+  --text-switcher--font-weight: 500;
+  --text-title: calc(0.875rem * (1 + (var(--ui-text-scale, 1) - 1) * 0.75)); /* Dialog and section titles */
+  --text-title--line-height: 1.43;
+  --text-title--letter-spacing: -0.012em;
+  --text-title--font-weight: 500;
+  --text-heading: calc(1rem * (1 + (var(--ui-text-scale, 1) - 1) * 0.75)); /* Large text at subsection heading size */
+  --text-heading--line-height: 1.375;
+  --text-heading--letter-spacing: -0.014em;
+  --text-heading--font-weight: 500;
+  --text-h3: var(--text-heading); /* Subsection headings */
+  --text-h3--line-height: var(--text-heading--line-height);
+  --text-h3--letter-spacing: var(--text-heading--letter-spacing);
+  --text-h3--font-weight: var(--text-heading--font-weight);
+  --text-h2: calc(1.25rem * (1 + (var(--ui-text-scale, 1) - 1) * 0.6)); /* Section headings */
+  --text-h2--line-height: 1.3;
+  --text-h2--letter-spacing: -0.018em;
+  --text-h2--font-weight: 500;
+  --text-h1: calc(1.625rem * (1 + (var(--ui-text-scale, 1) - 1) * 0.6)); /* Page headings */
+  --text-h1--line-height: 1.23;
+  --text-h1--letter-spacing: -0.022em;
+  --text-h1--font-weight: 500;
 
   /*
    * Font family: font-heading, font-sans, font-mono. The library loads Archivo and Greptile Sans but
@@ -508,24 +538,33 @@
 }
 
 /*
- * Sidebar folder disclosure alignment: a disclosure row lays out [12px pill padding] [10px caret] [8px gap]
- * [16px icon] [8px gap] [label]. Child rows align their labels with the folder's label (54px at depth 1), and
- * nested folders shift their caret right by one caret step (10px + 8px = 18px) so it sits under the parent's icon.
+ * Sidebar folder disclosure alignment: a disclosure row lays out [8px padding] [10px caret] [6px gap]
+ * [14px icon] [6px gap] [label]. Child rows align with the folder's label (44px at depth 1), and
+ * nested folders shift by one caret step (10px + 6px = 16px) so their caret sits under the parent's icon.
  * --sidebar-disclosure-inset is exposed on the children container for app-specific child rows or guide lines.
  */
 @utility sidebar-disclosure-content {
-  --sidebar-step: calc(var(--spacing-2_5) + var(--spacing-2));
+  --sidebar-step: calc(var(--spacing-2_5) + var(--spacing-1_5));
   --sidebar-disclosure-inset: calc(
-    var(--spacing-3) + var(--spacing-2_5) + var(--spacing-2) + var(--spacing-4) + var(--spacing-2) +
+    var(--spacing-2) + var(--sidebar-step) + var(--spacing-3_5) + var(--spacing-1_5) +
       (var(--sidebar-depth, 1) - 1) * var(--sidebar-step)
   );
-  --sidebar-disclosure-start: calc(var(--spacing-3) + var(--sidebar-depth, 1) * var(--sidebar-step));
+  --sidebar-disclosure-start: calc(var(--spacing-2) + var(--sidebar-depth, 1) * var(--sidebar-step));
 }
 
 @utility sidebar-row {
-  padding-inline-start: var(--sidebar-disclosure-inset, var(--spacing-3));
+  padding-inline-start: var(--sidebar-disclosure-inset, var(--spacing-2));
 }
 
 @utility sidebar-disclosure-row {
-  padding-inline-start: var(--sidebar-disclosure-start, var(--spacing-3));
+  padding-inline-start: var(--sidebar-disclosure-start, var(--spacing-2));
+}
+
+/* A directly supplied leading SVG in a navigation row, menu item or tab. */
+@utility nav-leading-icon {
+  & > svg:first-child {
+    flex-shrink: 0;
+    width: var(--spacing-3_5);
+    height: var(--spacing-3_5);
+  }
 }
