@@ -1,5 +1,5 @@
 import { Menu, Sidebar } from "@greptile/ui";
-import { FolderIcon, NotePencilIcon } from "@phosphor-icons/react/ssr";
+import { NotePencilIcon } from "@phosphor-icons/react/ssr";
 import { useId, useState } from "react";
 
 type Session = { id: string; title: string };
@@ -14,9 +14,7 @@ export function SessionsSidebar({
   sessions: Session[];
 }) {
   const [open, setOpen] = useState(true);
-  const [folderOpen, setFolderOpen] = useState(false);
   const recentId = useId();
-  const folderId = useId();
   const row = (session: Session) => (
     <Sidebar.Row key={session.id} href={`/s/${session.id}`} current={currentPath === `/s/${session.id}`}>
       {session.title}
@@ -41,17 +39,7 @@ export function SessionsSidebar({
       </Sidebar.SectionLabel>
       <div id={recentId} hidden={!open}>
         <Sidebar.List as="nav" aria-label="Recent sessions">
-          <Sidebar.Row
-            onClick={() => setFolderOpen(!folderOpen)}
-            aria-expanded={folderOpen}
-            aria-controls={folderId}
-            icon={<FolderIcon aria-hidden className="size-4" />}
-          >
-            {folder.name}
-          </Sidebar.Row>
-          <div id={folderId} hidden={!folderOpen} className="flex flex-col gap-0.5">
-            {folder.sessions.map(row)}
-          </div>
+          <Sidebar.Folder label={folder.name}>{folder.sessions.map(row)}</Sidebar.Folder>
           {sessions.map(row)}
         </Sidebar.List>
       </div>

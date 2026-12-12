@@ -1,16 +1,19 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
+import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
-import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
-import type { ReactNode } from "react";
+import { CaretDownIcon, CaretRightIcon, FolderIcon, FolderOpenIcon } from "@phosphor-icons/react/ssr";
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "../../cx";
 import { Link } from "../../link";
 import * as Menu from "../menu/menu";
 import { Skeleton } from "../skeleton/skeleton";
 
+const DepthContext = createContext(0);
+
 const rowClasses =
-  "flex min-h-8 w-full min-w-0 items-center justify-start gap-2 rounded-lg px-3 py-1 text-start text-sidebar font-regular text-ink no-underline";
+  "flex min-h-8 w-full min-w-0 items-center justify-start gap-2 rounded-lg pe-3 py-1 text-start text-sidebar font-regular text-ink no-underline";
 const interactiveRowClasses =
   "transition-colors ease-standard duration-standard outline-none hover:bg-surface-muted data-current:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
 
@@ -29,6 +32,7 @@ export type RootProps = {
  * - switching between an app's products, such as Code, Bots and Apps, at the top of its sidebar: Switcher
  * - a primary action at the top of a sidebar, such as New session or Create bot
  * - small section labels over groups of sidebar rows, such as Pinned, Recent or Shared, shown or hidden in place
+ * - collapsible folders of rows, including nested folders and inline rename states: Folder, DisclosureRow, DisclosureContent
  * - one-line sidebar rows that truncate, with an optional muted detail after the name
  *
  * Don't use when:
@@ -303,7 +307,7 @@ export function Row({ children, icon, detail, trailing, current = false, ...targ
         aria-label={target["aria-label"]}
         aria-current={current ? "page" : undefined}
         data-current={marked}
-        className={cx(rowClasses, interactiveRowClasses)}
+        className={cx(rowClasses, "sidebar-row", interactiveRowClasses)}
       >
         {content}
       </Link>
@@ -319,16 +323,260 @@ export function Row({ children, icon, detail, trailing, current = false, ...targ
         aria-controls={target["aria-controls"]}
         aria-current={current ? "true" : undefined}
         data-current={marked}
-        className={cx(rowClasses, interactiveRowClasses)}
+        className={cx(rowClasses, "sidebar-row", interactiveRowClasses)}
       >
         {content}
       </BaseButton>
     );
   }
   return (
-    <div data-current={marked} className={cx(rowClasses, "data-current:bg-surface-muted")}>
+    <div data-current={marked} className={cx(rowClasses, "sidebar-row", "data-current:bg-surface-muted")}>
       {content}
     </div>
+  );
+}
+
+type DisclosureRowTarget =
+  | {
+      /** Called when people toggle the disclosure row. Omit for a plain row, such as an inline rename state. */
+      onClick: () => void;
+      /** The `id` of the panel the row shows and hides. @default undefined */
+      "aria-controls"?: string;
+      /** Shows the row dimmed and ignores presses. @default false */
+      disabled?: boolean;
+    }
+  | { onClick?: never; "aria-controls"?: never; disabled?: never };
+
+export type DisclosureRowProps = RowContent &
+  DisclosureRowTarget & {
+    /**
+     * Whether the folder or disclosure section is open. Rotates the 10px caret 90 degrees (right to down) and sets
+     * `aria-expanded` when interactive.
+     * @default false
+     */
+    expanded?: boolean;
+    /**
+     * Marks the row as active: it's filled, and carries `aria-current="true"` when interactive.
+     * @default false
+     */
+    current?: boolean;
+    /** Names the row for screen readers when its text doesn't say enough. @default undefined */
+    "aria-label"?: string;
+  };
+
+function DisclosureRowInner({
+  children,
+  icon,
+  detail,
+  trailing,
+  expanded,
+  hideCaret,
+  plain,
+}: RowContent & { expanded: boolean; hideCaret: boolean; plain: boolean }) {
+  const hasDetail = detail != null && detail !== false;
+  const labelClasses = plain && typeof children !== "string" ? "min-w-0 flex-1" : "min-w-0 flex-1 truncate";
+  return (
+    <>
+      <CaretRightIcon
+        aria-hidden
+        className={cx(
+          "size-2.5 shrink-0 text-ink-muted transition-transform ease-standard duration-standard",
+          hideCaret && "invisible",
+          !hideCaret && expanded && "rotate-90",
+        )}
+      />
+      <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
+        {icon == null || icon === false ? null : icon}
+      </span>
+      {hasDetail ? (
+        <span className="flex min-w-0 flex-1 items-center gap-1.5">
+          <span className="min-w-0 truncate">{children}</span>
+          <span className="min-w-0 flex-1 basis-0 truncate text-ink-muted">{detail}</span>
+        </span>
+      ) : (
+        <span className={labelClasses}>{children}</span>
+      )}
+      {trailing == null || trailing === false ? null : <span className="flex shrink-0 items-center">{trailing}</span>}
+    </>
+  );
+}
+
+/**
+ * A collapsible disclosure row, such as a folder header: `[12px pill padding] caret (10px) [8px] icon (16px slot) [8px] label`.
+ * Pass `onClick` for an interactive toggle button, or omit `onClick` for an inline rename/edit state (the caret stays
+ * hidden while reserving its 10px slot so the icon and input stay aligned).
+ */
+export function DisclosureRow({ children, icon, detail, trailing, expanded = false, current = false, ...target }: DisclosureRowProps) {
+  const marked = current ? "" : undefined;
+  if (target.onClick != null) {
+    return (
+      <BaseButton
+        onClick={target.onClick}
+        disabled={target.disabled}
+        aria-label={target["aria-label"]}
+        aria-expanded={expanded}
+        aria-controls={target["aria-controls"]}
+        aria-current={current ? "true" : undefined}
+        data-current={marked}
+        className={cx(rowClasses, "sidebar-disclosure-row", interactiveRowClasses)}
+      >
+        <DisclosureRowInner icon={icon} detail={detail} trailing={trailing} expanded={expanded} hideCaret={false} plain={false}>
+          {children}
+        </DisclosureRowInner>
+      </BaseButton>
+    );
+  }
+  return (
+    <div data-current={marked} className={cx(rowClasses, "sidebar-disclosure-row", "data-current:bg-surface-muted")}>
+      <DisclosureRowInner icon={icon} detail={detail} trailing={trailing} expanded={expanded} hideCaret plain>
+        {children}
+      </DisclosureRowInner>
+    </div>
+  );
+}
+
+export type DisclosureContentProps = {
+  /** Rows or nested folders inside the disclosure section. */
+  children: ReactNode;
+  /**
+   * Optional `id` referenced by a DisclosureRow's `aria-controls`.
+   * @default undefined
+   */
+  id?: string;
+};
+
+/**
+ * Aligns child rows with their parent DisclosureRow's label and indents nested folders by one caret step.
+ * Exposes `--sidebar-disclosure-inset` for app-specific child rows or guide lines.
+ */
+export function DisclosureContent({ children, id }: DisclosureContentProps) {
+  const nextDepth = useContext(DepthContext) + 1;
+  return (
+    <DepthContext value={nextDepth}>
+      <div
+        id={id}
+        className="sidebar-disclosure-content flex min-w-0 flex-col gap-0.5 pt-0.5 empty:hidden"
+        style={{ "--sidebar-depth": nextDepth } as CSSProperties}
+      >
+        {children}
+      </div>
+    </DepthContext>
+  );
+}
+
+export type FolderProps = {
+  /** The folder's name, or an inline input such as `Field.Input` when `editing` is true. */
+  label: ReactNode;
+  /** Child rows or nested `Sidebar.Folder`s shown when the folder is open. @default undefined */
+  children?: ReactNode;
+  /**
+   * Controlled open state.
+   * @default undefined
+   */
+  open?: boolean;
+  /**
+   * Initial open state when uncontrolled.
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called with the next open state when people toggle the folder.
+   * @default undefined
+   */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Custom icon for the 16px slot after the caret. Defaults to an open or closed folder icon.
+   * @default undefined
+   */
+  icon?: ReactNode;
+  /**
+   * Muted text after the folder name.
+   * @default undefined
+   */
+  detail?: ReactNode;
+  /**
+   * A small status after the text, such as an item count.
+   * @default undefined
+   */
+  trailing?: ReactNode;
+  /**
+   * Shows the folder row in its non-interactive inline rename/edit state, keeping the leading slot aligned.
+   * @default false
+   */
+  editing?: boolean;
+  /**
+   * Marks the folder row as active.
+   * @default false
+   */
+  current?: boolean;
+  /**
+   * Shows the folder row dimmed and ignores presses.
+   * @default false
+   */
+  disabled?: boolean;
+  /** Names the folder trigger for screen readers when `label` doesn't say enough. @default undefined */
+  "aria-label"?: string;
+};
+
+/**
+ * A collapsible sidebar folder built on Base UI Collapsible: a disclosure row with a 10px caret, 16px folder icon and
+ * label, and a panel whose child rows align with the folder label. Nest Folders for subfolders.
+ */
+export function Folder({
+  label,
+  children,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  icon,
+  detail,
+  trailing,
+  editing = false,
+  current = false,
+  disabled = false,
+  "aria-label": ariaLabel,
+}: FolderProps) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const expanded = open ?? uncontrolledOpen;
+  const resolvedIcon =
+    icon ??
+    (expanded ? (
+      <FolderOpenIcon aria-hidden className="size-4 text-ink-muted" />
+    ) : (
+      <FolderIcon aria-hidden className="size-4 text-ink-muted" />
+    ));
+  const marked = current ? "" : undefined;
+
+  return (
+    <BaseCollapsible.Root
+      open={expanded}
+      onOpenChange={(next) => {
+        if (open === undefined) setUncontrolledOpen(next);
+        onOpenChange?.(next);
+      }}
+      disabled={disabled}
+      className="flex min-w-0 flex-col"
+    >
+      {editing ? (
+        <DisclosureRow icon={resolvedIcon} current={current}>
+          {label}
+        </DisclosureRow>
+      ) : (
+        <BaseCollapsible.Trigger
+          aria-label={ariaLabel}
+          aria-current={current ? "true" : undefined}
+          data-current={marked}
+          className={cx(rowClasses, "sidebar-disclosure-row", interactiveRowClasses)}
+        >
+          <DisclosureRowInner icon={resolvedIcon} detail={detail} trailing={trailing} expanded={expanded} hideCaret={false} plain={false}>
+            {label}
+          </DisclosureRowInner>
+        </BaseCollapsible.Trigger>
+      )}
+      <BaseCollapsible.Panel className="min-w-0 transition-opacity ease-standard duration-standard data-ending-style:opacity-0 data-starting-style:opacity-0">
+        <DisclosureContent>{children}</DisclosureContent>
+      </BaseCollapsible.Panel>
+    </BaseCollapsible.Root>
   );
 }
 
@@ -377,7 +625,7 @@ export type PendingRowProps = {
 /** A row's placeholder while its list loads, the same size as a Row. Put the rows in a List with `aria-busy`. */
 export function PendingRow({ icon }: PendingRowProps) {
   return (
-    <div aria-hidden="true" className={rowClasses}>
+    <div aria-hidden="true" className={cx(rowClasses, "sidebar-row")}>
       {icon && (
         <span className="flex size-4 shrink-0 items-center justify-center">
           <span className={cx("size-3.5 bg-surface-muted", icon === "circle" ? "rounded-full" : "rounded-sm")} />

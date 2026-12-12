@@ -4,8 +4,6 @@ import {
   CaretLeftIcon,
   ChatCircleIcon,
   CreditCardIcon,
-  FolderIcon,
-  FolderOpenIcon,
   FolderPlusIcon,
   GearIcon,
   NotePencilIcon,
@@ -18,6 +16,7 @@ import {
 import { useId, useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
+import * as Field from "../field/field";
 import * as Menu from "../menu/menu";
 import * as Sidebar from "./sidebar";
 
@@ -42,26 +41,6 @@ function Section({ name, children, actions }: { name: string; children: React.Re
 
 const frameClasses = "flex h-dvh w-3xs flex-col border-e border-line bg-surface p-2";
 
-function Folder({ name, children }: { name: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(true);
-  const id = useId();
-  return (
-    <>
-      <Sidebar.Row
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls={id}
-        icon={icon(open ? FolderOpenIcon : FolderIcon)}
-      >
-        {name}
-      </Sidebar.Row>
-      <div id={id} hidden={!open} className="flex flex-col gap-0.5">
-        {children}
-      </div>
-    </>
-  );
-}
-
 type Product = "Code" | "Bots" | "Apps";
 
 function CodeRows() {
@@ -84,10 +63,10 @@ function CodeRows() {
           </Button>
         }
       >
-        <Folder name="Launch">
+        <Sidebar.Folder label="Launch" defaultOpen>
           <Sidebar.Row href="#s5">Draft the launch email</Sidebar.Row>
           <Sidebar.Row href="#s6">Pricing page copy</Sidebar.Row>
-        </Folder>
+        </Sidebar.Folder>
         <Sidebar.Row href="#s3">Update billing copy</Sidebar.Row>
         <Sidebar.Row href="#s4">Investigate flaky deploys</Sidebar.Row>
       </Section>
@@ -243,6 +222,40 @@ export const Settings: Story = {
           <Sidebar.Row href="#search" icon={icon(GearIcon)} detail="Account · Notifications">
             Email notifications
           </Sidebar.Row>
+        </Sidebar.List>
+      </Sidebar.Root>
+    </div>
+  ),
+};
+
+export const Folders: Story = {
+  render: () => (
+    <div className={frameClasses}>
+      <Sidebar.Root>
+        <Sidebar.Header title="Code" />
+        <Sidebar.SectionLabel>Recent</Sidebar.SectionLabel>
+        <Sidebar.List as="nav" aria-label="Folders and sessions">
+          <Sidebar.Folder label="Launch" defaultOpen>
+            <Sidebar.Row href="#f1" current>
+              Draft the launch email
+            </Sidebar.Row>
+            <Sidebar.Row href="#f2">Pricing page copy</Sidebar.Row>
+            <Sidebar.Folder label="Assets" defaultOpen>
+              <Sidebar.Row href="#f3">Hero illustrations</Sidebar.Row>
+              <Sidebar.Row href="#f4">Social preview cards</Sidebar.Row>
+            </Sidebar.Folder>
+          </Sidebar.Folder>
+          <Sidebar.Folder label="Archive">
+            <Sidebar.Row href="#f5">Old migration notes</Sidebar.Row>
+          </Sidebar.Folder>
+          <Sidebar.Folder label="Design system audit and token alignment notes">
+            <Sidebar.Row href="#f6">Spacing scale</Sidebar.Row>
+          </Sidebar.Folder>
+          <Sidebar.Folder
+            editing
+            label={<Field.Input size="compact" aria-label="Folder name" defaultValue="Q4 planning" />}
+          />
+          <Sidebar.Row href="#f7">Investigate flaky deploys</Sidebar.Row>
         </Sidebar.List>
       </Sidebar.Root>
     </div>
