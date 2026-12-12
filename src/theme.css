@@ -327,6 +327,51 @@
   transition-property: opacity, width, box-shadow;
 }
 
+/* Keep each track's selected anchor private and match its disabled treatment. */
+@utility segmented-track {
+  anchor-scope: --segmented-choice;
+
+  &:not(:has(.segmented-item[data-checked])) > .segmented-pill {
+    display: none;
+  }
+
+  &:has(.segmented-item[data-checked][data-disabled]) > .segmented-pill {
+    @apply opacity-50;
+  }
+}
+
+/* An individual checked surface remains the fallback for browsers without scoped anchors. */
+@utility segmented-item {
+  &[data-checked] {
+    @apply bg-surface shadow-surface-control;
+
+    @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+      anchor-name: --segmented-choice;
+      @apply bg-transparent shadow-none;
+    }
+  }
+}
+
+/* Place one shared surface behind the checked option, including in a wrapped track. */
+@utility segmented-pill {
+  @supports (anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width)) {
+    position-anchor: --segmented-choice;
+    left: anchor(left);
+    top: anchor(top);
+    width: anchor-size(width);
+    height: anchor-size(height);
+  }
+
+  @supports not ((anchor-scope: --segmented-choice) and (left: anchor(left)) and (width: anchor-size(width))) {
+    display: none;
+  }
+}
+
+/* Slide and resize the shared surface during a selection change. */
+@utility transition-segmented-pill {
+  transition-property: left, top, width;
+}
+
 /* The hue of a tinted control, from the brand colors: tint-pond. */
 @utility tint-* {
   --tint: --value(--color-brand-*);
