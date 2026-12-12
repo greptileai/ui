@@ -88,3 +88,5 @@ Run `bun install`, and `npx playwright install chromium` once per machine.
 - On a pull request, the Screenshots workflow comments with one image for each story the pull request changes the look of: before and after across, a row per color scheme that changed, and what changed boxed. Components that change only through the theme fold into one collapsed section, unless no component changed directly, as in a theme-only pull request; then they show inline. `scripts/screenshots/` makes them; `bun scripts/screenshots/compare.ts <before> <after> <out>` runs it on two checkouts locally, and `bun scripts/screenshots/report.ts <out>` prints the comment.
 
 Agents' instructions are in `AGENTS.md` (`CLAUDE.md` imports it) and `.agents/skills/`. Greptile's review rules are in `.greptile/`.
+
+Check UI changes against the [Studio UX flow rules](docs/ux-flows.md) before shipping.
