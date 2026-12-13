@@ -1,3 +1,4 @@
+import { CopyIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Menu from "./menu";
@@ -8,7 +9,10 @@ function Example({ items }: { items: string[] }) {
       <Menu.Trigger>Actions</Menu.Trigger>
       <Menu.Content>
         {items.map((item) => (
-          <Menu.Item key={item}>{item}</Menu.Item>
+          <Menu.Item key={item}>
+            {item === "Duplicate" && <CopyIcon aria-hidden className="size-3.5" />}
+            {item}
+          </Menu.Item>
         ))}
         <Menu.Separator />
         <Menu.Item tone="danger">Delete</Menu.Item>

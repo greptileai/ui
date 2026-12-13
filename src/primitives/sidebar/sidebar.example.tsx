@@ -31,7 +31,7 @@ export function SessionsSidebar({
           </Sidebar.Switcher>
         }
       />
-      <Sidebar.Action href="/" icon={<NotePencilIcon aria-hidden className="size-4" />}>
+      <Sidebar.Action href="/" icon={<NotePencilIcon aria-hidden className="size-3.5" />}>
         New session
       </Sidebar.Action>
       <Sidebar.SectionLabel expanded={open} onExpandedChange={setOpen} aria-controls={recentId}>

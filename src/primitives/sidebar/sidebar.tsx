@@ -13,9 +13,11 @@ import { Skeleton } from "../skeleton/skeleton";
 const DepthContext = createContext(0);
 
 const rowClasses =
-  "flex min-h-8 w-full min-w-0 items-center justify-start gap-2 rounded-lg pe-3 py-1 text-start text-sidebar font-regular text-ink no-underline";
+  "group/sidebar-row flex min-h-7 w-full min-w-0 items-center justify-start gap-1.5 rounded-md pe-2 py-1 text-start text-sidebar font-regular text-ink no-underline data-current:bg-surface-muted data-current:font-medium";
 const interactiveRowClasses =
-  "transition-colors ease-standard duration-standard outline-none hover:bg-surface-muted data-current:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
+  "transition-colors ease-standard duration-standard outline-none hover:not-data-current:bg-surface-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
+const rowIconClasses =
+  "nav-leading-icon flex size-3.5 shrink-0 items-center justify-center text-ink-muted group-hover/sidebar-row:text-ink group-data-current/sidebar-row:text-ink";
 
 export type RootProps = {
   /** The sidebar's header, actions, labels and lists, top to bottom. */
@@ -24,8 +26,9 @@ export type RootProps = {
 
 /**
  * The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section
- * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. It uses `text-sidebar` (14px)
- * for default text, with 32px rows, 16px icon slots and 2px between rows. The product Switcher keeps its 20px title.
+ * labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. Rows use `text-sidebar`
+ * (12px by default), a 28px minimum height and 14px icon slots. At a 16px root, section labels scale from 11px up to
+ * 13px and the product Switcher stays at 16px. Set `--ui-text-scale` on the root for Appearance without changing rem spacing.
  *
  * Use when:
  * - an app's sidebar, settings sidebar or the section list inside a settings dialog
@@ -58,8 +61,7 @@ export type HeaderProps = {
 };
 
 /**
- * The row at the top of a sidebar: a title in sidebar text and controls at the end. It's 32px tall, and 40px with a
- * Switcher as its title.
+ * The row at the top of a sidebar: a title in sidebar text and controls at the end. Its minimum height is 32px.
  */
 export function Header({ title, actions }: HeaderProps) {
   return (
@@ -93,10 +95,10 @@ export function Switcher({ label, children, "aria-label": name }: SwitcherProps)
     <Menu.Root modal={false}>
       <BaseMenu.Trigger
         aria-label={name ?? `${label}, switch product`}
-        className="flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-lg px-2 text-heading font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
+        className="flex h-8 max-w-full min-w-0 items-center gap-1.5 rounded-md px-2 text-switcher font-medium text-ink outline-none transition-colors ease-standard duration-standard hover:not-data-popup-open:bg-surface-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus data-popup-open:bg-surface-muted"
       >
         <span className="min-w-0 truncate">{label}</span>
-        <CaretDownIcon aria-hidden weight="bold" className="size-4 shrink-0 text-ink-muted" />
+        <CaretDownIcon aria-hidden weight="bold" className="size-3 shrink-0 text-ink-muted" />
       </BaseMenu.Trigger>
       <Menu.Content side="bottom" flip={false}>
         {children}
@@ -136,7 +138,7 @@ export type SectionLabelProps = {
  * `onExpandedChange` it's a button inside it that shows and hides the section.
  */
 export function SectionLabel({ children, expanded = false, onExpandedChange, "aria-controls": controls, actions }: SectionLabelProps) {
-  const labelClasses = "flex min-h-6 min-w-0 flex-1 items-center gap-1.5 px-3 py-0.5 text-start text-sidebar font-regular text-ink-muted";
+  const labelClasses = "flex min-h-6 min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-start text-section-label font-medium text-ink-subtle";
   return (
     <div className="flex min-w-0 items-center">
       <h2 className="mb-0.5 grid min-w-0 flex-1">
@@ -154,7 +156,7 @@ export function SectionLabel({ children, expanded = false, onExpandedChange, "ar
             <CaretRightIcon
               aria-hidden
               className={cx(
-                "size-3 shrink-0 transition ease-standard duration-standard",
+                "size-2.5 shrink-0 transition ease-standard duration-standard",
                 expanded &&
                   "rotate-90 pointer-fine:opacity-0 pointer-fine:group-hover/sidebar-label:opacity-100 pointer-fine:group-focus-visible/sidebar-label:opacity-100",
               )}
@@ -216,7 +218,7 @@ type RowContent = {
   /** The row's name. Long names truncate to one line. */
   children: ReactNode;
   /**
-   * An icon before the name in a 16px slot, such as a Phosphor icon at `size-4`, or an avatar at that size. It's
+   * An icon before the name in a 14px slot, such as a Phosphor icon at `size-3.5`, or an avatar at that size. It's
    * decorative, so screen readers skip it.
    * @default undefined
    */
@@ -272,7 +274,7 @@ function RowInner({ children, icon, detail, trailing }: RowContent) {
   return (
     <>
       {icon == null || icon === false ? null : (
-        <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
+        <span aria-hidden="true" className={rowIconClasses}>
           {icon}
         </span>
       )}
@@ -290,8 +292,8 @@ function RowInner({ children, icon, detail, trailing }: RowContent) {
 }
 
 /**
- * A one-line sidebar row: a link with `href`, a button with `onClick`, or plain text with neither. It's 32px tall with
- * sidebar text, and hovered or current rows are filled.
+ * A one-line sidebar row: a link with `href`, a button with `onClick`, or plain text with neither. Its minimum height
+ * is 28px. The current row is medium weight with a stronger fill than the hover state.
  */
 export function Row({ children, icon, detail, trailing, current = false, ...target }: RowProps) {
   const content = (
@@ -330,7 +332,7 @@ export function Row({ children, icon, detail, trailing, current = false, ...targ
     );
   }
   return (
-    <div data-current={marked} className={cx(rowClasses, "sidebar-row", "data-current:bg-surface-muted")}>
+    <div data-current={marked} className={cx(rowClasses, "sidebar-row")}>
       {content}
     </div>
   );
@@ -385,7 +387,7 @@ function DisclosureRowInner({
           !hideCaret && expanded && "rotate-90",
         )}
       />
-      <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center">
+      <span aria-hidden="true" className={rowIconClasses}>
         {icon == null || icon === false ? null : icon}
       </span>
       {hasDetail ? (
@@ -427,7 +429,7 @@ export function DisclosureRow({ children, icon, detail, trailing, expanded = fal
     );
   }
   return (
-    <div data-current={marked} className={cx(rowClasses, "sidebar-disclosure-row", "data-current:bg-surface-muted")}>
+    <div data-current={marked} className={cx(rowClasses, "sidebar-disclosure-row")}>
       <DisclosureRowInner icon={icon} detail={detail} trailing={trailing} expanded={expanded} hideCaret plain>
         {children}
       </DisclosureRowInner>
@@ -485,7 +487,7 @@ export type FolderProps = {
    */
   onOpenChange?: (open: boolean) => void;
   /**
-   * Custom icon for the 16px slot after the caret. Defaults to an open or closed folder icon.
+   * Custom icon for the 14px slot after the caret. Defaults to an open or closed folder icon.
    * @default undefined
    */
   icon?: ReactNode;
@@ -519,7 +521,7 @@ export type FolderProps = {
 };
 
 /**
- * A collapsible sidebar folder built on Base UI Collapsible: a disclosure row with a 10px caret, 16px folder icon and
+ * A collapsible sidebar folder built on Base UI Collapsible: a disclosure row with a 10px caret, 14px folder icon and
  * label, and a panel whose child rows align with the folder label. Nest Folders for subfolders.
  */
 export function Folder({
@@ -541,9 +543,9 @@ export function Folder({
   const resolvedIcon =
     icon ??
     (expanded ? (
-      <FolderOpenIcon aria-hidden className="size-4 text-ink-muted" />
+      <FolderOpenIcon aria-hidden className="size-3.5" />
     ) : (
-      <FolderIcon aria-hidden className="size-4 text-ink-muted" />
+      <FolderIcon aria-hidden className="size-3.5" />
     ));
   const marked = current ? "" : undefined;
 
@@ -583,7 +585,7 @@ export function Folder({
 export type ActionProps = {
   /** What the action does, such as New session or Create bot. */
   children: ReactNode;
-  /** An icon before the label, such as a Phosphor icon at `size-4`. */
+  /** An icon before the label, such as a Phosphor icon at `size-3.5`. */
   icon: ReactNode;
 } & (
   | {
@@ -627,8 +629,8 @@ export function PendingRow({ icon }: PendingRowProps) {
   return (
     <div aria-hidden="true" className={cx(rowClasses, "sidebar-row")}>
       {icon && (
-        <span className="flex size-4 shrink-0 items-center justify-center">
-          <span className={cx("size-3.5 bg-surface-muted", icon === "circle" ? "rounded-full" : "rounded-sm")} />
+        <span className="flex size-3.5 shrink-0 items-center justify-center">
+          <span className={cx("size-full bg-surface-muted", icon === "circle" ? "rounded-full" : "rounded-sm")} />
         </span>
       )}
       <span className="w-16">
