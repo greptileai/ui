@@ -47,6 +47,7 @@ export type LinkPreviewProps = {
  * image of it
  *
  * Don't use when:
+ * - linking from running text without a preview: use InlineLink
  * - a short label for a button or other element: use Tooltip
  * - details people need, or anything they must click, such as a link or a button: use Popover
  *

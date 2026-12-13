@@ -12,8 +12,6 @@ export type ConfirmDialogProps = Pick<AlertDialog.RootProps, "open" | "defaultOp
   description?: ReactNode;
   /** Names the action, such as "Delete project". Never "OK" or "Confirm". */
   confirmLabel: string;
-  /** @default "Cancel" */
-  cancelLabel?: string;
   /**
    * `danger` for a destructive action; `default` for an irreversible one that destroys nothing, such as publishing.
    * @default "danger"
@@ -26,7 +24,7 @@ export type ConfirmDialogProps = Pick<AlertDialog.RootProps, "open" | "defaultOp
 };
 
 /**
- * The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it.
+ * The standard prompt before a destructive or irreversible action: a question, an optional sentence, a confirm action, and a top-right Close button. Clicking outside doesn't dismiss it.
  *
  * Use when:
  * - deleting, discarding, or revoking something
@@ -44,7 +42,6 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
-  cancelLabel = "Cancel",
   tone = "danger",
   onConfirm,
   trigger,
@@ -53,13 +50,12 @@ export function ConfirmDialog({
   return (
     <AlertDialog.Root {...root}>
       {trigger && <AlertDialog.Trigger variant={tone === "danger" ? "danger" : undefined}>{trigger}</AlertDialog.Trigger>}
-      <AlertDialog.Content>
+      <AlertDialog.Content showCloseButton>
         <AlertDialog.Header>
           <AlertDialog.Title>{title}</AlertDialog.Title>
           {description && <AlertDialog.Description>{description}</AlertDialog.Description>}
         </AlertDialog.Header>
         <AlertDialog.Footer>
-          <AlertDialog.Close size="sm">{cancelLabel}</AlertDialog.Close>
           <AlertDialog.Close size="sm" variant={confirmVariants[tone]} onClick={() => onConfirm()}>
             {confirmLabel}
           </AlertDialog.Close>

@@ -118,11 +118,13 @@ export type ButtonProps = ActionProps | InlineLinkProps;
  * - an inline link, including opening or downloading a file, with `href`
  *
  * Don't use when:
+ * - linking or acting inside prose where the typography must match the text: use InlineLink
  * - adding a custom option beside circular appearance previews: use Swatch
  * - offering a default action with a menu of alternatives: use SplitButton
  * - asking the user to confirm a destructive action before running it: use ConfirmDialog
  * - switching something on and off with the same button, such as a filter or Pause: use Toggle
  * - a filter in a row of filters above a list: use FilterChip
+ * - a primary action at the top of a sidebar, such as New session or Create bot: use Sidebar
  *
  * @kind action
  */

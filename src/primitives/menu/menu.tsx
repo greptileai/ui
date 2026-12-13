@@ -9,7 +9,7 @@ import { Button, type ButtonLook } from "../button/button";
 import { popupOffset } from "../../constants";
 
 const itemClasses =
-  "flex min-h-7 cursor-default items-center gap-2 rounded-lg px-2 py-1 text-caption outline-none select-none data-disabled:opacity-50 data-highlighted:bg-surface-muted";
+  "nav-leading-icon flex min-h-7 cursor-default items-center gap-1.5 rounded-md px-2 py-1 text-caption outline-none select-none active:bg-surface-muted data-disabled:opacity-50 data-highlighted:not-active:bg-surface-muted/50";
 
 const toneClasses = {
   default: "text-ink",
@@ -62,7 +62,7 @@ export type SubmenuTriggerProps = Part<BaseMenu.SubmenuTrigger.Props, "onClick">
 /** Opens a nested menu on hover, click, or via the keyboard. */
 export function SubmenuTrigger({ children, ...props }: SubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted")}>
+    <BaseMenu.SubmenuTrigger {...strip(props)} className={cx(itemClasses, "group text-ink data-popup-open:bg-surface-muted data-popup-open:data-highlighted:bg-surface-muted")}>
       {children}
       <CaretRightIcon aria-hidden weight="light" className="ms-auto size-3 shrink-0 transition-transform ease-standard duration-standard group-data-popup-open:rotate-90 motion-reduce:transition-none" />
     </BaseMenu.SubmenuTrigger>
@@ -107,7 +107,7 @@ export function List(props: ListProps) {
 
 export type ContentProps = Part<BaseMenu.Popup.Props> & {
   /**
-   * The side of the trigger the list opens on. It flips when there's no room.
+   * The side of the trigger the list opens on. It flips when there's no room, unless `flip` is off.
    * @default "bottom" for top-level menus, "inline-end" for submenus
    */
   side?: BaseMenu.Positioner.Props["side"];
@@ -116,13 +116,24 @@ export type ContentProps = Part<BaseMenu.Popup.Props> & {
    * @default "start"
    */
   align?: BaseMenu.Positioner.Props["align"];
+  /**
+   * Whether the list moves to the opposite side when there's no room. Turn it off for a list that should always open
+   * on its `side`, such as a product switcher at the top of a sidebar.
+   * @default true
+   */
+  flip?: boolean;
 };
 
 /** The list of items. */
-export function Content({ side, align = "start", ...props }: ContentProps) {
+export function Content({ side, align = "start", flip = true, ...props }: ContentProps) {
   return (
     <BaseMenu.Portal>
-      <BaseMenu.Positioner side={side} align={align} sideOffset={popupOffset}>
+      <BaseMenu.Positioner
+        side={side}
+        align={align}
+        sideOffset={popupOffset}
+        collisionAvoidance={flip ? undefined : { side: "none" }}
+      >
         <BaseMenu.Popup
           {...strip(props)}
           className="flex max-h-(--available-height) max-w-3xs min-w-(--anchor-width) origin-(--transform-origin) flex-col gap-0.5 overflow-y-auto rounded-lg border border-line bg-surface p-1 text-ink shadow-overlay outline-none transition ease-standard duration-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
@@ -185,7 +196,7 @@ export type RadioItemProps = Part<BaseMenu.RadioItem.Props>;
 export function RadioItem({ children, ...props }: RadioItemProps) {
   return (
     <BaseMenu.RadioItem {...strip(props)} className={cx(itemClasses, "text-ink")}>
-      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <span className="nav-leading-icon flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
       <BaseMenu.RadioItemIndicator className="flex shrink-0">
         <CheckIcon aria-hidden weight="regular" className="size-4" />
       </BaseMenu.RadioItemIndicator>
@@ -194,7 +205,7 @@ export function RadioItem({ children, ...props }: RadioItemProps) {
 }
 
 const checkboxBoxClasses =
-  "flex size-4 shrink-0 items-center justify-center rounded-sm border text-surface transition-colors ease-standard duration-standard";
+  "flex size-3.5 shrink-0 items-center justify-center rounded-sm border text-surface transition-colors ease-standard duration-standard";
 
 const checkboxStateClasses = {
   default: "border-ink-muted bg-surface in-data-checked:border-ink in-data-checked:bg-ink",
@@ -226,7 +237,7 @@ export function CheckboxItem({ children, indeterminate = false, ...props }: Chec
           </BaseMenu.CheckboxItemIndicator>
         )}
       </span>
-      <span className="flex min-w-0 flex-1 items-center gap-2">{children}</span>
+      <span className="nav-leading-icon flex min-w-0 flex-1 items-center gap-1.5">{children}</span>
     </>
   );
 

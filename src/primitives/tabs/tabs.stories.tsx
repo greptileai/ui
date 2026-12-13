@@ -1,3 +1,4 @@
+import { PulseIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Tabs from "./tabs";
@@ -7,7 +8,10 @@ export const Default: Story = {
     <Tabs.Root defaultValue="overview">
       <Tabs.List>
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
-        <Tabs.Tab value="activity">Activity</Tabs.Tab>
+        <Tabs.Tab value="activity">
+          <PulseIcon aria-hidden className="size-3.5" />
+          Activity
+        </Tabs.Tab>
         <Tabs.Tab value="settings">Settings</Tabs.Tab>
       </Tabs.List>
       <Tabs.Panel value="overview">

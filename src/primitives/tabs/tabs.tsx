@@ -106,7 +106,7 @@ export function Tab({ onClose, closeLabel, disabled, ...props }: TabProps) {
       {...strip(props)}
       disabled={disabled}
       className={cx(
-        "relative flex shrink-0 cursor-default items-center rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
+        "nav-leading-icon relative flex shrink-0 cursor-default items-center gap-1.5 rounded-md text-caption font-medium whitespace-nowrap text-ink-muted outline-none select-none transition-colors ease-standard duration-standard hover:not-data-disabled:text-ink data-active:text-ink data-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
         onClose ? closableTabSizeClasses[size] : tabSizeClasses[size],
       )}
     />

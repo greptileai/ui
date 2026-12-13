@@ -11,7 +11,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Component | Layer | What it's for | Folder |
 | --- | --- | --- | --- |
 | Attachment | composite | An inline file attachment with an upload outcome and available actions. | `src/composites/attachment/` |
-| ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, and confirm and cancel buttons. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
+| ConfirmDialog | composite | The standard prompt before a destructive or irreversible action: a question, an optional sentence, a confirm action, and a top-right Close button. Clicking outside doesn't dismiss it. | `src/composites/confirm-dialog/` |
 | Stepper | composite | Shows where someone is in a sequence of named form steps. The form owns navigation and validation. | `src/composites/stepper/` |
 | TableSkeleton | composite | A loading placeholder in the shape of a Table: keeps the column headers and reserves row height with varied skeleton bars so the table card does not collapse until data arrives. | `src/composites/table-skeleton/` |
 | Alert | primitive | An inline message that stays on the page until the condition behind it changes, such as a read-only project or a failed save. | `src/primitives/alert/` |
@@ -24,13 +24,14 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Checkbox | primitive | A labelled yes/no choice that's saved when the form it belongs to is submitted. | `src/primitives/checkbox/` |
 | Collapsible | primitive | A section that a button shows and hides in place, pushing the content below it down. Starts closed unless `defaultOpen` or `open` says otherwise. | `src/primitives/collapsible/` |
 | Combobox | primitive | Picks one value from a list by typing to filter it: a text field with the matching options in a dropdown under it. | `src/primitives/combobox/` |
-| Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. | `src/primitives/dialog/` |
+| Dialog | primitive | A focused task in a centered window that blocks the page until it's done or dismissed. Content has a top-right Close button by default; set `showCloseButton={false}` when providing another way to dismiss it. | `src/primitives/dialog/` |
 | Drawer | primitive | A panel that slides in from the left or right edge for details or a secondary task, keeping the page in context. | `src/primitives/drawer/` |
 | Empty | primitive | A raised panel in place of a view's content, saying why the content isn't there and what the user can do next. Its icon tells an empty view from a failed one at a glance. | `src/primitives/empty/` |
 | Field | primitive | A labelled text control, single-line (Input) or multi-line (Textarea), with an optional description and a validation error. It's the only way to get a text input: never render a bare <input> or <textarea>. | `src/primitives/field/` |
 | Fieldset | primitive | Groups related fields under one legend, and disables them together. `disabled` reaches every Field.Root inside it and every button; put a Switch, Checkbox or Select inside a Field.Root so it's disabled too. | `src/primitives/fieldset/` |
 | FilterChip | primitive | A filter shown as a chip in a row of filters above a list or board, such as Assigned to me: people turn it on or off in place, and can remove it. Pressed, it shows a check and a filled background. | `src/primitives/filter-chip/` |
 | Icon | primitive | A Phosphor icon sized with the theme's spacing tokens. Screen readers skip it; the nearby text or control's label names what it means. | `src/primitives/icon/` |
+| InlineLink | primitive | Underlined text that follows the surrounding font size and line height. It renders a link with `href`, a button with `onClick`, or a non-interactive span with neither. On a tinted surface it uses the surrounding text color. | `src/primitives/inline-link/` |
 | InputGroup | primitive | A text box with icons, buttons or text inside it, around one Input or Textarea. On its own its Input looks exactly like Field.Input, and its Textarea like Field.Textarea. Inside Field.Root, the field's label, description, error, `disabled` and `invalid` reach its Input or Textarea as they would Field's. | `src/primitives/input-group/` |
 | Item | primitive | A title with optional media and description, arranged as a row, card or tile. The whole item can be a link, or a row or tile can be an action button. | `src/primitives/item/` |
 | Kbd | primitive | A keyboard shortcut or keycap shown beside a command, menu item, or hint. | `src/primitives/kbd/` |
@@ -46,6 +47,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | ResizeHandle | primitive | A focusable separator that resizes an adjacent pane by pointer or keyboard, with optional coordinated highlighting. | `src/primitives/resize-handle/` |
 | SegmentedControl | primitive | Picks one of a few short options shown side by side in a compact track, taking effect as soon as it's picked. Label the group with `aria-label` or `aria-labelledby`. | `src/primitives/segmented-control/` |
 | Select | primitive | Picks one value from a short, fixed list of options shown in a dropdown. | `src/primitives/select/` |
+| Sidebar | primitive | The compact sidebar an app shows beside its main area: a header, primary actions such as New session, small section labels such as Pinned or Recent, and one-line rows that link somewhere or run an action. Rows use `text-sidebar` (12px by default), a 28px minimum height and 14px icon slots. At a 16px root, section labels scale from 11px up to 13px and the product Switcher stays at 16px. Set `--ui-text-scale` on the root for Appearance without changing rem spacing. | `src/primitives/sidebar/` |
 | SidebarItem | primitive | A link in an app's sidebar navigation, with an optional icon, details under the label, an unread count and row actions. The current page's link is filled. Put the items in a `<nav>` with an `aria-label`. | `src/primitives/sidebar-item/` |
 | Skeleton | primitive | A placeholder in the shape of content that's still loading, such as text, a list row or a card, so the layout holds until the data arrives. It's hidden from screen readers: set `aria-busy` on the region it fills until the content replaces it. | `src/primitives/skeleton/` |
 | SplitButton | primitive | Joins a default action to a chevron that opens a menu of alternatives. | `src/primitives/split-button/` |
