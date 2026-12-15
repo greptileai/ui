@@ -1,5 +1,6 @@
 import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 import { cx } from "../../cx";
+import { StatusIndicator } from "../status-indicator/status-indicator";
 
 const sizeClasses = {
   inherit: undefined,
@@ -51,6 +52,12 @@ export type IconProps = {
    * @default undefined
    */
   tone?: keyof typeof toneClasses;
+  /**
+   * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
+   * Include the actual count in the surrounding control's accessible label.
+   * @default undefined
+   */
+  badgeCount?: number;
 };
 
 /**
@@ -62,13 +69,23 @@ export type IconProps = {
  *
  * @kind layout
  */
-export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone }: IconProps) {
-  return (
+export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, badgeCount = 0 }: IconProps) {
+  const glyph = (
     <Glyph
       aria-hidden
       weight={weight}
       mirrored={mirrored}
       className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone]) || undefined}
     />
+  );
+  if (!(badgeCount > 0)) return glyph;
+
+  return (
+    <span aria-hidden className={cx("relative inline-flex", !shrink && "shrink-0")}>
+      {glyph}
+      <span className="pointer-events-none absolute start-full top-0 flex -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
+        <StatusIndicator count={badgeCount} />
+      </span>
+    </span>
   );
 }

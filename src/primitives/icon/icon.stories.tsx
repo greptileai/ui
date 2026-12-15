@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Icon } from "./icon";
 
@@ -59,4 +59,27 @@ export const Default: Story = {
       </div>
     </div>
   ),
+};
+
+export const NotificationCount: Story = {
+  render: () => (
+    <div className="flex items-center gap-6 p-4">
+      <Icon icon={BellIcon} badgeCount={0} />
+      <Icon icon={BellIcon} badgeCount={2} />
+      <Icon icon={BellIcon} badgeCount={24} />
+      <Icon icon={BellIcon} badgeCount={120} />
+    </div>
+  ),
+  play: async (page) => {
+    await page.evaluate(() => document.documentElement.style.setProperty("--ui-text-scale", "1.5"));
+    for (const count of ["2", "24", "99+"]) {
+      const fits = await page.getByText(count, { exact: true }).evaluate((badge) => {
+        const rect = badge.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(badge);
+        return rect.height >= parseFloat(getComputedStyle(badge).fontSize) && rect.width >= text.getBoundingClientRect().width;
+      });
+      if (!fits) throw new Error(`Count ${count} does not fit the badge at 150% text size`);
+    }
+  },
 };
