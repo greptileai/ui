@@ -1,4 +1,4 @@
-import { CopyIcon } from "@phosphor-icons/react/ssr";
+import { CopyIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
 import * as Menu from "./menu";
@@ -22,6 +22,19 @@ function Example({ items }: { items: string[] }) {
 }
 
 export const Open: Story = { render: () => <Example items={["Duplicate", "Move", "Pin"]} /> };
+
+export const PressedIconTrigger: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger variant="ghost" size="icon" pressedWhenOpen aria-label="Actions">
+        <DotsThreeIcon aria-hidden className="size-3.5" />
+      </Menu.Trigger>
+      <Menu.Content>
+        <Menu.Item>Duplicate</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
 
 export const LongContent: Story = {
   render: () => (

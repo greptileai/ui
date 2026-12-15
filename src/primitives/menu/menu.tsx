@@ -44,10 +44,22 @@ export function Root(props: RootProps) {
   return <BaseMenu.Root {...strip(props)} />;
 }
 
-export type TriggerProps = Part<BaseMenu.Trigger.Props, "onClick"> & ButtonLook;
+export type TriggerProps = Part<BaseMenu.Trigger.Props, "onClick"> & ButtonLook & {
+  /**
+   * Keep a ghost icon button's pressed background while its menu is open.
+   * @default false
+   */
+  pressedWhenOpen?: boolean;
+};
 
-export function Trigger({ variant, size, ...props }: TriggerProps) {
-  return <BaseMenu.Trigger {...strip(props)} render={<Button variant={variant} size={size} />} />;
+export function Trigger({ variant, size, pressedWhenOpen = false, ...props }: TriggerProps) {
+  return (
+    <BaseMenu.Trigger
+      {...strip(props)}
+      data-popup-pressed={pressedWhenOpen ? "" : undefined}
+      render={<Button variant={variant} size={size} />}
+    />
+  );
 }
 
 export type SubmenuRootProps = BaseMenu.SubmenuRoot.Props;
