@@ -71,15 +71,38 @@ export const NotificationCount: Story = {
     </div>
   ),
   play: async (page) => {
-    await page.evaluate(() => document.documentElement.style.setProperty("--ui-text-scale", "1.5"));
-    for (const count of ["2", "24", "99+"]) {
-      const fits = await page.getByText(count, { exact: true }).evaluate((badge) => {
-        const rect = badge.getBoundingClientRect();
-        const text = document.createRange();
-        text.selectNodeContents(badge);
-        return rect.height >= parseFloat(getComputedStyle(badge).fontSize) && rect.width >= text.getBoundingClientRect().width;
+    for (const scale of ["1", "1.25", "1.5"]) {
+      await page.evaluate((value) => document.documentElement.style.setProperty("--ui-text-scale", value), scale);
+      for (const count of ["2", "24", "99+"]) {
+        const fits = await page.getByText(count, { exact: true }).evaluate((text) => {
+          const rect = text.parentElement!.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return rect.height >= parseFloat(getComputedStyle(text).fontSize) && rect.width >= range.getBoundingClientRect().width;
+        });
+        if (!fits) throw new Error(`Count ${count} does not fit the badge at ${scale}× text size`);
+      }
+      const centered = await page.getByText("2", { exact: true }).evaluate(async (text) => {
+        await document.fonts.ready;
+        const box = text.getBoundingClientRect();
+        const badge = text.parentElement!.getBoundingClientRect();
+        const style = getComputedStyle(text);
+        const canvas = document.createElement("canvas").getContext("2d")!;
+        canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const ink = canvas.measureText("2");
+        const baselineMarker = document.createElement("span");
+        baselineMarker.style.cssText = "display:inline-block;width:0;height:0";
+        text.append(baselineMarker);
+        const baseline = baselineMarker.getBoundingClientRect().top;
+        baselineMarker.remove();
+        const inkX = box.left + (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
+        const inkY = baseline + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
+        return badge.width === badge.height
+          && Math.abs(inkX - (badge.left + badge.width / 2)) <= 1
+          && Math.abs(inkY - (badge.top + badge.height / 2)) <= 1;
       });
-      if (!fits) throw new Error(`Count ${count} does not fit the badge at 150% text size`);
+      if (!centered) throw new Error(`Single digits must be centered in a circle at ${scale}× text size`);
     }
+    await page.evaluate(() => document.documentElement.style.setProperty("--ui-text-scale", "1.5"));
   },
 };

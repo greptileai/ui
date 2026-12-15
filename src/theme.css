@@ -360,6 +360,15 @@
   transition-property: opacity, width, box-shadow;
 }
 
+@utility trim-count-text {
+  text-box: trim-both cap alphabetic;
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    --count-text-fallback-inset: 0.125em; /* Center the numeral without text-box trimming */
+    padding-block-start: var(--count-text-fallback-inset);
+  }
+}
+
 /* Keep each track's selected anchor private and match its disabled treatment. */
 @utility segmented-track {
   anchor-scope: --segmented-choice;

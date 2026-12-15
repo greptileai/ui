@@ -6,7 +6,7 @@ export function SessionIndicators() {
     <span className="inline-flex items-center gap-2">
       Session
       <StatusIndicator icon={PlayIcon} tone="info" label="Working" />
-      <StatusIndicator count={2} label="2 unread sessions" />
+      <StatusIndicator count={2} pill label="2 unread sessions" />
     </span>
   );
 }
