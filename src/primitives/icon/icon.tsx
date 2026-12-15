@@ -1,5 +1,6 @@
 import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 import { cx } from "../../cx";
+import { StatusIndicator } from "../status-indicator/status-indicator";
 
 const sizeClasses = {
   inherit: undefined,
@@ -82,8 +83,8 @@ export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true
   return (
     <span aria-hidden className={cx("relative inline-flex", !shrink && "shrink-0")}>
       {glyph}
-      <span className="pointer-events-none absolute start-full top-0 flex h-3 min-w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-info px-0.5 text-micro leading-none font-semibold text-surface tabular-nums rtl:translate-x-1/2">
-        {badgeCount > 99 ? "99+" : badgeCount}
+      <span className="pointer-events-none absolute start-full top-0 flex -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
+        <StatusIndicator count={badgeCount} />
       </span>
     </span>
   );
