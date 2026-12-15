@@ -173,6 +173,7 @@
 
   /* Text sizes follow --ui-text-scale without resizing rem-based layout. Heading sizes grow more slowly. */
   --text-micro: max(0.625rem, calc(0.625rem * var(--ui-text-scale, 1))); /* Dense controls and field errors */
+  --count-text-fallback-inset: 0.125em; /* Lower the line box toward the numeral's optical center without text-box trimming */
   --text-micro--line-height: 1.4;
   --text-micro--letter-spacing: 0em;
   --text-micro--font-weight: 400;
@@ -362,6 +363,10 @@
 
 @utility trim-count-text {
   text-box: trim-both cap alphabetic;
+
+  @supports not (text-box: trim-both cap alphabetic) {
+    padding-block-start: var(--count-text-fallback-inset);
+  }
 }
 
 /* Keep each track's selected anchor private and match its disabled treatment. */

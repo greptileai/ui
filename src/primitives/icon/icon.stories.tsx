@@ -90,8 +90,13 @@ export const NotificationCount: Story = {
         const canvas = document.createElement("canvas").getContext("2d")!;
         canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const ink = canvas.measureText("2");
+        const baselineMarker = document.createElement("span");
+        baselineMarker.style.cssText = "display:inline-block;width:0;height:0";
+        text.append(baselineMarker);
+        const baseline = baselineMarker.getBoundingClientRect().top;
+        baselineMarker.remove();
         const inkX = box.left + (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
-        const inkY = box.bottom + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
+        const inkY = baseline + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
         return badge.width === badge.height
           && Math.abs(inkX - (badge.left + badge.width / 2)) <= 1
           && Math.abs(inkY - (badge.top + badge.height / 2)) <= 1;
