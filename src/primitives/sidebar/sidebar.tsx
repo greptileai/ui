@@ -131,14 +131,30 @@ export type SectionLabelProps = {
    * @default undefined
    */
   actions?: ReactNode;
+  /**
+   * The label's weight: `medium` for sidebar sections, `regular` for a quieter label over rows of the same size, such
+   * as a card's sections.
+   * @default "medium"
+   */
+  weight?: "medium" | "regular";
 };
 
 /**
  * The small muted heading over a group of rows, such as Pinned, Recent or Shared. It renders an `h2`; with
  * `onExpandedChange` it's a button inside it that shows and hides the section.
  */
-export function SectionLabel({ children, expanded = false, onExpandedChange, "aria-controls": controls, actions }: SectionLabelProps) {
-  const labelClasses = "flex min-h-6 min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-start text-section-label font-medium text-ink-subtle";
+export function SectionLabel({
+  children,
+  expanded = false,
+  onExpandedChange,
+  "aria-controls": controls,
+  actions,
+  weight = "medium",
+}: SectionLabelProps) {
+  const labelClasses = cx(
+    "flex min-h-6 min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-start text-section-label text-ink-subtle",
+    weight === "regular" ? "font-regular" : "font-medium",
+  );
   return (
     <div className="flex min-w-0 items-center">
       <h2 className="mb-0.5 grid min-w-0 flex-1">
