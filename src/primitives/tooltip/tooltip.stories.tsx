@@ -28,8 +28,10 @@ export const NarrowViewport: Story = {
 };
 
 /** A keyboard shortcut hint, written into the label as Studio shows it. */
-export const Shortcut: Story = {
-  render: () => <Example content="Share · S" delay={0} defaultOpen={false} />,
+export const Shortcut: Story = { render: () => <Example content="Share · S" /> };
+
+export const ImmediateOnHover: Story = {
+  render: () => <Example content="Copies a link to this project" delay={0} defaultOpen={false} />,
   play: async (page) => {
     const button = page.getByRole("button", { name: "Share", exact: true });
     const box = await button.boundingBox();
