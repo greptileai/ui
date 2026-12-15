@@ -1,6 +1,7 @@
 import { CopyIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
+import { Tooltip } from "../tooltip/tooltip";
 import * as Menu from "./menu";
 
 function Example({ items }: { items: string[] }) {
@@ -34,6 +35,37 @@ export const PressedIconTrigger: Story = {
       </Menu.Content>
     </Menu.Root>
   ),
+};
+
+export const IconTriggerWithOnlyTooltipOpen: Story = {
+  render: () => (
+    <Menu.Root>
+      <Tooltip content="Actions" delay={0}>
+        <Menu.Trigger variant="ghost" size="icon" pressedWhenOpen aria-label="Actions">
+          <DotsThreeIcon aria-hidden className="size-3.5" />
+        </Menu.Trigger>
+      </Tooltip>
+      <Menu.Content>
+        <Menu.Item>Duplicate</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+  play: async (page) => {
+    const button = page.getByRole("button", { name: "Actions", exact: true });
+    const tooltip = page.getByText("Actions", { exact: true });
+    await button.hover();
+    await tooltip.waitFor({ timeout: 3000 });
+    if ((await button.getAttribute("aria-expanded")) !== "false") {
+      throw new Error("The menu should stay closed while only its tooltip is open");
+    }
+    const background = () => button.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const tooltipBackground = await background();
+    await page.keyboard.press("Escape");
+    await tooltip.waitFor({ state: "hidden", timeout: 3000 });
+    if (tooltipBackground !== (await background())) {
+      throw new Error("Opening only the tooltip should not fill the menu trigger background");
+    }
+  },
 };
 
 export const LongContent: Story = {
