@@ -56,7 +56,7 @@ export function Trigger({ variant, size, pressedWhenOpen = false, ...props }: Tr
   return (
     <BaseMenu.Trigger
       {...strip(props)}
-      data-popup-pressed={pressedWhenOpen ? "" : undefined}
+      data-pressed-when-open={pressedWhenOpen ? "" : undefined}
       render={<Button variant={variant} size={size} />}
     />
   );
