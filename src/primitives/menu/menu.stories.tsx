@@ -40,7 +40,7 @@ export const PressedIconTrigger: Story = {
 export const IconTriggerWithOnlyTooltipOpen: Story = {
   render: () => (
     <Menu.Root>
-      <Tooltip content="Actions" delay={0}>
+      <Tooltip content="Actions" defaultOpen>
         <Menu.Trigger variant="ghost" size="icon" pressedWhenOpen aria-label="Actions">
           <DotsThreeIcon aria-hidden className="size-3.5" />
         </Menu.Trigger>
@@ -53,16 +53,19 @@ export const IconTriggerWithOnlyTooltipOpen: Story = {
   play: async (page) => {
     const button = page.getByRole("button", { name: "Actions", exact: true });
     const tooltip = page.getByText("Actions", { exact: true });
-    await button.hover();
     await tooltip.waitFor({ timeout: 3000 });
     if ((await button.getAttribute("aria-expanded")) !== "false") {
       throw new Error("The menu should stay closed while only its tooltip is open");
     }
-    const background = () => button.evaluate((element) => getComputedStyle(element).backgroundColor);
-    const tooltipBackground = await background();
-    await page.keyboard.press("Escape");
-    await tooltip.waitFor({ state: "hidden", timeout: 3000 });
-    if (tooltipBackground !== (await background())) {
+    await page.mouse.move(0, 0);
+    const hasFill = await button.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished));
+      const canvas = document.createElement("canvas").getContext("2d")!;
+      canvas.fillStyle = getComputedStyle(element).backgroundColor;
+      canvas.fillRect(0, 0, 1, 1);
+      return canvas.getImageData(0, 0, 1, 1).data[3] !== 0;
+    });
+    if (hasFill) {
       throw new Error("Opening only the tooltip should not fill the menu trigger background");
     }
   },
