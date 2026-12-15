@@ -1,6 +1,7 @@
-import { CopyIcon } from "@phosphor-icons/react/ssr";
+import { CopyIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Story } from "../../stories";
+import { Tooltip } from "../tooltip/tooltip";
 import * as Menu from "./menu";
 
 function Example({ items }: { items: string[] }) {
@@ -22,6 +23,53 @@ function Example({ items }: { items: string[] }) {
 }
 
 export const Open: Story = { render: () => <Example items={["Duplicate", "Move", "Pin"]} /> };
+
+export const PressedIconTrigger: Story = {
+  render: () => (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger variant="ghost" size="icon" pressedWhenOpen aria-label="Actions">
+        <DotsThreeIcon aria-hidden className="size-3.5" />
+      </Menu.Trigger>
+      <Menu.Content>
+        <Menu.Item>Duplicate</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+};
+
+export const IconTriggerWithOnlyTooltipOpen: Story = {
+  render: () => (
+    <Menu.Root>
+      <Tooltip content="Actions" defaultOpen>
+        <Menu.Trigger variant="ghost" size="icon" pressedWhenOpen aria-label="Actions">
+          <DotsThreeIcon aria-hidden className="size-3.5" />
+        </Menu.Trigger>
+      </Tooltip>
+      <Menu.Content>
+        <Menu.Item>Duplicate</Menu.Item>
+      </Menu.Content>
+    </Menu.Root>
+  ),
+  play: async (page) => {
+    const button = page.getByRole("button", { name: "Actions", exact: true });
+    const tooltip = page.getByText("Actions", { exact: true });
+    await tooltip.waitFor({ timeout: 3000 });
+    if ((await button.getAttribute("aria-expanded")) !== "false") {
+      throw new Error("The menu should stay closed while only its tooltip is open");
+    }
+    await page.mouse.move(0, 0);
+    const hasFill = await button.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished));
+      const canvas = document.createElement("canvas").getContext("2d")!;
+      canvas.fillStyle = getComputedStyle(element).backgroundColor;
+      canvas.fillRect(0, 0, 1, 1);
+      return canvas.getImageData(0, 0, 1, 1).data[3] !== 0;
+    });
+    if (hasFill) {
+      throw new Error("Opening only the tooltip should not fill the menu trigger background");
+    }
+  },
+};
 
 export const LongContent: Story = {
   render: () => (

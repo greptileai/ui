@@ -32,7 +32,7 @@ const variantClasses = {
 } as const;
 
 const ghostIconClasses =
-  "text-ink-muted hover:not-data-disabled:bg-surface-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink";
+  "text-ink-muted hover:not-data-disabled:bg-surface-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink data-pressed-when-open:data-pressed:bg-surface-pressed";
 
 const sizeClasses = {
   compact: "min-h-6 gap-1 rounded-md px-2 py-1 text-micro",
