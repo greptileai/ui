@@ -2,10 +2,10 @@ import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Tooltip, type TooltipProps } from "./tooltip";
 
-function Example({ content }: Pick<TooltipProps, "content">) {
+function Example({ content, delay, defaultOpen = true }: Pick<TooltipProps, "content" | "delay" | "defaultOpen">) {
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
-      <Tooltip content={content} defaultOpen>
+      <Tooltip content={content} delay={delay} defaultOpen={defaultOpen}>
         <Button variant="ghost" size="sm">
           Share
         </Button>
@@ -28,4 +28,24 @@ export const NarrowViewport: Story = {
 };
 
 /** A keyboard shortcut hint, written into the label as Studio shows it. */
-export const Shortcut: Story = { render: () => <Example content="Share · S" /> };
+export const Shortcut: Story = {
+  render: () => <Example content="Share · S" delay={0} defaultOpen={false} />,
+  play: async (page) => {
+    const button = page.getByRole("button", { name: "Share", exact: true });
+    const box = await button.boundingBox();
+    if (!box) throw new Error("Tooltip trigger is not visible");
+
+    const time = new Date();
+    await page.clock.install({ time });
+    await page.clock.pauseAt(new Date(time.getTime() + 1000));
+    try {
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.clock.runFor(16);
+      if ((await button.getAttribute("data-popup-open")) === null) {
+        throw new Error("Tooltip did not open immediately on hover");
+      }
+    } finally {
+      await page.clock.resume();
+    }
+  },
+};
