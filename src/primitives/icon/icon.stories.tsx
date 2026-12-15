@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { Story } from "../../stories";
 import { Icon } from "./icon";
 
@@ -57,6 +57,16 @@ export const Default: Story = {
       <div className="flex max-w-16 items-center gap-2">
         <Icon icon={ArrowRightIcon} mirrored shrink={false} /> Mirrored
       </div>
+    </div>
+  ),
+};
+
+export const NotificationCount: Story = {
+  render: () => (
+    <div className="flex items-center gap-6 p-4">
+      <Icon icon={BellIcon} badgeCount={0} />
+      <Icon icon={BellIcon} badgeCount={2} />
+      <Icon icon={BellIcon} badgeCount={120} />
     </div>
   ),
 };
