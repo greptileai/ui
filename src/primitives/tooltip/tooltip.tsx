@@ -17,12 +17,17 @@ export type TooltipProps = {
    * @default "top"
    */
   side?: BaseTooltip.Positioner.Props["side"];
+  /**
+   * How many milliseconds to wait before opening on hover.
+   * @default 300 (hoverOpenDelay)
+   */
+  delay?: number;
   /** Opens the tooltip on first render, for stories and screenshots. */
   defaultOpen?: boolean;
 };
 
 /**
- * A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens.
+ * A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. Pass `delay={0}` to open immediately on hover.
  *
  * Use when:
  * - naming a button that shows only an icon
@@ -37,10 +42,10 @@ export type TooltipProps = {
  *
  * @kind overlay
  */
-export function Tooltip({ content, children, side = "top", defaultOpen }: TooltipProps) {
+export function Tooltip({ content, children, side = "top", delay = hoverOpenDelay, defaultOpen }: TooltipProps) {
   return (
     <BaseTooltip.Root defaultOpen={defaultOpen}>
-      <BaseTooltip.Trigger render={children} delay={hoverOpenDelay} />
+      <BaseTooltip.Trigger render={children} delay={delay} />
       <BaseTooltip.Portal>
         <BaseTooltip.Positioner side={side} sideOffset={popupOffset}>
           <BaseTooltip.Popup className="max-w-3xs origin-(--transform-origin) rounded-lg bg-ink px-2 py-1 text-micro text-surface shadow-overlay transition ease-standard duration-standard data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0">

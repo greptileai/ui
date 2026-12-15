@@ -58,7 +58,7 @@ Each component is a folder in `node_modules/@greptile/ui/`. Before you use one, 
 | Toast | primitive | A short message that floats over the page and goes away by itself, reporting the progress or result of an action. Wrap the app in `Toast.Root` once, and add toasts with `Toast.useToast()`. | `src/primitives/toast/` |
 | Toggle | primitive | A button that stays on or off until it's pressed again. Its label stays the same in both states; screen readers announce whether it's pressed. | `src/primitives/toggle/` |
 | Toolbar | primitive | A row or column of action buttons that acts as one tab stop, with arrow keys moving focus between controls. | `src/primitives/toolbar/` |
-| Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. | `src/primitives/tooltip/` |
+| Tooltip | primitive | A short text label that appears when the user hovers over or focuses an element, naming it or adding a brief hint. It never opens on touch screens. Pass `delay={0}` to open immediately on hover. | `src/primitives/tooltip/` |
 
 ## Studio only
 
