@@ -198,6 +198,15 @@ export const PlainHeader: Story = {
   ),
 };
 
+export const SectionLabelWeights: Story = {
+  render: () => (
+    <div className="flex w-3xs flex-col gap-2 p-2">
+      <Sidebar.SectionLabel>Medium</Sidebar.SectionLabel>
+      <Sidebar.SectionLabel weight="regular">Regular</Sidebar.SectionLabel>
+    </div>
+  ),
+};
+
 function SettingsSections() {
   const [current, setCurrent] = useState("Profile");
   return (
