@@ -360,6 +360,10 @@
   transition-property: opacity, width, box-shadow;
 }
 
+@utility trim-count-text {
+  text-box: trim-both cap alphabetic;
+}
+
 /* Keep each track's selected anchor private and match its disabled treatment. */
 @utility segmented-track {
   anchor-scope: --segmented-choice;
