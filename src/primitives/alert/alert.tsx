@@ -10,12 +10,22 @@ const toneClasses = {
   danger: "bg-danger-subtle text-danger",
 } as const;
 
+const variantClasses = {
+  default: "items-start rounded-lg p-3 text-body",
+  compact: "min-h-10 items-center rounded-t-xl px-4 py-2 text-caption",
+} as const;
+
 export type RootProps = {
   /**
    * The message's color, which carries its meaning, such as `danger` for a failed save.
    * @default "info"
    */
   tone?: keyof typeof toneClasses;
+  /**
+   * A compact message sits flush above a composer, with an optional trailing action.
+   * @default "default"
+   */
+  variant?: keyof typeof variantClasses;
   /**
    * An icon before the message, in a 16px slot level with its first line and in the tone's color, such as an info or
    * check mark. It marks the tone, which the message already states, so screen readers skip it.
@@ -50,14 +60,21 @@ export type RootProps = {
  *
  * @kind feedback
  */
-export function Root({ tone = "info", icon, live = false, children }: RootProps) {
+export function Root({ tone = "info", variant = "default", icon, live = false, children }: RootProps) {
   return (
     <div
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
-      className={cx("flex items-start gap-2 rounded-lg p-3 text-body", toneClasses[tone])}
+      className={cx("flex gap-2", variantClasses[variant], toneClasses[tone])}
     >
       {icon == null || icon === false ? null : <IconSlot>{icon}</IconSlot>}
-      <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">{children}</div>
+      <div
+        className={cx(
+          "flex min-w-0 flex-1 wrap-break-word",
+          variant === "default" ? "flex-col gap-1" : "items-center justify-between gap-2",
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -71,12 +88,23 @@ export function Title({ children }: TitleProps) {
 export type DescriptionProps = { children: ReactNode };
 
 export function Description({ children }: DescriptionProps) {
-  return <p>{children}</p>;
+  return <p className="min-w-0">{children}</p>;
 }
 
-export type ActionsProps = { children: ReactNode };
+export type ActionsProps = {
+  /**
+   * Use compact actions inside a compact Alert.
+   * @default "default"
+   */
+  variant?: RootProps["variant"];
+  children: ReactNode;
+};
 
 /** Buttons that act on the message, such as Try again or Restore project. */
-export function Actions({ children }: ActionsProps) {
-  return <div className="flex flex-wrap gap-2 pt-2">{children}</div>;
+export function Actions({ variant = "default", children }: ActionsProps) {
+  return (
+    <div className={cx("flex gap-2", variant === "compact" ? "ms-auto shrink-0" : "flex-wrap pt-2")}>
+      {children}
+    </div>
+  );
 }
