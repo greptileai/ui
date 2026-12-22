@@ -21,7 +21,7 @@ export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
 export * as FullScreenSheet from "./primitives/full-screen-sheet/full-screen-sheet";
-export { Icon, type IconProps } from "./primitives/icon/icon";
+export { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon, type IconProps } from "./primitives/icon/icon";
 export { StatusIndicator, type StatusIndicatorProps } from "./primitives/status-indicator/status-indicator";
 export { InlineLink, type InlineLinkProps } from "./primitives/inline-link/inline-link";
 export * as InputGroup from "./primitives/input-group/input-group";
