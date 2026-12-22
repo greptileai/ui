@@ -1,6 +1,8 @@
+import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import type { CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { Icon } from "./icon";
+import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon } from "./icon";
 
 export const Default: Story = {
   render: () => (
@@ -104,5 +106,124 @@ export const NotificationCount: Story = {
       if (!centered) throw new Error(`Single digits must be centered in a circle at ${scale}× text size`);
     }
     await page.evaluate(() => document.documentElement.style.setProperty("--ui-text-scale", "1.5"));
+  },
+};
+
+const iconWeights = ["thin", "light", "regular", "bold", "fill", "duotone"] as const satisfies readonly IconWeight[];
+
+const productIcons = { Chat: ChatIcon, Bots: BotIcon, Messages: MessagesIcon, Apps: AppsIcon, Labs: LabsIcon };
+
+export const ProductIconWeights: Story = {
+  render: () => (
+    <table className="text-center text-body">
+      <caption className="pb-4 text-left text-heading font-semibold">Studio product icons</caption>
+      <thead>
+        <tr>
+          <th scope="col" className="p-3 text-left">Product</th>
+          {iconWeights.map((weight) => <th key={weight} scope="col" className="p-3 font-medium">{weight}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {Object.entries(productIcons).map(([product, glyph]) => (
+          <tr key={product} className="border-t border-line">
+            <th scope="row" className="p-3 text-left font-medium">{product}</th>
+            {iconWeights.map((weight) => (
+              <td key={weight} className="p-3">
+                <Icon icon={glyph} weight={weight} size="2xl" />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ),
+  play: async (page) => {
+    for (const product of Object.keys(productIcons)) {
+      const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: product, exact: true }) });
+      const glyphs = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
+      if (new Set(glyphs).size !== iconWeights.length || glyphs.some((glyph) => !glyph.includes("<path"))) {
+        throw new Error(`Expected six distinct ${product} glyph weights`);
+      }
+    }
+  },
+};
+
+export const DiamondBot: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-4">
+        {iconWeights.map((weight) => (
+          <span key={weight} className="inline-flex items-center gap-2" data-bot-weight={weight}>
+            <Icon icon={BotIcon} size="2xl" weight={weight} /> {weight}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-4" data-bot-examples>
+        <Icon icon={BotIcon} size="lg" tone="muted" />
+        <BotIcon
+          alt="Diamond bot"
+          data-bot-story
+          size={16}
+          color="inherit"
+          weight="fill"
+          mirrored
+          className="shrink-0"
+          style={{ "--bot-story-opacity": 0.75 } as CSSProperties}
+        />
+      </div>
+    </div>
+  ),
+  play: async (page) => {
+    const standalone = await page.locator("svg[data-bot-story]").evaluate((svg: SVGSVGElement) => ({
+      title: svg.querySelector("title")?.textContent,
+      width: svg.getAttribute("width"),
+      viewBox: svg.getAttribute("viewBox"),
+      fill: svg.getAttribute("fill"),
+      transform: svg.getAttribute("transform"),
+      paths: svg.querySelectorAll("path").length,
+      className: svg.getAttribute("class"),
+      color: svg.style.color,
+      opacityToken: svg.style.getPropertyValue("--bot-story-opacity"),
+    }));
+    if (
+      standalone.title !== "Diamond bot" || standalone.width !== "16" || standalone.viewBox !== "0 0 24 24" ||
+      standalone.fill !== "none" || standalone.transform !== "scale(-1, 1)" ||
+      standalone.paths !== 1 || standalone.className !== "shrink-0" ||
+      standalone.color !== "inherit" || standalone.opacityToken !== "0.75"
+    ) {
+      throw new Error(`Unexpected standalone BotIcon: ${JSON.stringify(standalone)}`);
+    }
+    const wrapped = await page.locator('[data-bot-examples] svg[aria-hidden="true"]').evaluate((svg) => ({
+      sized: svg.classList.contains("size-5"),
+      muted: svg.classList.contains("text-ink-muted"),
+      paths: svg.querySelectorAll("path").length,
+    }));
+    if (!wrapped.sized || !wrapped.muted || wrapped.paths !== 3) {
+      throw new Error(`Unexpected wrapped BotIcon: ${JSON.stringify(wrapped)}`);
+    }
+    const strokeWidths = { thin: "0.75", light: "1.125", regular: "1.5", bold: "2.25", duotone: "1.5" };
+    for (const [weight, strokeWidth] of Object.entries(strokeWidths)) {
+      const outline = page.locator(`[data-bot-weight="${weight}"] path[stroke]`);
+      if (await outline.getAttribute("stroke-width") !== strokeWidth) {
+        throw new Error(`Unexpected BotIcon outline for ${weight}`);
+      }
+    }
+    for (const [weight, width] of [["thin", "1"], ["bold", "2"]]) {
+      const eyes = await page.locator(`[data-bot-weight="${weight}"] rect`).evaluateAll((rects) =>
+        rects.map((rect) => rect.getAttribute("width"))
+      );
+      if (eyes.length !== 2 || eyes.some((eye) => eye !== width)) {
+        throw new Error(`Unexpected BotIcon eyes for ${weight}`);
+      }
+    }
+    const cutouts = await page.locator('[data-bot-weight="fill"] path').evaluate((path: SVGPathElement) =>
+      path.isPointInFill(new DOMPoint(12, 12)) &&
+      !path.isPointInFill(new DOMPoint(10, 12)) &&
+      !path.isPointInFill(new DOMPoint(14, 12))
+    );
+    if (!cutouts) throw new Error("Filled BotIcon must have transparent eyes");
+    if (await page.locator('[data-bot-weight="duotone"] path[fill]').first().getAttribute("opacity") !== "0.2") {
+      throw new Error("Duotone BotIcon must have a translucent background");
+    }
   },
 };

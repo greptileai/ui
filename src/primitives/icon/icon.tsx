@@ -2,6 +2,14 @@ import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 import { cx } from "../../cx";
 import { StatusIndicator } from "../status-indicator/status-indicator";
 
+export {
+  ChatIcon,
+  FlaskIcon as LabsIcon,
+  SquaresFourIcon as AppsIcon,
+} from "@phosphor-icons/react/ssr";
+export { BotIcon } from "./bot-icon";
+export { MessagesIcon } from "./messages-icon";
+
 const sizeClasses = {
   inherit: undefined,
   xs: "size-2.5",
