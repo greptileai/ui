@@ -728,6 +728,12 @@
   }
 
   [data-screen-sheet-wireframe] {
+    --screen-sheet-wireframe-entrance: 1300ms; /* Time for the contours to draw in. */
+    --screen-sheet-wireframe-wave: 1800ms; /* Time scale of the contour ripple. */
+    --screen-sheet-wireframe-route-stagger: 0.026; /* Fraction of the entrance between contours. */
+    --screen-sheet-wireframe-particle: 4900ms; /* Base time for a highlight to travel along a contour. */
+    --screen-sheet-wireframe-particle-stagger: 37ms; /* Additional travel time per contour. */
+    --screen-sheet-wireframe-particle-offset: 0.317; /* Fraction of a lap between starting highlights. */
     position: absolute;
     top: 50%;
     left: 50%;

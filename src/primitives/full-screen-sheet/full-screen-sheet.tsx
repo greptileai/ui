@@ -28,7 +28,7 @@ export function Backdrop({ tone = "sign-in", palette, hideWireframe = false }: B
       <div data-screen-sheet-glow="start" />
       <div data-screen-sheet-glow="top" />
       <div data-screen-sheet-glow="end" />
-      {wireframe && !hideWireframe && <SheetWireframe />}
+      {wireframe && !hideWireframe && <SheetWireframe tone={tone} />}
     </div>
   );
 }

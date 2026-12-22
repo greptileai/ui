@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Tone } from "./full-screen-sheet";
 
 // Capsule contours from the Studio Welcome sign-in artwork.
 const contours = [
@@ -31,7 +32,6 @@ const contours = [
 type Point = { x: number; y: number }
 
 const center = { x: 55.275, y: 25.03 }
-const entranceDuration = 1300
 
 function distance(point: Point) {
   return (point.x - center.x) ** 2 + (point.y - center.y) ** 2
@@ -55,9 +55,10 @@ function sampleRoutes(path: SVGPathElement) {
   return [points.slice(closest), points.slice(0, closest + 1).reverse()]
 }
 
-export function SheetWireframe() {
+export function SheetWireframe({ tone }: { tone: Tone }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const paths = useRef<(SVGPathElement | null)[]>([])
+  const refreshTone = useRef<() => void>(null)
   useEffect(() => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
@@ -67,6 +68,14 @@ export function SheetWireframe() {
       .filter((route) => route.length > 1)
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    const style = getComputedStyle(canvas)
+    const timing = (name: string) => Number.parseFloat(style.getPropertyValue(`--screen-sheet-wireframe-${name}`))
+    const entranceDuration = timing('entrance')
+    const waveDuration = timing('wave')
+    const routeStagger = timing('route-stagger')
+    const particleDuration = timing('particle')
+    const particleStagger = timing('particle-stagger')
+    const particleOffset = timing('particle-offset')
     let started = performance.now()
     let frame = 0
     let width = 0
@@ -79,7 +88,7 @@ export function SheetWireframe() {
       const elapsed = now - started
       const progress =
         motion.matches ? 1 : Math.min(1, elapsed / entranceDuration)
-      const phase = elapsed / 1800
+      const phase = elapsed / waveDuration
       const wave = motion.matches ? 0 : 3 * progress
       const project = (point: Point) => {
         const x = (point.x - center.x) * scale + width / 2
@@ -98,7 +107,7 @@ export function SheetWireframe() {
       context.fillStyle = ink
       context.lineCap = 'round'
       for (const [index, route] of routes.entries()) {
-        const delay = (index % 9) * 0.026
+        const delay = (index % 9) * routeStagger
         const time = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)))
         if (time === 0) continue
         const end = (route.length - 1) * time * time * (3 - 2 * time)
@@ -137,7 +146,7 @@ export function SheetWireframe() {
         context.stroke()
 
         if (!motion.matches && index % 6 === 0) {
-          const travel = (elapsed / (4900 + index * 37) + index * 0.317) % 1
+          const travel = (elapsed / (particleDuration + index * particleStagger) + index * particleOffset) % 1
           const pixel = position(end * travel)
           const size = index % 12 === 0 ? 3 : 2
           context.globalAlpha = Math.sin(Math.PI * travel) * 0.95
@@ -176,6 +185,7 @@ export function SheetWireframe() {
     const rootObserver = new MutationObserver(refreshColor)
     rootObserver.observe(document.documentElement, { attributes: true })
     scheme.onchange = refreshColor
+    refreshTone.current = refreshColor
     motion.onchange = () => {
       started = performance.now()
       redraw()
@@ -186,8 +196,12 @@ export function SheetWireframe() {
       rootObserver.disconnect()
       scheme.onchange = null
       motion.onchange = null
+      refreshTone.current = null
     }
   }, []);
+  useEffect(() => {
+    refreshTone.current?.()
+  }, [tone]);
 
   return (
     <div data-screen-sheet-wireframe>

@@ -1,4 +1,5 @@
 import { CheckIcon, CircleNotchIcon, CompassIcon, WarningCircleIcon } from "@phosphor-icons/react/ssr";
+import { useState } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Icon } from "../icon/icon";
@@ -104,6 +105,57 @@ export const StartupError: Story = {
       chrome={<div className="absolute start-4 top-4 text-caption text-ink-muted">Desktop preview</div>}
     />
   ),
+};
+
+export const Onboarding: Story = {
+  render: () => (
+    <FullScreenSheet.Root tone="onboarding" title="Set up your organization" description="Choose a name to get started.">
+      <div className="flex justify-center"><Button>Continue</Button></div>
+    </FullScreenSheet.Root>
+  ),
+};
+
+export const Closing: Story = {
+  render: () => (
+    <FullScreenSheet.Root tone="closing" title="You’re all set" description="Studio is ready to open." />
+  ),
+};
+
+export const PanelError: Story = {
+  render: () => (
+    <div className="flex h-64 max-w-sm flex-col">
+      <FullScreenSheet.Root tone="panel-error" title="Couldn’t open this panel" description="Try again in a moment.">
+        <div className="flex justify-center"><Button>Try again</Button></div>
+      </FullScreenSheet.Root>
+    </div>
+  ),
+};
+
+function ToneChangePreview() {
+  const [waiting, setWaiting] = useState(false);
+  return (
+    <FullScreenSheet.Root tone={waiting ? "waiting" : "sign-in"} title="Connecting">
+      <div className="flex justify-center"><Button onClick={() => setWaiting(true)}>Start connection</Button></div>
+    </FullScreenSheet.Root>
+  );
+}
+
+export const ToneChange: Story = {
+  render: () => <ToneChangePreview />,
+  play: async (page) => {
+    const canvas = "[data-screen-sheet-wireframe] canvas";
+    try {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const ink = await page.locator(canvas).evaluate((element: HTMLCanvasElement) => element.getContext("2d")?.strokeStyle);
+      await page.getByRole("button", { name: "Start connection" }).click();
+      await page.waitForFunction(({ canvas, ink }) => {
+        const element = document.querySelector<HTMLCanvasElement>(canvas);
+        return element?.getContext("2d")?.strokeStyle !== ink;
+      }, { canvas, ink });
+    } finally {
+      await page.emulateMedia({ reducedMotion: null });
+    }
+  },
 };
 
 export const CustomLayout: Story = {
