@@ -19,7 +19,7 @@ export { Empty, type EmptyProps } from "./primitives/empty/empty";
 export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
-export { Icon, type IconProps } from "./primitives/icon/icon";
+export { BotIcon, Icon, type IconProps } from "./primitives/icon/icon";
 export { StatusIndicator, type StatusIndicatorProps } from "./primitives/status-indicator/status-indicator";
 export { InlineLink, type InlineLinkProps } from "./primitives/inline-link/inline-link";
 export * as InputGroup from "./primitives/input-group/input-group";

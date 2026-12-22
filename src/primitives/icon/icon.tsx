@@ -2,6 +2,8 @@ import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
 import { cx } from "../../cx";
 import { StatusIndicator } from "../status-indicator/status-indicator";
 
+export { BotIcon } from "./bot-icon";
+
 const sizeClasses = {
   inherit: undefined,
   xs: "size-2.5",

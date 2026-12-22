@@ -1,6 +1,7 @@
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
+import type { CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { Icon } from "./icon";
+import { BotIcon, Icon } from "./icon";
 
 export const Default: Story = {
   render: () => (
@@ -104,5 +105,52 @@ export const NotificationCount: Story = {
       if (!centered) throw new Error(`Single digits must be centered in a circle at ${scale}× text size`);
     }
     await page.evaluate(() => document.documentElement.style.setProperty("--ui-text-scale", "1.5"));
+  },
+};
+
+export const DiamondBot: Story = {
+  render: () => (
+    <div className="flex items-center gap-4">
+      <Icon icon={BotIcon} size="lg" tone="muted" />
+      <BotIcon
+        alt="Diamond bot"
+        data-bot-story
+        size={16}
+        color="inherit"
+        weight="fill"
+        mirrored
+        className="shrink-0"
+        style={{ "--bot-story-opacity": 0.75 } as CSSProperties}
+      />
+    </div>
+  ),
+  play: async (page) => {
+    const standalone = await page.locator("svg[data-bot-story]").evaluate((svg: SVGSVGElement) => ({
+      title: svg.querySelector("title")?.textContent,
+      width: svg.getAttribute("width"),
+      viewBox: svg.getAttribute("viewBox"),
+      fill: svg.getAttribute("fill"),
+      transform: svg.getAttribute("transform"),
+      paths: svg.querySelectorAll("path").length,
+      className: svg.getAttribute("class"),
+      color: svg.style.color,
+      opacityToken: svg.style.getPropertyValue("--bot-story-opacity"),
+    }));
+    if (
+      standalone.title !== "Diamond bot" || standalone.width !== "16" || standalone.viewBox !== "0 0 24 24" ||
+      standalone.fill !== "none" || standalone.transform !== "scale(-1, 1)" ||
+      standalone.paths !== 3 || standalone.className !== "shrink-0" ||
+      standalone.color !== "inherit" || standalone.opacityToken !== "0.75"
+    ) {
+      throw new Error(`Unexpected standalone BotIcon: ${JSON.stringify(standalone)}`);
+    }
+    const wrapped = await page.locator('svg[aria-hidden="true"]').evaluate((svg) => ({
+      sized: svg.classList.contains("size-5"),
+      muted: svg.classList.contains("text-ink-muted"),
+      paths: svg.querySelectorAll("path").length,
+    }));
+    if (!wrapped.sized || !wrapped.muted || wrapped.paths !== 3) {
+      throw new Error(`Unexpected wrapped BotIcon: ${JSON.stringify(wrapped)}`);
+    }
   },
 };
