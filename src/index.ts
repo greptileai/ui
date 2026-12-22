@@ -11,6 +11,7 @@ export { Breadcrumb, type BreadcrumbProps } from "./primitives/breadcrumb/breadc
 export { Button, type ButtonLook, type ButtonProps } from "./primitives/button/button";
 export { Card, type CardProps } from "./primitives/card/card";
 export { Checkbox, type CheckboxProps } from "./primitives/checkbox/checkbox";
+export { CodeInput, type CodeInputProps, type CodeInputSize } from "./primitives/code-input/code-input";
 export * as Collapsible from "./primitives/collapsible/collapsible";
 export * as Combobox from "./primitives/combobox/combobox";
 export * as Dialog from "./primitives/dialog/dialog";
@@ -19,6 +20,7 @@ export { Empty, type EmptyProps } from "./primitives/empty/empty";
 export * as Field from "./primitives/field/field";
 export * as Fieldset from "./primitives/fieldset/fieldset";
 export { FilterChip, type FilterChipProps } from "./primitives/filter-chip/filter-chip";
+export * as FullScreenSheet from "./primitives/full-screen-sheet/full-screen-sheet";
 export { Icon, type IconProps } from "./primitives/icon/icon";
 export { StatusIndicator, type StatusIndicatorProps } from "./primitives/status-indicator/status-indicator";
 export { InlineLink, type InlineLinkProps } from "./primitives/inline-link/inline-link";
