@@ -62,7 +62,8 @@ export type IconProps = {
   tone?: keyof typeof toneClasses;
   /**
    * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
-   * `look` and `wink` animate BotIcon's eyes; other motions work with any glyph.
+   * `look` and `wink` animate BotIcon's outlined/duotone eyes; its `fill` weight stays still.
+   * Other motions work with any glyph and weight.
    * Disabled controls and people who prefer reduced motion always get a still icon.
    * @default undefined
    */

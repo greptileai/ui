@@ -259,7 +259,7 @@ const hoverOptions = [
     label: "Labs", icon: LabsIcon,
     options: [
       { name: "Swirl", motion: "swirl", description: "A tiny mixing gesture." },
-      { name: "Fizz", motion: "fizz", description: "Two excited little bubbles." },
+      { name: "Fizz", motion: "fizz", description: "Two excited little hops." },
       { name: "Cheers", motion: "clink", description: "A friendly tilt and return." },
     ],
   },
@@ -301,6 +301,49 @@ export const HoverMotions: Story = {
         </section>
       ))}
       <p className="text-caption text-ink-muted">One-shot gestures · Keyboard friendly · Still with reduced motion · Production sidebar unchanged</p>
+      <div className="flex items-center gap-3">
+        <Button disabled variant="ghost" size="icon" aria-label="Disabled motion example">
+          <Icon icon={ChatIcon} hoverMotion="shuffle" />
+        </Button>
+        <p className="text-caption text-ink-muted">Disabled controls stay still.</p>
+      </div>
     </div>
   ),
+  play: async (page) => {
+    const running = () => page.locator("[data-hover-motion]").evaluateAll((icons) =>
+      icons.flatMap((icon) => icon.getAnimations({ subtree: true })).filter((animation) => animation.playState === "running").length
+    );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.mouse.move(0, 0);
+    if (await running()) throw new Error("Icons must be still at rest");
+    for (const { label, options } of hoverOptions) {
+      for (const { name } of options) {
+        const button = page.getByRole("button", { name: `${label}: ${name} rail size`, exact: true });
+        await button.hover();
+        if (!(await running())) throw new Error(`${label}: ${name} did not animate on hover`);
+        await button.locator("svg").evaluate(async (svg) => {
+          await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
+        });
+        if (await running()) throw new Error(`${label}: ${name} must stop after one gesture`);
+        await page.mouse.move(0, 0);
+      }
+    }
+    await page.keyboard.press("Tab");
+    if (!(await running())) throw new Error("Keyboard focus must play the greeting");
+    await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
+    const replay = page.getByRole("button", { name: "Chat: Shuffle rail size", exact: true });
+    await replay.hover();
+    if (!(await running())) throw new Error("Pointer re-entry must replay the greeting");
+    await page.mouse.move(0, 0);
+    await page.getByRole("button", { name: "Disabled motion example", exact: true }).hover({ force: true });
+    await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
+    if (await running()) throw new Error("Disabled controls must stay still");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Bots: Curious eyes rail size", exact: true }).hover();
+    if (await running()) throw new Error("Reduced motion must keep eyes still");
+    await page.getByRole("button", { name: "Chat: Shuffle rail size", exact: true }).hover();
+    if (await running()) throw new Error("Reduced motion must keep glyphs still");
+    await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  },
 };
