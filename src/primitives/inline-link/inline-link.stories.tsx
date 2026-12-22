@@ -62,6 +62,22 @@ export const Disabled: Story = {
   ),
 };
 
+export const InheritedTone: Story = {
+  render: () => (
+    <p className="text-caption text-danger">
+      That code isn’t right. <InlineLink tone="inherit" onClick={() => {}}>Send a new code</InlineLink>.
+    </p>
+  ),
+  play: async (page) => {
+    const matches = await page.getByRole("button", { name: "Send a new code" }).evaluate((button) => {
+      const text = getComputedStyle(button.parentElement!);
+      const action = getComputedStyle(button);
+      return action.color === text.color && action.fontSize === text.fontSize && action.textDecorationLine === "underline";
+    });
+    if (!matches) throw new Error("The underlined action must match the surrounding text color and size");
+  },
+};
+
 export const LongLabel: Story = {
   render: () => (
     <p className="text-body">
