@@ -61,6 +61,13 @@ export type IconProps = {
    */
   tone?: keyof typeof toneClasses;
   /**
+   * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
+   * `look` and `wink` animate BotIcon's eyes; other motions work with any glyph.
+   * Disabled controls and people who prefer reduced motion always get a still icon.
+   * @default undefined
+   */
+  hoverMotion?: "shuffle" | "nod" | "bounce" | "look" | "wink" | "spin" | "orbit" | "swirl" | "fizz" | "clink";
+  /**
    * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
    * Include the actual count in the surrounding control's accessible label.
    * @default undefined
@@ -77,12 +84,13 @@ export type IconProps = {
  *
  * @kind layout
  */
-export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, badgeCount = 0 }: IconProps) {
+export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, badgeCount = 0 }: IconProps) {
   const glyph = (
     <Glyph
       aria-hidden
       weight={weight}
       mirrored={mirrored}
+      data-hover-motion={hoverMotion}
       className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone]) || undefined}
     />
   );

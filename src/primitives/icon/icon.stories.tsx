@@ -2,7 +2,9 @@ import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon } from "./icon";
+import { Button } from "../button/button";
+import { Card } from "../card/card";
+import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon, type IconProps } from "./icon";
 
 export const Default: Story = {
   render: () => (
@@ -226,4 +228,79 @@ export const DiamondBot: Story = {
       throw new Error("Duotone BotIcon must have a translucent background");
     }
   },
+};
+
+const hoverOptions = [
+  {
+    label: "Chat", icon: ChatIcon,
+    options: [
+      { name: "Shuffle", motion: "shuffle", description: "A little side-to-side hello." },
+      { name: "Nod", motion: "nod", description: "A soft, listening nod." },
+      { name: "Hop", motion: "bounce", description: "An eager little jump." },
+    ],
+  },
+  {
+    label: "Bots", icon: BotIcon,
+    options: [
+      { name: "Curious eyes", motion: "look", description: "Looks right, then left." },
+      { name: "Wink", motion: "wink", description: "One eye says hello." },
+      { name: "Happy spin", motion: "spin", description: "Winds up, spins, settles." },
+    ],
+  },
+  {
+    label: "Apps", icon: AppsIcon,
+    options: [
+      { name: "Shuffle", motion: "shuffle", description: "A playful sideways shuffle." },
+      { name: "Quarter turn", motion: "orbit", description: "Tucks in, turns, springs back." },
+      { name: "Pop", motion: "bounce", description: "A squash-and-stretch pop." },
+    ],
+  },
+  {
+    label: "Labs", icon: LabsIcon,
+    options: [
+      { name: "Swirl", motion: "swirl", description: "A tiny mixing gesture." },
+      { name: "Fizz", motion: "fizz", description: "Two excited little bubbles." },
+      { name: "Cheers", motion: "clink", description: "A friendly tilt and return." },
+    ],
+  },
+] satisfies { label: string; icon: IconProps["icon"]; options: { name: string; motion: NonNullable<IconProps["hoverMotion"]>; description: string }[] }[];
+
+export const HoverMotions: Story = {
+  render: () => (
+    <div className="mx-auto flex max-w-page flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
+        <h2 className="text-h2 font-semibold">A little more human.</h2>
+        <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
+        <p className="text-caption text-ink-muted">Each option shows an enlarged glyph and the actual 16px rail size. Nothing animates at rest.</p>
+      </div>
+      {hoverOptions.map(({ label, icon, options }) => (
+        <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
+          <h3 className="text-title font-medium">{label}</h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {options.map(({ name, motion, description }, index) => (
+              <Card key={name}>
+                <div className="flex flex-col gap-3 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-caption font-medium">{index + 1}. {name}</p>
+                    <span className="text-micro text-ink-muted">Hover to play</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Button variant="ghost" size="lg" aria-label={`${label}: ${name} enlarged`}>
+                      <Icon icon={icon} size="2xl" hoverMotion={motion} />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label={`${label}: ${name} rail size`}>
+                      <Icon icon={icon} size="md" hoverMotion={motion} />
+                    </Button>
+                  </div>
+                  <p className="text-caption text-ink-muted">{description}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p className="text-caption text-ink-muted">One-shot gestures · Keyboard friendly · Still with reduced motion · Production sidebar unchanged</p>
+    </div>
+  ),
 };

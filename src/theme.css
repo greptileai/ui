@@ -578,3 +578,92 @@
     height: var(--spacing-3_5);
   }
 }
+
+/* Opt-in icon greetings: one gesture per hover/focus, never an idle loop. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a, [role="button"], [role="tab"], [role="menuitem"]):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [data-disabled]) [data-hover-motion] {
+    animation-duration: 720ms;
+    animation-timing-function: var(--ease-standard);
+    transform-origin: center;
+  }
+  :where(button, a, [role="button"], [role="tab"], [role="menuitem"]):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    [data-hover-motion="shuffle"] { animation-name: icon-shuffle; }
+    [data-hover-motion="nod"] { animation-name: icon-nod; }
+    [data-hover-motion="bounce"] { animation-name: icon-bounce; }
+    [data-hover-motion="spin"] { animation-name: icon-spin; }
+    [data-hover-motion="orbit"] { animation-name: icon-orbit; }
+    [data-hover-motion="swirl"] { animation-name: icon-swirl; }
+    [data-hover-motion="fizz"] { animation-name: icon-fizz; }
+    [data-hover-motion="clink"] { animation-name: icon-clink; }
+    [data-hover-motion="look"] [data-icon-eye] {
+      animation: icon-look 1100ms var(--ease-standard);
+      transform-box: view-box;
+    }
+    [data-hover-motion="wink"] [data-icon-eye="right"] {
+      animation: icon-wink 850ms var(--ease-standard);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+}
+
+@keyframes icon-shuffle {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  22% { translate: -12% 0; rotate: -8deg; }
+  48% { translate: 12% 0; rotate: 8deg; }
+  74% { translate: -4% 0; rotate: -3deg; }
+}
+@keyframes icon-nod {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  25% { translate: 0 8%; scale: 1.07 0.88; }
+  55% { translate: 0 -4%; scale: 0.97 1.06; }
+  78% { translate: 0 2%; scale: 1.02 0.97; }
+}
+@keyframes icon-bounce {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  16% { translate: 0 4%; scale: 1.1 0.86; }
+  40% { translate: 0 -18%; scale: 0.93 1.08; }
+  65% { translate: 0 2%; scale: 1.06 0.94; }
+  83% { translate: 0 -4%; scale: 1 1; }
+}
+@keyframes icon-spin {
+  0% { rotate: 0deg; scale: 1; }
+  15% { rotate: -18deg; scale: 0.94; }
+  70% { rotate: 370deg; scale: 1.06; }
+  100% { rotate: 360deg; scale: 1; }
+}
+@keyframes icon-orbit {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  25% { rotate: -10deg; scale: 0.85; }
+  65% { rotate: 96deg; scale: 1.08; }
+  84% { rotate: -4deg; scale: 1; }
+}
+@keyframes icon-swirl {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  20% { translate: -7% -3%; rotate: -12deg; }
+  40% { translate: 7% -7%; rotate: 12deg; }
+  60% { translate: -4% -3%; rotate: -7deg; }
+  80% { translate: 3% 0; rotate: 4deg; }
+}
+@keyframes icon-fizz {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  18% { translate: 0 -8%; scale: 0.94 1.06; }
+  34% { translate: 0 0; scale: 1.06 0.94; }
+  52% { translate: 0 -12%; scale: 0.97 1.03; }
+  72% { translate: 0 0; scale: 1.03 0.97; }
+}
+@keyframes icon-clink {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  28% { rotate: 18deg; translate: 5% -5%; }
+  48% { rotate: 18deg; translate: 5% -5%; }
+  72% { rotate: -5deg; translate: -2% 0; }
+}
+@keyframes icon-look {
+  0%, 100% { translate: 0 0; }
+  22%, 38% { translate: 6% 0; }
+  60%, 76% { translate: -6% 0; }
+}
+@keyframes icon-wink {
+  0%, 20%, 75%, 100% { scale: 1 1; }
+  35%, 52% { scale: 1 0.12; }
+}

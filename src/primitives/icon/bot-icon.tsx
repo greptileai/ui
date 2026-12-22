@@ -8,16 +8,16 @@ const rightEye = "M14.75 11C14.75 10.5858 14.4142 10.25 14 10.25C13.5858 10.25 1
 
 const regularEyes = (
   <>
-    <path d={leftEye} fill="currentColor" />
-    <path d={rightEye} fill="currentColor" />
+    <path data-icon-eye="left" d={leftEye} fill="currentColor" />
+    <path data-icon-eye="right" d={rightEye} fill="currentColor" />
   </>
 );
 
 function roundedEyes(width: number) {
   return (
     <>
-      <rect x={10 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
-      <rect x={14 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
+      <rect data-icon-eye="left" x={10 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
+      <rect data-icon-eye="right" x={14 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
     </>
   );
 }
