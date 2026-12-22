@@ -67,7 +67,7 @@ export const Success: Story = {
     </FullScreenSheet.Root>
   ),
   play: async (page) => {
-    if (await page.locator("[data-screen-sheet-wireframe]").count()) throw new globalThis.Error("The success sheet should not render a wireframe");
+    await page.locator("[data-screen-sheet-wireframe] canvas").waitFor({ state: "visible" });
   },
 };
 

@@ -17,7 +17,7 @@ export type BackdropProps = {
 
 /** Decorative background for full-screen layouts with their own content positioning. The parent isolates the artwork. */
 export function Backdrop({ tone = "sign-in", palette, hideWireframe = false }: BackdropProps) {
-  const wireframe = tone === "sign-in" || tone === "waiting" || tone === "not-found";
+  const wireframe = tone === "sign-in" || tone === "success" || tone === "waiting" || tone === "not-found";
   return (
     <div
       aria-hidden

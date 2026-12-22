@@ -744,6 +744,10 @@
     translate: -50% -50%;
   }
 
+  [data-screen-sheet-backdrop="success"] [data-screen-sheet-wireframe] {
+    color: light-dark(#478370, #a8d5c0);
+  }
+
   :is([data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-wireframe] {
     color: light-dark(#667aa6, #b9c9ed);
   }
