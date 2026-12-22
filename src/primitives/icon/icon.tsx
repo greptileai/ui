@@ -1,13 +1,16 @@
 import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
+import { ChatIcon, FlaskIcon, SquaresFourIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 import { StatusIndicator } from "../status-indicator/status-indicator";
+import { BotIcon } from "./bot-icon";
+import { AppsMotionGlyph, botAccents, chatAccents, labAccents } from "./motion-glyphs";
 
 export {
   ChatIcon,
   FlaskIcon as LabsIcon,
   SquaresFourIcon as AppsIcon,
 } from "@phosphor-icons/react/ssr";
-export { BotIcon } from "./bot-icon";
+export { BotIcon };
 export { MessagesIcon } from "./messages-icon";
 
 const sizeClasses = {
@@ -61,6 +64,22 @@ export type IconProps = {
    */
   tone?: keyof typeof toneClasses;
   /**
+   * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
+   * `look` animates BotIcon's outlined/duotone eyes; its `fill` weight stays still.
+   * `deal`, `riffle`, `fan` move AppsIcon's four paths; `bubble`, `brew`, `cheers` add LabsIcon accents.
+   * `pop`, `type`, `reply` animate ChatIcon's bubble; `spin`, `excited` animate BotIcon's body and eyes.
+   * Disabled controls and people who prefer reduced motion always get a still icon.
+   * @default undefined
+   */
+  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
+  /**
+   * Plays a gesture immediately; change `key` to replay it, even when `name` stays the same.
+   * Use app events to drive playback without depending on hover. Takes precedence over `hoverMotion`.
+   * Disabled ancestors and reduced motion keep it still. The glyph remains server-safe.
+   * @default undefined
+   */
+  motion?: { name: NonNullable<IconProps["hoverMotion"]>; key: string | number };
+  /**
    * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
    * Include the actual count in the surrounding control's accessible label.
    * @default undefined
@@ -77,14 +96,22 @@ export type IconProps = {
  *
  * @kind layout
  */
-export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, badgeCount = 0 }: IconProps) {
+export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, motion, badgeCount = 0 }: IconProps) {
+  const selectedMotion = motion?.name ?? hoverMotion;
+  const MotionGlyph = selectedMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
+  const accents = !selectedMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
   const glyph = (
-    <Glyph
+    <MotionGlyph
+      key={motion?.key}
       aria-hidden
       weight={weight}
       mirrored={mirrored}
-      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone]) || undefined}
-    />
+      data-hover-motion={selectedMotion}
+      data-icon-controlled={motion ? "" : undefined}
+      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone], selectedMotion && "overflow-visible") || undefined}
+    >
+      {accents}
+    </MotionGlyph>
   );
   if (!(badgeCount > 0)) return glyph;
 

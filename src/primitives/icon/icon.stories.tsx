@@ -1,8 +1,10 @@
 import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon } from "./icon";
+import { Button } from "../button/button";
+import { Card } from "../card/card";
+import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon, type IconProps } from "./icon";
 
 export const Default: Story = {
   render: () => (
@@ -201,10 +203,17 @@ export const DiamondBot: Story = {
     if (!wrapped.sized || !wrapped.muted || wrapped.paths !== 3) {
       throw new Error(`Unexpected wrapped BotIcon: ${JSON.stringify(wrapped)}`);
     }
-    const strokeWidths = { thin: "0.75", light: "1.125", regular: "1.5", bold: "2.25", duotone: "1.5" };
+    const strokeWidths = { thin: 0.75, light: 1.125, regular: 1.5, bold: 2.25, duotone: 1.5 };
     for (const [weight, strokeWidth] of Object.entries(strokeWidths)) {
       const outline = page.locator(`[data-bot-weight="${weight}"] path[stroke]`);
-      if (await outline.getAttribute("stroke-width") !== strokeWidth) {
+      const renderedWidth = await outline.evaluate((path: SVGPathElement) => {
+        const matrix = path.getScreenCTM();
+        const viewportMatrix = path.ownerSVGElement?.getScreenCTM();
+        if (!matrix || !viewportMatrix) throw new Error("Bot outline has no rendered transform");
+        return Number.parseFloat(getComputedStyle(path).strokeWidth) *
+          Math.hypot(matrix.a, matrix.b) / Math.hypot(viewportMatrix.a, viewportMatrix.b);
+      });
+      if (!Number.isFinite(renderedWidth) || Math.abs(renderedWidth - strokeWidth) > 0.001) {
         throw new Error(`Unexpected BotIcon outline for ${weight}`);
       }
     }
@@ -225,5 +234,176 @@ export const DiamondBot: Story = {
     if (await page.locator('[data-bot-weight="duotone"] path[fill]').first().getAttribute("opacity") !== "0.2") {
       throw new Error("Duotone BotIcon must have a translucent background");
     }
+  },
+};
+
+const hoverOptions = [
+  {
+    label: "Chat", icon: ChatIcon,
+    options: [
+      { name: "Pop open", motion: "pop", description: "The bubble springs open from its tail." },
+      { name: "Typing", motion: "type", description: "Three dots take turns popping up." },
+      { name: "New message", motion: "reply", description: "Bubble opens, then a message arrives." },
+    ],
+  },
+  {
+    label: "Bots", icon: BotIcon,
+    options: [
+      { name: "Curious eyes", motion: "look", description: "Looks right, then left." },
+      { name: "Happy spin", motion: "spin", description: "Winds up, spins, settles." },
+      { name: "Excited", motion: "excited", description: "Bright eyes, two eager hops, little sparks." },
+    ],
+  },
+  {
+    label: "Apps", icon: AppsIcon,
+    options: [
+      { name: "Deal", motion: "deal", description: "Four cards collect, then deal back out." },
+      { name: "Riffle", motion: "riffle", description: "The cards stack, shuffle, and spring apart." },
+      { name: "Fan", motion: "fan", description: "A little hand of cards fans open." },
+    ],
+  },
+  {
+    label: "Labs", icon: LabsIcon,
+    options: [
+      { name: "Bubble trail", motion: "bubble", description: "Bubbles rise through the neck and escape." },
+      { name: "Boil over", motion: "brew", description: "Big bubbles float out and pop." },
+      { name: "Cheers", motion: "cheers", description: "A little clink, with a spark at the rim." },
+    ],
+  },
+] satisfies { label: string; icon: IconProps["icon"]; options: { name: string; motion: NonNullable<IconProps["hoverMotion"]>; description: string }[] }[];
+
+export const HoverMotions: Story = {
+  render: () => (
+    <div className="mx-auto flex max-w-page flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
+        <h2 className="text-h2 font-semibold">A little more human.</h2>
+        <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
+        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and actual 16px rail size; Bot optical sizing is built into the shared glyph.</p>
+      </div>
+      {hoverOptions.map(({ label, icon, options }) => (
+        <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
+          <h3 className="text-title font-medium">{label}</h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {options.map(({ name, motion, description }, index) => (
+              <Card key={name}>
+                <div className="flex flex-col gap-3 p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-caption font-medium">{index + 1}. {name}</p>
+                    <span className="text-micro text-ink-muted">Hover to play</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Button variant="ghost" size="lg" aria-label={`${label}: ${name} enlarged`}>
+                      <Icon icon={icon} size="2xl" hoverMotion={motion} />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label={`${label}: ${name} rail size`}>
+                      <Icon icon={icon} size="md" hoverMotion={motion} />
+                    </Button>
+                  </div>
+                  <p className="text-caption text-ink-muted">{description}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p className="text-caption text-ink-muted">One-shot gestures · Keyboard friendly · Still with reduced motion · Production sidebar unchanged</p>
+      <div className="flex items-center gap-3">
+        <Button disabled variant="ghost" size="icon" aria-label="Disabled motion example">
+          <Icon icon={ChatIcon} hoverMotion="pop" />
+        </Button>
+        <p className="text-caption text-ink-muted">Disabled controls stay still.</p>
+      </div>
+    </div>
+  ),
+  play: async (page) => {
+    const running = () => page.locator("[data-hover-motion]").evaluateAll((icons) =>
+      icons.flatMap((icon) => icon.getAnimations({ subtree: true })).filter((animation) => animation.playState === "running").length
+    );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.mouse.move(0, 0);
+    if (await running()) throw new Error("Icons must be still at rest");
+    for (const { label, options } of hoverOptions) {
+      for (const { name } of options) {
+        const button = page.getByRole("button", { name: `${label}: ${name} rail size`, exact: true });
+        await button.hover();
+        if (!(await running())) throw new Error(`${label}: ${name} did not animate on hover`);
+        if (label === "Apps") {
+          const cardsMove = await button.locator("svg").evaluate((svg) => {
+            const cards = [...svg.querySelectorAll("[data-icon-card]")];
+            for (const card of cards) for (const animation of card.getAnimations()) animation.currentTime = 700;
+            return cards.length === 4 && cards.every((card) => card.getAnimations().length === 1) &&
+              new Set(cards.map((card) => getComputedStyle(card).transform)).size > 1 && getComputedStyle(svg).transform === "none";
+          });
+          if (!cardsMove) throw new Error("Apps must move four separate SVG cards, not the whole glyph");
+        }
+        if (label === "Labs" && name !== "Cheers") {
+          const bubbles = await button.locator("[data-icon-bubble]").evaluateAll((parts) => parts.filter((part) => part.getAnimations().length > 0).length);
+          if (bubbles !== 3) throw new Error("Labs must animate three actual SVG bubbles");
+        }
+        await button.locator("svg").evaluate(async (svg) => {
+          await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
+        });
+        if (await running()) throw new Error(`${label}: ${name} must stop after one gesture`);
+        await page.mouse.move(0, 0);
+      }
+    }
+    await page.keyboard.press("Tab");
+    if (!(await running())) throw new Error("Keyboard focus must play the greeting");
+    await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
+    const replay = page.getByRole("button", { name: "Chat: Pop open rail size", exact: true });
+    await replay.hover();
+    if (!(await running())) throw new Error("Pointer re-entry must replay the greeting");
+    await page.mouse.move(0, 0);
+    await page.getByRole("button", { name: "Disabled motion example", exact: true }).hover({ force: true });
+    await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
+    if (await running()) throw new Error("Disabled controls must stay still");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Bots: Curious eyes rail size", exact: true }).hover();
+    if (await running()) throw new Error("Reduced motion must keep eyes still");
+    await page.getByRole("button", { name: "Chat: Pop open rail size", exact: true }).hover();
+    if (await running()) throw new Error("Reduced motion must keep glyphs still");
+    await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  },
+};
+
+function ControlledMotionExample() {
+  const [sequence, setSequence] = useState<number>();
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-body text-ink-muted">The event changes a playback key. Hover is not required.</p>
+      <div className="flex items-center gap-4">
+        <span data-event-motion>
+          <Icon icon={BotIcon} size="xl" motion={sequence === undefined ? undefined : { name: "excited", key: sequence }} />
+        </span>
+        <Button onClick={() => setSequence((value) => (value ?? 0) + 1)}>Replay greeting</Button>
+        <Button onClick={() => setSequence(undefined)}>Clear greeting</Button>
+        <Button disabled size="icon" aria-label="Disabled controlled example">
+          <Icon icon={BotIcon} motion={{ name: "excited", key: 0 }} />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export const ControlledMotion: Story = {
+  render: () => <ControlledMotionExample />,
+  play: async (page) => {
+    const icon = page.locator("[data-event-motion] svg");
+    const running = () => icon.evaluate((svg) => svg.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (let replay = 0; replay < 2; replay++) {
+      await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
+      if (!(await running())) throw new Error("A changed playback key must replay the same motion without hover");
+      await icon.evaluate(async (svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+    }
+    const disabled = await page.getByRole("button", { name: "Disabled controlled example" }).locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length);
+    if (disabled) throw new Error("Disabled controls must suppress controlled playback");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
+    if (await running()) throw new Error("Reduced motion must suppress controlled playback");
+    await page.getByRole("button", { name: "Clear greeting", exact: true }).click();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
   },
 };
