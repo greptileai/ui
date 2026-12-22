@@ -2,35 +2,54 @@ import type { Icon, IconProps, IconWeight } from "@phosphor-icons/react";
 import { SSRBase } from "@phosphor-icons/react/ssr";
 import { createElement, forwardRef, type ReactElement } from "react";
 
-const diamondBot = (
+const diamond = "M12 2.75L21.25 12L12 21.25L2.75 12L12 2.75Z";
+const leftEye = "M10.75 11C10.75 10.5858 10.4142 10.25 10 10.25C9.58579 10.25 9.25 10.5858 9.25 11V13C9.25 13.4142 9.58579 13.75 10 13.75C10.4142 13.75 10.75 13.4142 10.75 13V11Z";
+const rightEye = "M14.75 11C14.75 10.5858 14.4142 10.25 14 10.25C13.5858 10.25 13.25 10.5858 13.25 11V13C13.25 13.4142 13.5858 13.75 14 13.75C14.4142 13.75 14.75 13.4142 14.75 13V11Z";
+
+const regularEyes = (
   <>
-    <path
-      d="M12 2.75L21.25 12L12 21.25L2.75 12L12 2.75Z"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M10.75 11C10.75 10.5858 10.4142 10.25 10 10.25C9.58579 10.25 9.25 10.5858 9.25 11V13C9.25 13.4142 9.58579 13.75 10 13.75C10.4142 13.75 10.75 13.4142 10.75 13V11Z"
-      fill="currentColor"
-    />
-    <path
-      d="M14.75 11C14.75 10.5858 14.4142 10.25 14 10.25C13.5858 10.25 13.25 10.5858 13.25 11V13C13.25 13.4142 13.5858 13.75 14 13.75C14.4142 13.75 14.75 13.4142 14.75 13V11Z"
-      fill="currentColor"
-    />
+    <path d={leftEye} fill="currentColor" />
+    <path d={rightEye} fill="currentColor" />
+  </>
+);
+
+function roundedEyes(width: number) {
+  return (
+    <>
+      <rect x={10 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
+      <rect x={14 - width / 2} y="10.25" width={width} height="3.5" rx={width / 2} fill="currentColor" />
+    </>
+  );
+}
+
+function outlinedBot(strokeWidth: number, eyes = regularEyes) {
+  return (
+    <>
+      <path d={diamond} stroke="currentColor" strokeWidth={strokeWidth} strokeLinejoin="round" />
+      {eyes}
+    </>
+  );
+}
+
+const regularBot = outlinedBot(1.5);
+const filledBot = <path d={`${diamond}${leftEye}${rightEye}`} fill="currentColor" fillRule="evenodd" />;
+const duotoneBot = (
+  <>
+    <path d={diamond} fill="currentColor" opacity="0.2" />
+    {regularBot}
   </>
 );
 
 const weights = new Map<IconWeight, ReactElement>([
-  ["thin", diamondBot],
-  ["light", diamondBot],
-  ["regular", diamondBot],
-  ["bold", diamondBot],
-  ["fill", diamondBot],
-  ["duotone", diamondBot],
+  ["thin", outlinedBot(0.75, roundedEyes(1))],
+  ["light", outlinedBot(1.125)],
+  ["regular", regularBot],
+  ["bold", outlinedBot(2.25, roundedEyes(2))],
+  ["fill", filledBot],
+  ["duotone", duotoneBot],
 ]);
 
-/** The diamond bot glyph uses the same artwork at every Phosphor weight. */
+/** The diamond bot glyph uses the exact Figma artwork at regular weight. */
 export const BotIcon: Icon = forwardRef<SVGSVGElement, IconProps>(function BotIcon(
   { color, ...props },
   ref,

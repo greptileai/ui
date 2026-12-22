@@ -1,3 +1,4 @@
+import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { CSSProperties } from "react";
 import type { Story } from "../../stories";
@@ -108,20 +109,31 @@ export const NotificationCount: Story = {
   },
 };
 
+const botWeights = ["thin", "light", "regular", "bold", "fill", "duotone"] as const satisfies readonly IconWeight[];
+
 export const DiamondBot: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
-      <Icon icon={BotIcon} size="lg" tone="muted" />
-      <BotIcon
-        alt="Diamond bot"
-        data-bot-story
-        size={16}
-        color="inherit"
-        weight="fill"
-        mirrored
-        className="shrink-0"
-        style={{ "--bot-story-opacity": 0.75 } as CSSProperties}
-      />
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-4">
+        {botWeights.map((weight) => (
+          <span key={weight} className="inline-flex items-center gap-2" data-bot-weight={weight}>
+            <Icon icon={BotIcon} size="2xl" weight={weight} /> {weight}
+          </span>
+        ))}
+      </div>
+      <div className="flex items-center gap-4" data-bot-examples>
+        <Icon icon={BotIcon} size="lg" tone="muted" />
+        <BotIcon
+          alt="Diamond bot"
+          data-bot-story
+          size={16}
+          color="inherit"
+          weight="fill"
+          mirrored
+          className="shrink-0"
+          style={{ "--bot-story-opacity": 0.75 } as CSSProperties}
+        />
+      </div>
     </div>
   ),
   play: async (page) => {
@@ -139,18 +151,42 @@ export const DiamondBot: Story = {
     if (
       standalone.title !== "Diamond bot" || standalone.width !== "16" || standalone.viewBox !== "0 0 24 24" ||
       standalone.fill !== "none" || standalone.transform !== "scale(-1, 1)" ||
-      standalone.paths !== 3 || standalone.className !== "shrink-0" ||
+      standalone.paths !== 1 || standalone.className !== "shrink-0" ||
       standalone.color !== "inherit" || standalone.opacityToken !== "0.75"
     ) {
       throw new Error(`Unexpected standalone BotIcon: ${JSON.stringify(standalone)}`);
     }
-    const wrapped = await page.locator('svg[aria-hidden="true"]').evaluate((svg) => ({
+    const wrapped = await page.locator('[data-bot-examples] svg[aria-hidden="true"]').evaluate((svg) => ({
       sized: svg.classList.contains("size-5"),
       muted: svg.classList.contains("text-ink-muted"),
       paths: svg.querySelectorAll("path").length,
     }));
     if (!wrapped.sized || !wrapped.muted || wrapped.paths !== 3) {
       throw new Error(`Unexpected wrapped BotIcon: ${JSON.stringify(wrapped)}`);
+    }
+    const strokeWidths = { thin: "0.75", light: "1.125", regular: "1.5", bold: "2.25", duotone: "1.5" };
+    for (const [weight, strokeWidth] of Object.entries(strokeWidths)) {
+      const outline = page.locator(`[data-bot-weight="${weight}"] path[stroke]`);
+      if (await outline.getAttribute("stroke-width") !== strokeWidth) {
+        throw new Error(`Unexpected BotIcon outline for ${weight}`);
+      }
+    }
+    for (const [weight, width] of [["thin", "1"], ["bold", "2"]]) {
+      const eyes = await page.locator(`[data-bot-weight="${weight}"] rect`).evaluateAll((rects) =>
+        rects.map((rect) => rect.getAttribute("width"))
+      );
+      if (eyes.length !== 2 || eyes.some((eye) => eye !== width)) {
+        throw new Error(`Unexpected BotIcon eyes for ${weight}`);
+      }
+    }
+    const cutouts = await page.locator('[data-bot-weight="fill"] path').evaluate((path: SVGPathElement) =>
+      path.isPointInFill(new DOMPoint(12, 12)) &&
+      !path.isPointInFill(new DOMPoint(10, 12)) &&
+      !path.isPointInFill(new DOMPoint(14, 12))
+    );
+    if (!cutouts) throw new Error("Filled BotIcon must have transparent eyes");
+    if (await page.locator('[data-bot-weight="duotone"] path[fill]').first().getAttribute("opacity") !== "0.2") {
+      throw new Error("Duotone BotIcon must have a translucent background");
     }
   },
 };
