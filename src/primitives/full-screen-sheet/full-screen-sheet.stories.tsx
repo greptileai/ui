@@ -123,10 +123,12 @@ export const Closing: Story = {
 
 export const PanelError: Story = {
   render: () => (
-    <div className="flex h-64 max-w-sm flex-col">
-      <FullScreenSheet.Root tone="panel-error" title="Couldn’t open this panel" description="Try again in a moment.">
-        <div className="flex justify-center"><Button>Try again</Button></div>
-      </FullScreenSheet.Root>
+    <div className="h-dvh">
+      <div className="flex h-1/3 max-w-sm flex-col">
+        <FullScreenSheet.Root tone="panel-error" title="Couldn’t open this panel" description="Try again in a moment.">
+          <div className="flex justify-center"><Button>Try again</Button></div>
+        </FullScreenSheet.Root>
+      </div>
     </div>
   ),
 };
