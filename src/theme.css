@@ -164,6 +164,7 @@
   --container-sm: 24rem; /* 384px: confirmations */
   --container-md: 28rem; /* 448px: dialogs, drawers */
   --container-xl: 36rem; /* 576px: wide dialogs and drawers */
+  --container-sheet-wide: 32rem; /* Wide full-screen onboarding content */
   --container-page: 64rem; /* 1024px: page content */
 
   /* Breakpoints: sm:, md:, lg:. Media queries read rem from the browser's font size setting, not the root element. */
@@ -216,6 +217,9 @@
   --text-h1--line-height: 1.23;
   --text-h1--letter-spacing: -0.022em;
   --text-h1--font-weight: 500;
+  --text-sheet-finale: clamp(1.75rem, 3.9vw, 4.5rem); /* Closing headline on a full-screen sheet */
+  --text-sheet-finale--line-height: 1.08;
+  --text-sheet-finale--letter-spacing: -0.04em;
 
   /*
    * Font family: font-heading, font-sans, font-mono. The library loads Archivo and Greptile Sans but
@@ -351,6 +355,18 @@
     to {
       transform: translateX(100%);
     }
+  }
+  --animate-code-pop: code-pop 140ms var(--ease-standard); /* Feedback when a verification digit is entered */
+  @keyframes code-pop {
+    0% { scale: 0.95; }
+    60% { scale: 1.03; }
+  }
+  --animate-code-shake: code-shake 280ms var(--ease-standard); /* Feedback when a verification code is rejected */
+  @keyframes code-shake {
+    20% { translate: calc(-1 * var(--spacing-1)); }
+    45% { translate: var(--spacing-1); }
+    70% { translate: calc(-1 * var(--spacing-0_5)); }
+    85% { translate: var(--spacing-0_5); }
   }
   --default-transition-timing-function: var(--ease-standard); /* What transition and transition-colors use */
   --default-transition-duration: var(--transition-duration-standard); /* Likewise */
@@ -576,5 +592,216 @@
     flex-shrink: 0;
     width: var(--spacing-3_5);
     height: var(--spacing-3_5);
+  }
+}
+
+/* Full-screen sheet illustration and its light and dark palettes. */
+@layer components {
+  [data-screen-sheet-backdrop] {
+    --splash-center: light-dark(#fffdf5, #24242d);
+    --splash-center-fade: light-dark(#fffdf5a8, #24242db9);
+  }
+
+  :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"]) {
+    --splash-center: light-dark(#fff9f2, #282020);
+    --splash-center-fade: light-dark(#fff9f2b8, #282020c9);
+    --splash-base-start: light-dark(#ae59382b, #ae593875);
+    --splash-base-end: light-dark(#9e4d542c, #9e4d5480);
+    --splash-glow-start: light-dark(#edb27a69, #bb632a8c);
+    --splash-glow-top: light-dark(#e6948660, #9d4f569e);
+    --splash-glow-end: light-dark(#e288a359, #aa4a659e);
+  }
+
+  [data-screen-sheet-backdrop="error"][data-screen-sheet-palette="startup"] {
+    --splash-center: light-dark(#f8f8ff, #242333);
+    --splash-center-fade: light-dark(#f8f8ffb8, #242333c9);
+    --splash-base-start: light-dark(#536bb830, #405a9a78);
+    --splash-base-end: light-dark(#855bb82d, #68418680);
+    --splash-glow-start: light-dark(#779cea65, #4269ab91);
+    --splash-glow-top: light-dark(#ad9be362, #6b5ba49e);
+    --splash-glow-end: light-dark(#bb8edc58, #854ca19b);
+  }
+
+  [data-screen-sheet-backdrop="success"] {
+    --splash-center: light-dark(#f4fdf8, #1a2622);
+    --splash-center-fade: light-dark(#f4fdf8b8, #1a2622c9);
+    --splash-base-start: light-dark(#1592604a, #1479539c);
+    --splash-base-end: light-dark(#32976638, #207c58a3);
+    --splash-glow-start: light-dark(#37df8b87, #149b62aa);
+    --splash-glow-top: light-dark(#52d9ea79, #2392ada3);
+    --splash-glow-end: light-dark(#ffbe777b, #cd854b91);
+  }
+
+  [data-screen-sheet-backdrop="waiting"] {
+    --splash-center: light-dark(#f4faff, #1b2432);
+    --splash-center-fade: light-dark(#f4faffb8, #1b2432c9);
+    --splash-base-start: light-dark(#618aca40, #395e9985);
+    --splash-base-end: light-dark(#7779c833, #5454988a);
+    --splash-glow-start: light-dark(#5db1e577, #3c83b490);
+    --splash-glow-top: light-dark(#a38fea69, #7260b690);
+    --splash-glow-end: light-dark(#78d1d859, #3a8c9490);
+  }
+
+  [data-screen-sheet-backdrop="not-found"] {
+    --splash-center: light-dark(#f8f8fe, #222431);
+    --splash-center-fade: light-dark(#f8f8feb8, #222431c9);
+    --splash-base-start: light-dark(#7a83af35, #555f8c7a);
+    --splash-base-end: light-dark(#7d74a334, #61567c80);
+    --splash-glow-start: light-dark(#8f9bd964, #5367a293);
+    --splash-glow-top: light-dark(#b3abdc62, #71609a95);
+    --splash-glow-end: light-dark(#99acc148, #546e8984);
+  }
+
+  [data-screen-sheet-backdrop]:is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) {
+    background:
+      radial-gradient(ellipse at 11% 90%, var(--splash-base-start), transparent 59%),
+      radial-gradient(ellipse at 82% 115%, var(--splash-base-end), transparent 65%),
+      var(--splash-center);
+  }
+
+  :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="start"] {
+    background: radial-gradient(ellipse, var(--splash-glow-start), transparent 70%);
+  }
+
+  :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="top"] {
+    background: radial-gradient(ellipse, var(--splash-glow-top), transparent 69%);
+  }
+
+  :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="end"] {
+    background: radial-gradient(ellipse, var(--splash-glow-end), transparent 69%);
+  }
+
+  [data-screen-sheet-backdrop] {
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 11% 90%, light-dark(#235d532b, #235d537d), transparent 59%),
+      radial-gradient(ellipse at 82% 115%, light-dark(#89506d2c, #89506d8c), transparent 65%),
+      light-dark(#fffdf5, #22232b);
+  }
+
+  [data-screen-sheet-backdrop]::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at center,
+      var(--splash-center) 8%,
+      var(--splash-center-fade) 29%,
+      transparent 69%
+    );
+    content: "";
+    z-index: 1;
+  }
+
+  [data-screen-sheet-glow] {
+    position: absolute;
+    width: max(66%, 26.25rem);
+    height: 93%;
+    animation: screen-sheet-gradient-shift 13s ease-in-out infinite alternate;
+  }
+
+  [data-screen-sheet-glow="start"] {
+    top: 14%;
+    left: -27%;
+    --gradient-x: 20%;
+    --gradient-y: -40%;
+    background: radial-gradient(ellipse, light-dark(#657bfb57, #657bfbad), transparent 70%);
+  }
+
+  [data-screen-sheet-glow="top"] {
+    top: -46%;
+    right: -13%;
+    --gradient-x: -28%;
+    --gradient-y: 46%;
+    background: radial-gradient(ellipse, light-dark(#a68bf363, #a68bf3cc), transparent 69%);
+    animation-duration: 17s;
+    animation-delay: -4s;
+  }
+
+  [data-screen-sheet-glow="end"] {
+    right: -21%;
+    bottom: -40%;
+    --gradient-x: -42%;
+    --gradient-y: -35%;
+    background: radial-gradient(ellipse, light-dark(#ffac8c6b, #ffac8c9e), transparent 69%);
+    animation-duration: 15s;
+    animation-delay: -6s;
+  }
+
+  [data-screen-sheet-wireframe] {
+    --screen-sheet-wireframe-entrance: 1300ms; /* Time for the contours to draw in. */
+    --screen-sheet-wireframe-wave: 1800ms; /* Time scale of the contour ripple. */
+    --screen-sheet-wireframe-route-stagger: 0.026; /* Fraction of the entrance between contours. */
+    --screen-sheet-wireframe-particle: 4900ms; /* Base time for a highlight to travel along a contour. */
+    --screen-sheet-wireframe-particle-stagger: 37ms; /* Additional travel time per contour. */
+    --screen-sheet-wireframe-particle-offset: 0.317; /* Fraction of a lap between starting highlights. */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(max(104vw, 38.75rem), 190svh);
+    aspect-ratio: 111.95 / 51.46;
+    color: light-dark(#548477, #c4d8f3);
+    opacity: 0.5;
+    translate: -50% -50%;
+  }
+
+  [data-screen-sheet-backdrop="success"] [data-screen-sheet-wireframe] {
+    color: light-dark(#478370, #a8d5c0);
+  }
+
+  :is([data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-wireframe] {
+    color: light-dark(#667aa6, #b9c9ed);
+  }
+
+  [data-screen-sheet-content="error"] {
+    animation: screen-sheet-content-arrive 1.7s ease both;
+  }
+
+  :is([data-screen-sheet-backdrop="sign-in"], [data-screen-sheet-backdrop="onboarding"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="not-found"], [data-screen-sheet-backdrop="panel-error"]) [data-screen-sheet-glow] {
+    animation: none;
+  }
+
+  [data-screen-sheet-content="closing"] {
+    animation: screen-sheet-finale-arrive 680ms ease-out both;
+  }
+
+  [data-screen-sheet-backdrop="waiting"] [data-screen-sheet-glow] {
+    --gradient-x: 10%;
+    --gradient-y: -14%;
+    animation-duration: 20s;
+  }
+
+  @keyframes screen-sheet-gradient-shift {
+    0% {
+      transform: translate(-6%, 5%) scale(0.86);
+    }
+    55% {
+      transform: translate(var(--gradient-x), var(--gradient-y)) scale(1.18);
+    }
+    100% {
+      transform: translate(calc(var(--gradient-x) * 0.45), calc(var(--gradient-y) * 0.3)) scale(1.04);
+    }
+  }
+
+  @keyframes screen-sheet-content-arrive {
+    0%,
+    51% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    100% {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @keyframes screen-sheet-finale-arrive {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-screen-sheet-glow],
+    [data-screen-sheet-content] {
+      animation: none;
+    }
   }
 }

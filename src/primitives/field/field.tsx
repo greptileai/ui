@@ -49,6 +49,7 @@ export type RootProps = Part<BaseField.Root.Props> & {
  *   the Input
  *
  * Don't use when:
+ * - entering a six-digit numeric verification code: use CodeInput
  * - picking one value from a fixed list of options: use Select
  * - a yes/no choice that's saved when the form is submitted, such as accepting terms: use Checkbox
  * - an on/off setting that takes effect as soon as it's flipped: use Switch

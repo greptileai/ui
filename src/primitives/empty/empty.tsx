@@ -44,6 +44,7 @@ export type EmptyProps = {
  * - a view couldn't load, and the user can retry or request access
  *
  * Don't use when:
+ * - replacing a full screen with a status and next action: use FullScreenSheet
  * - the page's content is still there and usable, and a message explains its state or a failed action: use Alert
  * - a one- or two-word status on a row or record: use Badge
  *
