@@ -272,7 +272,7 @@ export const HoverMotions: Story = {
         <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
         <h2 className="text-h2 font-semibold">A little more human.</h2>
         <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
-        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and actual 16px rail size, matching Phosphor header controls.</p>
+        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and rail size: 16px, with the diamond Bot optically balanced at 20px.</p>
       </div>
       {hoverOptions.map(({ label, icon, options }) => (
         <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
@@ -290,7 +290,7 @@ export const HoverMotions: Story = {
                       <Icon icon={icon} size="2xl" hoverMotion={motion} />
                     </Button>
                     <Button variant="ghost" size="icon" aria-label={`${label}: ${name} rail size`}>
-                      <Icon icon={icon} size="md" hoverMotion={motion} />
+                      <Icon icon={icon} size={icon === BotIcon ? "lg" : "md"} hoverMotion={motion} />
                     </Button>
                   </div>
                   <p className="text-caption text-ink-muted">{description}</p>
