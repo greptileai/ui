@@ -66,7 +66,8 @@ export function SheetWireframe() {
     const routes = paths.current.flatMap((path) => path ? sampleRoutes(path) : [])
       .filter((route) => route.length > 1)
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const started = performance.now()
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)')
+    let started = performance.now()
     let frame = 0
     let width = 0
     let height = 0
@@ -156,20 +157,35 @@ export function SheetWireframe() {
       canvas.width = Math.round(width * density)
       canvas.height = Math.round(height * density)
       context.setTransform(density, 0, 0, density, 0, 0)
-      ink = getComputedStyle(canvas).color
-      restart()
+      refreshColor()
     }
 
-    function restart() {
+    function redraw() {
       cancelAnimationFrame(frame)
       paint(performance.now())
     }
 
+    function refreshColor() {
+      if (!canvas) return
+      ink = getComputedStyle(canvas).color
+      redraw()
+    }
+
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
+    const rootObserver = new MutationObserver(refreshColor)
+    rootObserver.observe(document.documentElement, { attributes: true })
+    scheme.onchange = refreshColor
+    motion.onchange = () => {
+      started = performance.now()
+      redraw()
+    }
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
+      rootObserver.disconnect()
+      scheme.onchange = null
+      motion.onchange = null
     }
   }, []);
 

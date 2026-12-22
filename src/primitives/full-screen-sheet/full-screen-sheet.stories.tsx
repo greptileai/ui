@@ -10,6 +10,48 @@ export const Default: Story = {
       <Button>Continue with email</Button>
     </FullScreenSheet.Root>
   ),
+  play: async (page) => {
+    const canvas = "[data-screen-sheet-wireframe] canvas";
+    const root = page.locator("html");
+    const classes = await root.getAttribute("class") ?? "";
+    const scheme = classes.includes("scheme-dark") ? "dark" : "light";
+    const opposite = scheme === "dark" ? "light" : "dark";
+    const artwork = page.locator(canvas);
+    try {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const ink = await artwork.evaluate((element: HTMLCanvasElement) => element.getContext("2d")?.strokeStyle);
+      await root.evaluate((element, next) => {
+        element.classList.remove("scheme-light", "scheme-dark");
+        element.classList.add(next);
+      }, `scheme-${opposite}`);
+      await page.waitForFunction(({ canvas, ink }) => {
+        const element = document.querySelector<HTMLCanvasElement>(canvas);
+        return element?.getContext("2d")?.strokeStyle !== ink;
+      }, { canvas, ink });
+      await root.evaluate((element) => {
+        element.classList.remove("scheme-light", "scheme-dark");
+        element.classList.add("scheme-light-dark");
+      });
+      await page.waitForFunction(({ canvas, ink }) => {
+        const element = document.querySelector<HTMLCanvasElement>(canvas);
+        return element?.getContext("2d")?.strokeStyle === ink;
+      }, { canvas, ink });
+      await page.emulateMedia({ colorScheme: opposite });
+      await page.waitForFunction(({ canvas, ink }) => {
+        const element = document.querySelector<HTMLCanvasElement>(canvas);
+        return element?.getContext("2d")?.strokeStyle !== ink;
+      }, { canvas, ink });
+      const still = await artwork.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.waitForFunction(({ canvas, still }) => {
+        const element = document.querySelector<HTMLCanvasElement>(canvas);
+        return element?.toDataURL() !== still;
+      }, { canvas, still });
+    } finally {
+      await root.evaluate((element, original) => element.setAttribute("class", original), classes);
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: null });
+    }
+  },
 };
 
 export const Success: Story = {
@@ -23,6 +65,9 @@ export const Success: Story = {
       <div className="flex justify-center"><Button>Continue</Button></div>
     </FullScreenSheet.Root>
   ),
+  play: async (page) => {
+    if (await page.locator("[data-screen-sheet-wireframe]").count()) throw new globalThis.Error("The success sheet should not render a wireframe");
+  },
 };
 
 export const Error: Story = {
@@ -47,6 +92,30 @@ export const Waiting: Story = {
       icon={<Icon icon={CircleNotchIcon} tone="info" size="2xl" weight="bold" />}
     />
   ),
+};
+
+export const StartupError: Story = {
+  render: () => (
+    <FullScreenSheet.Root
+      tone="error"
+      palette="startup"
+      title="Couldn’t start"
+      description="Open the app again to retry."
+      chrome={<div className="absolute start-4 top-4 text-caption text-ink-muted">Desktop preview</div>}
+    />
+  ),
+};
+
+export const CustomLayout: Story = {
+  render: () => (
+    <main className="relative isolate flex min-h-dvh items-center justify-center">
+      <FullScreenSheet.Backdrop hideWireframe />
+      <h1 className="text-h1">Choose a repository</h1>
+    </main>
+  ),
+  play: async (page) => {
+    if (await page.locator("[data-screen-sheet-wireframe]").count()) throw new globalThis.Error("The custom backdrop should not render a wireframe");
+  },
 };
 
 export const NotFound: Story = {
