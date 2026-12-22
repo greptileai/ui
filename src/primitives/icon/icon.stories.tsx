@@ -203,10 +203,17 @@ export const DiamondBot: Story = {
     if (!wrapped.sized || !wrapped.muted || wrapped.paths !== 3) {
       throw new Error(`Unexpected wrapped BotIcon: ${JSON.stringify(wrapped)}`);
     }
-    const strokeWidths = { thin: "0.75", light: "1.125", regular: "1.5", bold: "2.25", duotone: "1.5" };
+    const strokeWidths = { thin: 0.75, light: 1.125, regular: 1.5, bold: 2.25, duotone: 1.5 };
     for (const [weight, strokeWidth] of Object.entries(strokeWidths)) {
       const outline = page.locator(`[data-bot-weight="${weight}"] path[stroke]`);
-      if (await outline.getAttribute("stroke-width") !== strokeWidth) {
+      const renderedWidth = await outline.evaluate((path: SVGPathElement) => {
+        const matrix = path.getScreenCTM();
+        const viewportMatrix = path.ownerSVGElement?.getScreenCTM();
+        if (!matrix || !viewportMatrix) throw new Error("Bot outline has no rendered transform");
+        return Number.parseFloat(getComputedStyle(path).strokeWidth) *
+          Math.hypot(matrix.a, matrix.b) / Math.hypot(viewportMatrix.a, viewportMatrix.b);
+      });
+      if (!Number.isFinite(renderedWidth) || Math.abs(renderedWidth - strokeWidth) > 0.001) {
         throw new Error(`Unexpected BotIcon outline for ${weight}`);
       }
     }
