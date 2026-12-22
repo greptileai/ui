@@ -25,3 +25,9 @@ export function PlayfulBot() {
     </Button>
   );
 }
+
+export function EventDrivenBot({ eventKey }: { eventKey?: string | number }) {
+  return (
+    <Icon icon={BotIcon} motion={eventKey === undefined ? undefined : { name: "excited", key: eventKey }} />
+  );
+}

@@ -55,7 +55,7 @@ const plainSizeClasses = {
 const focusClasses =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
 
-type ActionProps = Part<BaseButton.Props, "onClick"> & {
+type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"> & {
   href?: never;
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that

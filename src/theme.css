@@ -588,60 +588,63 @@
 
 /* Opt-in SVG-part greetings: one gesture per hover/focus, never an idle loop. */
 @media (prefers-reduced-motion: no-preference) {
-  :where(button, a, [role="button"], [role="tab"], [role="menuitem"]):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [data-disabled]) {
-    [data-hover-motion="pop"] > path,
-    [data-hover-motion="reply"] > path {
+  :is(
+    :where(button, a, [role="button"], [role="tab"], [role="menuitem"]):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"], [data-disabled]) [data-hover-motion]:not([data-icon-controlled]),
+    [data-hover-motion][data-icon-controlled]:not(:where(:disabled, [aria-disabled="true"], [data-disabled]) *)
+  ) {
+    &[data-hover-motion="pop"] > path,
+    &[data-hover-motion="reply"] > path {
       animation: icon-chat-pop 1100ms var(--ease-standard);
       transform-box: fill-box;
       transform-origin: left bottom;
     }
-    :is([data-hover-motion="type"], [data-hover-motion="reply"]) [data-icon-dot] {
+    &:is([data-hover-motion="type"], [data-hover-motion="reply"]) [data-icon-dot] {
       animation: icon-chat-dot 1200ms var(--ease-standard);
       transform-box: fill-box;
       transform-origin: center;
     }
     [data-icon-dot="2"] { animation-delay: 140ms; }
     [data-icon-dot="3"] { animation-delay: 280ms; }
-    :is([data-hover-motion="deal"], [data-hover-motion="riffle"], [data-hover-motion="fan"]) [data-icon-card] {
+    &:is([data-hover-motion="deal"], [data-hover-motion="riffle"], [data-hover-motion="fan"]) [data-icon-card] {
       animation-duration: 1600ms;
       animation-timing-function: var(--ease-standard);
       transform-box: fill-box;
       transform-origin: center;
     }
-    [data-hover-motion="deal"] [data-icon-card] { animation-name: icon-card-deal; }
-    [data-hover-motion="riffle"] [data-icon-card] { animation-name: icon-card-riffle; }
-    [data-hover-motion="fan"] [data-icon-card] { animation-name: icon-card-fan; }
+    &[data-hover-motion="deal"] [data-icon-card] { animation-name: icon-card-deal; }
+    &[data-hover-motion="riffle"] [data-icon-card] { animation-name: icon-card-riffle; }
+    &[data-hover-motion="fan"] [data-icon-card] { animation-name: icon-card-fan; }
     [data-icon-card="2"] { animation-delay: 90ms; }
     [data-icon-card="3"] { animation-delay: 180ms; }
     [data-icon-card="4"] { animation-delay: 270ms; }
-    :is([data-hover-motion="bubble"], [data-hover-motion="brew"]) [data-icon-bubble] {
+    &:is([data-hover-motion="bubble"], [data-hover-motion="brew"]) [data-icon-bubble] {
       animation: icon-lab-bubble 1800ms var(--ease-standard);
       transform-origin: center;
       transform-box: fill-box;
     }
-    [data-hover-motion="brew"] [data-icon-bubble] { animation-name: icon-lab-burst; }
+    &[data-hover-motion="brew"] [data-icon-bubble] { animation-name: icon-lab-burst; }
     [data-icon-bubble="2"] { animation-delay: 230ms; }
     [data-icon-bubble="3"] { animation-delay: 460ms; }
-    [data-hover-motion="cheers"] > path:not([data-icon-clink]) {
+    &[data-hover-motion="cheers"] > path:not([data-icon-clink]) {
       animation: icon-lab-cheers 1400ms var(--ease-standard);
       transform-box: fill-box;
       transform-origin: center bottom;
     }
-    [data-hover-motion="cheers"] [data-icon-clink] { animation: icon-clink-flash 1400ms var(--ease-standard); }
-    [data-hover-motion="spin"] [data-icon-bot] {
+    &[data-hover-motion="cheers"] [data-icon-clink] { animation: icon-clink-flash 1400ms var(--ease-standard); }
+    &[data-hover-motion="spin"] [data-icon-bot] {
       animation: icon-spin 1400ms var(--ease-standard);
       transform-box: view-box;
       transform-origin: center;
     }
-    [data-hover-motion="spin"] [data-icon-eye] { animation: icon-wink 1400ms var(--ease-standard); transform-box: fill-box; transform-origin: center; }
-    [data-hover-motion="excited"] [data-icon-bot] {
+    &[data-hover-motion="spin"] [data-icon-eye] { animation: icon-wink 1400ms var(--ease-standard); transform-box: fill-box; transform-origin: center; }
+    &[data-hover-motion="excited"] [data-icon-bot] {
       animation: icon-bot-excited 1500ms var(--ease-standard);
       transform-box: view-box;
       transform-origin: center bottom;
     }
-    [data-hover-motion="excited"] [data-icon-eye] { animation: icon-eager-eyes 1500ms var(--ease-standard); transform-box: fill-box; transform-origin: center; }
-    [data-hover-motion="excited"] [data-icon-spark] { animation: icon-clink-flash 1500ms var(--ease-standard); }
-    [data-hover-motion="look"] [data-icon-eye] {
+    &[data-hover-motion="excited"] [data-icon-eye] { animation: icon-eager-eyes 1500ms var(--ease-standard); transform-box: fill-box; transform-origin: center; }
+    &[data-hover-motion="excited"] [data-icon-spark] { animation: icon-clink-flash 1500ms var(--ease-standard); }
+    &[data-hover-motion="look"] [data-icon-eye] {
       animation: icon-look 1100ms var(--ease-standard);
       transform-box: view-box;
     }

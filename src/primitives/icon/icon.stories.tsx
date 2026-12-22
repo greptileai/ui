@@ -1,6 +1,6 @@
 import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Story } from "../../stories";
 import { Button } from "../button/button";
 import { Card } from "../card/card";
@@ -272,7 +272,7 @@ export const HoverMotions: Story = {
         <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
         <h2 className="text-h2 font-semibold">A little more human.</h2>
         <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
-        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and actual 16px rail size.</p>
+        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and proposed 20px rail size, with Bots optically balanced at 24px.</p>
       </div>
       {hoverOptions.map(({ label, icon, options }) => (
         <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
@@ -290,7 +290,7 @@ export const HoverMotions: Story = {
                       <Icon icon={icon} size="2xl" hoverMotion={motion} />
                     </Button>
                     <Button variant="ghost" size="icon" aria-label={`${label}: ${name} rail size`}>
-                      <Icon icon={icon} size="md" hoverMotion={motion} />
+                      <Icon icon={icon} size={icon === BotIcon ? "xl" : "lg"} hoverMotion={motion} />
                     </Button>
                   </div>
                   <p className="text-caption text-ink-muted">{description}</p>
@@ -357,6 +357,46 @@ export const HoverMotions: Story = {
     await page.getByRole("button", { name: "Chat: Pop open rail size", exact: true }).hover();
     if (await running()) throw new Error("Reduced motion must keep glyphs still");
     await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  },
+};
+
+function ControlledMotionExample() {
+  const [sequence, setSequence] = useState<number>();
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-body text-ink-muted">The event changes a playback key. Hover is not required.</p>
+      <div className="flex items-center gap-4">
+        <span data-event-motion>
+          <Icon icon={BotIcon} size="xl" motion={sequence === undefined ? undefined : { name: "excited", key: sequence }} />
+        </span>
+        <Button onClick={() => setSequence((value) => (value ?? 0) + 1)}>Replay greeting</Button>
+        <Button onClick={() => setSequence(undefined)}>Clear greeting</Button>
+        <Button disabled size="icon" aria-label="Disabled controlled example">
+          <Icon icon={BotIcon} motion={{ name: "excited", key: 0 }} />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export const ControlledMotion: Story = {
+  render: () => <ControlledMotionExample />,
+  play: async (page) => {
+    const icon = page.locator("[data-event-motion] svg");
+    const running = () => icon.evaluate((svg) => svg.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    for (let replay = 0; replay < 2; replay++) {
+      await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
+      if (!(await running())) throw new Error("A changed playback key must replay the same motion without hover");
+      await icon.evaluate(async (svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+    }
+    const disabled = await page.getByRole("button", { name: "Disabled controlled example" }).locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length);
+    if (disabled) throw new Error("Disabled controls must suppress controlled playback");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
+    if (await running()) throw new Error("Reduced motion must suppress controlled playback");
+    await page.getByRole("button", { name: "Clear greeting", exact: true }).click();
     await page.emulateMedia({ reducedMotion: "no-preference" });
   },
 };

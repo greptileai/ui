@@ -73,6 +73,13 @@ export type IconProps = {
    */
   hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
   /**
+   * Plays a gesture immediately; change `key` to replay it, even when `name` stays the same.
+   * Use app events to drive playback without depending on hover. Takes precedence over `hoverMotion`.
+   * Disabled ancestors and reduced motion keep it still. The glyph remains server-safe.
+   * @default undefined
+   */
+  motion?: { name: NonNullable<IconProps["hoverMotion"]>; key: string | number };
+  /**
    * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
    * Include the actual count in the surrounding control's accessible label.
    * @default undefined
@@ -89,16 +96,19 @@ export type IconProps = {
  *
  * @kind layout
  */
-export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, badgeCount = 0 }: IconProps) {
-  const MotionGlyph = hoverMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
-  const accents = !hoverMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
+export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, motion, badgeCount = 0 }: IconProps) {
+  const selectedMotion = motion?.name ?? hoverMotion;
+  const MotionGlyph = selectedMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
+  const accents = !selectedMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
   const glyph = (
     <MotionGlyph
+      key={motion?.key}
       aria-hidden
       weight={weight}
       mirrored={mirrored}
-      data-hover-motion={hoverMotion}
-      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone], hoverMotion && "overflow-visible") || undefined}
+      data-hover-motion={selectedMotion}
+      data-icon-controlled={motion ? "" : undefined}
+      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone], selectedMotion && "overflow-visible") || undefined}
     >
       {accents}
     </MotionGlyph>
