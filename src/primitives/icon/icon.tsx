@@ -65,13 +65,13 @@ export type IconProps = {
   tone?: keyof typeof toneClasses;
   /**
    * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
-   * `look` and `wink` animate BotIcon's outlined/duotone eyes; its `fill` weight stays still.
+   * `look` animates BotIcon's outlined/duotone eyes; its `fill` weight stays still.
    * `deal`, `riffle`, `fan` move AppsIcon's four paths; `bubble`, `brew`, `cheers` add LabsIcon accents.
    * `pop`, `type`, `reply` animate ChatIcon's bubble; `spin`, `excited` animate BotIcon's body and eyes.
    * Disabled controls and people who prefer reduced motion always get a still icon.
    * @default undefined
    */
-  hoverMotion?: "pop" | "type" | "reply" | "look" | "wink" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
+  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
   /**
    * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
    * Include the actual count in the surrounding control's accessible label.

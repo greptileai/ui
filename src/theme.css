@@ -645,11 +645,6 @@
       animation: icon-look 1100ms var(--ease-standard);
       transform-box: view-box;
     }
-    [data-hover-motion="wink"] [data-icon-eye="right"] {
-      animation: icon-wink 850ms var(--ease-standard);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
   }
 }
 
