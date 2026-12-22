@@ -595,20 +595,45 @@
   }
 }
 
+/* Status gradients also run in standalone documents without Tailwind. */
+@layer base {
+  :where(:root) {
+    --screen-gradient-tint: initial; /* Optional tint that replaces the default status glow colors. */
+    --screen-gradient-error-start: var(--screen-gradient-tint, light-dark(#ae59382b, #ae593875)); /* Lower glow for errors. */
+    --screen-gradient-error-top: var(--screen-gradient-tint, light-dark(#e6948660, #9d4f569e)); /* Upper glow for errors. */
+    --screen-gradient-waiting-start: var(--screen-gradient-tint, light-dark(#618aca40, #395e9985)); /* Lower glow while waiting. */
+    --screen-gradient-waiting-top: var(--screen-gradient-tint, light-dark(#a38fea69, #7260b690)); /* Upper glow while waiting. */
+    --screen-gradient-missing-start: var(--screen-gradient-tint, light-dark(#7a83af35, #555f8c7a)); /* Lower glow for missing pages. */
+    --screen-gradient-missing-top: var(--screen-gradient-tint, light-dark(#b3abdc62, #71609a95)); /* Upper glow for missing pages. */
+    --screen-gradient-panel-surface: light-dark(#fffdf5, #22232b); /* Background under the loading glows. */
+    --screen-gradient-panel-base-start: var(--screen-gradient-tint, light-dark(#235d531a, #235d5352)); /* Loading backdrop at the left. */
+    --screen-gradient-panel-base-end: var(--screen-gradient-tint, light-dark(#89506d18, #89506d47)); /* Loading backdrop at the right. */
+    --screen-gradient-panel-center: light-dark(#fffdf55e, #22232b57); /* Wash behind the loading caption. */
+    --screen-gradient-panel-glow-start: var(--screen-gradient-tint, light-dark(#657bfb2c, #657bfb54)); /* Loading glow at the left. */
+    --screen-gradient-panel-glow-top: var(--screen-gradient-tint, light-dark(#a68bf32e, #a68bf35c)); /* Loading glow at the top. */
+    --screen-gradient-panel-glow-end: var(--screen-gradient-tint, light-dark(#ffac8c34, #ffac8c4d)); /* Loading glow at the right. */
+  }
+}
+
 /* Full-screen sheet illustration and its light and dark palettes. */
 @layer components {
   [data-screen-sheet-backdrop] {
     --splash-center: light-dark(#fffdf5, #24242d);
     --splash-center-fade: light-dark(#fffdf5a8, #24242db9);
+    --splash-base-start: light-dark(#235d532b, #235d537d);
+    --splash-base-end: light-dark(#89506d2c, #89506d8c);
+    --splash-glow-start: light-dark(#657bfb57, #657bfbad);
+    --splash-glow-top: light-dark(#a68bf363, #a68bf3cc);
+    --splash-glow-end: light-dark(#ffac8c6b, #ffac8c9e);
   }
 
   :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"]) {
     --splash-center: light-dark(#fff9f2, #282020);
     --splash-center-fade: light-dark(#fff9f2b8, #282020c9);
-    --splash-base-start: light-dark(#ae59382b, #ae593875);
+    --splash-base-start: var(--screen-gradient-error-start);
     --splash-base-end: light-dark(#9e4d542c, #9e4d5480);
     --splash-glow-start: light-dark(#edb27a69, #bb632a8c);
-    --splash-glow-top: light-dark(#e6948660, #9d4f569e);
+    --splash-glow-top: var(--screen-gradient-error-top);
     --splash-glow-end: light-dark(#e288a359, #aa4a659e);
   }
 
@@ -635,48 +660,48 @@
   [data-screen-sheet-backdrop="waiting"] {
     --splash-center: light-dark(#f4faff, #1b2432);
     --splash-center-fade: light-dark(#f4faffb8, #1b2432c9);
-    --splash-base-start: light-dark(#618aca40, #395e9985);
+    --splash-base-start: var(--screen-gradient-waiting-start);
     --splash-base-end: light-dark(#7779c833, #5454988a);
     --splash-glow-start: light-dark(#5db1e577, #3c83b490);
-    --splash-glow-top: light-dark(#a38fea69, #7260b690);
+    --splash-glow-top: var(--screen-gradient-waiting-top);
     --splash-glow-end: light-dark(#78d1d859, #3a8c9490);
   }
 
   [data-screen-sheet-backdrop="not-found"] {
     --splash-center: light-dark(#f8f8fe, #222431);
     --splash-center-fade: light-dark(#f8f8feb8, #222431c9);
-    --splash-base-start: light-dark(#7a83af35, #555f8c7a);
+    --splash-base-start: var(--screen-gradient-missing-start);
     --splash-base-end: light-dark(#7d74a334, #61567c80);
     --splash-glow-start: light-dark(#8f9bd964, #5367a293);
-    --splash-glow-top: light-dark(#b3abdc62, #71609a95);
+    --splash-glow-top: var(--screen-gradient-missing-top);
     --splash-glow-end: light-dark(#99acc148, #546e8984);
   }
 
   [data-screen-sheet-backdrop]:is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) {
     background:
-      radial-gradient(ellipse at 11% 90%, var(--splash-base-start), transparent 59%),
-      radial-gradient(ellipse at 82% 115%, var(--splash-base-end), transparent 65%),
+      radial-gradient(ellipse at 11% 90%, var(--screen-gradient-tint, var(--splash-base-start)), transparent 59%),
+      radial-gradient(ellipse at 82% 115%, var(--screen-gradient-tint, var(--splash-base-end)), transparent 65%),
       var(--splash-center);
   }
 
   :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="start"] {
-    background: radial-gradient(ellipse, var(--splash-glow-start), transparent 70%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-start)), transparent 70%);
   }
 
   :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="top"] {
-    background: radial-gradient(ellipse, var(--splash-glow-top), transparent 69%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-top)), transparent 69%);
   }
 
   :is([data-screen-sheet-backdrop="error"], [data-screen-sheet-backdrop="panel-error"], [data-screen-sheet-backdrop="success"], [data-screen-sheet-backdrop="waiting"], [data-screen-sheet-backdrop="not-found"]) [data-screen-sheet-glow="end"] {
-    background: radial-gradient(ellipse, var(--splash-glow-end), transparent 69%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-end)), transparent 69%);
   }
 
   [data-screen-sheet-backdrop] {
     border-radius: inherit;
     background:
-      radial-gradient(ellipse at 11% 90%, light-dark(#235d532b, #235d537d), transparent 59%),
-      radial-gradient(ellipse at 82% 115%, light-dark(#89506d2c, #89506d8c), transparent 65%),
-      light-dark(#fffdf5, #22232b);
+      radial-gradient(ellipse at 11% 90%, var(--screen-gradient-tint, var(--splash-base-start)), transparent 59%),
+      radial-gradient(ellipse at 82% 115%, var(--screen-gradient-tint, var(--splash-base-end)), transparent 65%),
+      var(--screen-gradient-panel-surface);
   }
 
   [data-screen-sheet-backdrop]::before {
@@ -704,7 +729,7 @@
     left: -27%;
     --gradient-x: 20%;
     --gradient-y: -40%;
-    background: radial-gradient(ellipse, light-dark(#657bfb57, #657bfbad), transparent 70%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-start)), transparent 70%);
   }
 
   [data-screen-sheet-glow="top"] {
@@ -712,7 +737,7 @@
     right: -13%;
     --gradient-x: -28%;
     --gradient-y: 46%;
-    background: radial-gradient(ellipse, light-dark(#a68bf363, #a68bf3cc), transparent 69%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-top)), transparent 69%);
     animation-duration: 17s;
     animation-delay: -4s;
   }
@@ -722,7 +747,7 @@
     bottom: -40%;
     --gradient-x: -42%;
     --gradient-y: -35%;
-    background: radial-gradient(ellipse, light-dark(#ffac8c6b, #ffac8c9e), transparent 69%);
+    background: radial-gradient(ellipse, var(--screen-gradient-tint, var(--splash-glow-end)), transparent 69%);
     animation-duration: 15s;
     animation-delay: -6s;
   }
