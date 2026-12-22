@@ -8,6 +8,7 @@ export {
   SquaresFourIcon as AppsIcon,
 } from "@phosphor-icons/react/ssr";
 export { BotIcon } from "./bot-icon";
+export { MessagesIcon } from "./messages-icon";
 
 const sizeClasses = {
   inherit: undefined,

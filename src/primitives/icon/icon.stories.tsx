@@ -2,7 +2,7 @@ import type { IconWeight } from "@phosphor-icons/react";
 import { ArrowRightIcon, BellIcon, CheckCircleIcon, InfoIcon } from "@phosphor-icons/react/ssr";
 import type { CSSProperties } from "react";
 import type { Story } from "../../stories";
-import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon } from "./icon";
+import { AppsIcon, BotIcon, ChatIcon, Icon, LabsIcon, MessagesIcon } from "./icon";
 
 export const Default: Story = {
   render: () => (
@@ -109,9 +109,9 @@ export const NotificationCount: Story = {
   },
 };
 
-const botWeights = ["thin", "light", "regular", "bold", "fill", "duotone"] as const satisfies readonly IconWeight[];
+const iconWeights = ["thin", "light", "regular", "bold", "fill", "duotone"] as const satisfies readonly IconWeight[];
 
-const productIcons = { Chat: ChatIcon, Bots: BotIcon, Apps: AppsIcon, Labs: LabsIcon };
+const productIcons = { Chat: ChatIcon, Bots: BotIcon, Messages: MessagesIcon, Apps: AppsIcon, Labs: LabsIcon };
 
 export const ProductIconWeights: Story = {
   render: () => (
@@ -120,14 +120,14 @@ export const ProductIconWeights: Story = {
       <thead>
         <tr>
           <th scope="col" className="p-3 text-left">Product</th>
-          {botWeights.map((weight) => <th key={weight} scope="col" className="p-3 font-medium">{weight}</th>)}
+          {iconWeights.map((weight) => <th key={weight} scope="col" className="p-3 font-medium">{weight}</th>)}
         </tr>
       </thead>
       <tbody>
         {Object.entries(productIcons).map(([product, glyph]) => (
           <tr key={product} className="border-t border-line">
             <th scope="row" className="p-3 text-left font-medium">{product}</th>
-            {botWeights.map((weight) => (
+            {iconWeights.map((weight) => (
               <td key={weight} className="p-3">
                 <Icon icon={glyph} weight={weight} size="2xl" />
               </td>
@@ -141,7 +141,7 @@ export const ProductIconWeights: Story = {
     for (const product of Object.keys(productIcons)) {
       const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: product, exact: true }) });
       const glyphs = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
-      if (new Set(glyphs).size !== botWeights.length || glyphs.some((glyph) => !glyph.includes("<path"))) {
+      if (new Set(glyphs).size !== iconWeights.length || glyphs.some((glyph) => !glyph.includes("<path"))) {
         throw new Error(`Expected six distinct ${product} glyph weights`);
       }
     }
@@ -152,7 +152,7 @@ export const DiamondBot: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4">
-        {botWeights.map((weight) => (
+        {iconWeights.map((weight) => (
           <span key={weight} className="inline-flex items-center gap-2" data-bot-weight={weight}>
             <Icon icon={BotIcon} size="2xl" weight={weight} /> {weight}
           </span>
