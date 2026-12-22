@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import { Link, type LinkComponentProps } from "../../link";
 import { strip, type Part } from "../../part";
 
-const inlineLinkClasses = "text-info underline underline-offset-2 in-surface-tinted:text-current";
 const focusClasses =
   "rounded-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus";
 
@@ -24,11 +23,15 @@ type TextProps = Part<{ children: ReactNode }> & {
   disabled?: never;
 };
 
-export type InlineLinkProps = DestinationProps | ActionProps | TextProps;
+export type InlineLinkProps = (DestinationProps | ActionProps | TextProps) & {
+  /** Use the surrounding text color with `inherit`. @default "info" */
+  tone?: "info" | "inherit";
+};
 
 /**
  * Underlined text that follows the surrounding font size and line height. It renders a link with `href`, a button
- * with `onClick`, or a non-interactive span with neither. On a tinted surface it uses the surrounding text color.
+ * with `onClick`, or a non-interactive span with neither. Use `tone="inherit"` to match surrounding text color,
+ * such as in an error message. On a tinted surface it inherits color by default.
  *
  * Use when:
  * - linking to a destination in running text without a preview
@@ -41,7 +44,8 @@ export type InlineLinkProps = DestinationProps | ActionProps | TextProps;
  *
  * @kind action
  */
-export function InlineLink(props: InlineLinkProps) {
+export function InlineLink({ tone = "info", ...props }: InlineLinkProps) {
+  const inlineLinkClasses = `underline underline-offset-2 ${tone === "inherit" ? "text-current" : "text-info in-surface-tinted:text-current"}`;
   if (props.href !== undefined) {
     return <Link {...strip(props)} className={`${inlineLinkClasses} ${focusClasses}`} />;
   }
