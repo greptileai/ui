@@ -26,6 +26,8 @@ The app needs React 19 and Tailwind CSS v4.
 
    The tokens become the app's theme, including names Tailwind also has (`p-4`, `rounded-md`), the font and the default transition timing. Don't define those names in the app's own CSS: that restyles the components. Tailwind's other classes still work, and the app's markup may use them.
 
+   Status-screen gradients are an exception: set `--screen-gradient-tint` on `:root` to retint the glows together, or set individual `--screen-gradient-*` tokens for the stops a screen uses. Place these declarations in unlayered CSS or a layer after `base`. Use `light-dark(light, dark)` for different light and dark values.
+
 3. From the app's directory (in a monorepo, the app's package), run `bunx greptile-ui init`. It merges into what's there, is safe to re-run, and sets up:
    - a marked block in `AGENTS.md`, imported from `CLAUDE.md`
    - `.oxlintrc.json` with the app preset
@@ -33,7 +35,7 @@ The app needs React 19 and Tailwind CSS v4.
    - `ui:check` and `ui:see` scripts, and their tooling as devDependencies
    - the `use-greptile-ui` skill, linked into `.claude/skills/` and `.agents/skills/`
 
-   It warns when the app's CSS defines one of the theme's token names, naming the file and the variables: the app's definition would restyle the components. `--greptile` also merges review rules into `.greptile/config.json`; `--dry-run` only prints what it would do.
+   It warns when the app's CSS defines an overlapping Tailwind theme token, naming the file and the variables: the app's definition would restyle the components. `--greptile` also merges review rules into `.greptile/config.json`; `--dry-run` only prints what it would do.
 
 4. Once per machine, for `ui:see`: `npx playwright install chromium`.
 
@@ -61,7 +63,7 @@ When the library has nothing that fits, the app builds its own version in `src/u
 - a bare `input` (other than `type="hidden"`), `select`, `textarea` or `dialog`, and Base UI or another headless library outside `ui-local/`
 - a lint or type disable comment in any source file
 - a file in `ui-local/` that `ui-gaps.md` doesn't name
-- CSS that defines one of the theme's token names, or tokens of the app's own in an `@theme` block, a `tailwind.config.*` file or an `@config` directive
+- CSS that defines one of the library's Tailwind theme tokens, or tokens of the app's own in an `@theme` block, a `tailwind.config.*` file or an `@config` directive
 
 Lint's Tailwind entry point for apps is `lint/app.css`: Tailwind, then the theme, so lint knows the classes the app has. The library's own code lints against `lint/strict.css`, which has only the tokens. An app whose `.oxlintrc.json` still points at `lint/strict.css` fails the canary until `bunx greptile-ui init` updates it. oxlint must run under Bun (`bun --bun oxlint`) to load the preset's TypeScript plugin.
 
