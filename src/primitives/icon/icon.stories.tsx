@@ -234,33 +234,33 @@ const hoverOptions = [
   {
     label: "Chat", icon: ChatIcon,
     options: [
-      { name: "Shuffle", motion: "shuffle", description: "A little side-to-side hello." },
-      { name: "Nod", motion: "nod", description: "A soft, listening nod." },
-      { name: "Hop", motion: "bounce", description: "An eager little jump." },
+      { name: "Pop open", motion: "pop", description: "The bubble springs open from its tail." },
+      { name: "Typing", motion: "type", description: "Three dots take turns popping up." },
+      { name: "New message", motion: "reply", description: "Bubble opens, then a message arrives." },
     ],
   },
   {
     label: "Bots", icon: BotIcon,
     options: [
       { name: "Curious eyes", motion: "look", description: "Looks right, then left." },
-      { name: "Wink", motion: "wink", description: "One eye says hello." },
       { name: "Happy spin", motion: "spin", description: "Winds up, spins, settles." },
+      { name: "Excited", motion: "excited", description: "Bright eyes, two eager hops, little sparks." },
     ],
   },
   {
     label: "Apps", icon: AppsIcon,
     options: [
-      { name: "Shuffle", motion: "shuffle", description: "A playful sideways shuffle." },
-      { name: "Quarter turn", motion: "orbit", description: "Tucks in, turns, springs back." },
-      { name: "Pop", motion: "bounce", description: "A squash-and-stretch pop." },
+      { name: "Deal", motion: "deal", description: "Four cards collect, then deal back out." },
+      { name: "Riffle", motion: "riffle", description: "The cards stack, shuffle, and spring apart." },
+      { name: "Fan", motion: "fan", description: "A little hand of cards fans open." },
     ],
   },
   {
     label: "Labs", icon: LabsIcon,
     options: [
-      { name: "Swirl", motion: "swirl", description: "A tiny mixing gesture." },
-      { name: "Fizz", motion: "fizz", description: "Two excited little hops." },
-      { name: "Cheers", motion: "clink", description: "A friendly tilt and return." },
+      { name: "Bubble trail", motion: "bubble", description: "Bubbles rise through the neck and escape." },
+      { name: "Boil over", motion: "brew", description: "Big bubbles float out and pop." },
+      { name: "Cheers", motion: "cheers", description: "A little clink, with a spark at the rim." },
     ],
   },
 ] satisfies { label: string; icon: IconProps["icon"]; options: { name: string; motion: NonNullable<IconProps["hoverMotion"]>; description: string }[] }[];
@@ -272,7 +272,7 @@ export const HoverMotions: Story = {
         <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
         <h2 className="text-h2 font-semibold">A little more human.</h2>
         <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
-        <p className="text-caption text-ink-muted">Each option shows an enlarged glyph and the actual 16px rail size. Nothing animates at rest.</p>
+        <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and actual 16px rail size.</p>
       </div>
       {hoverOptions.map(({ label, icon, options }) => (
         <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
@@ -303,7 +303,7 @@ export const HoverMotions: Story = {
       <p className="text-caption text-ink-muted">One-shot gestures · Keyboard friendly · Still with reduced motion · Production sidebar unchanged</p>
       <div className="flex items-center gap-3">
         <Button disabled variant="ghost" size="icon" aria-label="Disabled motion example">
-          <Icon icon={ChatIcon} hoverMotion="shuffle" />
+          <Icon icon={ChatIcon} hoverMotion="pop" />
         </Button>
         <p className="text-caption text-ink-muted">Disabled controls stay still.</p>
       </div>
@@ -321,6 +321,19 @@ export const HoverMotions: Story = {
         const button = page.getByRole("button", { name: `${label}: ${name} rail size`, exact: true });
         await button.hover();
         if (!(await running())) throw new Error(`${label}: ${name} did not animate on hover`);
+        if (label === "Apps") {
+          const cardsMove = await button.locator("svg").evaluate((svg) => {
+            const cards = [...svg.querySelectorAll("[data-icon-card]")];
+            for (const card of cards) for (const animation of card.getAnimations()) animation.currentTime = 700;
+            return cards.length === 4 && cards.every((card) => card.getAnimations().length === 1) &&
+              new Set(cards.map((card) => getComputedStyle(card).transform)).size > 1 && getComputedStyle(svg).transform === "none";
+          });
+          if (!cardsMove) throw new Error("Apps must move four separate SVG cards, not the whole glyph");
+        }
+        if (label === "Labs" && name !== "Cheers") {
+          const bubbles = await button.locator("[data-icon-bubble]").evaluateAll((parts) => parts.filter((part) => part.getAnimations().length > 0).length);
+          if (bubbles !== 3) throw new Error("Labs must animate three actual SVG bubbles");
+        }
         await button.locator("svg").evaluate(async (svg) => {
           await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
         });
@@ -331,7 +344,7 @@ export const HoverMotions: Story = {
     await page.keyboard.press("Tab");
     if (!(await running())) throw new Error("Keyboard focus must play the greeting");
     await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
-    const replay = page.getByRole("button", { name: "Chat: Shuffle rail size", exact: true });
+    const replay = page.getByRole("button", { name: "Chat: Pop open rail size", exact: true });
     await replay.hover();
     if (!(await running())) throw new Error("Pointer re-entry must replay the greeting");
     await page.mouse.move(0, 0);
@@ -341,7 +354,7 @@ export const HoverMotions: Story = {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("button", { name: "Bots: Curious eyes rail size", exact: true }).hover();
     if (await running()) throw new Error("Reduced motion must keep eyes still");
-    await page.getByRole("button", { name: "Chat: Shuffle rail size", exact: true }).hover();
+    await page.getByRole("button", { name: "Chat: Pop open rail size", exact: true }).hover();
     if (await running()) throw new Error("Reduced motion must keep glyphs still");
     await page.mouse.move(0, 0);
     await page.emulateMedia({ reducedMotion: "no-preference" });

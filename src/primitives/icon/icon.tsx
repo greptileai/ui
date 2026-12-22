@@ -1,13 +1,16 @@
 import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
+import { ChatIcon, FlaskIcon, SquaresFourIcon } from "@phosphor-icons/react/ssr";
 import { cx } from "../../cx";
 import { StatusIndicator } from "../status-indicator/status-indicator";
+import { BotIcon } from "./bot-icon";
+import { AppsMotionGlyph, botAccents, chatAccents, labAccents } from "./motion-glyphs";
 
 export {
   ChatIcon,
   FlaskIcon as LabsIcon,
   SquaresFourIcon as AppsIcon,
 } from "@phosphor-icons/react/ssr";
-export { BotIcon } from "./bot-icon";
+export { BotIcon };
 export { MessagesIcon } from "./messages-icon";
 
 const sizeClasses = {
@@ -63,11 +66,12 @@ export type IconProps = {
   /**
    * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
    * `look` and `wink` animate BotIcon's outlined/duotone eyes; its `fill` weight stays still.
-   * Other motions work with any glyph and weight.
+   * `deal`, `riffle`, `fan` move AppsIcon's four paths; `bubble`, `brew`, `cheers` add LabsIcon accents.
+   * `pop`, `type`, `reply` animate ChatIcon's bubble; `spin`, `excited` animate BotIcon's body and eyes.
    * Disabled controls and people who prefer reduced motion always get a still icon.
    * @default undefined
    */
-  hoverMotion?: "shuffle" | "nod" | "bounce" | "look" | "wink" | "spin" | "orbit" | "swirl" | "fizz" | "clink";
+  hoverMotion?: "pop" | "type" | "reply" | "look" | "wink" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
   /**
    * Notification count shown in a badge. Zero hides it and counts above 99 show as 99+.
    * Include the actual count in the surrounding control's accessible label.
@@ -86,14 +90,18 @@ export type IconProps = {
  * @kind layout
  */
 export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, badgeCount = 0 }: IconProps) {
+  const MotionGlyph = hoverMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
+  const accents = !hoverMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
   const glyph = (
-    <Glyph
+    <MotionGlyph
       aria-hidden
       weight={weight}
       mirrored={mirrored}
       data-hover-motion={hoverMotion}
-      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone]) || undefined}
-    />
+      className={cx(sizeClasses[size], !shrink && "shrink-0", tone && toneClasses[tone], hoverMotion && "overflow-visible") || undefined}
+    >
+      {accents}
+    </MotionGlyph>
   );
   if (!(badgeCount > 0)) return glyph;
 

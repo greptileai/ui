@@ -49,6 +49,10 @@ const weights = new Map<IconWeight, ReactElement>([
   ["duotone", duotoneBot],
 ]);
 
+const motionWeights = new Map<IconWeight, ReactElement>(
+  [...weights].map(([weight, artwork]) => [weight, <g key={weight} data-icon-bot>{artwork}</g>]),
+);
+
 /** The diamond bot glyph uses the exact Figma artwork at regular weight. */
 export const BotIcon: Icon = forwardRef<SVGSVGElement, IconProps>(function BotIcon(
   { color, ...props },
@@ -57,7 +61,7 @@ export const BotIcon: Icon = forwardRef<SVGSVGElement, IconProps>(function BotIc
   return createElement(SSRBase, {
     ...props,
     ref,
-    weights,
+    weights: motionWeights,
     viewBox: "0 0 24 24",
     fill: "none",
     // SSRBase applies its color prop to fill; this artwork uses currentColor.
