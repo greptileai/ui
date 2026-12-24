@@ -23,7 +23,7 @@ export function ExportAction({ icon, exporting, onExport }: { icon: ReactNode; e
 
 export function SearchAction({ onSearch }: { onSearch: () => void }) {
   return (
-    <Button size="icon-lg" variant="ghost" aria-label="Search" onClick={onSearch}>
+    <Button size="icon-lg" variant="ghost-strong" aria-label="Search" onClick={onSearch}>
       <Icon icon={MagnifyingGlassIcon} />
     </Button>
   );
