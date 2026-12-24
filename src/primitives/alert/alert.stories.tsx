@@ -99,3 +99,19 @@ export const Icons: Story = {
     </div>
   ),
 };
+
+export const Compact: Story = {
+  render: () => (
+    <div className="grid max-w-sm gap-2">
+      <Alert.Root variant="compact" tone="info" icon={<InfoIcon aria-hidden className="size-4" />}>
+        <Alert.Description>Reconnecting to Studio…</Alert.Description>
+      </Alert.Root>
+      <Alert.Root variant="compact" tone="danger" icon={<InfoIcon aria-hidden className="size-4" />}>
+        <Alert.Description>Couldn't send your message. Your draft is still here.</Alert.Description>
+        <Alert.Actions variant="compact">
+          <Button size="compact" variant="primary">Retry</Button>
+        </Alert.Actions>
+      </Alert.Root>
+    </div>
+  ),
+};
