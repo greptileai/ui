@@ -63,12 +63,13 @@ const motionWeights = new Map<IconWeight, ReactElement>(
 
 /** The Figma diamond is optically normalized to match Phosphor icons at the same size. */
 export const BotIcon: Icon = forwardRef<SVGSVGElement, IconProps>(function BotIcon(
-  { color, ...props },
+  { color, weight = "light", ...props },
   ref,
 ) {
   return createElement(SSRBase, {
     ...props,
     ref,
+    weight,
     weights: motionWeights,
     viewBox: "0 0 24 24",
     fill: "none",

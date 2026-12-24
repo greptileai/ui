@@ -122,6 +122,7 @@ export const ProductIconWeights: Story = {
       <thead>
         <tr>
           <th scope="col" className="p-3 text-left">Product</th>
+          <th scope="col" className="p-3 font-medium">Default</th>
           {iconWeights.map((weight) => <th key={weight} scope="col" className="p-3 font-medium">{weight}</th>)}
         </tr>
       </thead>
@@ -129,6 +130,9 @@ export const ProductIconWeights: Story = {
         {Object.entries(productIcons).map(([product, glyph]) => (
           <tr key={product} className="border-t border-line">
             <th scope="row" className="p-3 text-left font-medium">{product}</th>
+            <td className="p-3">
+              <Icon icon={glyph} size="2xl" />
+            </td>
             {iconWeights.map((weight) => (
               <td key={weight} className="p-3">
                 <Icon icon={glyph} weight={weight} size="2xl" />
@@ -137,14 +141,34 @@ export const ProductIconWeights: Story = {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr className="border-t border-line">
+          <th scope="row" className="p-3 text-left font-medium">Standalone</th>
+          <td colSpan={iconWeights.length + 1} className="p-3">
+            <div className="flex items-center gap-2" data-standalone-defaults="">
+              <BotIcon aria-hidden className="size-7" />
+              <MessagesIcon aria-hidden className="size-7" />
+            </div>
+          </td>
+        </tr>
+      </tfoot>
     </table>
   ),
   play: async (page) => {
+    const [bot, messages] = await page.locator("[data-standalone-defaults] svg").evaluateAll(
+      (icons) => icons.map((icon) => icon.innerHTML),
+    );
     for (const product of Object.keys(productIcons)) {
       const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: product, exact: true }) });
-      const glyphs = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
+      const [defaultGlyph, ...glyphs] = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
       if (new Set(glyphs).size !== iconWeights.length || glyphs.some((glyph) => !glyph.includes("<path"))) {
         throw new Error(`Expected six distinct ${product} glyph weights`);
+      }
+      if (defaultGlyph !== glyphs[iconWeights.indexOf("light")]) {
+        throw new Error(`Expected ${product} to default to its light glyph`);
+      }
+      if ((product === "Bots" && bot !== defaultGlyph) || (product === "Messages" && messages !== defaultGlyph)) {
+        throw new Error(`Expected standalone ${product} to default to its light glyph`);
       }
     }
   },
@@ -247,6 +271,15 @@ const hoverOptions = [
     ],
   },
   {
+    label: "Messages", icon: MessagesIcon,
+    options: [
+      { name: "Converse", motion: "converse", description: "The front bubble speaks; the rear bubble answers." },
+      { name: "Reply Peek", motion: "peek", description: "The rear bubble peeks out and tucks back in." },
+      { name: "Typing Dots", motion: "type", description: "Three dots ripple inside the front bubble." },
+      { name: "Cascade Pop", motion: "cascade", description: "A springy hop passes from front to back." },
+    ],
+  },
+  {
     label: "Bots", icon: BotIcon,
     options: [
       { name: "Curious eyes", motion: "look", description: "Looks right, then left." },
@@ -278,13 +311,13 @@ export const HoverMotions: Story = {
       <div className="flex flex-col gap-2">
         <p className="text-caption font-medium text-ink-muted">STUDIO / MOTION STUDIES</p>
         <h2 className="text-h2 font-semibold">A little more human.</h2>
-        <p className="text-body text-ink-muted">Hover or Tab to try three greetings per icon. Move away and return to replay.</p>
+        <p className="text-body text-ink-muted">Hover or Tab to try the greetings. Move away and return to replay.</p>
         <p className="text-caption text-ink-muted">The SVG parts move: cards deal, eyes react, bubbles escape. Enlarged and actual 16px rail size; Bot optical sizing is built into the shared glyph.</p>
       </div>
       {hoverOptions.map(({ label, icon, options }) => (
         <section key={label} className="flex flex-col gap-2" aria-label={`${label} hover options`}>
           <h3 className="text-title font-medium">{label}</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className={label === "Messages" ? "grid grid-cols-1 gap-3 sm:grid-cols-2" : "grid grid-cols-1 gap-3 sm:grid-cols-3"}>
             {options.map(({ name, motion, description }, index) => (
               <Card key={name}>
                 <div className="flex flex-col gap-3 p-4">
@@ -312,6 +345,9 @@ export const HoverMotions: Story = {
         <Button disabled variant="ghost" size="icon" aria-label="Disabled motion example">
           <Icon icon={ChatIcon} hoverMotion="pop" />
         </Button>
+        <Button disabled variant="ghost" size="icon" aria-label="Disabled Messages motion example">
+          <Icon icon={MessagesIcon} hoverMotion="converse" />
+        </Button>
         <p className="text-caption text-ink-muted">Disabled controls stay still.</p>
       </div>
     </div>
@@ -324,7 +360,7 @@ export const HoverMotions: Story = {
     await page.mouse.move(0, 0);
     if (await running()) throw new Error("Icons must be still at rest");
     for (const { label, options } of hoverOptions) {
-      for (const { name } of options) {
+      for (const { name, motion } of options) {
         const button = page.getByRole("button", { name: `${label}: ${name} rail size`, exact: true });
         await button.hover();
         if (!(await running())) throw new Error(`${label}: ${name} did not animate on hover`);
@@ -340,6 +376,18 @@ export const HoverMotions: Story = {
         if (label === "Labs" && name !== "Cheers") {
           const bubbles = await button.locator("[data-icon-bubble]").evaluateAll((parts) => parts.filter((part) => part.getAnimations().length > 0).length);
           if (bubbles !== 3) throw new Error("Labs must animate three actual SVG bubbles");
+        }
+        if (label === "Messages") {
+          const parts = await button.locator("svg").evaluate((svg) => ({
+            front: svg.querySelector("[data-icon-bubble-front]")?.getAnimations().length,
+            rear: svg.querySelector("[data-icon-bubble-rear]")?.getAnimations().length,
+            dots: [...svg.querySelectorAll("[data-icon-dot]")].filter((dot) => dot.getAnimations().length === 1).length,
+            root: svg.getAnimations().length,
+          }));
+          if (parts.front !== 1 || parts.rear !== (motion === "type" ? 0 : 1) ||
+              parts.dots !== (motion === "type" ? 3 : 0) || parts.root !== 0) {
+            throw new Error(`Messages: ${name} must animate the individual bubbles or dots`);
+          }
         }
         await button.locator("svg").evaluate(async (svg) => {
           await Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished));
@@ -358,11 +406,15 @@ export const HoverMotions: Story = {
     await page.getByRole("button", { name: "Disabled motion example", exact: true }).hover({ force: true });
     await page.locator(":focus").evaluateAll((elements) => elements.forEach((element) => (element as HTMLElement).blur()));
     if (await running()) throw new Error("Disabled controls must stay still");
+    await page.getByRole("button", { name: "Disabled Messages motion example", exact: true }).hover({ force: true });
+    if (await running()) throw new Error("Disabled Messages must stay still");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("button", { name: "Bots: Curious eyes rail size", exact: true }).hover();
     if (await running()) throw new Error("Reduced motion must keep eyes still");
     await page.getByRole("button", { name: "Chat: Pop open rail size", exact: true }).hover();
     if (await running()) throw new Error("Reduced motion must keep glyphs still");
+    await page.getByRole("button", { name: "Messages: Typing Dots rail size", exact: true }).hover();
+    if (await running()) throw new Error("Reduced motion must keep Messages still");
     await page.mouse.move(0, 0);
     await page.emulateMedia({ reducedMotion: "no-preference" });
   },
@@ -377,6 +429,9 @@ function ControlledMotionExample() {
         <span data-event-motion>
           <Icon icon={BotIcon} size="xl" motion={sequence === undefined ? undefined : { name: "excited", key: sequence }} />
         </span>
+        <Button variant="primary" size="icon" aria-label="Filled Messages motion example" data-event-messages>
+          <Icon icon={MessagesIcon} size="xl" weight="fill" motion={sequence === undefined ? undefined : { name: "type", key: sequence }} />
+        </Button>
         <Button onClick={() => setSequence((value) => (value ?? 0) + 1)}>Replay greeting</Button>
         <Button onClick={() => setSequence(undefined)}>Clear greeting</Button>
         <Button disabled size="icon" aria-label="Disabled controlled example">
@@ -391,11 +446,20 @@ export const ControlledMotion: Story = {
   render: () => <ControlledMotionExample />,
   play: async (page) => {
     const icon = page.locator("[data-event-motion] svg");
+    const messages = page.locator("[data-event-messages] svg");
     const running = () => icon.evaluate((svg) => svg.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length);
+    const messagesRunning = () => messages.evaluate((svg) => svg.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     for (let replay = 0; replay < 2; replay++) {
       await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
       if (!(await running())) throw new Error("A changed playback key must replay the same motion without hover");
+      if (await messagesRunning() !== 4) throw new Error("Controlled Messages must replay the front bubble and all three dots");
+      const cutouts = await messages.evaluate((svg) => {
+        const mask = svg.querySelector("mask");
+        return !!mask && mask.querySelectorAll("[data-icon-dot]").length === 3 &&
+          svg.querySelector("[data-icon-bubble-front] path")?.getAttribute("mask") === `url(#${mask.id})`;
+      });
+      if (!cutouts) throw new Error("Filled Messages dots must cut through the front bubble");
       await icon.evaluate(async (svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
     }
     const disabled = await page.getByRole("button", { name: "Disabled controlled example" }).locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length);
@@ -403,6 +467,7 @@ export const ControlledMotion: Story = {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
     if (await running()) throw new Error("Reduced motion must suppress controlled playback");
+    if (await messagesRunning()) throw new Error("Reduced motion must suppress controlled Messages");
     await page.getByRole("button", { name: "Clear greeting", exact: true }).click();
     await page.emulateMedia({ reducedMotion: "no-preference" });
   },
