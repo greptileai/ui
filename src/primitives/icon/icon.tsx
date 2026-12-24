@@ -3,15 +3,15 @@ import { ChatIcon, FlaskIcon, SquaresFourIcon } from "@phosphor-icons/react/ssr"
 import { cx } from "../../cx";
 import { StatusIndicator } from "../status-indicator/status-indicator";
 import { BotIcon } from "./bot-icon";
-import { AppsMotionGlyph, botAccents, chatAccents, labAccents } from "./motion-glyphs";
+import { MessagesIcon } from "./messages-icon";
+import { AppsMotionGlyph, MessagesMotionGlyph, botAccents, chatAccents, labAccents } from "./motion-glyphs";
 
 export {
   ChatIcon,
   FlaskIcon as LabsIcon,
   SquaresFourIcon as AppsIcon,
 } from "@phosphor-icons/react/ssr";
-export { BotIcon };
-export { MessagesIcon } from "./messages-icon";
+export { BotIcon, MessagesIcon };
 
 const sizeClasses = {
   inherit: undefined,
@@ -68,10 +68,11 @@ export type IconProps = {
    * `look` animates BotIcon's outlined/duotone eyes; its `fill` weight stays still.
    * `deal`, `riffle`, `fan` move AppsIcon's four paths; `bubble`, `brew`, `cheers` add LabsIcon accents.
    * `pop`, `type`, `reply` animate ChatIcon's bubble; `spin`, `excited` animate BotIcon's body and eyes.
+   * `converse`, `peek`, `type`, `cascade` animate MessagesIcon's two bubbles.
    * Disabled controls and people who prefer reduced motion always get a still icon.
    * @default undefined
    */
-  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers";
+  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers" | "converse" | "peek" | "cascade";
   /**
    * Plays a gesture immediately; change `key` to replay it, even when `name` stays the same.
    * Use app events to drive playback without depending on hover. Takes precedence over `hoverMotion`.
@@ -98,7 +99,7 @@ export type IconProps = {
  */
 export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, motion, badgeCount = 0 }: IconProps) {
   const selectedMotion = motion?.name ?? hoverMotion;
-  const MotionGlyph = selectedMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
+  const MotionGlyph = !selectedMotion ? Glyph : Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph === MessagesIcon ? MessagesMotionGlyph : Glyph;
   const accents = !selectedMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
   const glyph = (
     <MotionGlyph

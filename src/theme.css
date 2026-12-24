@@ -597,6 +597,10 @@
 
 /* Motion accents are invisible at rest, including disabled and reduced-motion states. */
 [data-icon-bubble], [data-icon-dot], [data-icon-clink], [data-icon-spark] { opacity: 0; }
+[data-icon-messages-mask] {
+  > rect { fill: white; }
+  > g { fill: black; }
+}
 [data-icon-card="1"] { --card-x: 48px; --card-y: 48px; --card-angle: -12deg; }
 [data-icon-card="2"] { --card-x: -48px; --card-y: 48px; --card-angle: -4deg; }
 [data-icon-card="3"] { --card-x: 48px; --card-y: -48px; --card-angle: 5deg; }
@@ -614,13 +618,39 @@
       transform-box: fill-box;
       transform-origin: left bottom;
     }
-    &:is([data-hover-motion="type"], [data-hover-motion="reply"]) [data-icon-dot] {
+    &:not([data-icon-messages]):is([data-hover-motion="type"], [data-hover-motion="reply"]) [data-icon-dot] {
       animation: icon-chat-dot 1200ms var(--ease-standard);
       transform-box: fill-box;
       transform-origin: center;
     }
-    [data-icon-dot="2"] { animation-delay: 140ms; }
-    [data-icon-dot="3"] { animation-delay: 280ms; }
+    &:not([data-icon-messages]) {
+      [data-icon-dot="2"] { animation-delay: 140ms; }
+      [data-icon-dot="3"] { animation-delay: 280ms; }
+    }
+    &[data-icon-messages] {
+      :is([data-icon-bubble-front], [data-icon-bubble-rear], [data-icon-dot]) {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      &[data-hover-motion="converse"] {
+        [data-icon-bubble-front] { animation: icon-messages-send 820ms var(--ease-standard); }
+        [data-icon-bubble-rear] { animation: icon-messages-answer 820ms var(--ease-standard) 155ms; }
+      }
+      &[data-hover-motion="peek"] {
+        [data-icon-bubble-front] { animation: icon-messages-lean 920ms var(--ease-standard); }
+        [data-icon-bubble-rear] { animation: icon-messages-peek 860ms var(--ease-standard) 75ms; }
+      }
+      &[data-hover-motion="type"] {
+        [data-icon-bubble-front] { animation: icon-messages-lift 1050ms var(--ease-standard); }
+        [data-icon-dot] { animation: icon-messages-dot 550ms var(--ease-standard) 110ms; }
+        [data-icon-dot="2"] { animation-delay: 230ms; }
+        [data-icon-dot="3"] { animation-delay: 350ms; }
+      }
+      &[data-hover-motion="cascade"] {
+        :is([data-icon-bubble-front], [data-icon-bubble-rear]) { animation: icon-messages-hop 810ms var(--ease-standard); }
+        [data-icon-bubble-rear] { animation-delay: 80ms; }
+      }
+    }
     &:is([data-hover-motion="deal"], [data-hover-motion="riffle"], [data-hover-motion="fan"]) [data-icon-card] {
       animation-duration: 1600ms;
       animation-timing-function: var(--ease-standard);
@@ -679,6 +709,45 @@
   24%, 72% { opacity: 1; scale: 1; }
   43% { translate: 0 -18px; }
   62% { translate: 0 0; }
+}
+@keyframes icon-messages-send {
+  0%, 100% { transform: none; }
+  15% { transform: translate(0.15px, 0.2px) scale(0.93); }
+  40% { transform: translate(-0.65px, -1.1px) rotate(-5deg) scale(1.05); }
+  70% { transform: translate(-0.15px, -0.15px) rotate(1deg); }
+}
+@keyframes icon-messages-answer {
+  0%, 100% { transform: none; }
+  17% { transform: scale(0.9); }
+  41% { transform: translate(0.85px, 1px) rotate(6deg) scale(1.07); }
+  72% { transform: translate(0.2px, 0.15px) rotate(-1deg); }
+}
+@keyframes icon-messages-lean {
+  0%, 100% { transform: none; }
+  26%, 50% { transform: rotate(-5deg); }
+  74% { transform: rotate(0.9deg); }
+}
+@keyframes icon-messages-peek {
+  0%, 100% { transform: none; }
+  29%, 53% { transform: translate(1.4px, 0.95px) scale(1.07); }
+  79% { transform: translate(-0.2px, -0.12px); }
+}
+@keyframes icon-messages-lift {
+  0%, 100% { transform: none; }
+  23%, 72% { transform: translateY(-0.6px); }
+}
+@keyframes icon-messages-dot {
+  0%, 100% { opacity: 0; transform: scale(0.3); }
+  23%, 72% { opacity: 1; transform: scale(1); }
+  45% { opacity: 1; transform: translateY(-0.85px); }
+  65% { transform: none; }
+}
+@keyframes icon-messages-hop {
+  0%, 100% { transform: none; }
+  17% { transform: translateY(0.5px) scale(1.04, 0.91); }
+  40% { transform: translateY(-1.35px) scale(0.95, 1.08); }
+  62% { transform: translateY(0.2px) scale(1.03, 0.96); }
+  80% { transform: translateY(-0.32px); }
 }
 @keyframes icon-card-deal {
   0%, 100% { transform: none; }

@@ -1,6 +1,8 @@
 import type { Icon, IconProps, IconWeight } from "@phosphor-icons/react";
 import { SSRBase } from "@phosphor-icons/react/ssr";
 import { createElement, forwardRef, type ReactElement } from "react";
+import { frontBubble, messagesStrokeWidths, rearFill, rearOutline } from "./messages-icon";
+import { MessagesTypingFill } from "./messages-typing-fill";
 
 // The selected Phosphor SquaresFour geometry, split into independently movable cards.
 // Each weight reuses its top-left path at the original four positions.
@@ -29,6 +31,56 @@ const weights = new Map<IconWeight, ReactElement>(
 // Internal motion rendering only; the public AppsIcon and all non-opt-in uses stay unchanged.
 export const AppsMotionGlyph: Icon = forwardRef<SVGSVGElement, IconProps>(function AppsMotionGlyph(props, ref) {
   return createElement(SSRBase, { ...props, ref, weights });
+});
+
+const messagesAccents = <>
+  <circle data-icon-dot="1" cx="6.3" cy="9" r="0.86" />
+  <circle data-icon-dot="2" cx="9.75" cy="9" r="0.86" />
+  <circle data-icon-dot="3" cx="13.2" cy="9" r="0.86" />
+</>;
+
+function makeMessagesWeights(typing: boolean) {
+  return new Map<IconWeight, ReactElement>(
+    (["thin", "light", "regular", "bold", "fill", "duotone"] as const).map((weight) => {
+      const strokeWidth = weight === "fill" ? undefined : messagesStrokeWidths[weight === "duotone" ? "regular" : weight];
+      const fill = weight === "fill" ? "currentColor" : "none";
+      const stroke = strokeWidth === undefined ? undefined : "currentColor";
+      return [weight, <>
+        <g data-icon-bubble-rear>
+          <path d={weight === "fill" ? rearFill : rearOutline} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+        </g>
+        <g data-icon-bubble-front>
+          {typing && weight === "fill" ? (
+            <MessagesTypingFill>{messagesAccents}</MessagesTypingFill>
+          ) : (
+            <>
+              {weight === "duotone" && <path d={frontBubble} fill="currentColor" opacity="0.2" />}
+              <path d={frontBubble} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+              {typing && messagesAccents}
+            </>
+          )}
+        </g>
+      </>];
+    }),
+  );
+}
+
+const messagesWeights = makeMessagesWeights(false);
+const messagesTypingWeights = makeMessagesWeights(true);
+
+export const MessagesMotionGlyph = forwardRef<SVGSVGElement, IconProps & { "data-hover-motion"?: string }>(function MessagesMotionGlyph(
+  { color, weight = "regular", ...props }, ref,
+) {
+  const glyphProps = {
+    ...props,
+    ref,
+    weight,
+    weights: props["data-hover-motion"] === "type" ? messagesTypingWeights : messagesWeights,
+    viewBox: "0 0 24 24",
+    "data-icon-messages": "",
+    style: color === undefined ? props.style : { color, ...props.style },
+  };
+  return createElement(SSRBase, glyphProps);
 });
 
 export const labAccents = <>
