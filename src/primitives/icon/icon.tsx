@@ -65,14 +65,14 @@ export type IconProps = {
   tone?: keyof typeof toneClasses;
   /**
    * One playful, one-shot motion when the containing control is hovered or keyboard-focused.
-   * `look` animates BotIcon's outlined/duotone eyes; its `fill` weight stays still.
-   * `deal`, `riffle`, `fan` move AppsIcon's four paths; `bubble`, `brew`, `cheers` add LabsIcon accents.
+   * `look` tilts BotIcon's head and moves its outlined/duotone eyes; filled eyes stay part of the head.
+   * `deal`, `riffle`, `fan`, `cut` move AppsIcon's four cards; `bubble`, `brew`, `cheers` add LabsIcon accents.
    * `pop`, `type`, `reply` animate ChatIcon's bubble; `spin`, `excited` animate BotIcon's body and eyes.
    * `converse`, `peek`, `type`, `cascade` animate MessagesIcon's two bubbles.
    * Disabled controls and people who prefer reduced motion always get a still icon.
    * @default undefined
    */
-  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "bubble" | "brew" | "cheers" | "converse" | "peek" | "cascade";
+  hoverMotion?: "pop" | "type" | "reply" | "look" | "spin" | "excited" | "deal" | "riffle" | "fan" | "cut" | "bubble" | "brew" | "cheers" | "converse" | "peek" | "cascade";
   /**
    * Plays a gesture immediately; change `key` to replay it, even when `name` stays the same.
    * Use app events to drive playback without depending on hover. Takes precedence over `hoverMotion`.
