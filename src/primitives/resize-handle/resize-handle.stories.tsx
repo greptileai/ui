@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import type { Story } from "../../stories";
 import { CoordinatedGlowRails, ResizableSidebar } from "./resize-handle.example";
-import { ResizeHandle } from "./resize-handle";
+import { ResizeHandle, type ResizeHandleProps } from "./resize-handle";
 
 export const Default: Story = { render: () => <ResizableSidebar /> };
 
@@ -90,7 +90,7 @@ export const Coordinated: Story = { render: () => <CoordinatedRails /> };
 
 export const CoordinatedGlow: Story = { render: () => <CoordinatedGlowRails /> };
 
-function LitRail() {
+function LitRail({ variant }: { variant: ResizeHandleProps["variant"] }) {
   const [width, setWidth] = useState(192);
   return (
     <div className="flex gap-2">
@@ -103,7 +103,7 @@ function LitRail() {
         <ResizeHandle
           aria-label="Resize files sidebar"
           aria-controls="story-active-rail"
-          variant="glow"
+          variant={variant}
           value={width}
           min={120}
           max={320}
@@ -116,4 +116,6 @@ function LitRail() {
   );
 }
 
-export const ActiveGlow: Story = { render: () => <LitRail /> };
+export const ActiveGlow: Story = { render: () => <LitRail variant="glow" /> };
+
+export const ActiveHairline: Story = { render: () => <LitRail variant="hairline" /> };

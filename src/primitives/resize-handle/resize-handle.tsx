@@ -38,8 +38,8 @@ export type ResizeHandleProps = {
   onHighlightChange?: (highlighted: boolean) => void;
   /** Highlights this rail when another handle for the same split is active. @default false */
   active?: boolean;
-  /** A plain or glowing vertical rail. Has no effect on horizontal handles or dotted grips. @default "plain" */
-  variant?: "plain" | "glow";
+  /** A plain, glowing, or full-height hairline vertical rail. Has no effect on horizontal handles or dotted grips. @default "plain" */
+  variant?: "plain" | "glow" | "hairline";
   /** Shows a centered dotted grip instead of a plain rail. @default false */
   showGrip?: boolean;
 };
@@ -100,6 +100,7 @@ export function ResizeHandle({
   const [highlighted, setHighlighted] = useState(false);
   const vertical = orientation === "vertical";
   const glow = vertical && !showGrip && variant === "glow";
+  const hairline = vertical && !showGrip && variant === "hairline";
 
   useEffect(() => () => {
     const current = drag.current;
@@ -246,14 +247,17 @@ export function ResizeHandle({
       aria-valuenow={bound(value)}
       data-active={active ? "" : undefined}
       data-dragging={dragging ? "" : undefined}
-      data-highlighted={glow && (active || highlighted) ? "" : undefined}
+      data-highlighted={(glow || hairline) && (active || highlighted) ? "" : undefined}
       className={cx(
         "group z-20 grid touch-none select-none place-items-center rounded-sm",
         glow
           ? "forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-solid"
           : "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus",
         vertical
-          ? cx("absolute w-2 cursor-col-resize", verticalEdgeClasses[edge])
+          ? cx(
+              "absolute w-2 cursor-col-resize",
+              hairline && edge === "end" ? "inset-y-0 -end-1" : verticalEdgeClasses[edge],
+            )
           : "relative h-3 w-full shrink-0 cursor-row-resize",
       )}
       onPointerEnter={(event) => {
@@ -281,6 +285,8 @@ export function ResizeHandle({
         </span>
       ) : glow ? (
         <span aria-hidden className="pointer-events-none absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-resize-rail opacity-0 transition-resize-rail ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:w-0_5 group-data-highlighted:opacity-100 group-data-highlighted:shadow-resize-rail" />
+      ) : hairline ? (
+        <span aria-hidden className="pointer-events-none h-full w-px bg-resize-rail opacity-0 transition-opacity ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:opacity-100" />
       ) : vertical ? (
         <span aria-hidden className="pointer-events-none h-full w-0_5 rounded-full bg-transparent transition-colors ease-standard duration-standard motion-reduce:transition-none group-hover:bg-ink-muted group-focus-visible:bg-ink-muted group-data-active:bg-ink-muted group-data-dragging:bg-ink-muted" />
       ) : (
