@@ -373,6 +373,34 @@ export const HoverMotions: Story = {
               new Set(cards.map((card) => getComputedStyle(card).transform)).size > 1 && getComputedStyle(svg).transform === "none";
           });
           if (!cardsMove) throw new Error("Apps must move four separate SVG cards, not the whole glyph");
+          if (motion === "cut") {
+            const cutsAndRestores = await button.locator("svg").evaluate((svg) => {
+              const cards = [...svg.querySelectorAll("[data-icon-card]")];
+              const animations = cards.map((card) => card.getAnimations()[0]);
+              // Sample the whole gesture, not its exact keyframe times: timing can change.
+              const frames = Array.from({ length: 13 }, (_, index) => {
+                for (const animation of animations) {
+                  animation.currentTime = Number(animation.effect!.getTiming().duration) * index / 12;
+                }
+                return cards.map((card) => {
+                  const box = card.getBoundingClientRect();
+                  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+                });
+              });
+              const packets = frames.map((cards) => [0, 2].map((start) => ({
+                x: (cards[start].x + cards[start + 1].x) / 2,
+                y: (cards[start].y + cards[start + 1].y) / 2,
+              })));
+              const gap = svg.getBoundingClientRect().width * 0.12;
+              const lifted = packets.findIndex(([top, bottom]) => top.x < bottom.x - gap && top.y < bottom.y - gap);
+              const replaced = packets.findIndex(([top, bottom], index) => index > lifted &&
+                Math.abs(top.x - bottom.x) < gap && top.y > bottom.y + 0.05);
+              const restored = frames[12].every((card, index) =>
+                Math.hypot(card.x - frames[0][index].x, card.y - frames[0][index].y) < 0.1);
+              return lifted > 0 && replaced > lifted && restored;
+            });
+            if (!cutsAndRestores) throw new Error("Cut must lift the top packet aside, replace it underneath, and restore all four cards");
+          }
         }
         if (label === "Labs" && name !== "Cheers") {
           const bubbles = await button.locator("[data-icon-bubble]").evaluateAll((parts) => parts.filter((part) => part.getAnimations().length > 0).length);
