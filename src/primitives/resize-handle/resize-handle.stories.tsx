@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import type { Story } from "../../stories";
 import { CoordinatedGlowRails, ResizableSidebar } from "./resize-handle.example";
-import { ResizeHandle } from "./resize-handle";
+import { ResizeHandle, type ResizeHandleProps } from "./resize-handle";
 
 export const Default: Story = { render: () => <ResizableSidebar /> };
 
@@ -90,7 +90,7 @@ export const Coordinated: Story = { render: () => <CoordinatedRails /> };
 
 export const CoordinatedGlow: Story = { render: () => <CoordinatedGlowRails /> };
 
-function LitRail() {
+function ResizableRail({ variant, active }: Pick<ResizeHandleProps, "variant" | "active">) {
   const [width, setWidth] = useState(192);
   return (
     <div className="flex gap-2">
@@ -103,12 +103,12 @@ function LitRail() {
         <ResizeHandle
           aria-label="Resize files sidebar"
           aria-controls="story-active-rail"
-          variant="glow"
+          variant={variant}
           value={width}
           min={120}
           max={320}
           onResize={setWidth}
-          active
+          active={active}
         />
       </div>
       <div className="p-4">Preview</div>
@@ -116,4 +116,20 @@ function LitRail() {
   );
 }
 
-export const ActiveGlow: Story = { render: () => <LitRail /> };
+export const ActiveGlow: Story = { render: () => <ResizableRail variant="glow" active /> };
+
+export const ActiveHairline: Story = { render: () => <ResizableRail variant="hairline" active /> };
+
+export const HoverHairline: Story = {
+  render: () => <ResizableRail variant="hairline" />,
+  play: async (page) => {
+    const handle = page.getByRole("separator", { name: "Resize files sidebar" });
+    const rail = await handle.locator("span").elementHandle();
+    await page.mouse.move(0, 0);
+    await page.waitForFunction((element) => getComputedStyle(element).opacity === "0", rail);
+    await handle.hover();
+    await page.waitForFunction((element) => getComputedStyle(element).opacity === "1", rail);
+    await page.mouse.move(0, 0);
+    await page.waitForFunction((element) => getComputedStyle(element).opacity === "0", rail);
+  },
+};
