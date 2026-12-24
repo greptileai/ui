@@ -100,6 +100,7 @@
   --color-ink-subtle: color-mix(in srgb, var(--color-ink-muted) 82%, var(--color-surface)); /* Tertiary text, following the current palette */
   --color-line: light-dark(#eeeeee, #2d2d2d); /* Borders and dividers (neutral 100; dark: Studio panel edge) */
   --color-resize-rail: color-mix(in srgb, var(--color-ink-muted) 45%, var(--color-line)); /* Neutral line inside a glowing pane divider */
+  --background-image-resize-hairline: linear-gradient(to bottom, transparent, light-dark(#c2c2c2, #727272) 2% 98%, transparent); /* Soft ends on a full-height pane divider */
   --color-focus: light-dark(#545454, #a3a3a3); /* Focus ring (neutral 700) */
   --color-primary: light-dark(#2a2a2a, #f7f7f7); /* The one primary action on a surface: stays darker than ink so primary buttons remain the strongest thing on the page (neutral 900; dark: Figma keeps charcoal in dark) */
   --color-primary-hover: light-dark(#3d3d3d, #d6d6d6); /* Hovered primary action (neutral 800; dark: neutral 200) */
@@ -333,8 +334,10 @@
    * loop, so they run only under motion-safe: (motion-safe:animate-spin).
    */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Every transition's easing */
+  --ease-resize-hairline: cubic-bezier(0.25, 0.1, 0.25, 1); /* Gentle reveal and fade of the hairline pane divider */
   --transition-duration-standard: 180ms; /* Every transition's duration */
   --transition-duration-resize-rail: 150ms; /* Reveal and fade of the glowing pane divider */
+  --transition-duration-resize-hairline: 220ms; /* Reveal and fade of the hairline pane divider */
   --animate-spin: spin 1s linear infinite; /* Loading spinners */
   @keyframes spin {
     to {
@@ -374,6 +377,10 @@
 
 @utility transition-resize-rail {
   transition-property: opacity, width, box-shadow;
+}
+
+@utility scale-x-resize-hairline {
+  scale: 0.5 1; /* Subpixel pane divider without snapping its layout width to a device pixel */
 }
 
 @utility trim-count-text {

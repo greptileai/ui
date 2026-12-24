@@ -129,6 +129,7 @@ export const HoverHairline: Story = {
     await page.waitForFunction((element) => getComputedStyle(element).opacity === "0", rail);
     await handle.hover();
     await page.waitForFunction((element) => getComputedStyle(element).opacity === "1", rail);
+    await page.waitForFunction((element) => element.getBoundingClientRect().width === 0.5, rail);
     await page.mouse.move(0, 0);
     await page.waitForFunction((element) => getComputedStyle(element).opacity === "0", rail);
   },
