@@ -13,6 +13,7 @@ const variantClasses = {
   outline:
     "border border-line bg-surface text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed data-popup-open:bg-surface-muted",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
+  "ghost-subtle": "text-ink hover:not-data-disabled:bg-surface-subtle active:not-data-disabled:bg-surface-pressed",
   plain: "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:text-ink focus-visible:text-ink",
   overlay: "absolute inset-0 cursor-pointer bg-transparent",
   danger:
@@ -32,7 +33,7 @@ const variantClasses = {
 } as const;
 
 const ghostIconClasses =
-  "text-ink-muted hover:not-data-disabled:bg-surface-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink data-pressed-when-open:data-pressed:bg-surface-pressed";
+  "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink data-pressed-when-open:data-pressed:bg-surface-pressed";
 
 const sizeClasses = {
   compact: "min-h-6 gap-1 rounded-md px-2 py-1 text-micro",
@@ -40,6 +41,7 @@ const sizeClasses = {
   md: "min-h-8 gap-2 rounded-md px-3 py-1 text-body",
   lg: "min-h-10 gap-2 rounded-md px-4 py-1 text-body",
   icon: "size-6 shrink-0 rounded-md",
+  "icon-lg": "size-8 shrink-0 rounded-md",
   "icon-round": "size-8 shrink-0 rounded-full shadow-surface-control",
 } as const;
 
@@ -49,6 +51,7 @@ const plainSizeClasses = {
   md: "gap-1 rounded-sm text-body",
   lg: "gap-1 rounded-sm text-title",
   icon: "size-6 shrink-0 rounded-sm",
+  "icon-lg": "size-8 shrink-0 rounded-sm",
   "icon-round": "size-8 shrink-0 rounded-full",
 } as const;
 
@@ -59,7 +62,8 @@ type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"
   href?: never;
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
-   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `plain` for flush inline text
+   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `ghost-subtle` for quieter chrome
+   * with a lower-contrast hover fill, `plain` for flush inline text
    * disclosures that brighten on hover without a fill box, `danger` for a destructive action.
    * `overlay` fills a positioned visual surface with a transparent hit target; leave it empty and give it an
    * `aria-label`. It does not use size.
@@ -71,8 +75,8 @@ type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
    * With `variant="plain"`, `compact`–`lg` pick the text size (`micro`, `caption`, `body`, `title`) without padding or
-   * a fixed height. `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an
-   * `aria-label`.
+   * a fixed height. `icon` is a compact 24px square; `icon-lg` is a roomier 32px square without enlarging its glyph.
+   * `icon-round` is a 32px circular floating icon button. All icon sizes need an `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -156,6 +160,8 @@ function renderAction({
   ...props
 }: ActionProps) {
   const overlay = variant === "overlay";
+  const iconOnly = size === "icon" || size === "icon-lg" || size === "icon-round";
+  const ghost = variant === "ghost" || variant === "ghost-subtle";
   const icon = loading ? (
     <span className="size-3 rounded-full border border-current border-r-transparent motion-safe:animate-spin" />
   ) : (
@@ -174,7 +180,11 @@ function renderAction({
         "data-disabled:not-data-loading:opacity-50",
         !overlay && "inline-flex max-w-full items-center justify-center text-center wrap-break-word select-none transition-colors ease-standard duration-standard",
         !overlay && (variant === "plain" ? "font-regular" : "font-medium"),
-        variant === "ghost" && (size === "icon" || size === "icon-round") ? ghostIconClasses : variantClasses[variant],
+        ghost && iconOnly
+          ? cx(ghostIconClasses, variant === "ghost-subtle"
+            ? "hover:not-data-disabled:bg-surface-subtle"
+            : "hover:not-data-disabled:bg-surface-muted")
+          : variantClasses[variant],
         !overlay && (variant === "plain" ? plainSizeClasses[size] : sizeClasses[size]),
       )}
     >
@@ -183,7 +193,7 @@ function renderAction({
           {icon}
         </span>
       )}
-      {(size === "icon" || size === "icon-round") && loading ? null : children}
+      {iconOnly && loading ? null : children}
     </BaseButton>
   );
 }

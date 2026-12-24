@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Button } from "@greptile/ui";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr";
+import { Button, Icon } from "@greptile/ui";
 
 export function FormActions({ onCancel, onSave }: { onCancel: () => void; onSave: () => void }) {
   return (
@@ -16,6 +17,14 @@ export function ExportAction({ icon, exporting, onExport }: { icon: ReactNode; e
   return (
     <Button leadingIcon={icon} loading={exporting} onClick={onExport}>
       Export
+    </Button>
+  );
+}
+
+export function SearchAction({ onSearch }: { onSearch: () => void }) {
+  return (
+    <Button size="icon-lg" variant="ghost-subtle" aria-label="Search" onClick={onSearch}>
+      <Icon icon={MagnifyingGlassIcon} />
     </Button>
   );
 }
