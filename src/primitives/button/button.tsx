@@ -63,7 +63,7 @@ type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
    * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `ghost-subtle` for quieter chrome
-   * with a softer dark-mode hover fill, `plain` for flush inline text
+   * with a scheme-tuned hover fill, `plain` for flush inline text
    * disclosures that brighten on hover without a fill box, `danger` for a destructive action.
    * `overlay` fills a positioned visual surface with a transparent hit target; leave it empty and give it an
    * `aria-label`. It does not use size.
