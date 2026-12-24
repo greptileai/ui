@@ -2,6 +2,7 @@ import type { Icon, IconProps, IconWeight } from "@phosphor-icons/react";
 import { SSRBase } from "@phosphor-icons/react/ssr";
 import { createElement, forwardRef, type ReactElement } from "react";
 import { frontBubble, messagesStrokeWidths, rearFill, rearOutline } from "./messages-icon";
+import { MessagesTypingFill } from "./messages-typing-fill";
 
 // The selected Phosphor SquaresFour geometry, split into independently movable cards.
 // Each weight reuses its top-left path at the original four positions.
@@ -49,9 +50,15 @@ function makeMessagesWeights(typing: boolean) {
           <path d={weight === "fill" ? rearFill : rearOutline} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
         </g>
         <g data-icon-bubble-front>
-          {weight === "duotone" && <path d={frontBubble} fill="currentColor" opacity="0.2" />}
-          <path d={frontBubble} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
-          {typing && messagesAccents}
+          {typing && weight === "fill" ? (
+            <MessagesTypingFill>{messagesAccents}</MessagesTypingFill>
+          ) : (
+            <>
+              {weight === "duotone" && <path d={frontBubble} fill="currentColor" opacity="0.2" />}
+              <path d={frontBubble} fill={fill} stroke={stroke} strokeWidth={strokeWidth} strokeLinejoin="round" />
+              {typing && messagesAccents}
+            </>
+          )}
         </g>
       </>];
     }),
@@ -70,7 +77,7 @@ export const MessagesMotionGlyph = forwardRef<SVGSVGElement, IconProps & { "data
     weight,
     weights: props["data-hover-motion"] === "type" ? messagesTypingWeights : messagesWeights,
     viewBox: "0 0 24 24",
-    "data-icon-messages": weight,
+    "data-icon-messages": "",
     style: color === undefined ? props.style : { color, ...props.style },
   };
   return createElement(SSRBase, glyphProps);

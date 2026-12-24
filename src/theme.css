@@ -597,6 +597,10 @@
 
 /* Motion accents are invisible at rest, including disabled and reduced-motion states. */
 [data-icon-bubble], [data-icon-dot], [data-icon-clink], [data-icon-spark] { opacity: 0; }
+[data-icon-messages-mask] {
+  > rect { fill: white; }
+  > g { fill: black; }
+}
 [data-icon-card="1"] { --card-x: 48px; --card-y: 48px; --card-angle: -12deg; }
 [data-icon-card="2"] { --card-x: -48px; --card-y: 48px; --card-angle: -4deg; }
 [data-icon-card="3"] { --card-x: 48px; --card-y: -48px; --card-angle: 5deg; }
@@ -639,7 +643,6 @@
       &[data-hover-motion="type"] {
         [data-icon-bubble-front] { animation: icon-messages-lift 1050ms var(--ease-standard); }
         [data-icon-dot] { animation: icon-messages-dot 550ms var(--ease-standard) 110ms; }
-        &[data-icon-messages="fill"] [data-icon-dot] { fill: var(--color-surface); }
         [data-icon-dot="2"] { animation-delay: 230ms; }
         [data-icon-dot="3"] { animation-delay: 350ms; }
       }

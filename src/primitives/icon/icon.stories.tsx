@@ -405,9 +405,9 @@ function ControlledMotionExample() {
         <span data-event-motion>
           <Icon icon={BotIcon} size="xl" motion={sequence === undefined ? undefined : { name: "excited", key: sequence }} />
         </span>
-        <span data-event-messages>
+        <Button variant="primary" size="icon" aria-label="Filled Messages motion example" data-event-messages>
           <Icon icon={MessagesIcon} size="xl" weight="fill" motion={sequence === undefined ? undefined : { name: "type", key: sequence }} />
-        </span>
+        </Button>
         <Button onClick={() => setSequence((value) => (value ?? 0) + 1)}>Replay greeting</Button>
         <Button onClick={() => setSequence(undefined)}>Clear greeting</Button>
         <Button disabled size="icon" aria-label="Disabled controlled example">
@@ -430,6 +430,12 @@ export const ControlledMotion: Story = {
       await page.getByRole("button", { name: "Replay greeting", exact: true }).click();
       if (!(await running())) throw new Error("A changed playback key must replay the same motion without hover");
       if (await messagesRunning() !== 4) throw new Error("Controlled Messages must replay the front bubble and all three dots");
+      const cutouts = await messages.evaluate((svg) => {
+        const mask = svg.querySelector("mask");
+        return !!mask && mask.querySelectorAll("[data-icon-dot]").length === 3 &&
+          svg.querySelector("[data-icon-bubble-front] path")?.getAttribute("mask") === `url(#${mask.id})`;
+      });
+      if (!cutouts) throw new Error("Filled Messages dots must cut through the front bubble");
       await icon.evaluate(async (svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
     }
     const disabled = await page.getByRole("button", { name: "Disabled controlled example" }).locator("svg").evaluate((svg) => svg.getAnimations({ subtree: true }).length);
