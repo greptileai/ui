@@ -265,9 +265,9 @@ const hoverOptions = [
   {
     label: "Chat", icon: ChatIcon,
     options: [
-      { name: "Pop open", motion: "pop", description: "The bubble springs open from its tail." },
+      { name: "Pop open", motion: "pop", description: "A note is lifted into place, then gently caught." },
       { name: "Typing", motion: "type", description: "Three dots take turns popping up." },
-      { name: "New message", motion: "reply", description: "Bubble opens, then a message arrives." },
+      { name: "New message", motion: "reply", description: "A little wind-up, toss, and catch delivers a note." },
     ],
   },
   {
@@ -282,7 +282,7 @@ const hoverOptions = [
   {
     label: "Bots", icon: BotIcon,
     options: [
-      { name: "Curious eyes", motion: "look", description: "Looks right, then left." },
+      { name: "Curious eyes", motion: "look", description: "Looks right, then left, with a curious head tilt." },
       { name: "Happy spin", motion: "spin", description: "Winds up, spins, settles." },
       { name: "Excited", motion: "excited", description: "Bright eyes, two eager hops, little sparks." },
     ],
@@ -290,16 +290,17 @@ const hoverOptions = [
   {
     label: "Apps", icon: AppsIcon,
     options: [
-      { name: "Deal", motion: "deal", description: "Four cards collect, then deal back out." },
-      { name: "Riffle", motion: "riffle", description: "The cards stack, shuffle, and spring apart." },
-      { name: "Fan", motion: "fan", description: "A little hand of cards fans open." },
+      { name: "Riffle", motion: "riffle", description: "Two hands split the deck and feed the halves together." },
+      { name: "Deal", motion: "deal", description: "Gather a deck, then pass four cards clockwise, one at a time." },
+      { name: "Fan", motion: "fan", description: "Gather a hand, spread it for a look, then tuck it closed." },
+      { name: "Cut", motion: "cut", description: "Lift the top packet aside, put it underneath, and square the deck." },
     ],
   },
   {
     label: "Labs", icon: LabsIcon,
     options: [
-      { name: "Bubble trail", motion: "bubble", description: "Bubbles rise through the neck and escape." },
-      { name: "Boil over", motion: "brew", description: "Big bubbles float out and pop." },
+      { name: "Bubble trail", motion: "bubble", description: "Give the flask a swish, then let the bubbles escape." },
+      { name: "Boil over", motion: "brew", description: "Swirl the flask, then big bubbles float out and pop." },
       { name: "Cheers", motion: "cheers", description: "A little clink, with a spark at the rim." },
     ],
   },
