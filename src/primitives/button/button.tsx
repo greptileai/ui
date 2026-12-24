@@ -40,6 +40,7 @@ const sizeClasses = {
   md: "min-h-8 gap-2 rounded-md px-3 py-1 text-body",
   lg: "min-h-10 gap-2 rounded-md px-4 py-1 text-body",
   icon: "size-6 shrink-0 rounded-md",
+  "icon-lg": "size-8 shrink-0 rounded-md",
   "icon-round": "size-8 shrink-0 rounded-full shadow-surface-control",
 } as const;
 
@@ -49,6 +50,7 @@ const plainSizeClasses = {
   md: "gap-1 rounded-sm text-body",
   lg: "gap-1 rounded-sm text-title",
   icon: "size-6 shrink-0 rounded-sm",
+  "icon-lg": "size-8 shrink-0 rounded-sm",
   "icon-round": "size-8 shrink-0 rounded-full",
 } as const;
 
@@ -71,8 +73,8 @@ type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"
   /**
    * The button's height: `compact` 24px, `sm` 28px, `md` 32px, `lg` 40px. Next to a field, match the field's height.
    * With `variant="plain"`, `compact`–`lg` pick the text size (`micro`, `caption`, `body`, `title`) without padding or
-   * a fixed height. `icon` is a 24px square and `icon-round` is a 32px circular floating icon button; both need an
-   * `aria-label`.
+   * a fixed height. `icon` is a compact 24px square; `icon-lg` is a roomier 32px square without enlarging its glyph.
+   * `icon-round` is a 32px circular floating icon button. All icon sizes need an `aria-label`.
    * @default "md"
    */
   size?: keyof typeof sizeClasses;
@@ -156,6 +158,7 @@ function renderAction({
   ...props
 }: ActionProps) {
   const overlay = variant === "overlay";
+  const iconOnly = size === "icon" || size === "icon-lg" || size === "icon-round";
   const icon = loading ? (
     <span className="size-3 rounded-full border border-current border-r-transparent motion-safe:animate-spin" />
   ) : (
@@ -174,7 +177,7 @@ function renderAction({
         "data-disabled:not-data-loading:opacity-50",
         !overlay && "inline-flex max-w-full items-center justify-center text-center wrap-break-word select-none transition-colors ease-standard duration-standard",
         !overlay && (variant === "plain" ? "font-regular" : "font-medium"),
-        variant === "ghost" && (size === "icon" || size === "icon-round") ? ghostIconClasses : variantClasses[variant],
+        variant === "ghost" && iconOnly ? ghostIconClasses : variantClasses[variant],
         !overlay && (variant === "plain" ? plainSizeClasses[size] : sizeClasses[size]),
       )}
     >
@@ -183,7 +186,7 @@ function renderAction({
           {icon}
         </span>
       )}
-      {(size === "icon" || size === "icon-round") && loading ? null : children}
+      {iconOnly && loading ? null : children}
     </BaseButton>
   );
 }

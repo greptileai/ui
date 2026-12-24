@@ -62,6 +62,9 @@ export const Sizes: Story = {
       <Button size="icon" aria-label="Upload">
         {arrowUp}
       </Button>
+      <Button size="icon-lg" aria-label="Upload with a roomier target">
+        {arrowUp}
+      </Button>
       <Button size="icon-round" variant="outline" aria-label="Jump to latest">
         {arrowUp}
       </Button>
@@ -71,7 +74,7 @@ export const Sizes: Story = {
 
 export const Icons: Story = {
   render: () => (
-    <div className="inline-grid grid-cols-3 items-center justify-items-start gap-x-6 gap-y-2">
+    <div className="inline-grid grid-cols-4 items-center justify-items-start gap-x-6 gap-y-2">
       {variants.map(([variant, label]) => [
         <Button key={`${variant}-label`} size="compact" variant={variant}>
           {label}
@@ -80,6 +83,9 @@ export const Icons: Story = {
           {label}
         </Button>,
         <Button key={`${variant}-only`} size="icon" variant={variant} aria-label={`Upload (${label})`}>
+          {arrowUp}
+        </Button>,
+        <Button key={`${variant}-roomy`} size="icon-lg" variant={variant} aria-label={`Upload (${label}, roomy)`}>
           {arrowUp}
         </Button>,
       ])}
@@ -99,6 +105,9 @@ export const Loading: Story = {
       <Button size="icon" aria-label="Uploading" loading>
         {arrowUp}
       </Button>
+      <Button size="icon-lg" aria-label="Uploading with a roomier target" loading>
+        {arrowUp}
+      </Button>
       <Button size="icon-round" variant="outline" aria-label="Loading latest" loading>
         {arrowUp}
       </Button>
@@ -113,6 +122,9 @@ export const Disabled: Story = {
         Save
       </Button>
       <Button disabled>Cancel</Button>
+      <Button size="icon-lg" aria-label="Upload" disabled>
+        {arrowUp}
+      </Button>
     </div>
   ),
 };
