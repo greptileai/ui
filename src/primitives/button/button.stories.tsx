@@ -7,7 +7,6 @@ const variants = [
   ["secondary", "Secondary"],
   ["outline", "Outline"],
   ["ghost", "Ghost"],
-  ["ghost-strong", "Ghost strong"],
   ["plain", "Plain"],
   ["danger", "Danger"],
   ["green", "Green"],
@@ -37,23 +36,6 @@ export const FilePreviewLinks: Story = {
     <div className="flex flex-wrap items-baseline gap-3">
       <Button href="/preview/report.txt" target="_blank">Open in new tab</Button>
       <Button href="data:text/plain,Sample%20report" download="report.txt">Download</Button>
-    </div>
-  ),
-};
-
-export const MutedSurface: Story = {
-  render: () => (
-    <div className="flex items-start gap-4">
-      {(["ghost", "ghost-strong"] as const).map((variant) => (
-        <div key={variant} className="flex flex-col items-center gap-2">
-          <span className="text-caption text-ink-muted">{variant}</span>
-          <div className="rounded-lg bg-surface-muted p-4">
-            <Button variant={variant} size="icon-lg" aria-label={`Upload (${variant})`}>
-              {arrowUp}
-            </Button>
-          </div>
-        </div>
-      ))}
     </div>
   ),
 };
