@@ -93,7 +93,7 @@
    */
   --color-surface: light-dark(#fefefe, #171717); /* Page and panel background (neutral 50) */
   --color-surface-muted: light-dark(#eeeeee, #343434); /* Hovered rows, sunken areas, secondary controls (neutral 100; dark: Studio's secondary fill) */
-  --color-surface-subtle: color-mix(in srgb, var(--color-surface-muted) 80%, var(--color-surface)); /* Quiet chrome hover and selection, one softer step than surface-muted in both schemes */
+  --color-surface-subtle: light-dark(color-mix(in srgb, var(--color-surface-muted) 50%, var(--color-surface-pressed)), color-mix(in srgb, var(--color-surface-muted) 80%, var(--color-surface))); /* Chrome hover and selection: clear light-mode contrast between muted and pressed; softer approved dark blend */
   --color-surface-pressed: light-dark(#d6d6d6, #3d3d3d); /* Pressed controls (neutral 200; dark: neutral 800) */
   --color-canvas: light-dark(#fdfef7, #171717); /* The page behind a workspace's panels, such as an agent's chat screen, under bg-canvas-wash (neutral 50 with 8% Pollen; dark: the same as surface, so the wash carries the color) */
   --color-ink: light-dark(#3d3d3d, #ededed); /* Primary text and icons (neutral 800; dark: softer off-white than neutral 50) */
