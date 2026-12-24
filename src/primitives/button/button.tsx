@@ -13,6 +13,7 @@ const variantClasses = {
   outline:
     "border border-line bg-surface text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed data-popup-open:bg-surface-muted",
   ghost: "text-ink hover:not-data-disabled:bg-surface-muted active:not-data-disabled:bg-surface-pressed",
+  "ghost-subtle": "text-ink hover:not-data-disabled:bg-surface-subtle active:not-data-disabled:bg-surface-pressed",
   plain: "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:text-ink focus-visible:text-ink",
   overlay: "absolute inset-0 cursor-pointer bg-transparent",
   danger:
@@ -32,7 +33,7 @@ const variantClasses = {
 } as const;
 
 const ghostIconClasses =
-  "text-ink-muted hover:not-data-disabled:bg-surface-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink data-pressed-when-open:data-pressed:bg-surface-pressed";
+  "text-ink-muted hover:not-data-disabled:text-ink active:not-data-disabled:bg-surface-pressed focus-visible:text-ink aria-pressed:text-ink data-popup-open:text-ink data-pressed-when-open:data-pressed:bg-surface-pressed";
 
 const sizeClasses = {
   compact: "min-h-6 gap-1 rounded-md px-2 py-1 text-micro",
@@ -61,7 +62,8 @@ type ActionProps = Part<BaseButton.Props, "onClick" | "onMouseEnter" | "onFocus"
   href?: never;
   /**
    * `primary` for the one main action on a surface, `secondary` for the others, `outline` for a bordered button that
-   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `plain` for flush inline text
+   * sits beside inputs and selects, `ghost` for toolbars and a row's menu trigger, `ghost-subtle` for quieter chrome
+   * with a lower-contrast hover fill, `plain` for flush inline text
    * disclosures that brighten on hover without a fill box, `danger` for a destructive action.
    * `overlay` fills a positioned visual surface with a transparent hit target; leave it empty and give it an
    * `aria-label`. It does not use size.
@@ -159,6 +161,7 @@ function renderAction({
 }: ActionProps) {
   const overlay = variant === "overlay";
   const iconOnly = size === "icon" || size === "icon-lg" || size === "icon-round";
+  const ghost = variant === "ghost" || variant === "ghost-subtle";
   const icon = loading ? (
     <span className="size-3 rounded-full border border-current border-r-transparent motion-safe:animate-spin" />
   ) : (
@@ -177,7 +180,11 @@ function renderAction({
         "data-disabled:not-data-loading:opacity-50",
         !overlay && "inline-flex max-w-full items-center justify-center text-center wrap-break-word select-none transition-colors ease-standard duration-standard",
         !overlay && (variant === "plain" ? "font-regular" : "font-medium"),
-        variant === "ghost" && iconOnly ? ghostIconClasses : variantClasses[variant],
+        ghost && iconOnly
+          ? cx(ghostIconClasses, variant === "ghost-subtle"
+            ? "hover:not-data-disabled:bg-surface-subtle"
+            : "hover:not-data-disabled:bg-surface-muted")
+          : variantClasses[variant],
         !overlay && (variant === "plain" ? plainSizeClasses[size] : sizeClasses[size]),
       )}
     >

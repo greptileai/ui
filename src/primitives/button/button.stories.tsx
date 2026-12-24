@@ -7,6 +7,7 @@ const variants = [
   ["secondary", "Secondary"],
   ["outline", "Outline"],
   ["ghost", "Ghost"],
+  ["ghost-subtle", "Ghost subtle"],
   ["plain", "Plain"],
   ["danger", "Danger"],
   ["green", "Green"],
