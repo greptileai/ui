@@ -122,6 +122,7 @@ export const ProductIconWeights: Story = {
       <thead>
         <tr>
           <th scope="col" className="p-3 text-left">Product</th>
+          <th scope="col" className="p-3 font-medium">Default</th>
           {iconWeights.map((weight) => <th key={weight} scope="col" className="p-3 font-medium">{weight}</th>)}
         </tr>
       </thead>
@@ -129,6 +130,9 @@ export const ProductIconWeights: Story = {
         {Object.entries(productIcons).map(([product, glyph]) => (
           <tr key={product} className="border-t border-line">
             <th scope="row" className="p-3 text-left font-medium">{product}</th>
+            <td className="p-3">
+              <Icon icon={glyph} size="2xl" />
+            </td>
             {iconWeights.map((weight) => (
               <td key={weight} className="p-3">
                 <Icon icon={glyph} weight={weight} size="2xl" />
@@ -137,14 +141,34 @@ export const ProductIconWeights: Story = {
           </tr>
         ))}
       </tbody>
+      <tfoot>
+        <tr className="border-t border-line">
+          <th scope="row" className="p-3 text-left font-medium">Standalone</th>
+          <td colSpan={iconWeights.length + 1} className="p-3">
+            <div className="flex items-center gap-2" data-standalone-defaults="">
+              <BotIcon aria-hidden className="size-7" />
+              <MessagesIcon aria-hidden className="size-7" />
+            </div>
+          </td>
+        </tr>
+      </tfoot>
     </table>
   ),
   play: async (page) => {
+    const [bot, messages] = await page.locator("[data-standalone-defaults] svg").evaluateAll(
+      (icons) => icons.map((icon) => icon.innerHTML),
+    );
     for (const product of Object.keys(productIcons)) {
       const row = page.getByRole("row").filter({ has: page.getByRole("rowheader", { name: product, exact: true }) });
-      const glyphs = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
+      const [defaultGlyph, ...glyphs] = await row.locator("svg").evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
       if (new Set(glyphs).size !== iconWeights.length || glyphs.some((glyph) => !glyph.includes("<path"))) {
         throw new Error(`Expected six distinct ${product} glyph weights`);
+      }
+      if (defaultGlyph !== glyphs[iconWeights.indexOf("light")]) {
+        throw new Error(`Expected ${product} to default to its light glyph`);
+      }
+      if ((product === "Bots" && bot !== defaultGlyph) || (product === "Messages" && messages !== defaultGlyph)) {
+        throw new Error(`Expected standalone ${product} to default to its light glyph`);
       }
     }
   },

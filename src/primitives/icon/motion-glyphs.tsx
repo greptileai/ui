@@ -27,8 +27,8 @@ const weights = new Map<IconWeight, ReactElement>(
 );
 
 // Internal motion rendering only; the public AppsIcon and all non-opt-in uses stay unchanged.
-export const AppsMotionGlyph: Icon = forwardRef<SVGSVGElement, IconProps>(function AppsMotionGlyph(props, ref) {
-  return createElement(SSRBase, { ...props, ref, weights });
+export const AppsMotionGlyph: Icon = forwardRef<SVGSVGElement, IconProps>(function AppsMotionGlyph({ weight = "light", ...props }, ref) {
+  return createElement(SSRBase, { ...props, ref, weight, weights });
 });
 
 export const labAccents = <>

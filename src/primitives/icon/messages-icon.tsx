@@ -30,12 +30,13 @@ const weights = new Map<IconWeight, ReactElement>([
 
 /** The Messages glyph pairs a rectangular chat bubble with a smaller reply bubble. */
 export const MessagesIcon: Icon = forwardRef<SVGSVGElement, IconProps>(function MessagesIcon(
-  { color, ...props },
+  { color, weight = "light", ...props },
   ref,
 ) {
   return createElement(SSRBase, {
     ...props,
     ref,
+    weight,
     weights,
     viewBox: "0 0 24 24",
     style: color === undefined ? props.style : { color, ...props.style },

@@ -45,7 +45,7 @@ export type IconProps = {
   size?: keyof typeof sizeClasses;
   /**
    * Phosphor weight; match the weight of the text beside the icon.
-   * @default "regular"
+   * @default "light"
    */
   weight?: IconWeight;
   /**
@@ -96,7 +96,7 @@ export type IconProps = {
  *
  * @kind layout
  */
-export function Icon({ icon: Glyph, size = "md", weight, mirrored, shrink = true, tone, hoverMotion, motion, badgeCount = 0 }: IconProps) {
+export function Icon({ icon: Glyph, size = "md", weight = "light", mirrored, shrink = true, tone, hoverMotion, motion, badgeCount = 0 }: IconProps) {
   const selectedMotion = motion?.name ?? hoverMotion;
   const MotionGlyph = selectedMotion && Glyph === SquaresFourIcon ? AppsMotionGlyph : Glyph;
   const accents = !selectedMotion ? undefined : Glyph === FlaskIcon ? labAccents : Glyph === ChatIcon ? chatAccents : Glyph === BotIcon ? botAccents : undefined;
