@@ -286,7 +286,7 @@ export function ResizeHandle({
       ) : glow ? (
         <span aria-hidden className="pointer-events-none absolute inset-y-0 start-1/2 w-px -translate-x-1/2 rounded-full bg-resize-rail opacity-0 transition-resize-rail ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:w-0_5 group-data-highlighted:opacity-100 group-data-highlighted:shadow-resize-rail" />
       ) : hairline ? (
-        <span aria-hidden className="pointer-events-none h-full w-px bg-resize-rail opacity-0 transition-opacity ease-standard duration-resize-rail motion-reduce:transition-none group-data-highlighted:opacity-100" />
+        <span aria-hidden className="pointer-events-none h-full w-px scale-x-resize-hairline bg-resize-hairline opacity-0 transition-opacity ease-resize-hairline duration-resize-hairline motion-reduce:transition-none group-data-highlighted:opacity-100" />
       ) : vertical ? (
         <span aria-hidden className="pointer-events-none h-full w-0_5 rounded-full bg-transparent transition-colors ease-standard duration-standard motion-reduce:transition-none group-hover:bg-ink-muted group-focus-visible:bg-ink-muted group-data-active:bg-ink-muted group-data-dragging:bg-ink-muted" />
       ) : (
