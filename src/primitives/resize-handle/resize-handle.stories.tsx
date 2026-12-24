@@ -130,6 +130,17 @@ export const HoverHairline: Story = {
     await handle.hover();
     await page.waitForFunction((element) => getComputedStyle(element).opacity === "1", rail);
     await page.waitForFunction((element) => element.getBoundingClientRect().width === 0.5, rail);
+    await page.waitForFunction((element) => {
+      const panel = element.closest("#story-active-rail");
+      if (!panel) return false;
+      const { top, bottom } = element.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      return Math.abs(top - panelRect.top) <= 0.5 && Math.abs(bottom - panelRect.bottom) <= 0.5;
+    }, rail);
+    await page.waitForFunction((element) => {
+      const { backgroundColor, backgroundImage } = getComputedStyle(element);
+      return backgroundImage === "none" && backgroundColor.startsWith("rgb(");
+    }, rail);
     await page.mouse.move(0, 0);
     await page.waitForFunction((element) => getComputedStyle(element).opacity === "0", rail);
   },
