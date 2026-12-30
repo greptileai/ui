@@ -35,12 +35,15 @@ export function Root(props: RootProps) {
 
 export type ListProps = Part<BaseTabs.List.Props>;
 
-/** The row of tabs in a compact rail. It scrolls sideways when the tabs don't fit. */
+/**
+ * The row of tabs in a compact rail. It scrolls sideways when the tabs don't fit. The first label lines up with the
+ * content around it, so the selected pill hangs into the space before it: don't wrap the list in a box that clips.
+ */
 export function List(props: ListProps) {
   return (
     <BaseTabs.List
       {...strip(props)}
-      className="inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg p-0.5"
+      className="relative -start-2.5 inline-flex max-w-full items-center gap-0.5 self-start overflow-x-auto rounded-lg p-0.5"
     />
   );
 }
